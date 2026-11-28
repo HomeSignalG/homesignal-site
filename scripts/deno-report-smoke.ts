@@ -3,6 +3,7 @@
 import { makeHandler as dar } from '../supabase/functions/get-development-activity-report/handler.ts';
 import { makeHandler as fol } from '../supabase/functions/follow-development-report/handler.ts';
 import { makeHandler as wat } from '../supabase/functions/run-property-watch/handler.ts';
+import { makeHandler as mgw } from '../supabase/functions/manage-property-watch/handler.ts';
 import { verification, FRESHNESS_RULE } from '../supabase/functions/_shared/national-report.ts';
 import { sourceDatesOf, dateBasisOf } from '../supabase/functions/_shared/record-dates.ts';
 import { categoryCoverage, COVERAGE_CATEGORIES_RULE } from '../supabase/functions/_shared/coverage-categories.ts';
@@ -10,7 +11,7 @@ import { sourceDatesField } from '../supabase/functions/get-address-report/sourc
 let fails = 0;
 const ok = (c: boolean, m: string) => { console.log((c ? 'PASS' : 'FAIL') + ' — ' + m); if (!c) fails++; };
 // handlers answer a CORS preflight before touching any dependency, so an empty deps object proves nothing was reached
-for (const [n, h] of [['get-development-activity-report', dar], ['follow-development-report', fol], ['run-property-watch', wat]] as const) {
+for (const [n, h] of [['get-development-activity-report', dar], ['follow-development-report', fol], ['run-property-watch', wat], ['manage-property-watch', mgw]] as const) {
   const r = await (h as (d: unknown) => (q: Request) => Promise<Response>)({})(new Request('https://x.invalid/', { method: 'OPTIONS', headers: { origin: 'https://jodytracks.com' } }));
   ok(r.status === 200 || r.status === 204, n + ' answers a preflight with no dependency touched');
 }
