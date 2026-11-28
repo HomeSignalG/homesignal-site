@@ -476,7 +476,7 @@ await away();
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
-  ok(m.items.join('|') === 'Explore|Quality of Life Impact|Development Map|Activity|My Places|My Places|Alert Settings|Enterprise|Enterprise overview|My reports',
+  ok(m.items.join('|') === 'Explore|Quality of Life Impact|Development Map|Activity|My Places|My Places|Alert Settings|Reports|Overview|My reports',
     '8 phone: the Menu panel lists the three pages under Explore', m.items);
   ok(!m.caret && JSON.stringify(m.current) === JSON.stringify(['activity']) && m.minH >= 44 && m.overflow === 0,
     '8 phone: no chevron, the current page marked, 44px targets, no sideways scroll', m);
@@ -512,7 +512,7 @@ ok(!e9.open && e9.expanded === 'false', '9 the Enterprise dropdown starts closed
 await D.page.hover('#hs-nav a[data-nav="enterprise"]');
 e9 = await entDrop();
 ok(e9.open && !e9.exploreOpen, '9 hovering Enterprise opens it, and not the Explore menu', e9);
-ok(e9.labels.join('|') === 'Enterprise overview|My reports'
+ok(e9.labels.join('|') === 'Overview|My reports'
    && e9.hrefs.join('|') === 'development-activity.html|development-activity-reports.html',
   '9 ...listing Enterprise overview and My reports, "My reports" opening development-activity-reports.html', e9);
 ok(!e9.offscreen, '9 ...and the menu fits inside the window', e9);
