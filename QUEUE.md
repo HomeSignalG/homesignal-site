@@ -70,18 +70,24 @@ a QUEUE item, not a change. Labels: VERIFIED = a measurement or log read this se
 6. **Main was red on three checks, all unrelated to the subscriber work, all fixed 2026-11-27** (ingest #1174 `unit`: fixture-pack age against the 30-day
    source limit; #1175 `pin`: a Bluesky handle matched the origin regex; #1176 `geography-db`: community registry snapshot 721 vs 726 rows).
 
-7. **Round-2 recon of the four subscriber-meetings sources: NONE confirmed armable, no dry run run (2026-11-28).** Evidence: recon-fetch run 46010671316
-   (job 140545054430, GitHub runner egress, `scripts/recon/subscriber-meetings-sources-2-2026-11-27.json`), the only data read. Every fetch answered 200; the probe
-   keeps only regex matches, so item counts and newest dates are mostly UNVERIFIED.
-   - **Hawaii County** (county root, no new community): `hawaiicounty.granicus.com/ViewPublisher.php?view_id=1`, 200, 4,683,283 B (truncated), 1391 ms. First 8 date
-     matches were Finance Committee items of 2016 and 2019 only; newest item date and count UNVERIFIED. This is the HTML list, not the `ViewPublisherRSS` endpoint the
-     `granicus` adapter reads, and whether view_id=1 is the Council/BoS view is UNVERIFIED. Next: probe `ViewPublisherRSS.php?view_id=1&mode=agendas` and read its newest `pubDate`.
-   - **Woodbridge NJ** (needs city community + jurisdiction_slug + both enrollment halves + registry row): `twp.woodbridge.nj.us/AgendaCenter` 200, categories cat2-cat13 present (names not captured);
-     `rss.aspx` 200 lists `RSSFeed.aspx?ModID=65&CID=Planning-Board-2` and `CID=Zoning-Board-of-Adjustment-4`. Newest item date and item count UNVERIFIED (nobody fetched either RSS). `civicplus` adapter fits; next: fetch both CIDs.
-   - **Farmington MN** (needs city community etc.): `farmingtonmn.gov/iCalendar.aspx` returned an HTML page (200, 108,494 B), not iCalendar; `calendar.aspx` lists only CID=14 "Main Calendar (1)" and CID=27 "Waste & Recycling Events (1)" among 14 matches. No Planning Commission or City Council calendar seen, no event dates read. NOT confirmed. Needs an AgendaCenter or council page probe.
-   - **Mason MI** (needs city community etc.): `mason.mi.us/.../agendas_%26_minutes.php` 200, 877,721 B. The first 8 PDF links were nav-menu documents (permit forms, 2026 Public Meeting Schedule); no agenda PDF seen, so no `href_pattern` and no dates. NOT confirmed.
-   - **Needs a city community first:** Woodbridge, Farmington, Mason (see item 4). Hawaii does not.
-   - Dry runs were not done: `dryrun-feed.yml` accepts only a `feed_id` already in `feeds.csv`, and none of the four has a row.
+7. **Recon of the four subscriber-meetings sources, rounds 2 and 3: NONE confirmed armable, no dry run run (2026-11-28).** Evidence: recon-fetch run 46010671316 (round 2) and run
+   46154114339 (round 3, job 141006890181, targets `scripts/recon/subscriber-meetings-sources-3-2026-11-28.json`). Egress path for every row: a GitHub-hosted runner
+   (ubuntu-latest, `recon-fetch.yml`, plain GET); the build sandbox has no egress to these hosts. All 7 round-3 fetches answered HTTP 200; no timeout, block page or empty body.
+   The probe prints regex matches only, so counts below are what the matches show. Anything not shown is UNVERIFIED.
+   - **Hawaii County** (county root, no new community): `https://hawaiicounty.granicus.com/ViewPublisherRSS.php?view_id=1&mode=agendas`, 200, 83,242 B, 571 ms.
+     Newest item **Hawaii County Council - Sep 16, 2026** (pubDate Wed, 16 Sep 2026 12:15 -0800), i.e. still stale; earliest title seen Sep 01, 2026. Item count UNVERIFIED (matches repeat; 69 pubDate matches, distinct items not counted).
+     Armable: **NO**, the feed IS the existing `granicus` feed and is the stuck one. Community first: NO. A repoint needs a different Granicus view or the county's other calendar page; neither is probed.
+   - **Woodbridge NJ Planning Board** `https://www.twp.woodbridge.nj.us/RSSFeed.aspx?ModID=65&CID=Planning-Board-2`: 200, 375 B, valid RSS, **0 items** (lastBuildDate Sat, 28 Nov 2026). Newest date: none. Armable: **NO** (empty).
+   - **Woodbridge NJ Zoning Board of Adjustment** `.../RSSFeed.aspx?ModID=65&CID=Zoning-Board-of-Adjustment-4`: 200, 817 B, **1 item**, "Zoning Board of Adjustment Regular Meeting (PDF)", pubDate Wed, 18 Nov 2026 11:56 -0500
+     (the posting time, not a meeting date; the title carries no date), link `/AgendaCenter/PreviousVersions/1997`. Armable with the `civicplus` adapter: **UNVERIFIED**. An undated title is a notice only, never a meeting (ingest CLAUDE.md, blocked-AgendaCenter rule 4). Community first: **YES**.
+     Whether the Planning Board posts anywhere else (its AgendaCenter page) is UNVERIFIED.
+   - **Farmington MN** `https://www.farmingtonmn.gov/AgendaCenter` (200, 119,051 B) and `https://www.farmingtonmn.gov/` (200, 147,937 B): **no extract matches** on either (no `/AgendaCenter/<category>` links; no link containing agenda/council/planning/minutes).
+     The patterns were case-sensitive, so "no agendas posted" is NOT established. Newest date and count: UNVERIFIED. Armable: **UNVERIFIED (nothing found)**. Community first: **YES**.
+   - **Mason MI** `https://www.mason.mi.us/your_government/mayor_and_city_council/agendas_%26_minutes.php`: 200, 877,721 B. Dated City Council rows seen: **10/05/26, 10/19/26, 11/04/26 (WEDNESDAY), 11/16/26**; newest **11/16/26**; count of rows UNVERIFIED (capped at 14 matches; 4 distinct dates seen).
+     The 10/05/26 row carries Agenda, Packet, Minutes and Video links; PDFs sit under `document_center/Governments/City Council/2026 City Council Documents/` with names like `10.5.26.CC.1 Agenda, FINAL.pdf`, `10.5.26 CC Packet, FINAL (final version).pdf`, `10_05_2026 - CC Minutes - Final.pdf`.
+     The PDF-href probe matched nothing (case-sensitive pattern, a probe defect, not an absence). Links on the other three rows are UNVERIFIED. Armable with `dated_pdf_links`: **UNVERIFIED**; the file names use several date shapes, so one `href_pattern` may not fit, and it needs a new config entry. Community first: **YES**.
+   - **Needs a city community first:** Woodbridge, Farmington, Mason (item 4). Hawaii does not.
+   - **Smallest next probes:** Mason, fetch the page and test one `href_pattern` against all four rows. Woodbridge, read the Planning Board AgendaCenter category page. Farmington, fetch with case-insensitive patterns. Hawaii, look for another Granicus view. Dry runs stay blocked until a `feed_id` exists in `feeds.csv`.
 
 ### 2026-10-01 — ✅ FIX 4: the 706 no-boundary ZIPs are classified — 0 HomeSignal omissions; 704 legitimate, 2 not established
 
