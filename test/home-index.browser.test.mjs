@@ -146,7 +146,7 @@ console.log('--- 1. signed out: stays on Explore; the approved header and ONE fo
     };
   });
   ok(h.path === '/index.html', '1 the homepage does not redirect', h.path);
-  ok(JSON.stringify(h.nav) === JSON.stringify(['Explore*[page]', 'My Places', 'Enterprise']), '1 primary nav is Explore (active, aria-current="page"), My Places, Enterprise', h.nav);
+  ok(JSON.stringify(h.nav) === JSON.stringify(['Explore*[page]', 'My Places', 'Reports']), '1 primary nav is Explore (active, aria-current="page"), My Places, Reports', h.nav);
   ok(h.logoHref === 'index.html', '1 the logo returns to index.html');
   ok(h.share && h.signin && !h.avatar && !h.menu, '1 Share and Sign in show; no avatar, no Menu button at 1440px', h);
   ok(h.oneLine === 72, '1 the header is one 72px line', h.oneLine);

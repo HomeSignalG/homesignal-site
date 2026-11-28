@@ -187,8 +187,8 @@ let c = await settledChrome(D.page);   // any location.replace would have fired 
 ok(c.session, '1 the stub session is a real, signed-in session (positive control)', c);
 ok(c.active === SAVED.id, '1 ...with the saved Address as the active property (positive control)', c.active);
 ok(c.path === '/index.html', '1 the resident STAYS on index.html — no dashboard bounce (plan v3)', c.path);
-ok(c.tokens.join('|') === 'explore|props|enterprise', '1 the primary nav is Explore, My Places, Enterprise', c.tokens);
-ok(c.labels.join('|') === 'Explore|My Places|Enterprise', '1 ...with those labels (text only, no icons)', c.labels);
+ok(c.tokens.join('|') === 'explore|props|enterprise', '1 the primary nav is Explore, My Places, Reports', c.tokens);
+ok(c.labels.join('|') === 'Explore|My Places|Reports', '1 ...with those labels (text only, no icons)', c.labels);
 ok(JSON.stringify(c.hrefs) === JSON.stringify(['index.html', 'properties.html', 'development-activity.html']),
   '1 ...and plain section hrefs (none ZIP-stamped)', c.hrefs);
 ok(c.logo === 'index.html', '1 the logo leads to index.html', c.logo);
