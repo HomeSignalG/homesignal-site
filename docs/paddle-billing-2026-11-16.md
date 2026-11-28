@@ -127,7 +127,9 @@ A revoked evaluation is terminal, and `brokerage_report_issue` refuses a revoked
 
 **Required before `CHECKOUT_ENABLED` is set:** apply `docs/paddle-billing.sql` (so free reports are a cleared flag, not the evaluation's status), then reopen these five evaluations by an explicit, logged, exact-ID edit (status back to `active`, `revoked_at` null; the revoked-is-terminal guard must be bypassed for that one statement) and confirm `free_reports_granted` is false on each, so they hold no free reports but can pay. The "Founder Test Workspace" and "Brigham City Test Realty 2" evaluations were not touched.
 
-### 10a. Exact SQL to reopen the five evaluations (NOT RUN; run only after `docs/paddle-billing.sql` is applied and the founder says "go reopen", which is a separate approval after "go migration")
+### 10a. Exact SQL to reopen the five evaluations (RUN 2026-11-28; was: NOT RUN; run only after `docs/paddle-billing.sql` is applied and the founder says "go reopen", which is a separate approval after "go migration")
+
+*Reopened 2026-11-28, founder approval ("go reopen"):* the SQL below was run exactly as committed, for the five IDs only, in one transaction with the abort-unless-5 check. Read back afterwards: all five `active`, `revoked_at` null, `free_reports_granted` false, not usable as free, no complimentary row; `evaluation_guard_trg` enabled (`tgenabled = 'O'`); counts unchanged (7 evaluations, 28 usage entries); `billing_summary` state `none`, 0 remaining, and the dashboard usage reader 0 remaining, for each of the five. The Founder Test Workspace and Brigham City Test Realty 2 evaluations were not touched (still active, 90 and 86 remaining). Checkout stays disabled.
 
 *Dated note, 2026-11-28:* prepared, read-only checked against production on 2026-11-28 (all five rows `revoked` at 2026-11-27 18:45:14Z, `evaluation_guard_trg` enabled and the only thing that blocks reopening). Not run. The migration ("go migration") and this reopen ("go reopen") are two separate steps with two separate approvals.
 
