@@ -63,10 +63,10 @@ const linksOf = (h) => [...h.matchAll(/<a href="([^"]+)"([^>]*)>([^<]+)<\/a>/g)]
 const shellHtml = read('partials/shell.html');
 const shellPrimary = (shellHtml.match(/<nav class="hs-nav"[\s\S]*?<\/nav>/) || [''])[0];
 const shellHref = (re) => ((shellPrimary.match(re) || [])[1]);
-const wantNav = [['Explore', shellHref(/<a href="([^"]+)" data-nav="explore">Explore<\/a>/)], ['My Places', shellHref(/<a href="([^"]+)" data-nav="props">My Places<\/a>/)], ['Enterprise', shellHref(/<a href="([^"]+)" data-nav="enterprise">Enterprise<\/a>/)]];
+const wantNav = [['Explore', shellHref(/<a href="([^"]+)" data-nav="explore">Explore<\/a>/)], ['My Places', shellHref(/<a href="([^"]+)" data-nav="props">My Places<\/a>/)], ['Reports', shellHref(/<a href="([^"]+)" data-nav="enterprise">Reports<\/a>/)]];
 ok(JSON.stringify(linksOf(siteNav).map((l) => [l.text, l.href])) === JSON.stringify(wantNav) && wantNav.every(([, h]) => h),
   '1h the site bar carries the shell\'s three primary items (Explore, My Places, Enterprise) with the shell\'s addresses', { have: linksOf(siteNav), wantNav });
-ok(linksOf(siteNav).filter((l) => l.current).map((l) => l.text).join() === 'Enterprise', '1h2 exactly one item is marked as the current section: Enterprise');
+ok(linksOf(siteNav).filter((l) => l.current).map((l) => l.text).join() === 'Reports', '1h2 exactly one item is marked as the current section: Reports');
 const brandHref = (bar.match(/<a class="sb-brand" href="([^"]+)"/) || [])[1];
 ok(brandHref === ((shellHtml.match(/<a class="hs-brand" href="([^"]+)"/) || [])[1]) && brandHref === 'index.html', '1h3 the HomeSignal logo links where the shell\'s does (the homepage)', brandHref);
 ok(!/class="entnav"/.test(page) && !/class="brand"/.test(headerTop), '1h4 below the site bar the page goes straight to its title: no second Enterprise row and no repeated HomeSignal label (the bar already says Enterprise)');
