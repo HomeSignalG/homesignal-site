@@ -2486,6 +2486,24 @@ for (const [w, h] of [[1440, 900], [1920, 1080], [390, 844]]) {
   await ctx.close();
 }
 
+{
+  // 15. what each kind of account is told about its reports (founder, 2026-11-28)
+  const seen = async (w) => { const { ctx, page, errors } = await open({ w }); await page.waitForFunction(() => document.getElementById('trial-count').textContent.trim() !== '', null, { timeout: 8000 }).catch(() => {}); await page.waitForTimeout(300);
+    const r = { count: await page.$eval('#trial-count', (e) => e.textContent), sub: await page.$eval('#trial-sub', (e) => e.textContent), go: await page.$eval('#go', (e) => e.disabled), errors }; await ctx.close(); return r; };
+  // 15a. a revoked (ended) individual account: it is told the access ended and who to contact, and is shown no remaining reports
+  let w = world({ role: 'owner', used: 1, individual: true }); w.trial = 'revoked';
+  let r = await seen(w);
+  ok(/This access has ended/.test(r.count) && /hello@homesignal\.net/.test(r.sub) && !/invite/i.test(r.sub) && !/left|remaining|of 100/.test(r.count + r.sub) && r.go === true && r.errors.length === 0, '15a a revoked individual account is told its access ended and where to ask, with no free reports shown and Make report off', r);
+  // 15b. an account that holds no free reports (reopened, must pay): needs a plan, no count of free reports
+  w = world({ role: 'owner', used: 0 }); w.noFree = true;
+  r = await seen(w);
+  ok(/A paid plan is needed to make reports/.test(r.count) && !/of 100|left/.test(r.count) && r.go === true, '15b an account with no free reports is told a paid plan is needed, shows no free reports remaining and cannot press Make report', r);
+  // 15c. a complimentary account: told so, with its allowance, and can make reports
+  w = world({ role: 'owner', used: 3 }); w.complimentary = true;
+  r = await seen(w);
+  ok(/reports used/.test(r.count) && /Complimentary access: no payment is needed\./.test(r.sub) && r.go === false, '15c a complimentary account says no payment is needed, shows its reports used, and can make a report', r);
+}
+
 await browser.close();
 server.close();
 console.log('\n' + (total - fails) + ' passed, ' + fails + ' failed of ' + total);

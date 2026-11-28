@@ -843,9 +843,9 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     } else if (a === 'trial') {
       // usage reads as "7 of 100 reports used"; only when the allowance is not yet known does it fall back to the count left
       count.textContent = freeLimit !== null && left !== null ? (freeLimit - left) + ' of ' + freeLimit + ' reports used' : (left === 1 ? '1 report left' : left + ' reports left');
-      sub.textContent = mine()
+      sub.textContent = (plan && plan.complimentary === true ? 'Complimentary access: no payment is needed. ' : '') + (mine()
         ? 'A report with no development data (“No data ingested”) does not use one.'
-        : "Shared by everyone on your brokerage. A report with no development data (“No data ingested”) does not use one.";
+        : "Shared by everyone on your brokerage. A report with no development data (“No data ingested”) does not use one.");
     } else if (a === 'admin') {
       count.textContent = 'Signed in as a HomeSignal admin';
       sub.textContent = 'Reports you make here show what a customer sees, and never use one of an account\'s reports.';
@@ -854,7 +854,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
       sub.textContent = mine() ? 'The reports included with your account are used. Your saved reports stay available.' : "The reports included with your brokerage's account are used.";
     } else if (a === 'ended') {
       count.textContent = 'This access has ended'; count.className = 'count out';
-      sub.textContent = 'Ask the person who invited you for a new invite.';
+      sub.textContent = mine() ? 'Contact hello@homesignal.net if you think this is a mistake.' : 'Ask the person who invited you for a new invite.';
     } else {
       count.textContent = 'This email is not linked to an account yet'; count.className = 'count out';
       sub.textContent = 'Create your individual account below, or open the invite link your brokerage sent you and sign in with this email.';

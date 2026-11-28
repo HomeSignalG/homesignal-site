@@ -180,3 +180,58 @@ select public.billing_complimentary_grant('<devin brokerage_id>'::uuid,    'comp
 The staging seed (`docs/paddle-billing-staging-seed.sql`, staging only) takes the same `complimentary_expiry=2026-12-31` and its test pins the same instant.
 
 **Known gap, to build before launch:** the exception is enforced in SQL only (`billing_free_reports_usable`). No page or function reads `billing_complimentary_active`, so these two could make reports but would still be shown checkout. Hiding checkout for an account with an open exception needs a code change (billing summary and billing page); not done.
+
+## 12. Status, 2026-11-28: the migration is applied; the reopen is pending
+
+**Applied to production on 2026-11-28 (founder "go migration", backup confirmed by the founder):** `docs/paddle-billing.sql` from commit `3a18ba82`, as migration `paddle_billing_20261128` (version `20261128143922`). The stored text is byte-identical to the committed file (md5 `fb8bf2fd54dddcc6a9fb6a4233b9f702`). Read back: 12 tables, 25 functions, the new column defaulting to false, 2 live prices, terms version 2026-11-27, gate unarmed (false/false), environment production, 0 complimentary rows, the report gate in `brokerage_report_issue`, and every billing audit count at 0.
+
+**The five evaluations are still revoked. The reopen (§10a) is pending and needs its own "go reopen".** Counts unchanged: 7 accounts, 7 evaluations, 28 usage entries, 28 reports. Checkout is disabled (`CHECKOUT_ENABLED = false`); both PRs are unmerged.
+
+### 12.1 What each of the five can do after the reopen (read from the live `brokerage_report_issue`, 2026-11-28)
+
+After the §10a reopen each is `active` with `free_reports_granted = false`, no complimentary row, and its reports and usage history untouched.
+
+| moment | make a NEW report | open, share, print reports already made |
+|---|---|---|
+| after the reopen, checkout disabled, gate unarmed | **No.** The gate refuses with PAID_PLAN_REQUIRED (HTTP 402): the plan is not paid and `billing_free_reports_usable` is false (not promised free reports, no exception). Nothing is stored, nothing charged. | Yes (a revoked evaluation hides them; an active one shows them again). |
+| after the gate is armed (`billing_gate_set(true, false)`) | **No**, the same refusal. Arming changes nothing for an account that holds no promise. | Yes. |
+| after it pays (a verified live Paddle payment) | **Yes**, 100 a month from the paid ledger. | Yes. |
+
+None gets free reports, and none can report before launch. Two checks that confirm it: a retried key of a report already made returns that stored report without charging (no new report); and `honor_granted_free_reports = true` would not help them, because `free_reports_granted` is false for all five. The gate order is: not a member or revoked/expired -> NOT_ENTITLED; then not paid and free reports not usable -> PAID_PLAN_REQUIRED; so a payment adds an allotment, never standing. **No fix needed.** One thing to know: before the reopen they cannot even see the billing card (a revoked evaluation reads as "access ended"), so they cannot pay until it is done.
+
+### 12.2 The report limit of 100
+
+Two different 100s, both from the founder, both a one-line function:
+* `billing_report_limit()` = 100: the paid allowance, **100 reports per monthly billing period** (Professional $78/month and the Private Partner Offer). Defined in `docs/brokerage-billing.sql`. This is the number ordinary paying accounts get, and it is intended.
+* `evaluation_report_limit()` = 100: the size of the old free evaluation (founder, 2026-10-15, "free reports 10 -> 100", `docs/free-report-limit-100.sql`, applied 2026-10-15). It no longer applies to new accounts (they hold no free reports), and it is not a monthly figure: it is the most free-ledger reports an evaluation can ever hold. It also caps a complimentary account (see §12.4): **100 reports in all while the exception lasts**, not 100 a month.
+
+My earlier "ten free reports" in conversation was wrong: ten was the limit before 2026-10-15. It does not appear in this document or in the SQL of record; the only "10" is the history in `docs/free-report-limit-100.sql`.
+
+### 12.3 Dashboard display fix (code, docs and tests only; the SQL part is NOT applied)
+
+The usage reader showed a revoked evaluation that had been promised free reports its leftover free reports (e.g. 99 remaining). `billing_free_reports_usable` now answers false for a revoked or expired evaluation. Nothing in the report path changes (the gate already refused revoked evaluations first). It is in `docs/paddle-billing.sql` and, for production, as the single-function file **`docs/paddle-billing-usage-display-2026-11-28.sql`, which needs its own founder approval** (separate from "go reopen"). Until it is applied, production still shows the old numbers for a revoked account; the page already says "This access has ended" for revoked accounts. What each case shows after it:
+
+| account | evaluation_usage | page |
+|---|---|---|
+| revoked, had a promise | status revoked, limit = used, remaining 0 | "This access has ended" + "Contact hello@homesignal.net..." (individual) or the invite line (brokerage) |
+| reopened or new, holds no free reports | limit 0 / used = made / remaining 0 | "A paid plan is needed to make reports"; Make report off |
+| complimentary (open exception) | limit 100 / used / remaining | "x of 100 reports used" + "Complimentary access: no payment is needed."; the billing card says "Your account is complimentary. No payment needed." |
+| exception expired or revoked | as an ordinary account | the paid-plan prompt again |
+
+Tests: `test/paddle_billing_pg/suite.sql` D01-D07, `test/usage-display-structure.test.mjs`, `test/development-activity-reports.browser.test.mjs` 15a-15c.
+
+### 12.4 Complimentary access: Veronica and Devin
+
+Veronica (veronica@bolorealtors.com) and Devin (dbacon@nwmls.com): complimentary until the end of **2026-12-31, America/Los_Angeles** (`complimentary_expiry=2026-12-31`, stored `2027-01-01 07:59:59+00`). Nothing is granted until both have signed up and the founder approves the two exact statements (§11a). The checkout gap fix stays as built: such an account sees "Your account is complimentary. No payment needed." and the checkout function refuses it; after it expires it is an ordinary paying account. **A complimentary account may make up to 100 reports in all, not 100 a month** (§12.2).
+
+### 12.5 Pre-checkout checklist
+
+- [ ] (a) Reopen the five evaluations: §10a, on the founder's "go reopen".
+- [ ] (a2) Apply `docs/paddle-billing-usage-display-2026-11-28.sql` (the display fix), on its own approval.
+- [ ] (b) Grant Veronica and Devin after they sign up: §11a, the two exact statements shown first.
+- [ ] (c) Paddle sandbox prices registered in `billing_plan_price` (livemode false), and the Paddle secrets set (PADDLE_ENV, PADDLE_CLIENT_TOKEN, PADDLE_API_KEY, PADDLE_WEBHOOK_SECRET_LIVE and _SANDBOX, PADDLE_CHECKOUT_BINDING_SECRET).
+- [ ] (d) Sandbox end-to-end checks (checkout, webhook, cancel, refund, partner link, private partner offer).
+- [ ] (e) Paddle website approval for the live account.
+- [ ] (f) One live purchase test, then refund it.
+- [ ] (g) Remove the old Lemon Squeezy functions and secrets from the deployment.
+- [ ] Before enabling checkout: arm the gate (`billing_gate_set(true, false)`), deploy `manage-billing` and `paddle-webhook`, then set `CHECKOUT_ENABLED = true`. None of this is done.

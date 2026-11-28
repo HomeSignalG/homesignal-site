@@ -290,12 +290,14 @@ begin
   return n;
 end $$;
 
--- May this evaluation's FREE reports still be used? Only if the account was promised them and either checkout has not launched or the operator chose to honour them,
--- OR the account holds an open, unexpired named complimentary row. Nothing else widens it.
+-- May this evaluation's FREE reports still be used? Only if the evaluation is still standing (not revoked, not expired: a revoked account has no free reports to show or use,
+-- 2026-11-28) AND the account was promised them and either checkout has not launched or the operator chose to honour them, OR it holds an open, unexpired named
+-- complimentary row. Nothing else widens it.
 create or replace function public.billing_free_reports_usable(p_evaluation uuid) returns boolean
 language sql stable security definer set search_path = public, pg_temp
 as $$
-  select coalesce((select (e.free_reports_granted and (not g.paid_required or g.honor_granted_free_reports)) or public.billing_complimentary_active(e.brokerage_id)
+  select coalesce((select e.status <> 'revoked' and (e.expires_at is null or e.expires_at > now())
+                          and ((e.free_reports_granted and (not g.paid_required or g.honor_granted_free_reports)) or public.billing_complimentary_active(e.brokerage_id))
                      from public.evaluation e cross join public.billing_gate g where e.evaluation_id = p_evaluation), false)
 $$;
 

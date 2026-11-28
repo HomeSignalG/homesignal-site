@@ -477,6 +477,31 @@ select pg_temp._ck('K12 the complimentary flag is the SAME decision as the repor
 select pg_temp._run('k clean', $$select public.billing_complimentary_revoke(pg_temp._bk('gnew'))$$);
 select pg_temp._run('k disarm', $$select public.billing_gate_set(false, false)$$);
 
+-- ---- U: what the dashboard's usage reader shows (founder, 2026-11-28) -----------------------------------------------------------------------------------
+create function pg_temp._use(p_user int) returns text language sql as $$
+  select coalesce(string_agg(status || '/limit ' || credit_limit || '/used ' || credits_used || '/rem ' || credits_remaining, ';'), 'none') from public.evaluation_usage(pg_temp._u(p_user)) $$;
+select pg_temp._run('u users', $$insert into auth.users (id, email, raw_user_meta_data) select pg_temp._u(g), 'person' || g || '@example.test', '{}'::jsonb from generate_series(50, 52) g$$);
+select pg_temp._run('d make', $$select pg_temp._mk('urev', 'Usage Revoked'); select pg_temp._mk('unew', 'Usage No Free'); select pg_temp._mk('ugra', 'Usage Granted')$$);
+select pg_temp._run('d owners', $$select pg_temp._own('urev', 50); select pg_temp._own('unew', 51); select pg_temp._own('ugra', 52)$$);
+select pg_temp._run('d promise', $$update public.evaluation set free_reports_granted = true where evaluation_id in (pg_temp._ev('urev'), pg_temp._ev('ugra'))$$);
+select pg_temp._run('d report', $$select pg_temp._iss('d1', 50, 5001)$$);
+select pg_temp._ck('U01 BEFORE revoking, an account promised free reports shows its allowance (1 used, the rest left): the fix does not hide what is real', pg_temp._use(50) = format('active/limit %s/used 1/rem %s', public.evaluation_report_limit(), public.evaluation_report_limit() - 1), pg_temp._use(50));
+select pg_temp._run('d revoke', $$select public.evaluation_revoke(pg_temp._ev('urev'))$$);
+select pg_temp._ck('U02 a REVOKED evaluation shows no free reports left: the count already made stays, nothing remains, the allowance equals what was used',
+  pg_temp._use(50) = 'revoked/limit 1/used 1/rem 0' and not public.billing_free_reports_usable(pg_temp._ev('urev')), pg_temp._use(50));
+select pg_temp._ck('U03 an account that holds NO free reports (a new one, or a reopened one that must pay) shows 0 remaining, not the whole allowance',
+  pg_temp._use(51) = 'active/limit 0/used 0/rem 0' and not public.billing_free_reports_usable(pg_temp._ev('unew')), pg_temp._use(51));
+select pg_temp._ck('U04 an account still holding its pre-launch promise (gate not armed) keeps showing its allowance', pg_temp._use(52) = format('active/limit %s/used 0/rem %s', public.evaluation_report_limit(), public.evaluation_report_limit()), pg_temp._use(52));
+select pg_temp._run('d comp', $$select public.billing_complimentary_grant(pg_temp._bk('unew'), 'complimentary access December 2026, approved by founder', 'founder', now() + interval '30 days')$$);
+select pg_temp._ck('U05 a COMPLIMENTARY account shows the allowance it may use (the whole free ledger, none used yet) and the dashboard reader says complimentary',
+  pg_temp._use(51) = format('active/limit %s/used 0/rem %s', public.evaluation_report_limit(), public.evaluation_report_limit()) and (select complimentary from public.billing_summary(pg_temp._u(51))), pg_temp._use(51));
+select pg_temp._run('d comp end', $$select public.billing_complimentary_revoke(pg_temp._bk('unew'))$$);
+select pg_temp._ck('U06 when the exception ends the same account is an ordinary paying account again: 0 remaining, not complimentary',
+  pg_temp._use(51) = 'active/limit 0/used 0/rem 0' and not (select complimentary from public.billing_summary(pg_temp._u(51))), pg_temp._use(51));
+select pg_temp._run('d comp revoked eval', $$select public.billing_complimentary_grant(pg_temp._bk('urev'), 'complimentary access December 2026, approved by founder', 'founder', now() + interval '30 days')$$);
+select pg_temp._ck('U07 an exception never un-revokes: a revoked evaluation with an open exception still shows nothing usable', pg_temp._use(50) = 'revoked/limit 1/used 1/rem 0', pg_temp._use(50));
+select pg_temp._run('d clean', $$select public.billing_complimentary_revoke(pg_temp._bk('urev'))$$);
+
 -- ---- T: terms before purchase (decision 3) -----------------------------------------------------------------------------------------------------------
 select pg_temp._ck('T01 the current terms version is a row in the database', public.billing_terms_current() = '2026-11-27');
 select pg_temp._run('t accept', $$select public.billing_terms_accept(pg_temp._u(1), '2026-11-27', 'professional')$$);
