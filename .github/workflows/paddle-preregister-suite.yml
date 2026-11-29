@@ -1,0 +1,71 @@
+name: paddle-preregister-suite
+
+# PRE-REGISTERED COMPLIMENTARY ACCESS (docs/paddle-billing-partner-preregister.sql), proven against a DISPOSABLE Postgres container.
+# NOT APPLIED to production: this workflow only ever addresses a container and refuses to run if a credential is present.
+#   sql   every layer is applied UNMUTATED, then the file; the suite (matching signup granted; non-matching, unconfirmed, revoked, used, expired and
+#         brokerage cases not; an expired exception is a normal paying account); ten simultaneous signups of one email grant once; it applies twice;
+#         it refuses without its layers; the rollback works; the seed; every prohibited mutation is killed.
+
+on:
+  pull_request:
+    paths:
+      - 'docs/paddle-billing-partner-preregister.sql'
+      - 'docs/paddle-billing-partner-preregister-seed.sql'
+      - 'docs/paddle-billing.sql'
+      - 'docs/individual-agent-signup.sql'
+      - 'test/paddle_preregister_pg/**'
+      - 'test/individual_signup_pg/fixture.sql'
+      - '.github/workflows/paddle-preregister-suite.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/paddle-billing-partner-preregister.sql'
+      - 'docs/paddle-billing-partner-preregister-seed.sql'
+      - 'test/paddle_preregister_pg/**'
+      - '.github/workflows/paddle-preregister-suite.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: mirror.gcr.io/library/postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: preregister_disposable
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse to run if any credential is present
+        run: |
+          if [ -n "${SUPABASE_DB_URL:-}${SUPABASE_ACCESS_TOKEN:-}${SUPABASE_WRITE_KEY:-}${PADDLE_API_KEY:-}" ]; then
+            echo "ABORT: this suite must only ever address the disposable container."; exit 1
+          fi
+      - name: Install psql
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client >/dev/null
+      - name: The suite passes; one email grants once under concurrency; it applies twice; the rollback and the seed work; every prohibited mutation is killed
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: preregister_disposable
+        run: |
+          set -o pipefail
+          bash test/paddle_preregister_pg/run.sh 2>&1 | grep -v NOTICE | tee /tmp/sql.log
+          grep -q '^ALL PASSED' /tmp/sql.log
