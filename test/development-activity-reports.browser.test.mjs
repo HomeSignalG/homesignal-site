@@ -322,6 +322,8 @@ async function open({ compare = true, w = world(), signedIn = true, hash = '', w
       if (url === TRIAL_FN && body && body.action === 'invite' && loseInvite(body)) return route.abort(); // the invite was made; its answer is lost
       return route.fulfill({ status: res.status, contentType: 'application/json', body: answer });
     }
+    // the person's OWN 3-report trial (docs/trial-requests.sql): a person with no brokerage trial is asked once; these worlds have none
+    if (url === SB + 'trial-request') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'OK', trial: null }) });
     foreign.push(url); return route.abort();
   });
   TRIALS.set(page, trials);
