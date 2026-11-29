@@ -134,8 +134,8 @@ export async function authorizeReportCaller(req: Request, deps: ReportGateDeps):
       try { own = await deps.zipTrialOf(who.user.email); } catch { return reply(req, { error: 'unavailable' }, 502); }
       if (own) return { kind: 'zip_trial', trial: own };
     }
-    return reply(req, { error: 'forbidden' }, 403);
   }
+  if (!trial) return reply(req, { error: 'forbidden' }, 403);
   const standing = trialStanding(trial);
   if (standing !== 'active' && standing !== 'complete') return reply(req, { error: 'forbidden' }, 403);
   return { kind: 'trial', userId: who.user.id, trial, complete: standing === 'complete' };
