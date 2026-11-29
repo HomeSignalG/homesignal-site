@@ -145,7 +145,7 @@ for (const [what, re] of [['sign-in needed (401)', /httpStatus === 401/], ['tria
 }
 ok(!/say\([^)]*(body\.error|body\.status|body\.detail)/.test(code), '6b no raw error code is ever printed');
 const charge = fn('chargeLine');
-ok(/body\.replayed === true/.test(charge) && /body\.charged === true/.test(charge) && /c\.reason === 'NO_DATA_INGESTED'/.test(charge) && !/uses_report/.test(charge),
+ok(/body\.replayed === true/.test(charge) && /\n    if \(body\.charged === true\) return /.test(charge) && /c\.reason === 'NO_DATA_INGESTED'/.test(charge) && !/uses_report/.test(charge),
   '6c the charge line puts the report function\'s answer (charged, replayed, the credit reason) into words and decides nothing');
 ok(/does not use one/.test(showTrial) && /No data ingested/.test(showTrial), '6d the trial panel says that a "No data ingested" report does not use a free report (founder ruling R5)');
 
