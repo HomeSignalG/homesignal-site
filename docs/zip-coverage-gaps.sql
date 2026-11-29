@@ -6,17 +6,27 @@
 --      all_failing_zips mapped ZIPs whose every active feed's LATEST read failed (state READ_FAILED; stale or never-checked feeds are not counted as failing)
 --      official_record  completeness against official systems: NOT MEASURED (the one read-only pilot is recorded; it is not coverage)
 -- 3. hs_zip_coverage_gap_page(kind, offset, limit): the ZIPs behind a gap, 100 at a time.
-create or replace function public._hs_zip_feed_map()
-returns table(zip text, active_feeds int, failing_feeds int)
+-- v2 (2026-11-29): adds new_failing_feeds = failing feeds whose current error streak is under 3 runs (a streak counts consecutive error outcomes, one per recorded read). Three or more is persistent.
+create or replace function public._hs_zip_feed_map_v2()
+returns table(zip text, active_feeds int, failing_feeds int, new_failing_feeds int)
 language sql stable security definer set search_path = public as $$
   with recursive d as (select id root, id cur, 0 depth from public.communities
                        union all select d.root, c.id, d.depth + 1 from d join public.communities c on c.parent_id = d.cur where d.depth < 6),
-  cf as (select community_id::uuid root, count(*) active, count(*) filter (where health_state = 'READ_FAILED') failing
-         from public._hs_feed_inventory_v2() where active and community_id ~ '^[0-9a-f-]{36}$' group by 1),
+  cf as (select i.community_id::uuid root, count(*) active, count(*) filter (where i.health_state = 'READ_FAILED') failing,
+                count(*) filter (where i.health_state = 'READ_FAILED' and coalesce(st.consecutive_errors, 0) < 3) new_failing
+         from public._hs_feed_inventory_v2() i left join public._hs_feed_read_state() st on st.feed_id = i.feed_id where i.active and i.community_id ~ '^[0-9a-f-]{36}$' group by 1),
   zm as (select z::text zip, d.root from d join public.communities c on c.id = d.cur and c.level = 'zip' cross join lateral unnest(c.zip_codes) z
          union select l.zip::text, l.community_id from public.zip_government_city_links l)
-  select r.zip::text, coalesce(sum(cf.active), 0)::int, coalesce(sum(cf.failing), 0)::int
+  select r.zip::text, coalesce(sum(cf.active), 0)::int, coalesce(sum(cf.failing), 0)::int, coalesce(sum(cf.new_failing), 0)::int
   from public.canonical_zip_registry r left join zm on zm.zip = r.zip::text left join cf on cf.root = zm.root group by r.zip;
+$$;
+revoke all on function public._hs_zip_feed_map_v2() from public, anon, authenticated;
+
+-- One definition of the ZIP -> feed map: the original name now reads the v2 map (new return columns need a new function name).
+create or replace function public._hs_zip_feed_map()
+returns table(zip text, active_feeds int, failing_feeds int)
+language sql stable security definer set search_path = public as $$
+  select zip, active_feeds, failing_feeds from public._hs_zip_feed_map_v2();
 $$;
 revoke all on function public._hs_zip_feed_map() from public, anon, authenticated;
 
@@ -30,10 +40,10 @@ begin
     'registry_zips', count(*),
     'unmapped_zips', jsonb_build_object('count', count(*) filter (where active_feeds = 0), 'meaning', 'Canonical ZIP pages that no active feed reaches (through the ZIP''s community chain or city links). This is a coverage gap. It is not a failed ingestion, and it does not show that no suitable feed exists.', 'owner', 'ingestion (sources) with the site (community mapping)'),
     'mapped_zips', count(*) filter (where active_feeds > 0),
-    'all_failing_zips', jsonb_build_object('count', count(*) filter (where active_feeds > 0 and failing_feeds = active_feeds), 'meaning', 'Mapped ZIPs whose every active feed''s latest recorded read failed. A feed with no recent outcome is not counted as failing.', 'owner', 'ingestion'),
+    'all_failing_zips', jsonb_build_object('count', count(*) filter (where active_feeds > 0 and failing_feeds = active_feeds), 'persistent_only', count(*) filter (where active_feeds > 0 and failing_feeds = active_feeds and new_failing_feeds = 0), 'includes_new_feed', count(*) filter (where active_feeds > 0 and failing_feeds = active_feeds and new_failing_feeds > 0), 'new_feed_streak_runs', 3, 'meaning', 'Mapped ZIPs whose every active feed''s latest recorded read failed. A feed with no recent outcome is not counted as failing.', 'owner', 'ingestion'),
     'official_record', jsonb_build_object('status', 'NOT_MEASURED', 'meaning', 'Whether JODY holds every official record for a ZIP has not been measured. Feed reads succeeding does not show it. One read-only pilot (ZIP 85083, Phoenix building permits, 2026-11-21) was UNVERIFIED_UNDECIDABLE and is not coverage.', 'last_comparison', null, 'owner', 'site (Tab 2)'),
     'evidence', jsonb_build_object('latest_outcome_at', lo, 'latest_outcome_run_id', lrun, 'computed_at', now()))
-  into res from public._hs_zip_feed_map();
+  into res from public._hs_zip_feed_map_v2();
   return res;
 end $$;
 revoke all on function public.hs_zip_coverage_gaps() from public, anon;
@@ -45,10 +55,10 @@ declare caller_email text := auth.jwt() ->> 'email'; lim int := least(greatest(c
 begin
   if caller_email is null or not exists (select 1 from public.dashboard_admins da where da.email = caller_email) then raise exception 'not authorized' using errcode = '42501'; end if;
   if p_kind not in ('unmapped', 'all_failing') then raise exception 'unknown gap kind' using errcode = '22023'; end if;
-  with m as (select * from public._hs_zip_feed_map() where case p_kind when 'unmapped' then active_feeds = 0 else active_feeds > 0 and failing_feeds = active_feeds end),
-       p as (select zip, active_feeds, failing_feeds, count(*) over () total from m order by zip offset off limit lim)
+  with m as (select * from public._hs_zip_feed_map_v2() where case p_kind when 'unmapped' then active_feeds = 0 else active_feeds > 0 and failing_feeds = active_feeds end),
+       p as (select zip, active_feeds, failing_feeds, new_failing_feeds, count(*) over () total from m order by zip offset off limit lim)
   select jsonb_build_object('kind', p_kind, 'total', coalesce((select total from p limit 1), 0), 'offset', off, 'limit', lim, 'as_of', now(),
-    'zips', coalesce((select jsonb_agg(jsonb_build_object('zip', zip, 'active_feeds', active_feeds, 'failing_feeds', failing_feeds) order by zip) from p), '[]'::jsonb)) into res;
+    'zips', coalesce((select jsonb_agg(jsonb_build_object('zip', zip, 'active_feeds', active_feeds, 'failing_feeds', failing_feeds, 'new_failing_feeds', new_failing_feeds) order by zip) from p), '[]'::jsonb)) into res;
   return res;
 end $$;
 revoke all on function public.hs_zip_coverage_gap_page(text, int, int) from public, anon;
