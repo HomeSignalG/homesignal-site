@@ -26,7 +26,8 @@ insert into auth.users (id, email, email_confirmed_at) values
   (pg_temp._u(1), '  Vee.Test@Example.Test ', now()), (pg_temp._u(2), 'dev.test@example.test', now()), (pg_temp._u(3), 'unconf.test@example.test', null),
   (pg_temp._u(4), 'revoked.test@example.test', now()), (pg_temp._u(5), 'once.test@example.test', now()), (pg_temp._u(55), 'ONCE.test@example.test', now()),
   (pg_temp._u(6), 'plain.test@example.test', now()), (pg_temp._u(7), 'vee.test+x@example.test', now()), (pg_temp._u(8), 'old.test@example.test', now()),
-  (pg_temp._u(9), 'owner.test@example.test', now()), (pg_temp._u(10), 'short.test@example.test', now()), (pg_temp._u(11), 'roll.test@example.test', now());
+  (pg_temp._u(9), 'owner.test@example.test', now()), (pg_temp._u(10), 'short.test@example.test', now()), (pg_temp._u(11), 'roll.test@example.test', now()),
+  (pg_temp._u(13), 'fail.test@example.test', now()), (pg_temp._u(14), 'Fail.Test@example.test', now());
 
 -- ---- the pre-registered rows ----
 select public.billing_complimentary_pending_add('  VEE.test@Example.Test ', timestamptz '2027-01-01 07:59:59+00', 'founder');
@@ -134,6 +135,30 @@ select pg_temp._ck('T01 a signup that is rolled back leaves no account, no excep
 select public.individual_signup(pg_temp._u(11), 'Roll');
 select pg_temp._ck('T02 ... and the same person can then sign up and is granted', pg_temp._open(pg_temp._u(11)) = 1 and pg_temp._st('roll.test@example.test') = 'used');
 
+-- ---- F. a failing grant NEVER blocks a signup: it is rolled back, logged, and the row stays pending ----
+select public.billing_complimentary_pending_add('fail.test@example.test', timestamptz '2027-01-01 07:59:59+00', 'founder');
+create function public.zz_inject_failure() returns trigger language plpgsql as $$ begin raise exception 'injected failure' using errcode = 'XX000'; end $$;
+create trigger zz_inject_failure before insert on public.billing_complimentary for each row execute function public.zz_inject_failure();
+create temp table _f01 as select pg_temp._why($$select public.individual_signup(pg_temp._u(13), 'Fail')$$) as r;
+select pg_temp._ck('F01 with the grant forced to fail, the signup SUCCEEDS: the account, the owner membership and the evaluation exist',
+  (select r = 'ok' from _f01) and pg_temp._acct(pg_temp._u(13)) is not null and (select count(*) = 1 from public.evaluation where brokerage_id = pg_temp._acct(pg_temp._u(13))), (select r from _f01));
+select pg_temp._ck('F02 ... no exception was created, and the pending row is still pending (rolled back together with the grant)',
+  pg_temp._open(pg_temp._u(13)) = 0 and pg_temp._st('fail.test@example.test') = 'pending');
+select pg_temp._ck('F03 ... and exactly one failure row records the user, the account, the pending row and the SQLSTATE, with no email address in it',
+  (select count(*) = 1 and bool_and(user_id = pg_temp._u(13) and brokerage_id = pg_temp._acct(pg_temp._u(13)) and pending_id = (select id from public.billing_complimentary_pending where email_key = 'fail.test@example.test' and status = 'pending')
+     and sqlstate = 'XX000' and message = 'injected failure' and message !~ '@') from public.billing_complimentary_claim_failure));
+drop trigger zz_inject_failure on public.billing_complimentary;
+drop function public.zz_inject_failure();
+select public.individual_signup(pg_temp._u(14), 'Fail again');
+select pg_temp._ck('F04 once the cause is gone the same pending row is still usable: the next matching signup is granted and the row is used',
+  pg_temp._open(pg_temp._u(14)) = 1 and pg_temp._st('fail.test@example.test') = 'used' and (select count(*) = 1 from public.billing_complimentary_claim_failure));
+select pg_temp._ck('F05 the failure log is append-only and closed to every API role',
+  pg_temp._why($$update public.billing_complimentary_claim_failure set message = 'x'$$) like '55000%' and pg_temp._why($$delete from public.billing_complimentary_claim_failure$$) like '55000%'
+  and pg_temp._why($$truncate public.billing_complimentary_claim_failure$$) like '55000%'
+  and pg_temp._as('anon', $$select * from public.billing_complimentary_claim_failure$$) like '42501%' and pg_temp._as('authenticated', $$select * from public.billing_complimentary_claim_failure$$) like '42501%'
+  and pg_temp._as('service_role', $$select * from public.billing_complimentary_claim_failure$$) like '42501%' and pg_temp._as('service_role', $$insert into public.billing_complimentary_claim_failure (sqlstate, message) values ('x', 'y')$$) like '42501%'
+  and (select relrowsecurity from pg_class where oid = 'public.billing_complimentary_claim_failure'::regclass));
+
 -- ---- A. append-only and owner-only ----
 select pg_temp._ck('A01 a used row cannot be changed, revoked or deleted; the key and expiry cannot be edited on any row',
   pg_temp._why($$update public.billing_complimentary_pending set status = 'revoked', revoked_at = now() where email_key = 'vee.test@example.test'$$) like '55000%'
@@ -157,8 +182,8 @@ select pg_temp._ck('A04 the table has row level security on and the claim functi
   and (select prosecdef from pg_proc where proname = 'billing_complimentary_claim_on_signup' and pronamespace = 'public'::regnamespace));
 
 -- ---- Z. nothing else moved ----
-select pg_temp._ck('Z01 exactly the granted accounts hold an open exception (G01, G06, N04 first user, X01, T02 = 5), nobody else',
-  (select count(*) from public.billing_complimentary where revoked_at is null) = 5);
+select pg_temp._ck('Z01 exactly the granted accounts hold an open exception (G01, G06, N04 first user, X01, T02, F04 = 6), nobody else',
+  (select count(*) from public.billing_complimentary where revoked_at is null) = 6);
 select pg_temp._ck('Z02 the billing gate is unchanged (still unarmed)', (select not paid_required and not honor_granted_free_reports from public.billing_gate));
 
 revoke usage on schema public from anon, authenticated, service_role;

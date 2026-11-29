@@ -23,10 +23,12 @@ ok(/p\.status = 'pending'/.test(c) && /for update/.test(c) && /status = 'used'/.
 ok(/revoke all on public\.billing_complimentary_pending from public, anon, authenticated, service_role/.test(c) && /enable row level security/.test(c) && /billing_complimentary_pending_add\(text, timestamptz, text\) from public, anon, authenticated, service_role/.test(c), '3a the table and both owner functions are closed to every API role, service_role included');
 ok(/refuse|never deleted or truncated/.test(c) && /pending -> used or pending -> revoked/.test(c), '3b rows are never deleted and only pending -> used or pending -> revoked is allowed');
 ok(!/billing_gate/.test(c) && !/update public\.billing_complimentary\b/.test(c) && !/delete\s+from/i.test(c), '4a it never touches the billing gate and never edits or deletes an exception');
+ok(/exception when others then/.test(c) && /insert into public\.billing_complimentary_claim_failure/.test(c) && !/\braise\b/i.test(c.slice(c.indexOf('create or replace function public.billing_complimentary_claim_on_signup'), c.indexOf('create trigger billing_complimentary_claim_on_signup'))), '2e a failing grant is caught in its own sub-transaction and logged, and the claim function itself raises nothing, so a signup is never blocked');
+ok(/revoke all on public\.billing_complimentary_claim_failure from public, anon, authenticated, service_role/.test(c) && /before update or delete on public\.billing_complimentary_claim_failure/.test(c), '3c the failure log is closed to every API role and append-only');
 ok(/ROLLBACK-BEGIN/.test(sql) && /ROLLBACK-END/.test(sql), '4b it carries a rollback block');
 ok(/if \[ -n "\$\{SUPABASE_DB_URL:-\}\$\{SUPABASE_ACCESS_TOKEN:-\}\$\{SUPABASE_WRITE_KEY:-\}\$\{PADDLE_API_KEY:-\}" \]/.test(wf) && /Refuse to run if any credential is present/.test(wf) && !/secrets\./.test(wf) && /permissions:\s*\n\s*contents: read/.test(wf), '5a the workflow refuses a credential, names no secret and reads only the contents');
 ok(/mirror\.gcr\.io\/library\/postgres:17/.test(wf) && /preregister_disposable/.test(wf), '5b the workflow addresses only a disposable container');
-ok((run.match(/^mut "/gm) || []).length >= 12 && /harness failure/.test(run) && /race "\$f"/.test(run), '5c the runner carries at least 12 prohibited mutations, treats a missing anchor as a harness failure and runs the concurrency race for every mutation');
-ok((suite.match(/pg_temp\._ck\('/g) || []).length >= 28, '5d the suite carries at least 28 checks');
+ok((run.match(/^mut "/gm) || []).length >= 14 && /harness failure/.test(run) && /race "\$f"/.test(run), '5c the runner carries at least 14 prohibited mutations, treats a missing anchor as a harness failure and runs the concurrency race for every mutation');
+ok((suite.match(/pg_temp\._ck\('/g) || []).length >= 33, '5d the suite carries at least 33 checks');
 console.log((n - bad) + ' passed, ' + bad + ' failed of ' + n);
 if (bad) process.exit(1);

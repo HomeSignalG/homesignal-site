@@ -9,6 +9,7 @@
 --     security on, no grant to any API role, never deleted, only pending -> used or pending -> revoked.
 --   * public.billing_complimentary_pending_add(email, expires_at, approved_by) and _revoke(email): run by the database owner in SQL, like the gate and the
 --     exception grant (not even service_role may call them).
+--   * public.billing_complimentary_claim_failure: an append-only, owner-only log. A grant that fails never blocks the signup: it is rolled back, logged here, and the signup carries on.
 --   * public.billing_complimentary_claim_on_signup(): the trigger function. AFTER INSERT on public.brokerage_member, so it runs inside the transaction of
 --     public.individual_signup (or any other path that makes an individual account's owner) without editing that function.
 --
@@ -80,6 +81,25 @@ create trigger billing_complimentary_pending_guard before update on public.billi
 drop trigger if exists billing_complimentary_pending_no_delete on public.billing_complimentary_pending;
 create trigger billing_complimentary_pending_no_delete before delete or truncate on public.billing_complimentary_pending for each statement execute function public.billing_complimentary_pending_guard();
 
+-- THE FAILURE LOG: a grant that fails never blocks a signup (see section 3); it is recorded here instead, append-only, owner-only. It stores the user, the account, the pending row id,
+-- the SQLSTATE and a short message, never the email address.
+create table if not exists public.billing_complimentary_claim_failure (
+  id          bigint generated always as identity primary key,
+  at          timestamptz not null default now(),
+  user_id     uuid,
+  brokerage_id uuid,
+  pending_id  bigint,
+  sqlstate    text        not null,
+  message     text        not null
+);
+create or replace function public.billing_complimentary_claim_failure_guard() returns trigger
+language plpgsql set search_path = public, pg_temp
+as $$ begin raise exception 'billing_complimentary_claim_failure: rows are only ever added' using errcode = '55000'; end $$;
+drop trigger if exists billing_complimentary_claim_failure_guard on public.billing_complimentary_claim_failure;
+create trigger billing_complimentary_claim_failure_guard before update or delete on public.billing_complimentary_claim_failure for each row execute function public.billing_complimentary_claim_failure_guard();
+drop trigger if exists billing_complimentary_claim_failure_no_truncate on public.billing_complimentary_claim_failure;
+create trigger billing_complimentary_claim_failure_no_truncate before truncate on public.billing_complimentary_claim_failure for each statement execute function public.billing_complimentary_claim_failure_guard();
+
 -- ---- 2. REGISTER AND REVOKE (database owner only) ----------------------------------------------------------
 create or replace function public.billing_complimentary_pending_add(p_email text, p_expires_at timestamptz, p_approved_by text default 'founder') returns bigint
 language plpgsql security definer set search_path = public, pg_temp
@@ -103,22 +123,30 @@ begin
 end $$;
 
 -- ---- 3. THE CLAIM, IN THE SIGNUP TRANSACTION -----------------------------------------------------------------
+-- A FAILURE HERE MUST NEVER BLOCK A SIGNUP (founder, 2026-11-29). The whole grant runs in its own sub-transaction (a plpgsql block with an exception handler = a savepoint): if anything inside raises,
+-- the exception row and the "used" mark are rolled back together, the signup carries on, and one row is written to billing_complimentary_claim_failure. The pending row then stays pending, so
+-- it is still there for the manual grant (docs/paddle-billing-2026-11-16.md 11a). Only a failed grant is swallowed; the signup's own checks are untouched. Query cancellation is not caught.
 create or replace function public.billing_complimentary_claim_on_signup() returns trigger
 language plpgsql security definer set search_path = public, pg_temp
 as $$
 declare v_email text; v_p public.billing_complimentary_pending; v_id bigint;
 begin
   if new.role <> 'owner' or new.status <> 'active' then return new; end if;
-  if not exists (select 1 from public.brokerage_account a where a.id = new.brokerage_id and a.account_type = 'individual') then return new; end if;
-  select lower(btrim(u.email)) into v_email from auth.users u where u.id = new.user_id and u.email_confirmed_at is not null;
-  if v_email is null or v_email = '' then return new; end if;
-  -- the row lock makes two simultaneous signups of one email grant once: the second re-reads the row after the first commits and finds it used
-  select * into v_p from public.billing_complimentary_pending p
-   where p.email_key = v_email and p.status = 'pending' and (p.expires_at is null or p.expires_at > now()) for update;
-  if not found then return new; end if;
-  insert into public.billing_complimentary (brokerage_id, reason, approved_by, expires_at)
-  values (new.brokerage_id, v_p.reason, v_p.approved_by, v_p.expires_at) returning id into v_id;
-  update public.billing_complimentary_pending set status = 'used', used_at = now(), used_brokerage_id = new.brokerage_id, complimentary_id = v_id where id = v_p.id;
+  begin
+    if not exists (select 1 from public.brokerage_account a where a.id = new.brokerage_id and a.account_type = 'individual') then return new; end if;
+    select lower(btrim(u.email)) into v_email from auth.users u where u.id = new.user_id and u.email_confirmed_at is not null;
+    if v_email is null or v_email = '' then return new; end if;
+    -- the row lock makes two simultaneous signups of one email grant once: the second re-reads the row after the first commits and finds it used
+    select * into v_p from public.billing_complimentary_pending p
+     where p.email_key = v_email and p.status = 'pending' and (p.expires_at is null or p.expires_at > now()) for update;
+    if not found then return new; end if;
+    insert into public.billing_complimentary (brokerage_id, reason, approved_by, expires_at)
+    values (new.brokerage_id, v_p.reason, v_p.approved_by, v_p.expires_at) returning id into v_id;
+    update public.billing_complimentary_pending set status = 'used', used_at = now(), used_brokerage_id = new.brokerage_id, complimentary_id = v_id where id = v_p.id;
+  exception when others then
+    insert into public.billing_complimentary_claim_failure (user_id, brokerage_id, pending_id, sqlstate, message)
+    values (new.user_id, new.brokerage_id, v_p.id, sqlstate, left(sqlerrm, 300));
+  end;
   return new;
 end $$;
 drop trigger if exists billing_complimentary_claim_on_signup on public.brokerage_member;
@@ -134,6 +162,10 @@ begin
   revoke all on function public.billing_complimentary_pending_revoke(text) from public, anon, authenticated, service_role;
   revoke all on function public.billing_complimentary_pending_guard() from public, anon, authenticated, service_role;
   revoke all on function public.billing_complimentary_claim_on_signup() from public, anon, authenticated, service_role;
+  alter table public.billing_complimentary_claim_failure enable row level security;
+  revoke all on public.billing_complimentary_claim_failure from public, anon, authenticated, service_role;
+  revoke all on sequence public.billing_complimentary_claim_failure_id_seq from public, anon, authenticated, service_role;
+  revoke all on function public.billing_complimentary_claim_failure_guard() from public, anon, authenticated, service_role;
 end $lock$;
 
 -- ---- 5. POST-CONDITION (fail closed) ----------------------------------------------------------------------------
@@ -144,8 +176,12 @@ begin
      or exists (select 1 from pg_class c, aclexplode(coalesce(c.relacl, acldefault('S', c.relowner))) a where c.oid = 'public.billing_complimentary_pending_id_seq'::regclass and a.grantee <> c.relowner) then
     raise exception 'partner_preregister: the pending table must have row level security and no grant to any API role';
   end if;
+  if not (select c.relrowsecurity from pg_class c where c.oid = 'public.billing_complimentary_claim_failure'::regclass)
+     or exists (select 1 from pg_class c, aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a where c.oid = 'public.billing_complimentary_claim_failure'::regclass and a.grantee <> c.relowner) then
+    raise exception 'partner_preregister: the failure log must have row level security and no grant to any API role';
+  end if;
   if exists (select 1 from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
-              where p.pronamespace = 'public'::regnamespace and p.proname in ('billing_complimentary_pending_add', 'billing_complimentary_pending_revoke', 'billing_complimentary_pending_guard', 'billing_complimentary_claim_on_signup')
+              where p.pronamespace = 'public'::regnamespace and p.proname in ('billing_complimentary_pending_add', 'billing_complimentary_pending_revoke', 'billing_complimentary_pending_guard', 'billing_complimentary_claim_on_signup', 'billing_complimentary_claim_failure_guard')
                 and a.grantee <> p.proowner) then
     raise exception 'partner_preregister: one of the pending functions is executable by a role other than its owner';
   end if;
@@ -161,5 +197,7 @@ end $post$;
 --   drop function if exists public.billing_complimentary_pending_revoke(text);
 --   drop function if exists public.billing_complimentary_pending_add(text, timestamptz, text);
 --   drop table if exists public.billing_complimentary_pending;
+--   drop table if exists public.billing_complimentary_claim_failure;
+--   drop function if exists public.billing_complimentary_claim_failure_guard();
 --   drop function if exists public.billing_complimentary_pending_guard();
 -- ROLLBACK-END

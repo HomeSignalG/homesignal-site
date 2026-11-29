@@ -27,18 +27,18 @@ fail=0; ok() { echo "PASS — $1"; }; bad() { echo "FAIL — $1"; fail=1; }
 base; P -f "$SQL" >/dev/null || { echo "FAIL - the file does not apply"; exit 1; }
 out=$(suite); echo "$out"
 echo "$out" | grep -q '^FAIL' && { echo "SUITE FAILED"; exit 1; }
-n=$(echo "$out" | grep -c '^PASS' || true); [ "$n" -ge 28 ] || { echo "FAIL fewer than 28 checks ran ($n)"; exit 1; }
+n=$(echo "$out" | grep -c '^PASS' || true); [ "$n" -ge 33 ] || { echo "FAIL fewer than 33 checks ran ($n)"; exit 1; }
 ok "2 the suite passes ($n checks)"
 
 # ---- 3. simultaneous signups of ONE email grant once ----------------------------------------------------------------------------
 race() {  # applies the SQL under test on a fresh base, runs ten simultaneous signups of ONE email; echoes "exceptions accounts used"
-  base; P -f "${1:-$SQL}" >/dev/null 2>&1 || { echo "x x x"; return; }
+  base; P -f "${1:-$SQL}" >/dev/null 2>&1 || { echo "x x x x"; return; }
   P -c "select public.billing_complimentary_pending_add('race.test@example.test', now() + interval '30 days', 'founder')" >/dev/null
   P -c "insert into auth.users (id, email, email_confirmed_at) select ('f0000000-0000-4000-8000-' || lpad(g::text, 12, '0'))::uuid, 'Race.Test@example.test', now() from generate_series(1, 10) g" >/dev/null
   for i in $(seq 1 10); do ( psql -X -q -tA -c "begin; select public.individual_signup(('f0000000-0000-4000-8000-' || lpad('$i', 12, '0'))::uuid, 'Racer $i'); select pg_sleep(0.4); commit;" >"$tmp/r$i.out" 2>&1 || true ) & done; wait
-  echo "$(P -tA -c "select count(*) from public.billing_complimentary where reason = 'partner, approved by founder'") $(P -tA -c "select count(*) from public.brokerage_account where name like 'Racer %'") $(P -tA -c "select count(*) from public.billing_complimentary_pending where status = 'used'")"
+  echo "$(P -tA -c "select count(*) from public.billing_complimentary where reason = 'partner, approved by founder'") $(P -tA -c "select count(*) from public.brokerage_account where name like 'Racer %'") $(P -tA -c "select count(*) from public.billing_complimentary_pending where status = 'used'") $(P -tA -c "select count(*) from public.billing_complimentary_claim_failure")"
 }
-r=$(race); [ "$r" = "1 10 1" ] && ok "3 ten simultaneous signups of one email make ten accounts and exactly ONE exception (one used row)" || bad "3 race: (exceptions accounts used) = $r"
+r=$(race); [ "$r" = "1 10 1 0" ] && ok "3 ten simultaneous signups of one email make ten accounts and exactly ONE exception (one used row, no failure logged)" || bad "3 race: (exceptions accounts used failures) = $r"
 
 # ---- 4. twice, refuses without layers, rollback ----------------------------------------------------------------------------------
 fp() { P -tA -c "select md5(coalesce((select string_agg(pg_get_functiondef(p.oid)||coalesce(p.proacl::text,''),',' order by p.oid::regprocedure::text collate \"C\") from pg_proc p where p.pronamespace='public'::regnamespace),'')||coalesce((select string_agg(table_name||column_name||data_type,',' order by table_name collate \"C\",column_name collate \"C\") from information_schema.columns where table_schema='public'),'')||(select count(*) from pg_trigger where not tgisinternal)::text)"; }
@@ -74,7 +74,7 @@ PY
   base; P -f "$f" >/dev/null 2>&1 || { ok "mutation '$name' is killed (does not even apply)"; return; }
   local o rc=0; o=$(suite 2>&1) || rc=$?
   if [ "$rc" != 0 ] || echo "$o" | grep -q '^FAIL\|ERROR'; then ok "mutation '$name' is killed by the suite"; return; fi
-  r=$(race "$f"); if [ "$r" != "1 10 1" ]; then ok "mutation '$name' is killed by the race"; else bad "mutation '$name' SURVIVED"; fi
+  r=$(race "$f"); if [ "$r" != "1 10 1 0" ]; then ok "mutation '$name' is killed by the race"; else bad "mutation '$name' SURVIVED"; fi
 }
 mut "grant to an unconfirmed email" "and u.email_confirmed_at is not null;" ";"
 mut "grant to a brokerage account owner" "a.id = new.brokerage_id and a.account_type = 'individual'" "a.id = new.brokerage_id"
@@ -84,6 +84,8 @@ mut "ignore the pending row's expiry" " and (p.expires_at is null or p.expires_a
 mut "do not mark the row used" "update public.billing_complimentary_pending set status = 'used', used_at = now(), used_brokerage_id = new.brokerage_id, complimentary_id = v_id where id = v_p.id;" "null;"
 mut "grant to an agent seat" "if new.role <> 'owner' or new.status <> 'active' then return new; end if;" ""
 mut "a different expiry" "values (new.brokerage_id, v_p.reason, v_p.approved_by, v_p.expires_at)" "values (new.brokerage_id, v_p.reason, v_p.approved_by, null)"
+mut "a failing grant blocks the signup" "exception when others then" "exception when no_data_found then"
+mut "the failure is logged with nothing real" "values (new.user_id, new.brokerage_id, v_p.id, sqlstate, left(sqlerrm, 300));" "values (null, null, null, 'x', 'x');"
 mut "no row lock" "and (p.expires_at is null or p.expires_at > now()) for update;" "and (p.expires_at is null or p.expires_at > now());"
 mut "API role may read the table" "revoke all on public.billing_complimentary_pending from public, anon, authenticated, service_role;" "grant select on public.billing_complimentary_pending to service_role;"
 mut "service_role may register" "revoke all on function public.billing_complimentary_pending_add(text, timestamptz, text) from public, anon, authenticated, service_role;" "revoke all on function public.billing_complimentary_pending_add(text, timestamptz, text) from public, anon, authenticated;"
