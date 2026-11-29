@@ -13,7 +13,7 @@ export function makeDeps(cfg: Config, fetchFn: FetchFn): Deps {
   return {
     authenticate,
     turnstile: (token, ip) => verifyTurnstile(fetchFn, cfg.turnstileSecret, token, ip),
-    rateClaim: t.rateClaim,
+    formRateClaim: t.formRateClaim,
     submit: t.submit,
     redeem: t.redeem,
     standing: t.standing,

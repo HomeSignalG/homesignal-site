@@ -17,7 +17,7 @@ import type { Mail, TrialForm, TrialStanding } from '../_shared/trial-request.ts
 export type Deps = {
   authenticate: (token: string) => Promise<{ email: string; id?: string; confirmed?: boolean } | null>;
   turnstile: (token: unknown, ip: string | null) => Promise<boolean>;
-  rateClaim: (ipHash: string, emailNorm: string) => Promise<boolean>;
+  formRateClaim: (ipHash: string, emailNorm: string) => Promise<boolean>;
   submit: (f: TrialForm) => Promise<{ status: 'created' | 'duplicate'; id?: string }>;
   redeem: (tokenHash: string) => Promise<boolean>;
   standing: (emailNorm: string) => Promise<TrialStanding | null>;
@@ -80,7 +80,7 @@ export function makeHandler(deps: Deps): (req: Request) => Promise<Response> {
       // 3. the bot check, then 4. the rate limit (a refused attempt writes nothing)
       const ip = clientIp(req);
       if (!(await deps.turnstile(b.turnstile_token, ip))) return reply(req, { error: 'bot_check_failed' }, 400);
-      if (!(await deps.rateClaim(await sha256Hex('trial-ip:' + (ip ?? 'unknown')), form.emailNormalized))) {
+      if (!(await deps.formRateClaim(await sha256Hex('trial-ip:' + (ip ?? 'unknown')), form.emailNormalized))) {
         const r = reply(req, { error: 'rate_limited', retry_after_seconds: 3600 }, 429);
         r.headers.set('Retry-After', '3600');
         return r;

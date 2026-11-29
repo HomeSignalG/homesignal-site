@@ -42,7 +42,7 @@ function pubFakes(over = {}) {
   const deps = {
     authenticate: async (t) => (t === 'user-token' ? { email: 'Agent+x@Example.com', id: 'u1', confirmed: true } : t === 'unconfirmed' ? { email: 'a@example.com', confirmed: false } : null),
     turnstile: async (t) => { calls.push('turnstile'); return t === 'good'; },
-    rateClaim: async () => { calls.push('rate'); return true; },
+    formRateClaim: async () => { calls.push('rate'); return true; },
     submit: async () => { calls.push('submit'); return { status: 'created', id: 'rid' }; },
     redeem: async () => { calls.push('redeem'); return true; },
     standing: async () => ({ id: 'rid', status: 'approved', email_verified: true, zip_code: '97477', reports_remaining: 2, reports_total: 3, report_type: 'both' }),
@@ -74,7 +74,7 @@ const FORM = { action: 'submit', email: 'Agent@Example.com', zip: '97477', repor
   f = pubFakes(); r = await post(PUB.makeHandler(f.deps), { ...FORM, extra: 1 });
   ok(r.status === 400 && /unknown field/.test(r.json.detail), '2d unknown fields are refused');
 
-  f = pubFakes({ rateClaim: async () => false }); r = await post(PUB.makeHandler(f.deps), FORM);
+  f = pubFakes({ formRateClaim: async () => false }); r = await post(PUB.makeHandler(f.deps), FORM);
   ok(r.status === 429 && r.json.error === 'rate_limited' && !f.calls.includes('submit') && f.sent.length === 0, '2e a full rate-limit window answers 429 and saves and sends nothing');
 
   f = pubFakes({ submit: async () => ({ status: 'duplicate' }) }); r = await post(PUB.makeHandler(f.deps), FORM);
@@ -188,7 +188,7 @@ function repFakes(state, over = {}) {
     radius: rec('radius', async () => [{ source_key: 'k1', feature_id: 'pt:1', registry_id: 'fam-a', provenance: 'proven_stored_point', distance_mi: 0.31, geometry_type: 'Point', has_more: false }]),
     hydrate: rec('hydrate', async () => [proj('k1')]), ledger: rec('ledger', async () => []), events: rec('events', async () => []), health: rec('health', async () => []),
     issue: rec('issue', async () => { throw new Error('the brokerage issue function must never be called for a 3-report trial'); }),
-    rateClaim: rec('rateClaim', async () => ({ allowed: true })),
+    formRateClaim: rec('formRateClaim', async () => ({ allowed: true })),
     ...over,
   };
   return { deps, calls };
@@ -200,7 +200,7 @@ const ask = (deps, body) => post(REP.makeHandler(deps), body, { authorization: '
   let r = await ask(f.deps, { address: '742 Evergreen Terrace, Springfield, OR 97477', view: 'customer' });
   ok(r.status === 200 && r.json.status === 'OK', '5a an approved trial member can make a report in their own ZIP', r.json);
   ok(r.json.charged === true && r.json.zip_trial.reports_remaining === 2 && state.remaining === 2, '5a a NEW report takes exactly one from the trial', r.json && r.json.zip_trial);
-  ok(!f.calls.includes('issue') && !f.calls.includes('rateClaim'), '5a the brokerage issue/credit path is never used');
+  ok(!f.calls.includes('issue') && !f.calls.includes('formRateClaim'), '5a the brokerage issue/credit path is never used');
 
   f = repFakes(state); r = await ask(f.deps, { address: '742 Evergreen Terrace, Springfield, OR 97477' });
   ok(r.status === 200 && r.json.replayed === true && r.json.charged === false && state.remaining === 2 && !f.calls.includes('consume') && !f.calls.includes('radius'), '5b the same property again is shown as stored: no recompute, no report used');

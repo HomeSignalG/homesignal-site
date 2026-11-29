@@ -159,7 +159,7 @@ export function makeTrialReads(rpc: ServiceRpc) {
     return data;
   }
   return {
-    rateClaim: async (ipHash: string, emailNorm: string) => (await call('trial_rate_claim', { p_ip_hash: ipHash, p_email_norm: emailNorm })) === true,
+    formRateClaim: async (ipHash: string, emailNorm: string) => (await call('trial_rate_claim', { p_ip_hash: ipHash, p_email_norm: emailNorm })) === true,
     submit: async (f: TrialForm) => (await call('trial_submit', { p_email: f.email, p_email_norm: f.emailNormalized, p_zip: f.zip, p_type: f.reportType, p_name: f.name, p_company: f.company, p_use: f.useCase })) as { status: 'created' | 'duplicate'; id?: string },
     list: async () => { const d = await call('trial_admin_list', {}); if (!Array.isArray(d)) throw new DataUnavailable('shape'); return d as TrialRow[]; },
     decide: async (id: string, status: string, notes: string, admin: string) => (await call('trial_decide', { p_id: id, p_status: status, p_notes: notes, p_admin: admin })) as { id: string; email: string; zip_code: string; status: string; name: string | null },

@@ -2024,7 +2024,8 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     else if (outcome === 'NO_SIGNIFICANT_CHANGES') say('Report ready: no significant nearby changes found. Jody read the official records near this address and all of them describe routine work, do not say what the work is, or have ended.', false);
     else say('Report ready: ' + n + (n === 1 ? ' official record' : ' official records') + ' within 0.5 miles.', false);
     $('creditnote').textContent = chargeLine(body); $('creditnote').hidden = false;
-    if (body.stored === true) { if (access !== 'ziptrial') { savedFresh = false; showSaved(true); } logReportCreated(); } // a 3-report trial has no saved list // a report that was just saved joins the list
+    if (body.stored === true && access !== 'ziptrial') { savedFresh = false; showSaved(true); } // a 3-report trial has no saved list
+    if (body.stored === true) { logReportCreated(); } // a report that was just saved joins the list
   }
 
   document.addEventListener('DOMContentLoaded', function(){
