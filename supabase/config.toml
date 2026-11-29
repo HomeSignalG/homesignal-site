@@ -64,3 +64,12 @@ verify_jwt = true
 # an event for the brokerage a HomeSignal checkout named (public.billing_event_apply) and writes nothing else.
 [functions.development-activity-billing-webhook]
 verify_jwt = false
+
+# "Request a 3-Report Trial" (docs/trial-requests.sql). trial-request is the PUBLIC form (anyone, no account): its handler defends itself with a honeypot,
+# Cloudflare Turnstile and a rate limit, and answers `status` only for a signed-in, email-confirmed person about their own trial. trial-admin is the
+# founder's list/decide function: the gateway check stays ON and the handler additionally requires an allow-listed admin.
+[functions.trial-request]
+verify_jwt = false
+
+[functions.trial-admin]
+verify_jwt = true

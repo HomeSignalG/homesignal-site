@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://qwnnmljucajnexpxdgxr.supabase.co wss://qwnnmljucajnexpxdgxr.supabase.co; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://qwnnmljucajnexpxdgxr.supabase.co wss://qwnnmljucajnexpxdgxr.supabase.co; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>HomeSignal — Development Activity reports</title>
 <meta name="description" content="Make Development Activity reports for your brokerage's HomeSignal trial.">
@@ -488,6 +488,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <button type="submit" class="go" id="go">Generate report</button>
       </div>
     </form>
+    <p class="trial-ask" style="margin:10px 0 0"><button type="button" class="go ghost" data-trial-request id="request-trial">Request a 3-Report Trial</button></p>
   </section>
 
   <div class="ws">
@@ -641,6 +642,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
 <script src="lib/da-report-view.js?v=af298aa1"></script>
 <script src="lib/da-report-compare.js?v=a97e336e"></script>
 <script src="lib/share-modal.js?v=75133599"></script>
+<script src="lib/trial-request.js?v=47d93c24"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
 // ============================================================================
@@ -660,6 +662,8 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
   var INVITE = /^hse1_[0-9a-f]{64}$/;
   var STASH = 'hs-da-invite';
   var client = window.supabase.createClient(SB_URL, SB_ANON);
+  if (window.TrialRequest) window.TrialRequest.configure({ url: SB_URL, anon: SB_ANON });
+  var zipTrial = null; // a person's own approved 3-report trial (docs/trial-requests.sql): { zip_code, reports_remaining, reports_total }; the server decides every report
   var session = null, sessionEpoch = 0, access = null, role = null, busy = false, pendingRun = false, minting = false;
   var teamFresh = false, teamBusy = false, armed = null, armedTimer = null; // the team list (audit item D)
   var savedFresh = false, opening = false, savingName = false;
@@ -796,6 +800,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
   /** Whether "Make report" may be pressed. The report function decides every report; this only keeps a button from inviting one it will refuse. */
   function canMake(){
     if (access === 'admin') return true;
+    if (access === 'ziptrial') return !!zipTrial && zipTrial.reports_remaining > 0;
     if (access !== 'trial' && access !== 'complete') return false;
     return isPaid() ? plan.credits_remaining > 0 : access === 'trial';
   }
@@ -988,6 +993,27 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     already_a_member: 'This account already belongs to a brokerage, so the invite was not used.',
     seat_limit_reached: "That invite could not be used: your brokerage's trial has no free seats left."
   };
+  /** A person with no brokerage trial may hold their own approved 3-report trial. The server decides; this only shows what it says. */
+  function showZipTrial(t){
+    access = 'ziptrial'; zipTrial = t;
+    var left = t.reports_remaining, count = $('trial-count'), sub = $('trial-sub');
+    count.className = left > 0 ? 'count' : 'count out';
+    count.textContent = left > 0 ? (left === 1 ? '1 report left' : left + ' reports left') : 'Your ' + (typeof t.reports_total === 'number' ? t.reports_total + ' ' : '') + 'free reports are used. Upgrade to continue';
+    sub.textContent = 'Your trial is for ZIP code ' + t.zip_code + '. ';
+    if (left <= 0) { var a = document.createElement('a'); a.href = 'contact.html'; a.textContent = 'Upgrade'; sub.appendChild(a); }
+    showSignup(false); hideBilling();
+    $('go').disabled = false;
+  }
+  async function presentOrZipTrial(a, trial, note){
+    if (a === 'none' && session && window.TrialRequest) {
+      var forUser = session.user && session.user.id;
+      var z = await window.TrialRequest.status(session.access_token);
+      if (!session || !session.user || session.user.id !== forUser) return;
+      if (z.trial && z.trial.status === 'approved' && z.trial.email_verified === true && z.trial.zip_code) { showZipTrial(z.trial); return; }
+    }
+    zipTrial = null;
+    await present(a, trial, note);
+  }
   async function loadTrial(){
     if (invite) {
       var r = await post(TRIAL_FN, { action: 'redeem', token: invite });
@@ -1004,7 +1030,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
       return;
     }
     var st = await post(TRIAL_FN, { action: 'status' });
-    if (st.status === 200 && st.body && st.body.status === 'OK') { role = st.body.role; acctType = st.body.account_type || null; await present(st.body.access, st.body.trial, ''); } else trialUnreadable();
+    if (st.status === 200 && st.body && st.body.status === 'OK') { role = st.body.role; acctType = st.body.account_type || null; await presentOrZipTrial(st.body.access, st.body.trial, ''); } else trialUnreadable();
   }
 
   // ---- an individual agent makes their own account (Order L2): ONE call, no admin, no invite, no HomeSignal step -----------------------------------
@@ -1879,12 +1905,12 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
       out.addEventListener('click', function(){ client.auth.signOut(); });
       who.appendChild(out);
       if (session.user && session.user.id !== was) {
-        role = null; acctType = null; showSignup(false); showTeam(false); showSaved(false); showProfile(false); hideBilling(); hideShare(); hideWatch(); // another person's role, invite link, reports, plan, client links, watches and name are never shown to this one
+        zipTrial = null; role = null; acctType = null; showSignup(false); showTeam(false); showSaved(false); showProfile(false); hideBilling(); hideShare(); hideWatch(); // another person's role, invite link, reports, plan, client links, watches and name are never shown to this one
         $('report').textContent = ''; clearActions(); $('creditnote').hidden = true; say('', false);
         loadTrial().then(function(){ if (pendingRun && canMake()) { pendingRun = false; run(); } });
       }
     } else {
-      access = null; role = null; acctType = null; attempt = null; showSignup(false); showTeam(false); showSaved(false); showProfile(false); hideBilling(); hideShare(); hideWatch();
+      access = null; zipTrial = null; role = null; acctType = null; attempt = null; showSignup(false); showTeam(false); showSaved(false); showProfile(false); hideBilling(); hideShare(); hideWatch();
       $('report').textContent = ''; clearActions(); $('creditnote').hidden = true; say('', false); // a report on screen is the signed-out person's no more
       $('trial-count').className = 'count';
       $('trial-count').textContent = invite ? 'Sign in to join your brokerage’s trial.' : 'Sign in to see your brokerage’s free reports.';
@@ -1927,6 +1953,8 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     }
     if (httpStatus === 403 && body.error === 'evaluation_complete') return freeLimit === null ? "All of your brokerage's free reports are used." : "All " + freeLimit + " of your brokerage's free reports are used.";
     if (httpStatus === 403 && body.error === 'allotment_complete') return "All 100 of your brokerage's reports for this month are used.";
+    if (httpStatus === 403 && body.error === 'trial_complete') return 'Your ' + (zipTrial && typeof zipTrial.reports_total === 'number' ? zipTrial.reports_total + ' ' : '') + 'free reports are used. Upgrade to continue.';
+    if (httpStatus === 403 && body.error === 'zip_not_in_trial') return 'Your trial covers ZIP code ' + (zipTrial ? zipTrial.zip_code : 'you were approved for') + ' only. That address is in ZIP code ' + (typeof body.zip === 'string' && /^\d{5}$/.test(body.zip) ? body.zip : '(unknown)') + '. This did not use a report.';
     if (httpStatus === 403) return 'This account cannot make reports right now.';
     if (httpStatus === 409) return 'That report could not be made. Try again.';
     if (httpStatus === 400 && body.detail === 'address') return 'Enter a full street address with the city and state.';
@@ -1941,6 +1969,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
   /** Whether this report used one of the brokerage's reports, and which, as the report function decided it (body.charged / body.replayed / body.allotment / body.credit). */
   function chargeLine(body){
     if (access === 'admin') return 'Admin report: no free report was used.';
+    if (access === 'ziptrial') return body.replayed === true ? 'This is the report you already made for this address. It did not use another report.' : body.charged === true ? 'This report used 1 of your trial reports.' : 'This report did not use a trial report.';
     var paid = body.allotment === 'paid';
     if (body.replayed === true) return 'This is the report you already made for this address. It did not use another ' + (paid ? 'report' : 'free report') + '.';
     if (body.charged === true) return paid ? 'This report used 1 of your brokerage’s 100 reports this month.' : 'This report used 1 of your brokerage’s free reports.';
@@ -1954,7 +1983,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     var address = field('addr');
     if (address.length < 8 || address.indexOf(' ') < 0) { say('Enter a full street address with the city and state.', true); $('addr').focus(); return; }
     if (!session) { pendingRun = true; say('Sign in to make a report.', false); openAuth(); return; }
-    if (!canMake()) { say(isPaid() && (access === 'trial' || access === 'complete') ? "All 100 of your brokerage's reports for this month are used." : 'This account cannot make reports right now.', true); return; }
+    if (!canMake()) { say(access === 'ziptrial' ? messageFor(403, { error: 'trial_complete' }) : isPaid() && (access === 'trial' || access === 'complete') ? "All 100 of your brokerage's reports for this month are used." : 'This account cannot make reports right now.', true); return; }
     // the same address after a lost answer reuses its key; anything else is a new report
     if (!attempt || attempt.address !== address) attempt = { key: newKey(), address: address };
     var payload = { address: address, view: 'customer' };
@@ -1975,6 +2004,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
       showTrial(body.trial.status === 'complete' ? 'complete' : 'trial', body.trial, '');
       showBilling(true);
     }
+    if (access === 'ziptrial' && zipTrial && body.zip_trial && typeof body.zip_trial.reports_remaining === 'number') { zipTrial.reports_remaining = body.zip_trial.reports_remaining; showZipTrial(zipTrial); } // the count as the database left it
     if (r.status === 401) { session = null; pendingRun = true; openAuth(); }
     if (r.status === 403) loadTrial();
     var ok = r.status === 200 && body.status === 'OK';
@@ -1994,7 +2024,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     else if (outcome === 'NO_SIGNIFICANT_CHANGES') say('Report ready: no significant nearby changes found. Jody read the official records near this address and all of them describe routine work, do not say what the work is, or have ended.', false);
     else say('Report ready: ' + n + (n === 1 ? ' official record' : ' official records') + ' within 0.5 miles.', false);
     $('creditnote').textContent = chargeLine(body); $('creditnote').hidden = false;
-    if (body.stored === true) { savedFresh = false; showSaved(true); logReportCreated(); } // a report that was just saved joins the list
+    if (body.stored === true) { if (access !== 'ziptrial') { savedFresh = false; showSaved(true); } logReportCreated(); } // a 3-report trial has no saved list // a report that was just saved joins the list
   }
 
   document.addEventListener('DOMContentLoaded', function(){

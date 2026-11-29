@@ -46,14 +46,16 @@ ok(/<template id="hs-content">/.test(src) && /<\/template>/.test(src), 'content 
 ok(/<body data-nav="enterprise"( data-enterprise="overview")?>/.test(src), 'v3 declares the Enterprise identity, so its sidebar item lights here');
 const scripts = (h) => (h.match(/<script[^>]*\ssrc="[^"]+"/g) || []).map((s) => s.match(/src="([^"]+)"/)[1]);
 // The sample is drawn by the real report view, so this page loads that view and the Type authority it reads, and nothing else beyond the shell set.
-const SAMPLE_LIBS = [/^lib\/project-type\.js\?v=[0-9a-f]{8}$/, /^lib\/da-report-view\.js\?v=[0-9a-f]{8}$/];
+const SAMPLE_LIBS = [/^lib\/project-type\.js\?v=[0-9a-f]{8}$/, /^lib\/da-report-view\.js\?v=[0-9a-f]{8}$/, /^lib\/trial-request\.js\?v=[0-9a-f]{8}$/]; // the last is the "Request a 3-Report Trial" form (docs/trial-requests.sql)
 const pageScripts = scripts(src);
 ok(JSON.stringify(pageScripts.filter((x) => !SAMPLE_LIBS.some((re) => re.test(x)))) === JSON.stringify(scripts(contact))
    && SAMPLE_LIBS.every((re) => pageScripts.some((x) => re.test(x))),
   'loads the same script set, order and cache keys as contact.html, plus the report view and the Type authority it reads', { page: pageScripts, contact: scripts(contact) });
 const meta = (h, re) => (h.match(re) || [''])[0];
-ok(meta(src, /<meta http-equiv="Content-Security-Policy"[^>]*>/) === meta(contact, /<meta http-equiv="Content-Security-Policy"[^>]*>/),
-  'carries the byte-identical Content-Security-Policy');
+// identical to contact.html's EXCEPT for the one thing the 3-report trial form needs: Cloudflare Turnstile's script and frame (the bot check)
+const TURNSTILE = / https:\/\/challenges\.cloudflare\.com(?=;)|; frame-src https:\/\/challenges\.cloudflare\.com/g;
+ok(meta(src, /<meta http-equiv="Content-Security-Policy"[^>]*>/).replace(TURNSTILE, '') === meta(contact, /<meta http-equiv="Content-Security-Policy"[^>]*>/) && /script-src[^;]*https:\/\/challenges\.cloudflare\.com; frame-src https:\/\/challenges\.cloudflare\.com;/.test(src),
+  'carries the byte-identical Content-Security-Policy (plus, only, Turnstile for the 3-report trial form)');
 ok(meta(src, /<link rel="stylesheet"[^>]*>/) === meta(contact, /<link rel="stylesheet"[^>]*>/), 'links the same app.css version');
 ok((src.match(/<link rel="stylesheet"[^>]*href="(layout|app)\.css\?v=/g) || []).length === 2 && (src.match(/<link rel="stylesheet"/g) || []).length === 2,
   'links exactly two stylesheets (layout.css, the shared layout tokens, and app.css); everything else is scoped inline');

@@ -211,7 +211,7 @@ ok([BR, LB, ...Object.values(MB), ...Object.values(WB)].every((t) => t.length > 
 {
   const noYaml = (t) => t.split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
   const DEPLOY = noYaml(read('.github/workflows/deploy-edge-functions.yml'));
-  ok(count(DEPLOY, /--no-verify-jwt/g) === 3 && /elif \[ "\$FN" = "development-activity-billing-webhook" \]/.test(DEPLOY) && !/manage-billing/.test(DEPLOY),
+  ok(count(DEPLOY, /--no-verify-jwt/g) === 4 && /elif \[ "\$FN" = "development-activity-billing-webhook" \]/.test(DEPLOY) && !/manage-billing/.test(DEPLOY),
     '5a the deploy workflow turns JWT off for the webhook (the processor sends no token) and for no other new function; manage-billing keeps it on');
   const cfg = read('supabase/config.toml');
   ok(/\[functions\.manage-billing\]\s*\nverify_jwt = true/.test(cfg) && /\[functions\.development-activity-billing-webhook\]\s*\nverify_jwt = false/.test(cfg),
