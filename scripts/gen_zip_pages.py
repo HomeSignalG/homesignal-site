@@ -178,9 +178,13 @@ def fetch_data(key, now_iso):
     d = {}
     d["zips"] = [r["zip"] for r in fetch_all("canonical_zip_registry", key, "zip", keyset="zip")]
     d["meta"] = fetch_all("app_community_meta", key,
-                          "zip,name,county,state,data_quality,indexable", keyset="zip")
+                          "zip,name,county,state,data_quality,indexable,updated_at", keyset="zip")
     d["changes"] = fetch_all("app_changes", key,
                              "id,zip,community_id,category,title,source_ref,occurred_at")
+    # ONE CONSISTENT SET PER ZIP (issue #3158). The scan above is ~195 separate requests and
+    # app_refresh_zip deletes and re-inserts a ZIP's rows with new uuids, so a refresh that
+    # commits between two pages can leave a ZIP with some old and some new rows.
+    d["changes"] = reread_moved_zips(key, d["meta"], d["changes"])
     # alerts_public, not alerts: anon SELECT on alerts was revoked 2026-09-26
     # (phase3_revoke_anon_alerts_after_site_swap). Same rows for local_news, measured.
     d["agency"] = fetch_all("alerts_public", key, "id,source_url,agency_name",
@@ -203,6 +207,66 @@ def fetch_data(key, now_iso):
                               f"&meeting_date=gte.{urllib.parse.quote(meeting_cutoff(now_iso))}")
     d["dc_listings"] = fetch_dc_listings(key)
     return d
+
+
+# ------------------------------------------------ one consistent notice set per ZIP --
+# app_refresh_zip rewrites a ZIP's app_changes rows (delete, then insert with new uuids) and
+# upserts that ZIP's app_community_meta row (updated_at = now()) in ONE transaction. The
+# builder reads app_changes in keyset pages over several minutes, with no shared snapshot
+# (PostgREST cannot hold one across requests), so a refresh that commits between pages can
+# leave a ZIP with old rows read before it and new rows read after it. This is what put 4 of
+# 9 notices on live ZIP 80021 after run #3566.
+#
+# THE FIX IS PER ZIP, AND THAT IS ENOUGH. Every output built from these rows (the ZIP page,
+# Rule F, the family sitemaps, the Rule F evidence list) is a per-ZIP value; nothing combines
+# app_changes across ZIPs. A single request `app_changes?zip=eq.<zip>` is one statement, so it
+# sees all-old or all-new rows for that ZIP, never a mix.
+#
+# HOW A MOVED ZIP IS FOUND. The meta read at the top of fetch_data is the "before" read; one
+# more read after the scan is the "after" read. A ZIP whose updated_at differs (exact value
+# compare, no tolerance) was refreshed while the scan was running, so its rows are fetched
+# again in one request and replace whatever the scan collected for it. A refresh after the
+# "after" read cannot matter: the scan is already over.
+MOVED_ZIP_CEILING = 500     # re-reads allowed in one build; above it the build fails
+
+
+def moved_zips(before, after):
+    """ZIPs whose app_community_meta.updated_at differs between the two reads. A ZIP present in
+    only one read counts as moved. Both inputs are lists of {"zip", "updated_at"} rows."""
+    b = {r["zip"]: r.get("updated_at") for r in before}
+    a = {r["zip"]: r.get("updated_at") for r in after}
+    return sorted(z for z in set(b) | set(a) if (z not in b) or (z not in a) or b[z] != a[z])
+
+
+def reread_moved_zips(key, meta_before, changes):
+    after = fetch_all("app_community_meta", key, "zip,updated_at", keyset="zip")
+    # incomplete read: a row with no updated_at key is a schema/response fault, never "unchanged"
+    bad = [r.get("zip") for r in after if "updated_at" not in r]
+    if bad or not after:
+        sys.exit("ERROR: the second app_community_meta read is incomplete "
+                 f"({len(after)} rows, {len(bad)} without updated_at) - failing the build rather "
+                 "than trusting an unchecked notice set")
+    moved = moved_zips(meta_before, after)
+    if len(moved) > MOVED_ZIP_CEILING:
+        sys.exit(f"ERROR: {len(moved)} ZIPs were refreshed while app_changes was being read "
+                 f"(ceiling {MOVED_ZIP_CEILING}) - failing the build instead of re-reading that many; "
+                 "run it again when the refresh sweep is quieter, or raise MOVED_ZIP_CEILING on purpose")
+    print(f"  app_changes consistency: {len(moved)} ZIP(s) re-read after the scan"
+          + (f"; first 10: {', '.join(moved[:10])}" if moved else ""), flush=True)
+    if not moved:
+        return changes
+    gone = set(moved)
+    kept = [c for c in changes if c.get("zip") not in gone]
+    for z in moved:
+        rows = fetch_all("app_changes", key,
+                         "id,zip,community_id,category,title,source_ref,occurred_at",
+                         f"&zip=eq.{urllib.parse.quote(z)}")
+        stray = [r for r in rows if r.get("zip") != z]
+        if stray:
+            sys.exit(f"ERROR: re-reading app_changes for ZIP {z} returned {len(stray)} row(s) for "
+                     "another ZIP - failing the build rather than mixing ZIPs")
+        kept.extend(rows)
+    return kept
 
 
 def fetch_dc_listings(key):
