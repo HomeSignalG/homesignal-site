@@ -35,7 +35,7 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare caller_email text := auth.jwt() ->> 'email'; res jsonb; lo timestamptz; lrun text;
 begin
   if caller_email is null or not exists (select 1 from public.dashboard_admins da where da.email = caller_email) then raise exception 'not authorized' using errcode = '42501'; end if;
-  select o.attempted_at, o.run_id into lo, lrun from public.feed_read_outcome o order by o.attempted_at desc, o.id desc limit 1;
+  select o.attempted_at, o.run_id into lo, lrun from public.feed_read_outcome o where o.scope = 'full' order by o.attempted_at desc, o.id desc limit 1;
   select jsonb_build_object(
     'registry_zips', count(*),
     'unmapped_zips', jsonb_build_object('count', count(*) filter (where active_feeds = 0), 'meaning', 'Canonical ZIP pages that no active feed reaches (through the ZIP''s community chain or city links). This is a coverage gap. It is not a failed ingestion, and it does not show that no suitable feed exists.', 'owner', 'ingestion (sources) with the site (community mapping)'),
