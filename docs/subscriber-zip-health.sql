@@ -13,6 +13,19 @@
 --   RECORDS (Proposed/Approved, filed <= 120 days, with coordinates) and says where they are drawn; it never calls them
 --   "eligible". The generator's own per-ZIP verdicts live in its run log.
 --
+-- 2026-12-01 FEEDS COVERING THIS ZIP (founder request): the card used to list only sources that had already stored a record (or failed). It now
+-- also returns `feeds_covering`, ONE array of every feed that should reach the ZIP, so a source that covers it and stored nothing is visible:
+--   (a) development sources with stored records for the ZIP            (src)
+--   (b) development sources that failed a read in 48 h with no records (fail)
+--   (c) development sources whose DECLARED coverage includes the ZIP   (public.source_declared_coverage, generated from the registry; docs/source-declared-coverage.sql)
+--   (d) every government feed (public.feeds) on the ZIP's community chain (ZIP, city, county), listed one by one
+-- Matching rule for (c): take the ZIP's own community row (level zip, else city, else county) -> (state, county). A declared entry matches when
+-- state = that state AND (county = '' i.e. a statewide dataset, OR county equals the ZIP's county, case-insensitive, a trailing ' County'/' Parish' ignored).
+-- A source with NO declared coverage has no row and is never matched by (c); it is still listed under (a) or (b) when it stored a record or failed.
+-- Nothing is invented: a field nothing recorded is null and the page says "not recorded". Alerts rows carry no feed id, so a government ALERTS feed has no
+-- per-feed record count; a meetings feed does (meetings.feed_id). The pre-existing keys (sources, failures_without_records, government ...) are unchanged.
+-- Health LABELS are decided once, in lib/acq-subscriber-zip-health.js (HS.feedStatus), from these facts.
+--
 -- VERDICT: decided ONCE, in lib/acq-subscriber-zip-health.js (HS.subscriberZipVerdict), from the facts this reader returns.
 -- The worst applicable wins, and nothing is healthy by default:
 --   FAILED_INGESTION            a source failed in the last 48h, or the ZIP's report is older than 72h
@@ -63,7 +76,31 @@ begin
       pub as (select sp.id from public.social_posts sp where sp.zip = zz.zip and sp.content_family = 'MAPS' and sp.status = 'published'
                  and not exists (select 1 from public.social_post_withdrawals w where w.social_post_id = sp.id)),
       mail as (select count(*) delivered, count(distinct (d.user_id, d.item_id)) distinct_pairs
-                 from public.email_deliveries d where d.item_type = 'social_post' and d.item_id in (select id from pub))
+                 from public.email_deliveries d where d.item_type = 'social_post' and d.item_id in (select id from pub)),
+      zc as (select cm.state, cm.county from public.communities cm where cm.zip_codes @> array[zz.zip]
+               order by case cm.level when 'zip' then 0 when 'city' then 1 else 2 end limit 1),
+      decl as (select d.registry_id, bool_or(d.county = '') statewide
+                 from public.source_declared_coverage d join zc on d.state = zc.state
+                  and (d.county = '' or lower(regexp_replace(d.county, ' (county|parish)$', '', 'i')) = lower(regexp_replace(zc.county, ' (county|parish)$', '', 'i')))
+                group by d.registry_id),
+      dev_ids as (select registry_id from src union select registry_id from fail union select registry_id from decl),
+      chaincom as (select cm.id, cm.level, cm.name from public.communities cm where cm.id in (select id from chain)),
+      feeds_list as (
+        select jsonb_build_object('kind', 'development_source', 'name', i.registry_id,
+                 'coverage_level', case when d.registry_id is null then 'not declared' when d.statewide then 'state' else 'county' end,
+                 'declared', d.registry_id is not null, 'records', coalesce(s.n, 0), 'newest_filed', s.newest_filed, 'last_read', s.last_seen,
+                 'cadence', sr.refresh_cadence, 'connection', sr.connection_status,
+                 'failures_48h', coalesce(f.n, 0), 'last_failed', f.last_failed, 'last_error', f.reason) r
+          from dev_ids i left join src s on s.registry_id = i.registry_id left join fail f on f.registry_id = i.registry_id
+               left join decl d on d.registry_id = i.registry_id left join public.source_registry sr on sr.source_id = i.registry_id
+        union all
+        select jsonb_build_object('kind', 'government_feed', 'name', fd.feed_id, 'coverage_level', gc.level, 'community', gc.name,
+                 'active', fd.active, 'source_type', fd.source_type, 'target_table', fd.target_table, 'category', fd.category,
+                 'host', substring(fd.source from '^https?://([^/]+)'), 'note', left(fd.status_notes, 160),
+                 'records', ms.n, 'newest_item', ms.newest_meeting, 'last_stored', ms.last_created)
+          from public.feeds fd join chaincom gc on gc.id::text = fd.community_id
+               left join lateral (select count(*) n, max(m.meeting_date) newest_meeting, max(m.created_at) last_created
+                                    from public.meetings m where m.feed_id = fd.feed_id) ms on fd.target_table = 'meetings')
       select jsonb_build_object(
         'zip', zz.zip,
         'subscribers', (select n from z),
@@ -75,6 +112,7 @@ begin
               from src s left join fail f on f.registry_id = s.registry_id left join public.source_registry sr on sr.source_id = s.registry_id), '[]'::jsonb),
         'failures_without_records', coalesce((select jsonb_agg(jsonb_build_object('registry_id', f.registry_id, 'failures_48h', f.n, 'reason', f.reason))
               from fail f where not exists (select 1 from src s where s.registry_id = f.registry_id)), '[]'::jsonb),
+        'feeds_covering', coalesce((select jsonb_agg(r) from feeds_list), '[]'::jsonb),
         'recent_live_records', (select count(*) from live),
         'drawn_on_map1', (select n from drawn_here),
         'drawn_on_other_zip', (select n from drawn_else),
