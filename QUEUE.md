@@ -11165,6 +11165,13 @@ GETs (`If-None-Match` / `If-Modified-Since`) and killing the per-endpoint `sess.
 of any new state expansion, per `homesignal-ingest/CLAUDE.md`'s own ordering. Every tranche of feeds
 raises the burn, so the fetch layer has to get cheaper before the footprint gets bigger.
 
+
+## Out of scope for the "Last updated" session (2026-11-27) — parked, not worked
+
+- JODY branding rename (plan only, draft PR #3148; held for the IndexNow rehearsal).
+- Kansas City connector: permits dropped when the geocode fails (audit in docs/last-updated-audit-2026-11-26.md).
+- JODY wordmark / casing decision.
+- Split the Rule D projects object (option A): parked 2026-12-01. Headroom measured 2026-12-01: published object 18,859,301 bytes against the 20,447,232-byte publish budget = 1,587,931 bytes (7.8%) after #1187 (the earlier "about 640 KB" was wrong). Revisit when headroom falls under 500,000 bytes, or on the first publish refusal "over the ... budget", whichever is first.
 ## SYSTEMIC FINDINGS FROM site#3062 / #3111 — measured 2026-11-27 (queue items, nothing built)
 
 Scope rule 16: these are new items. No code, SQL, Rule D, 45-day window, classifier or MAPS change.
