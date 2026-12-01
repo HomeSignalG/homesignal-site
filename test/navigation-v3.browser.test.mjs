@@ -187,8 +187,8 @@ let c = await settledChrome(D.page);   // any location.replace would have fired 
 ok(c.session, '1 the stub session is a real, signed-in session (positive control)', c);
 ok(c.active === SAVED.id, '1 ...with the saved Address as the active property (positive control)', c.active);
 ok(c.path === '/index.html', '1 the resident STAYS on index.html — no dashboard bounce (plan v3)', c.path);
-ok(c.tokens.join('|') === 'explore|props|enterprise', '1 the primary nav is Explore, My Places, Enterprise', c.tokens);
-ok(c.labels.join('|') === 'Explore|My Places|Enterprise', '1 ...with those labels (text only, no icons)', c.labels);
+ok(c.tokens.join('|') === 'explore|props|enterprise', '1 the primary nav is Explore, My Places, Reports', c.tokens);
+ok(c.labels.join('|') === 'Explore|My Places|Reports', '1 ...with those labels (text only, no icons)', c.labels);
 ok(JSON.stringify(c.hrefs) === JSON.stringify(['index.html', 'properties.html', 'development-activity.html']),
   '1 ...and plain section hrefs (none ZIP-stamped)', c.hrefs);
 ok(c.logo === 'index.html', '1 the logo leads to index.html', c.logo);
@@ -476,7 +476,7 @@ await away();
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
-  ok(m.items.join('|') === 'Explore|Quality of Life Impact|Development Map|Activity|My Places|My Places|Alert Settings|Enterprise|Enterprise overview|My reports',
+  ok(m.items.join('|') === 'Explore|Quality of Life Impact|Development Map|Activity|My Places|My Places|Alert Settings|Reports|Overview|My reports',
     '8 phone: the Menu panel lists the three pages under Explore', m.items);
   ok(!m.caret && JSON.stringify(m.current) === JSON.stringify(['activity']) && m.minH >= 44 && m.overflow === 0,
     '8 phone: no chevron, the current page marked, 44px targets, no sideways scroll', m);
@@ -512,7 +512,7 @@ ok(!e9.open && e9.expanded === 'false', '9 the Enterprise dropdown starts closed
 await D.page.hover('#hs-nav a[data-nav="enterprise"]');
 e9 = await entDrop();
 ok(e9.open && !e9.exploreOpen, '9 hovering Enterprise opens it, and not the Explore menu', e9);
-ok(e9.labels.join('|') === 'Enterprise overview|My reports'
+ok(e9.labels.join('|') === 'Overview|My reports'
    && e9.hrefs.join('|') === 'development-activity.html|development-activity-reports.html',
   '9 ...listing Enterprise overview and My reports, "My reports" opening development-activity-reports.html', e9);
 ok(!e9.offscreen, '9 ...and the menu fits inside the window', e9);

@@ -154,7 +154,7 @@ const header = (shellNoComments.match(/<header class="hs-header" id="hs-top">[\s
 ok(header.length > 0, 'the shared header is present');
 const navLinks = [...(header.match(/<nav class="hs-nav"[\s\S]*?<\/nav>/) || [''])[0].matchAll(/<a href="([^"]+)" data-nav="([^"]+)">([^<]+)<\/a>/g)]
   .map((m) => m[3] + '=' + m[1]);
-ok(JSON.stringify(navLinks) === JSON.stringify(['Explore=index.html', 'My Places=properties.html', 'Enterprise=development-activity.html']),
+ok(JSON.stringify(navLinks) === JSON.stringify(['Explore=index.html', 'My Places=properties.html', 'Reports=development-activity.html']),
   'the primary nav is exactly Explore, My Places, Enterprise', navLinks);
 ok(/<a class="hs-brand" href="index\.html">/.test(header), 'the logo returns to index.html');
 ok(/id="hs-share" onclick="HS\.openModal\('shareModal'\)">Share</.test(header), 'Share opens the existing share modal');

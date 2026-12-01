@@ -214,7 +214,7 @@ ok(homeLinks.length === 1 && /id="homeEnterpriseCta"/.test(homeLinks[0]) && />Ex
 const shellPrimary = shellLinks.filter((l) => /data-nav="enterprise"/.test(l));
 const shellSub = shellLinks.filter((l) => /data-sub="overview"/.test(l));
 ok(shellLinks.length === 2 && shellPrimary.length === 1 && shellSub.length === 1
-   && /<a\s+href="development-activity\.html"[^>]*>[\s\S]{0,80}?Enterprise<\/a>/.test(shellSrc),
+   && /<a\s+href="development-activity\.html"[^>]*>[\s\S]{0,80}?Reports<\/a>/.test(shellSrc),
   'v3 the shell links it twice: the "Enterprise" primary item and the dropdown\'s "Enterprise overview"', shellLinks);
 ok(inSitemap, 'LISTED: the page is in the sitemap generator\'s static list (scripts/gen_sitemap.py STATIC)', { inSitemap });
 ok(!/data-commerce[^>]*>[\s\S]*?id="daEnterprise"[\s\S]*?<\/div>/.test(markup.replace(/<div data-commerce[^>]*>[\s\S]*?<\/span>\s*<\/div>/g, '')),

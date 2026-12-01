@@ -7099,3 +7099,34 @@ that returns zero rows near an address is not proof it was checked.
 - **Reconciled 2026-11-19:** the ledger is `docs/source-ledger/source-integration-ledger.json` (259 rows: 257 registry families + 2 unregistered; built by `scripts/build-source-ledger.py` from `docs/source-ledger/audit-snapshot-2026-11-19.csv`, rows md5 `a776c7e2…`); the backlog is `docs/source-remediation-backlog-2026-11-19.md`. "Spatially connected" (the active generation returns the source) is NOT end-to-end integration: hydration and report eligibility are UNVERIFIED for every real source, and no source is "fully verified". `record_kind = development` removes only the EPA facility plane (no development family is stored as `facility`).
 - **PERMANENT SOURCE-INTEGRATION ACCEPTANCE (CTO, 2026-11-19).** Onboarding or changing a development source is not done until: (1) it has a ledger row; (2) its served keys hydrate to `app_projects` development rows (a lost key is counted `not_hydrated` and the report says `RECORDS_NOT_LOADED`; only a family in `retired-sources.json`, which needs a cited decision, is exempt; absence of rows is NEVER evidence of retirement); (3) point, line and polygon geometry reach the report through the existing spatial interface; (4) a transportation record is filed as Roads & infrastructure by provenance only when the registry's own text documents a capital-project program (`capital-program-sources.generated.json`; an agency name or the word "project" is never evidence); (5) an empty or incomplete retrieval is never presented as a confirmed absence. Tests: `test/report-source-completeness.test.mjs`, `test/source-ledger.test.mjs`.
 - **Ledger is frozen evidence; failures are judged on every applicable source (2026-11-19).** `docs/source-ledger/audit-membership-2026-11-19.json` + the snapshot CSV are IMMUTABLE; the ledger never reads the live registry, and a source registered later is UNVERIFIED until audited (`test/lib/source-ledger-current.mjs`), so adding a source never breaks CI. `readReportInputs` reads failure evidence for the families that hydrated, the families of every key the spatial read found, and the families whose declared coverage (`source-coverage.generated.json`, `scripts/gen-source-coverage.mjs`) names the subject's verified state/county (`communities`); unknown geography applies nothing. Deploy set for the shared engine: get-development-activity-report, follow-development-report, run-property-watch, manage-property-watch.
+
+## GOVERNMENT & CIVIC NOTICE WINDOW IN `app_refresh_zip` ⚖️ FOUNDER RULING (2026-11-27) — BUILT, NOT APPLIED
+
+A Government & civic notice shows by its OWN date: `notice_date >= today - 14 AND notice_date <= today + 90`, where notice_date is the existing sane
+`published_at` else `created_at::date`. It replaces the old rule (`created_at >= now() - 14 days`, ingest time), which hid a future-dated notice
+ingested more than 14 days ago (measured 2026-11-27: 2,110 alerts across 132 communities; ZIP 80021 lost two Jefferson County BoCC items of 11-17).
+Order under the 48 cap: upcoming soonest first, then past newest first, then id. ONLY the notice insert changes: the Local News insert (own 14-day
+ingest window) and the shortcut inserts (`app_notice_in_window`) are untouched; the 365/730 floor stays.
+- SQL of record `docs/app-refresh-zip-notice-window.sql` (+ `.rollback.sql`): a splice of the live body, fail-closed on its md5 guard, archived first.
+  ⚠️ Another session splices `app_refresh_zip` too: if the live md5 moved, the migration refuses; re-read the live body and re-author the guard.
+- Pages change only on each ZIP's next refresh (about every 53 hours). Test: `test/app-refresh-zip-notice-window.test.mjs` (disposable Postgres).
+
+## THE PAGE BUILDER READS ONE CONSISTENT NOTICE SET PER ZIP (issue #3158, 2026-11-29)
+
+`scripts/gen_zip_pages.py::fetch_data` reads `app_changes` in ~195 keyset pages with no shared snapshot, and
+`app_refresh_zip` deletes and re-inserts a ZIP's rows with new uuids. A refresh committing between two pages left a ZIP
+with some old and some new rows (live 80021 showed 4 of its 9 notices after run #3566).
+- **Fix (option c2):** `reread_moved_zips` reads `app_community_meta` once more after the scan. Every ZIP whose
+  `updated_at` differs from the "before" read (exact value compare) is fetched again with `app_changes?zip=eq.<zip>`, one
+  request, and replaces that ZIP's scanned rows. `app_refresh_zip` writes a ZIP's rows and its meta row in one transaction.
+- **Why per ZIP is enough:** every output built from these rows (page, Rule F, sitemaps, the Rule F evidence list) is a
+  per-ZIP value; nothing combines `app_changes` across ZIPs. A refresh after the second meta read cannot matter, the scan is over.
+- **Fails closed:** a failed or incomplete second meta read, a failed re-read, or a re-read that answers another ZIP's rows
+  fails the build. More than `MOVED_ZIP_CEILING` (500) moved ZIPs fails it too, with a message.
+- **Log:** one line per build, `app_changes consistency: N ZIP(s) re-read after the scan; first 10: ...`.
+- **Cost:** +13 requests for the second meta read (12,751 rows at STEP 1000) and one small request per moved ZIP.
+- **Not covered:** the other tables the builder reads are appended to or updated in place, so a mid-read change there is not
+  a mix. A snapshot (REPEATABLE READ) was ruled out: PostgREST cannot hold one across requests, and a direct database
+  connection in the Pages build would break the production-key boundary.
+- Test: `test/gen-zip-pages-consistent-read.test.mjs` (mock PostgREST playing a refresh between pages; 35 checks; removing
+  the hook fails 18 of them).
