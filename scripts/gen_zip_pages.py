@@ -704,6 +704,25 @@ def parse_project_history(key, r):
     return out
 
 
+def completed_road_label(projs):
+    """Wording for the "projects on record" link on a ZIP page whose every project is a
+    completed road project, so it is not read as a current development record. None for
+    any other mix: those pages keep "All N projects on record". "state" is said only when
+    every source names a state Department of Transportation. Read from the plane's own
+    type, lifecycle and source fields; nothing is typed per ZIP."""
+    if not projs:
+        return None
+    for o in projs:
+        if o["type"] != "Roads & infrastructure" or o["lifecycle"] != "Operating / built":
+            return None
+    n = len(projs)
+    state = all(re.search(r"\bState\b.*Department of Transportation|Department of Transportation.*\bState\b",
+                          o["source"] or "") for o in projs)
+    years = sorted({o["date"][:4] for o in projs if o["date"]})
+    span = (f" ({years[0]})" if len(years) == 1 else f" ({years[0]}\u2013{years[-1]})") if years else ""
+    return f'{n} completed {"state " if state else ""}road project{"s" if n != 1 else ""}{span}'
+
+
 def link_projects(pages, cities, projects):
     """Point each ZIP and city card at its project page, list every project page on its ZIP
     pages' project lists, and prove every project page is linked from a page this build
@@ -728,6 +747,10 @@ def link_projects(pages, cities, projects):
             if z in pages:
                 pages[z].setdefault("project_list", []).append(k)
                 inbound.add(k)
+    for p in pages.values():
+        lab = completed_road_label([projects[k] for k in p.get("project_list") or [] if k in projects])
+        if lab:
+            p["project_list_label"] = lab
     orphans = [k for k, pr in projects.items() if not pr["held"] and k not in inbound]
     if orphans:
         sys.exit(f"ERROR: {len(orphans)} project page(s) would have no link from any ZIP or city "
@@ -1342,9 +1365,11 @@ def render(p, built):
     # own class: the first `zsec` nav is the one prove-zip-pages-live.mjs reads.
     npl = len(p.get("project_list") or [])
     if npl:
+        lab = p.get("project_list_label")
+        text = (f'{esc(lab)} on record in {esc(z)}' if lab
+                else f'All {npl} project{"s" if npl != 1 else ""} on record in {esc(z)}')
         links += (f'<nav class="zproj" aria-label="Projects on record"><a href="'
-                  f'{project_list_path(z)}">All {npl} project{"s" if npl != 1 else ""} on record '
-                  f'in {esc(z)}</a></nav>')
+                  f'{project_list_path(z)}">{text}</a></nav>')
     # Development dossiers that touch this ZIP (reviewed, published; scripts/development_pages.py).
     dvs = p.get("dossiers") or []
     if dvs:
