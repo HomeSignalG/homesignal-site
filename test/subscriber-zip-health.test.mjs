@@ -72,5 +72,52 @@ ok(/revoke all on function public\._hs_subscriber_zip_health_core\(\) from publi
 ok(!/\b(insert|update|delete)\b\s+(into\s+)?public\./i.test(sql.replace(/--[^\n]*/g, '')), 'the SQL writes nothing');
 ok(/bsky_maps_priority_classification/.test(sql) && !/isEligible/.test(sql.replace(/--[^\n]*/g, '')), 'subscribers come from the ingest view; no eligibility rule is re-implemented');
 
+// 6 · FEEDS COVERING THIS ZIP (2026-12-01). Rows are the reader's real output for 07001 / 46124 (trimmed), checked then flipped.
+const FS = ctx.HS.feedStatus, sortFeeds = ctx.HS.sortFeeds;
+const NOW2 = Date.parse('2026-12-01T16:00:00Z');
+const dev = (o) => Object.assign({ kind: 'development_source', name: 'nj-stip-projects', coverage_level: 'state', declared: true, records: 2, newest_filed: '2015-01-21',
+  last_read: '2026-11-29T20:31:28Z', cadence: null, failures_48h: 0, last_error: null }, o);
+const gov = (o) => Object.assign({ kind: 'government_feed', name: 'mtg-middlesex-county-nj-elections-voting', coverage_level: 'county', community: 'Middlesex County',
+  active: true, target_table: 'meetings', records: 0, newest_item: null, last_stored: null, host: 'middlesexcountynj.iqm2.com' }, o);
+ok(FS(dev({ failures_48h: 1, last_error: 'fetch failed: ArcGIS error: Token Required' }), NOW2).key === 'FAILED', 'a failed read in 48 h -> Failed, error carried');
+ok(FS(dev({ failures_48h: 1, last_error: 'fetch failed: ArcGIS error: Token Required' }), NOW2).detail.indexOf('Token Required') >= 0, 'the Failed detail shows the error text');
+ok(FS(dev({ records: 0, last_read: null }), NOW2).key === 'DECLARED_EMPTY', 'declared, 0 records, no failure -> Declared but empty (not Failed)');
+ok(FS(dev({ records: 0, failures_48h: 2 }), NOW2).key === 'FAILED', 'declared, 0 records WITH a failure -> Failed, not Declared but empty');
+ok(FS(dev({ last_read: null }), NOW2).key === 'NEVER_READ', 'records but no read time -> Never read');
+ok(FS(dev({}), NOW2).key === 'UNVERIFIED', 'read, no schedule in the registry -> Unverified, never Healthy');
+ok(FS(dev({ cadence: 'daily', last_read: '2026-12-01T10:00:00Z' }), NOW2).key === 'HEALTHY', 'read inside its schedule, no failure -> Healthy');
+ok(FS(dev({ cadence: 'daily', last_read: '2026-11-20T10:00:00Z' }), NOW2).key === 'STALE', 'read older than twice its schedule -> Stale');
+ok(FS(dev({ cadence: 'whenever' }), NOW2).key === 'UNVERIFIED', 'a schedule that is not understood is Unverified, never guessed');
+ok(FS(gov({ active: false }), NOW2).key === 'INACTIVE', 'an inactive government feed is Inactive (not a failure)');
+ok(FS(gov({}), NOW2).key === 'DECLARED_EMPTY', 'an active government meetings feed with 0 rows -> Declared but empty');
+ok(FS(gov({ records: null, target_table: 'alerts' }), NOW2).key === 'UNVERIFIED', 'an alerts feed has no per-feed record count or read time -> Unverified');
+ok(FS(gov({ records: 45, newest_item: '2026-12-29T07:00:00Z' }), NOW2).key === 'UNVERIFIED', 'a government feed with stored rows but no recorded read time -> Unverified');
+const mixed = [dev({ cadence: 'daily', last_read: '2026-12-01T10:00:00Z', name: 'ok-src' }), gov({ active: false, name: 'off-feed' }), dev({ records: 0, name: 'empty-src' }), dev({ failures_48h: 1, name: 'bad-src', last_error: 'x' })];
+ok(sortFeeds(mixed, NOW2).map((e) => e.f.name).join() === 'bad-src,empty-src,off-feed,ok-src', 'rows sort worst status first (Failed, Declared but empty, Inactive, Healthy)');
+const withFeeds = () => { const z = z85083(); z.feeds_covering = [dev({ name: 'nj-stip-projects', failures_48h: 1, last_error: 'Token Required' }), dev({ name: 'declared-only', records: 0, last_read: null, coverage_level: 'county' }), gov({}), gov({ name: 'gov-x', target_table: 'alerts', records: null })]; return z; };
+const fh = H.renderZips({ zips: [withFeeds()] }, NOW2);
+ok(/Feeds covering this ZIP/.test(fh) && /declared-only/.test(fh) && /mtg-middlesex-county-nj-elections-voting/.test(fh) && /gov-x/.test(fh), 'the card lists development sources and every government feed, including the empty ones');
+ok(/szh-st-info[^>]*>Declared but empty/.test(fh) && /szh-st-bad[^>]*>Failed/.test(fh), 'Declared but empty and Failed have different badge colours');
+ok(/not recorded/.test(fh), 'a value nothing recorded reads "not recorded"');
+ok(/Map 1<\/b>/.test(fh) && /ZIP report<\/b>/.test(fh) && /Bluesky MAPS posts<\/b>/.test(fh) && /Email alert<\/b>/.test(fh) && /Not instrumented<\/b>/.test(fh), 'the Map 1, ZIP report, Bluesky, Email and Not instrumented lines are kept');
+ok(/each feed is listed in the table above/.test(fh) && /8 of 9 active/.test(fh), 'the government count stays as a one-line summary');
+ok(/not a standing completeness check against each city/.test(fh), 'the header caveat is kept');
+const oldHtml = H.renderZips({ zips: [z85083()] }, NOW2);
+ok(/Development source/.test(oldHtml) && !/Feeds covering this ZIP/.test(oldHtml), 'a reader without feeds_covering (SQL not applied yet) still renders the old table');
+ok(verdict(withFeeds(), NOW2).key === verdict(z85083(), NOW2).key, 'the per-ZIP verdict is unchanged by the new list');
+ok(/\besc\(/.test(lib) && !/innerHTML\s*=\s*[^;]*\bf\.name\b/.test(lib), 'feed names go through esc()');
+const evil = withFeeds(); evil.feeds_covering[0].name = '<img src=x onerror=1>';
+ok(H.renderZips({ zips: [evil] }, NOW2).indexOf('<img src=x') < 0, 'a hostile feed name cannot inject markup');
+
+// 7 · SQL shape of the union + the generated declared-coverage table
+const cov = rd('../docs/source-declared-coverage.sql');
+ok(/feeds_covering/.test(sql) && /source_declared_coverage/.test(sql) && /dev_ids as \(select registry_id from src union select registry_id from fail union select registry_id from decl\)/.test(sql), 'the list is the union of stored-record, failed-read and declared-coverage sources');
+ok(/from public\.feeds fd join chaincom gc on gc\.id::text = fd\.community_id/.test(sql), 'every government feed on the ZIP community chain is listed individually');
+ok(/d\.county = '' or lower\(/.test(sql), 'matching: state-only (statewide) or state + county');
+ok(/'sources', coalesce/.test(sql) && /'failures_without_records'/.test(sql) && /'government', jsonb_build_object/.test(sql), 'the pre-existing keys are still returned unchanged');
+ok(/enable row level security/.test(cov) && /revoke all on public\.source_declared_coverage from public, anon, authenticated/.test(cov), 'the declared-coverage table is closed to every visitor role');
+ok(/fingerprint mismatch/.test(cov) && /collate "C"/.test(cov), 'the generated table is fingerprinted after load with the collation pinned');
+ok(/\.szh-st-info\{background/.test(lib) && /\.szh-st-bad\{background/.test(lib) && /\.szh-st-off\{background/.test(lib), 'every status badge colour is defined in the stylesheet (Failed and Declared but empty differ)');
+
 console.log(`\n${n - bad}/${n} passed`);
 process.exit(bad ? 1 : 0);
