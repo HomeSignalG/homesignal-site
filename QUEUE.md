@@ -11194,3 +11194,4 @@ Scope rule 16: these are new items. No code, SQL, Rule D, 45-day window, classif
 None has M=0. Coverage is not established for any (no source reconciliation).
 
 **Recon round 2 (subscriber meetings sources, `scripts/recon/subscriber-meetings-sources-2-2026-11-27.json`).** Only the target list was read; the probe outputs are runner logs and were NOT read, so armability is UNVERIFIED. Targets and the shipped adapter each would fit: Hawaii County Granicus view 1 (granicus), Woodbridge NJ AgendaCenter and rss (civicplus), Farmington MN calendar/iCalendar (civicplus / civicplus_ical), Mason MI agenda PDF page (dated_pdf_links). Nothing armed.
+- IndexNow mass change released 2026-12-01 (founder decision, for the Last updated date line): 35,197 URLs submitted (project 29,426 · zip 5,389 · city 382 · map 0), 4 batches all HTTP 200, run 46677165765. HTTP 200 is a receipt, not indexing. Next: the rename rehearsal.
