@@ -46,6 +46,19 @@ const gq = HS.bskyQueueGroups(qrows, ['64166']);
 ok(ids(gq.review) === 'q80n,q80,q40,u1', 'To review: highest QoL score first, ties newest first, unscored last');
 ok(ids(gq.subscriber) === 'sub', 'a low-scoring subscriber-ZIP post is still on top');
 ok(HS.bskyQolScore({ evidence: { qol_score: { score: 'x' } } }) === null && HS.bskyQolScore({}) === null, 'a missing or malformed score reads as unscored');
+// Map first (2026-12-03): a draft whose map is captured outranks a higher-scored draft still waiting for it.
+HS.mapsCaptureState = (p) => (p.evidence && p.evidence.mapped ? 'REAL_MAP_VISUAL' : 'WAITING');
+const mrows = [
+  { id: 'nm90', content_family: 'MAPS', zip: '10005', status: 'draft', created_at: '2026-11-11T00:00:00Z', evidence: { qol_score: { score: 90 } } },
+  { id: 'm40', content_family: 'MAPS', zip: '10006', status: 'draft', created_at: '2026-11-01T00:00:00Z', evidence: { mapped: 1, qol_score: { score: 40 } } },
+  { id: 'm70', content_family: 'MAPS', zip: '10007', status: 'draft', created_at: '2026-11-02T00:00:00Z', evidence: { mapped: 1, qol_score: { score: 70 } } },
+  { id: 'sm5', content_family: 'MAPS', zip: '64166', status: 'draft', created_at: '2026-11-01T00:00:00Z', evidence: { qol_score: { score: 99 } } },
+  { id: 'sM5', content_family: 'MAPS', zip: '64166', status: 'draft', created_at: '2026-11-01T00:00:00Z', evidence: { mapped: 1, qol_score: { score: 5 } } },
+];
+const gm = HS.bskyQueueGroups(mrows, ['64166']);
+ok(ids(gm.review) === 'm70,m40,nm90', 'To review: drafts with a map first, then highest score');
+ok(ids(gm.subscriber) === 'sM5,sm5', 'subscriber ZIP drafts: map first, then score');
+delete HS.mapsCaptureState;
 const g0 = HS.bskyQueueGroups(rows, []);
 ok(g0.subscriber.length === 0 && ids(g0.approved) === 'a2,a1,s3', 'no subscriber ZIPs: nothing is promoted');
 
