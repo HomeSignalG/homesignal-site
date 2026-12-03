@@ -17787,6 +17787,136 @@
       "recency_days": 365,
       "record_url_precision": "dataset",
       "_receipts": "2026-10-21 Colorado Map 1 dot pass (Douglas County, 14 ZIP pages with no dots). PROBED: 2026-10-21 via pg_net from Postgres (HTTP 200). Found in the county's own DCAT catalog (dcdata-dougco.opendata.arcgis.com), item 'All Permits', modified 2026-10-21. LAYER: All_Permits (geometry-less table), 286,337 rows; maxRecordCount 1000. Newest ISSUED_DATE 2026-10-18, newest APPLIED_DATE 2026-10-18. JURISDICTION: JURISDICTION has one distinct value over all rows: 'Douglas County' (unincorporated county; Castle Rock, Parker and Lone Tree issue their own permits). STATUS: STATUS_CURRENT returnDistinctValues over all rows: COMP, ISSUED. Last 365 days of Building+Demolition: COMP 1,325, ISSUED 1,460 (= 2,785). TYPES: Last 365 days, PERMIT_JOB_TYPE x SCOPE_OF_WORK x CONSTRUCTION_CATEGORY: Building New/Addition/Alteration x Residential 447/43/1,125, Multi-Family 100/0/1, Accessory Use 664/7/136, Commercial 95/1/128; Demolition (no scope, no category) 38. Sum 2,785. 'Other' category exists all-time (returnDistinctValues) and is mapped to Development. Mechanical 3,653, Roofing 1,217, Electrical 974 and Driveway 10 are dropped at source. LOCATION: LOCATION is the publisher's own point as text '(lat, lng)' (e.g. '(39.537744, -104.965045)'), read by latlng_text_col. Blank on 38 of 2,785 rows in the window; those fall back to the address geocode. ZIP: ORIGINAL_ZIP is native and covers 13 of the 14 Douglas ZIP pages with no Map 1 dots on 2026-10-21 (80104 37, 80108 263, 80109 56, 80116 93, 80118 138, 80124 61, 80125 666, 80126 312, 80129 245, 80130 168, 80134 387, 80135 91, 80138 161); 80163 has none. PII: No person or company name field is mapped or fetched. RECORD_URL: No per-record URL field; dataset precision on the layer itself (Boulder precedent). USE_TYPE_CONST: a Demolition row has an EMPTY SCOPE_OF_WORK and an EMPTY CONSTRUCTION_CATEGORY (the publisher stated nothing), so it takes the generic Development label; every non-empty pair is in type_map."
+    },
+    {
+      "registry_id": "hawaii-county-special-permits",
+      "platform": "arcgis",
+      "service_url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Special_Permits/FeatureServer/25",
+      "dataset_url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Special_Permits/FeatureServer/25",
+      "jurisdiction": "County of Hawai\u02bbi Planning Department \u2014 Special Permits",
+      "coverage": [
+        {
+          "state": "HI",
+          "county": "Hawaii"
+        }
+      ],
+      "column_map": {
+        "title": "TYPE",
+        "status_raw": "STATUS",
+        "type_source": "TYPE",
+        "file_date": "DATE",
+        "case_number": "PERMIT_NO",
+        "lat": "__lat",
+        "lng": "__lng",
+        "record_url": "LINK2"
+      },
+      "file_date_kind": "hearing",
+      "extra_where": "PERMIT_NO >= 2025000000",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Approved",
+          "LUC - Approved",
+          "Decision/Order - Approved",
+          "Approved Time Extension",
+          "Approved Extension",
+          "Approved Amendment",
+          "LUC - Approved Extension",
+          "Approved Expansion",
+          "Partially Approved",
+          "Approved Office Addition",
+          "Decision/Order - Partial Approval",
+          "Approved Deferred Paving",
+          "Approved Retail Expansion",
+          "Approved Exterior Signage",
+          "LUC - Approved Amendment",
+          "Approved Youth Fellowship Hall",
+          "LUC Approved",
+          "Apporved",
+          "Approved Preschool Use",
+          "Approved 1-Year Extension",
+          "Approved Exttension",
+          "Approved Expansed Use",
+          "LUC - Approved Extention",
+          "FOF/COL - Approved",
+          "LUC-Approved",
+          "Amended",
+          "Modified",
+          "LUC - Modified Conditions"
+        ],
+        "operating": [],
+        "exclude": [
+          "Null and Void",
+          "Revoked",
+          "Nullified",
+          "Void",
+          "Cancelled",
+          "Terminated",
+          "EXPIRED",
+          "Nullifed",
+          "Revoked - see #714",
+          "Recinded",
+          "Expired - Nullified",
+          "Amendment Denied",
+          "Decision/Order",
+          "Deferred",
+          "Partial",
+          "Contested",
+          "3rd Circuit Court",
+          "Permitted Use",
+          "Cease",
+          "Director's Recommendations",
+          "Time Extension"
+        ],
+        "denied": [
+          "Denied",
+          "Decision/Order - Denied",
+          "LUC - Denied"
+        ],
+        "withdrawn": [
+          "Withdrawn"
+        ]
+      },
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "record",
+      "vocab_terminal": "Rule 5 \u2014 free-text type field. TYPE holds 704 distinct values summing to the layer's 1,233 rows (a groupBy on 2026-12-03), almost all singletons (\"Bed and Breakfast\" 75, \"Church\" 69, \"Quarry\" 52, \"Telecommunication Tower\" 41, then \"3-Bedroom B&B Operation\", \"Establish a Church and Related Improveme\", \"331001051\" \u2026). There is no bounded vocabulary to map, so type_map cannot be completed and records fall through to the keyword classifier.",
+      "_receipts": "2026-12-03 SUBSCRIBER-ZIP PERMIT AUDIT, ZIP 96740 (Kailua Kona, Hawaii County HI). County of Hawai\u02bbi Planning Department layer on the county's own ArcGIS Online org C2LPusZs5OXNGFDn (item owner gis.pl.admin@hawaiicounty.gov_hawaiicountygis, access public). Layer 25 of Special_Permits/FeatureServer, esriGeometryPoint, 1,233 rows island-wide, 136 of them inside the ZCTA 96740 polygon (Census TIGERweb 2020, intersect test), lastEditDate 2026-11-19. 53 STATUS values enumerated by groupBy (sum 1,233 = layer count) and each placed in exactly one bucket: approved = every value that names an approval, amendment or modification; denied = Denied, Decision/Order - Denied, LUC - Denied; withdrawn = Withdrawn; exclude = lapses and non-rulings (Null and Void, Revoked, Nullified, Void, Cancelled, Terminated, EXPIRED, Recinded and the typo variants Nullifed and Revoked - see #714), a sub-proceeding (Amendment Denied), and values that state no outcome (Decision/Order, Deferred, Partial, Contested, 3rd Circuit Court, Permitted Use, Cease, Director's Recommendations, Time Extension). DATE is TEXT in M/D/YYYY. Shapes live: 9/99/99 456, 99/99/99 160, 99/99/9999 519, 9/9/99 59, 99/9/99 17, 9/99/9999 10, 9/9/9999 4, 99/9/9999 1, 99/9999/99 1, '(see file)' 3, blank 3. isoDay reads only the 4-digit-year forms; a 2-digit year is never century-guessed, so those rows stay dateless. The layer does not state what DATE means (its metadata PDF is not machine-readable here). file_date_kind is 'hearing' because the same department publishes the same role as HEARING_DA on its Use Permits, SMA Major, SMA Minor, SMA Exemptions and Variances layers and the connector defines hearing as 'the ONLY date some planning layers publish'; that reading is INFERRED, not stated by the county. (file_date_label would have been the honest tool but the ArcGIS connector ignores it: test/connector-option-surface.test.mjs.) WINDOW: a string date has no SQL comparison, so the window is the permit number, whose first four digits are the issuing year (newest rows 2026000129, 2026000138, 2026000148); PERMIT_NO >= 2025000000 keeps the current and prior year and widens, never narrows, each January. IN-WINDOW (45 days to 2026-12-03, by DATE 11/17/2026): 3 rows in ZIP 96740 and 3 island-wide, all 'Approved', all 3-bedroom bed-and-breakfast permits. SCOPE: the ZIP's pinned centre is the Kailua-Kona point (19.6531, -155.9798); those 3 rows are 3.4 to 4.7 miles from it, so spatial_zip_radius_mi is 5 (the fleet's 3 would miss all three). In-ZIP rows within 3 mi of the pin 52 of 136, 6 mi 106, 10 mi 120. record_url = LINK2, a per-permit PDF on gis.hawaiicounty.gov/public (HEAD 200 application/pdf), RECORD precision. TITLE is TYPE only: APPLICANT is mostly a private person and is not shown. Licence: the item states none (licenseInfo empty), the data is published openly by the county; cadence: edited as the department records actions (last edit 2026-11-19). gis.hawaiicounty.gov/robots.txt keeps crawlers off ITS ArcGIS REST endpoints; this service is on arcgis.com, and the record links are under /public/, which that file allows. NOT WIRED from the same org because their newest in-ZIP date is outside the window: DPW Building Permits (newest real approval 2022-07-14; a few rows carry year 2900-5004 typos), Use Permits (2026-07-16), SMA Major (2026-06-18), SMA Minor (2026-02-06), SMA Exemptions (2026-02-13), Variances (2026-08-11), Ohana Permits (2020-10-12), Additional Farm Dwelling Agreements (2022-09-06), Planned Unit Developments (2016-02-25)."
+    },
+    {
+      "registry_id": "hawaii-county-final-subdivisions",
+      "platform": "arcgis",
+      "service_url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Final_Subdivisions/FeatureServer/10",
+      "dataset_url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Final_Subdivisions/FeatureServer/10",
+      "jurisdiction": "County of Hawai\u02bbi Planning Department \u2014 Final Subdivisions",
+      "coverage": [
+        {
+          "state": "HI",
+          "county": "Hawaii"
+        }
+      ],
+      "column_map": {
+        "title": "SUB_NO",
+        "file_date": "Approved_D",
+        "case_number": "SUB_NO",
+        "lat": "__lat",
+        "lng": "__lng",
+        "record_url": "IMAGE2"
+      },
+      "file_date_kind": "decided",
+      "status_const": "Final Subdivision Approved",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Final Subdivision Approved"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "use_type_const": "Development",
+      "recency_days": 730,
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "record",
+      "_receipts": "2026-12-03 SUBSCRIBER-ZIP PERMIT AUDIT, ZIP 96740 (Kailua Kona, Hawaii County HI). County of Hawai\u02bbi Planning Department layer on the county's own ArcGIS Online org C2LPusZs5OXNGFDn. Layer 10 of Final_Subdivisions/FeatureServer, esriGeometryPolygon, 10,874 rows island-wide (approvals back to 1918), 1,533 inside the ZCTA 96740 polygon, lastEditDate 2026-11-19. Approved_D is a real esriFieldTypeDate, so recency_days applies as a DATE literal (730 days). There is no status column: every row is a final-subdivision approval by construction, so status_const 'Final Subdivision Approved' feeds the approved bucket and file_date_kind is 'decided' (Approved_D is the approval date). Fields: SUB_NO, FP_NO, LCT_NO, IMAGE1 (a county file-share path, not used), IMAGE2 (public URL), LUDCODE (land-use district: U 5,524, A 4,981, R 220, C 137, mixed forms and 2 null), Approved_D. IN-WINDOW (45 days to 2026-12-03): 1 row in ZIP 96740, SUB_NO pls2024-000236, Approved_D 2026-10-26, LUDCODE R; 4 island-wide. The next in-ZIP approvals are 2026-10-14, 2026-06-16, 2026-05-16, 2026-04-01 and 2025-11-13, so the 730-day window holds a handful of records, not the 1,533. record_url = IMAGE2, the county's plat image (HEAD 200 image/tiff, 978,496 bytes, for the in-window row), RECORD precision. A second row's IMAGE2 names pls2024-000367 against SUB_NO pls2025-000367 (a county data-entry mismatch); the link is used as published. TITLE is the subdivision number only: the layer carries no name or description, so the pin reads like 'pls2024-000236' and the use type is the generic Development. Polygon geometry: the connector derives the pin from the rings (featurePoint); spatial_zip_radius_mi 5 matches Special Permits (the ZIP is large and its pinned centre is the Kailua-Kona point). Licence: none stated on the item; cadence: edited as approvals are recorded (last edit 2026-11-19)."
     }
   ],
   "ckan": [

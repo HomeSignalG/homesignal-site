@@ -453,6 +453,15 @@
    "agency": "City of Hartford",
    "dataset": "utility.arcgis.com, service HartfordOpenDataTables"
   },
+  "hawaii-county-final-subdivisions": {
+   "agency": "County of Hawaiʻi Planning Department — Final Subdivisions",
+   "dataset": "services1.arcgis.com, service Final_Subdivisions",
+   "status_const": "Final Subdivision Approved"
+  },
+  "hawaii-county-special-permits": {
+   "agency": "County of Hawaiʻi Planning Department — Special Permits",
+   "dataset": "services1.arcgis.com, service Special_Permits"
+  },
   "hdot-active-design-projects": {
    "agency": "Hawaii Department of Transportation (HDOT) — Active Design Projects",
    "dataset": "services.arcgis.com, service HDOT_Active_Design_Projects_Layer_view"
