@@ -314,6 +314,18 @@
         "county": "Pinal"
       }
     ],
+    "centennial-active-development-permits": [
+      {
+        "state": "CO",
+        "county": "Arapahoe"
+      }
+    ],
+    "centennial-active-development-plans": [
+      {
+        "state": "CO",
+        "county": "Arapahoe"
+      }
+    ],
     "centre-county-pa-building-permits": [
       {
         "state": "PA",
@@ -824,6 +836,12 @@
       {
         "state": "OR",
         "county": "Jackson"
+      }
+    ],
+    "jefferson-county-co-planning-zoning-permits": [
+      {
+        "state": "CO",
+        "county": "Jefferson"
       }
     ],
     "johns-creek-building-permits": [

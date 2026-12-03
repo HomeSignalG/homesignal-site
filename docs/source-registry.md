@@ -13568,3 +13568,16 @@ Caveats on the 96740 entries (unverified or inferred):
 - `file_date_kind: "hearing"` for Special Permits is inferred from sibling layers naming the date HEARING_DA; the connector ignores `file_date_label`.
 - Special Permit dates are M/D/YYYY text, so the window is applied by PERMIT_NO year prefix (`>= 2025000000`); 85 of 136 in-ZIP rows have unparseable dates and stay dateless.
 - Special Permits type is free text (unclassified); Final Subdivisions has an opaque id as title and the generic Development type. No license is stated on either item.
+
+## COLORADO CHIP-COVERAGE PASS (2026-12-03, session 36 follow-up)
+
+Branch `claude/gifted-mccarthy-030wqb`. Registry-only change; no deploy, no production write. Scorecard: `docs/colorado-zip-chip-scorecard-2026-12-03.csv`
+(`projected_*` columns are a PROJECTION from live source rows assigned by ZCTA polygon, not a measured serving result).
+- **Added (3, none deployed; engine fetch from the edge runtime NOT VERIFIED):** `centennial-active-development-permits` (212 in-window rows),
+  `centennial-active-development-plans` (80), `jefferson-county-co-planning-zoning-permits` (607). Receipts are in each entry's `_receipts`.
+  Source limits: Centennial = city limits only; Jefferson = unincorporated county only.
+- **Probed, not added:** Loveland `High_Value_BPs` (services1.arcgis.com/d4MV7N9xmuHYbLrF, 35 rows, 2023-10-17..2026-10-06, no status field, empty description,
+  $1M+ permits only, cadence unverified); Greeley/Evans (terms); Erie, El Paso County Planning, Arvada (no usable date); El Paso ROW (noise);
+  CDOT dtdapps Projects (no status or real dates).
+- **Not used (cost/login):** Pikes Peak Regional Building Department daily files (subscription) and commercial aggregators (PermitStack, Builty, ContractorRecords).
+- **No feed found via ArcGIS Online search:** Windsor (only bike/golf-cart/safe-routes layers), Frederick, Larimer County (parcel layers only), school-construction, Colorado DWR.
