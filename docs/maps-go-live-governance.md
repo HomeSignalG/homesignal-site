@@ -2918,7 +2918,7 @@ too, the instrument is dark and must say so.
 
 ---
 
-## §0m — LIFECYCLE-UNKNOWN STAGE CHIP: EXEMPT FROM THE BACKED COUNT ⚖️ FOUNDER RULING (2026-12-03)
+## §0m-b — LIFECYCLE-UNKNOWN STAGE CHIP: EXEMPT FROM THE BACKED COUNT ⚖️ FOUNDER RULING (2026-12-03)
 
 Decided while auditing the Map 1 chips of the nine subscriber ZIPs (session 33). The repo had no ruling:
 `CLAUDE.md` says the seven Type chips "always render, always clickable, even at zero matches" (§7.1), and
