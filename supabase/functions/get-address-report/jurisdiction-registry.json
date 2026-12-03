@@ -1801,10 +1801,10 @@
       "file_date_kind": "issued",
       "extra_where": "(starts_with(permit_type, 'CPPU - Building') OR starts_with(permit_type, 'CPPU - Demolition'))",
       "type_map": {
-        "CPPU - Building (Residential)": "Development",
-        "CPPU - Building (Commercial)": "Development",
-        "CPPU - Demolition (Residential)": "Development",
-        "CPPU - Demolition (Commercial)": "Development"
+        "CPPU - Building (Residential)": "Residential",
+        "CPPU - Building (Commercial)": "Commercial",
+        "CPPU - Demolition (Residential)": "Residential",
+        "CPPU - Demolition (Commercial)": "Commercial"
       },
       "status_to_bucket": {
         "proposed": [
