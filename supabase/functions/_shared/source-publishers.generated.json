@@ -1118,6 +1118,10 @@
    "agency": "Wake County",
    "dataset": "maps.wake.gov, service Inspections/Building_Permits"
   },
+  "weld-county-oil-gas-location-assessments": {
+   "agency": "Weld County, Colorado (Planning Services; unincorporated areas)",
+   "dataset": "services.arcgis.com, service Weld_Oil_and_Gas_Location_Assessment_open_data"
+  },
   "weld-county-site-plan-review": {
    "agency": "Weld County, Colorado",
    "dataset": "services.arcgis.com, service Site_Plan_Review_open_data"

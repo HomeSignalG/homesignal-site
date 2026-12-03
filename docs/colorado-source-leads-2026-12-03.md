@@ -4,18 +4,26 @@ Rule applied to every lead: add a source to the registry only if it has a real d
 with no restrictive published terms. No approximated dates (Toledo ruling, `docs/maps-go-live-governance.md`). A source needing payment, a login or a token is skipped.
 All probes were live reads of the publisher's own public endpoints.
 
-## Added (5, none deployed)
+## Added (9, none deployed)
 | Source | Layer | Rows | Date field |
 |---|---|---|---|
 | Centennial permits | `maps.centennialco.gov/arcgis/rest/services/Active_Development_Permits/FeatureServer/0` | 212 in window | APPLICATION_DATE |
 | Centennial plans | `.../ActiveDevelopment_Plans/FeatureServer/0` | 80 | APPLY_DATE |
 | Jefferson County P&Z | `gisportal.jeffco.us/server2/rest/services/PZ_Dashboard_Permits_V7/MapServer/8` | 607 | INDATE |
 | Loveland Current Development Activity | `mapserv.cityofloveland.org/arcgis/rest/services/layers/CurrentDevelopmentActivity/MapServer/0` | 96 | START |
+| Larimer County issued permits (monthly PDF) | `larimer.gov/building/activity-reports`, `*-issued-permits.pdf` | 253 in CO scorecard ZIPs | Issued date |
+| Larimer County applied permits (monthly PDF) | same page, `*-applied-permits.pdf` | 204 | Applied date |
+| Larimer County certificates of occupancy (monthly PDF) | same page, `*-cofo-permits.pdf` | 76 | CofO date |
+| Weld County oil and gas location assessments | Weld County GIS (ArcGIS) | industrial chips in 11 ZIPs | assessment date |
 | Timnath Development Applications | `services8.arcgis.com/3YIR96vhqaHuYDYU/.../Development_Applications_Status_Public/FeatureServer/0` | 25 | AppDate |
 
 ## Rejected, with reason
 | Lead | What was probed | Reason |
 |---|---|---|
+| El Paso EDARP | `epcdevplanreview.com/Public` | Same system class as PPRBD: per-lookup form, not bulk; no submittal or hearing date confirmed on detail pages. Not used. |
+| Colorado Springs Development Tracker and LDRS | Development Tracker layer, LDRS | No submittal-date field; a year inside an id is not a date. |
+| Boulder County hub active-permits layer, CivicData "Building Permits 2020 and After" | compared with `boulder-county-accela-applications` | Add no new ZIPs beyond the wired Accela source and the city permits already in. |
+| Weld County Permit Data (`weld.gov` County Data, `gishub.weldgov.com`) | bulk permit table | No bulk dated permit table; only the oil and gas assessments were usable (added above). |
 | PPRBD (El Paso County, Colorado Springs, Fountain, Manitou Springs, Monument, Calhan, Woodland Park) | `account.pprbd.org/PublicAccess/PlanList.aspx`, `maps.pprbd.org/permits`, `www.pprbd.org/Information/Subscriptions`, `/Information/Reports` | The anonymous plan list is a per-lookup ASP.NET form (1,222 open plans, with submit and approve dates, address, ZIP, description). The department states that its tab-delimited bulk reports are "available by Subscription only" (Premium web account, $19.95/mo). The page carries no bulk-use permission and no disclaimer, `account.pprbd.org` and `maps.pprbd.org` serve no robots.txt, and `www.pprbd.org/robots.txt` disallows `/Search/`. Reading it in bulk would be a new form-scraping connector and would route around the paid product, so it is skipped. The maps app is an Experience Builder shell with no public service URL. |
 | PPACG Planned Developments, PPACG Residential New Home Construction | `services1.arcgis.com/0plDVQODvYjBRQXP` | 231 polygons and 50,787 points. Only integer years (`YrConstPrm`, `Year`) and no date field: same class as Toledo `Program_Year`. |
 | Johnstown Development Projects | `services5.arcgis.com/dLSpoSuiU8QkkRAK/.../DevelopmentProject/FeatureServer/0` | 46 rows, last edited 2022-10-03. `HearingDate` is set on 6 of 46 (2020-2021). Stale and 87% undated. Johnstown's own server (`gis.johnstownco.gov/server`) answers HTTP 499 token required, so it is skipped. |

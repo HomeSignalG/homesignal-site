@@ -1,145 +1,145 @@
 zip,city,county,n5_status,before_10,before_11,served_10,served_11,projected_10,projected_11,served_missing_A,served_missing_B,served_missing_D,served_missing_E,served_missing_F,served_missing_NB,projected_missing_A,projected_missing_B,projected_missing_D,projected_missing_E,projected_missing_F,projected_missing_NB
-80001,"Arvada",Jefferson,not_measured,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,10
-80002,"Arvada",Jefferson,boundary_complete,3,3,4,4,4,4,4,0,2,0,0,0,4,0,2,0,0,0
-80003,"Westminster / Arvada",Adams,boundary_complete,2,2,5,5,5,5,3,1,1,0,0,0,3,1,1,0,0,0
-80004,"Arvada",Jefferson,boundary_complete,0,0,2,2,2,2,8,0,0,0,0,0,8,0,0,0,0,0
-80005,"Arvada",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,7,0,0,0,0,0
-80007,"Arvada",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,7,0,0,0,0,0
-80010,"Aurora",Adams,boundary_complete,6,6,6,6,6,6,1,1,2,0,0,0,1,1,2,0,0,0
-80011,"Aurora",Adams,boundary_complete,8,8,8,8,8,8,0,1,1,0,0,0,0,1,1,0,0,0
-80012,"Aurora",Arapahoe,boundary_complete,6,6,6,6,6,6,1,1,2,0,0,0,1,1,2,0,0,0
-80013,"Aurora",Arapahoe,boundary_complete,6,6,6,6,6,6,1,1,2,0,0,0,1,1,2,0,0,0
-80014,"Aurora",Arapahoe,boundary_complete,7,7,7,7,7,7,1,1,1,0,0,0,1,1,1,0,0,0
-80015,"Aurora",Arapahoe,boundary_complete,6,6,8,8,8,8,1,0,1,0,0,0,1,0,1,0,0,0
-80016,"Aurora",Arapahoe,boundary_complete,6,6,8,8,8,8,1,0,1,0,0,0,1,0,1,0,0,0
-80019,"Aurora",Adams,boundary_complete,7,7,7,7,8,8,1,0,2,0,0,0,1,0,1,0,0,0
-80020,"Broomfield",Broomfield,boundary_complete,0,0,0,0,2,2,10,0,0,0,0,0,8,0,0,0,0,0
-80021,"Broomfield",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,7,0,0,0,0,0
-80022,"Commerce City",Adams,boundary_complete,5,5,6,6,6,6,3,0,1,0,0,0,3,0,1,0,0,0
-80023,"Brighton / Broomfield",Adams,boundary_complete,2,2,4,4,4,4,2,1,2,1,0,0,2,1,2,1,0,0
-80026,"Lafayette",Boulder,boundary_complete,0,0,0,0,7,7,10,0,0,0,0,0,3,0,0,0,0,0
-80027,"Louisville / Superior",Boulder,boundary_complete,0,0,0,0,2,2,10,0,0,0,0,0,8,0,0,0,0,0
-80104,"Castle Rock",Douglas,boundary_complete,4,4,4,4,4,4,3,3,0,0,0,0,3,3,0,0,0,0
-80108,"Castle Rock",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,3,2,0,0,0,0
-80109,"Castle Rock",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,3,2,0,0,0,0
-80111,"Centennial",Arapahoe,boundary_complete,2,2,8,8,8,8,2,0,0,0,0,0,2,0,0,0,0,0
-80112,"Centennial",Arapahoe,boundary_complete,2,2,9,9,9,9,1,0,0,0,0,0,1,0,0,0,0,0
-80113,"Englewood",Arapahoe,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80116,"Franktown",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,3,2,0,0,0,0
-80118,"Larkspur",Douglas,boundary_complete,3,3,5,5,5,5,3,2,0,0,0,0,3,2,0,0,0,0
-80121,"Centennial",Arapahoe,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,6,0,0,0,0,0
-80122,"Centennial",Arapahoe,boundary_complete,0,0,6,6,6,6,4,0,0,0,0,0,4,0,0,0,0,0
-80123,"Littleton",Jefferson,boundary_complete,3,3,5,5,5,5,4,0,1,0,0,0,4,0,1,0,0,0
-80124,"Lone Tree",Douglas,boundary_complete,4,4,4,4,4,4,3,3,0,0,0,0,3,3,0,0,0,0
-80125,"Roxborough",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,3,2,0,0,0,0
-80126,"Highlands Ranch",Douglas,boundary_complete,3,3,4,4,4,4,3,2,1,0,0,0,3,2,1,0,0,0
-80127,"Littleton",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,7,0,0,0,0,0
-80129,"Highlands Ranch",Douglas,boundary_complete,4,4,5,5,5,5,2,2,1,0,0,0,2,2,1,0,0,0
-80130,"Highlands Ranch",Douglas,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80134,"Parker",Douglas,boundary_complete,5,5,6,6,6,6,2,2,0,0,0,0,2,2,0,0,0,0
-80135,"Sedalia",Douglas,boundary_complete,4,4,6,6,6,6,3,1,0,0,0,0,3,1,0,0,0,0
-80138,"Parker",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,3,2,0,0,0,0
-80150,"Littleton",Arapahoe,not_measured,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,10
-80163,"Highlands Ranch",Douglas,not_measured,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,10
-80202,"Denver",Denver,boundary_complete,4,4,4,4,4,4,2,4,0,0,0,0,2,4,0,0,0,0
-80203,"Denver",Denver,boundary_complete,5,5,5,5,5,5,2,3,0,0,0,0,2,3,0,0,0,0
-80204,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80205,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80206,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80207,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80209,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80210,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80211,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80212,"Denver",Denver,boundary_complete,4,4,4,4,4,4,3,1,2,0,0,0,3,1,2,0,0,0
-80216,"Denver",Denver,boundary_complete,8,8,8,8,8,8,2,0,0,0,0,0,2,0,0,0,0,0
-80218,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80219,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80220,"Denver",Denver,boundary_complete,3,3,4,4,4,4,3,2,1,0,0,0,3,2,1,0,0,0
-80222,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80223,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80224,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80227,"Denver",Denver,boundary_complete,2,2,2,2,2,2,3,3,2,0,0,0,3,3,2,0,0,0
-80229,"Thornton",Adams,boundary_complete,6,6,7,7,7,7,2,0,1,0,0,0,2,0,1,0,0,0
-80230,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80231,"Denver",Denver,boundary_complete,4,4,4,4,4,4,3,2,1,0,0,0,3,2,1,0,0,0
-80233,"Northglenn",Adams,boundary_complete,0,0,0,0,0,0,3,4,3,0,0,0,3,4,3,0,0,0
-80234,"Westminster",Adams,boundary_complete,0,0,0,0,0,0,3,7,0,0,0,0,3,7,0,0,0,0
-80237,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80238,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80239,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80246,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,3,3,1,0,0,0
-80247,"Denver",Denver,boundary_complete,6,6,6,6,6,6,2,1,1,0,0,0,2,1,1,0,0,0
-80301,"Boulder",Boulder,boundary_complete,5,5,8,8,8,8,2,0,0,0,0,0,2,0,0,0,0,0
-80302,"Boulder",Boulder,boundary_complete,5,5,8,8,8,8,1,1,0,0,0,0,1,1,0,0,0,0
-80303,"Boulder",Boulder,boundary_complete,6,6,7,7,7,7,2,1,0,0,0,0,2,1,0,0,0,0
-80304,"Boulder",Boulder,boundary_complete,5,5,6,6,6,6,3,1,0,0,0,0,3,1,0,0,0,0
-80305,"Boulder",Boulder,boundary_complete,3,3,6,6,6,6,3,1,0,0,0,0,3,1,0,0,0,0
-80310,"Boulder",Boulder,boundary_complete,0,0,0,0,0,0,3,7,0,0,0,0,3,7,0,0,0,0
-80401,"Golden",Jefferson,boundary_complete,2,2,6,6,7,7,4,0,0,0,0,0,3,0,0,0,0,0
-80403,"Golden",Jefferson,boundary_complete,0,0,3,3,4,4,7,0,0,0,0,0,6,0,0,0,0,0
-80439,"Evergreen",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,7,0,0,0,0,0
-80501,"Longmont",Boulder,boundary_complete,0,0,5,5,5,5,3,1,1,0,0,0,3,1,1,0,0,0
-80503,"Longmont",Boulder,boundary_complete,7,7,9,9,9,9,1,0,0,0,0,0,1,0,0,0,0,0
-80504,"Longmont",Weld,boundary_complete,0,0,5,5,7,7,3,1,1,0,0,0,3,0,0,0,0,0
-80511,"Estes Park",Larimer,not_measured,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,10
-80512,"Bellvue",Larimer,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80513,"Berthoud",Larimer,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80514,"Dacono",Weld,boundary_complete,0,0,0,0,0,0,6,1,1,2,0,0,6,1,1,2,0,0
-80516,"Erie",Weld,boundary_complete,0,0,0,0,2,2,10,0,0,0,0,0,8,0,0,0,0,0
-80521,"Fort Collins",Larimer,boundary_complete,0,0,0,0,0,0,3,1,0,6,0,0,3,1,0,6,0,0
-80524,"Fort Collins",Larimer,boundary_complete,0,0,2,2,2,2,3,1,0,4,0,0,3,1,0,4,0,0
-80525,"Fort Collins",Larimer,boundary_complete,0,0,2,2,2,2,3,1,0,4,0,0,3,1,0,4,0,0
-80526,"Fort Collins",Larimer,boundary_complete,0,0,2,2,2,2,3,1,0,4,0,0,3,1,0,4,0,0
-80528,"Fort Collins",Larimer,boundary_complete,0,0,4,4,4,4,3,1,0,2,0,0,3,1,0,2,0,0
-80534,"Johnstown",Larimer,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80537,"Loveland",Larimer,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,6,0,0,0,0,0
-80538,"Loveland",Larimer,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,6,0,0,0,0,0
-80542,"Mead",Weld,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80543,"Milliken",Weld,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80546,"Lucerne",Weld,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80547,"Timnath",Larimer,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,6,0,0,0,0,0
-80549,"Wellington",Larimer,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80601,"Brighton",Adams,boundary_complete,5,5,6,6,6,6,3,0,1,0,0,0,3,0,1,0,0,0
-80602,"Brighton",Adams,boundary_complete,4,4,5,5,5,5,3,1,1,0,0,0,3,1,1,0,0,0
-80603,"Brighton",Adams,boundary_complete,5,5,6,6,6,6,3,0,1,0,0,0,3,0,1,0,0,0
-80620,"Evans",Weld,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80631,"Greeley",Weld,boundary_complete,0,0,0,0,0,0,5,1,1,3,0,0,5,1,1,3,0,0
-80634,"Greeley",Weld,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80642,"Keenesburg",Weld,boundary_complete,0,0,0,0,5,5,10,0,0,0,0,0,5,0,0,0,0,0
-80651,"Platteville",Weld,boundary_complete,0,0,0,0,0,0,6,1,1,2,0,0,6,1,1,2,0,0
-80654,"Wiggins",Morgan,boundary_complete,0,0,0,0,2,2,10,0,0,0,0,0,8,0,0,0,0,0
-80808,"Calhan",El Paso,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80809,"Cascade",El Paso,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80817,"Fountain",El Paso,boundary_complete,0,0,0,0,0,0,6,1,3,0,0,0,6,1,3,0,0,0
-80829,"Manitou Springs",El Paso,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80831,"Peyton",El Paso,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
-80840,"U.S. Air Force Academy",El Paso,boundary_complete,0,0,0,0,0,0,6,1,1,2,0,0,6,1,1,2,0,0
-80903,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,2,0,1,7,0,0,2,0,1,7,0,0
-80904,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,1,1,5,0,0,3,1,1,5,0,0
-80905,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,2,1,1,6,0,0,2,1,1,6,0,0
-80906,"Colorado Springs",El Paso,boundary_complete,3,3,3,3,3,3,1,2,0,4,0,0,1,2,0,4,0,0
-80907,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,1,1,5,0,0,3,1,1,5,0,0
-80908,"Colorado Springs",El Paso,boundary_complete,2,2,2,2,2,2,1,1,0,6,0,0,1,1,0,6,0,0
-80909,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,2,1,1,6,0,0,2,1,1,6,0,0
-80910,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,1,1,5,0,0,3,1,1,5,0,0
-80911,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,4,1,2,0,0,3,4,1,2,0,0
-80915,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,2,1,4,0,0,3,2,1,4,0,0
-80916,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,1,0,1,8,0,0,1,0,1,8,0,0
-80917,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,2,1,4,0,0,3,2,1,4,0,0
-80918,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,2,1,1,6,0,0,2,1,1,6,0,0
-80919,"Colorado Springs",El Paso,boundary_complete,2,2,2,2,2,2,2,2,0,4,0,0,2,2,0,4,0,0
-80920,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,1,1,5,0,0,3,1,1,5,0,0
-80921,"Colorado Springs",El Paso,boundary_complete,2,2,2,2,2,2,2,1,0,5,0,0,2,1,0,5,0,0
-80922,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,2,1,1,6,0,0,2,1,1,6,0,0
-80923,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,0,1,6,0,0,3,0,1,6,0,0
-80924,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,1,1,5,0,0,3,1,1,5,0,0
-80925,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,1,1,1,7,0,0,1,1,1,7,0,0
-80926,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,3,1,3,0,0,3,3,1,3,0,0
-80927,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,2,2,1,5,0,0,2,2,1,5,0,0
-80928,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,4,1,2,0,0,3,4,1,2,0,0
-80929,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,1,1,5,0,0,3,1,1,5,0,0
-80930,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,7,0,0,0,0,3,7,0,0,0,0
-80938,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,2,1,1,6,0,0,2,1,1,6,0,0
-80939,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,7,0,0,0,0,3,7,0,0,0,0
-80951,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,3,7,0,0,0,0,3,7,0,0,0,0
-81137,"Ignacio",La Plata,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,0
+80001,"Arvada",Jefferson,not_measured,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0
+80002,"Arvada",Jefferson,boundary_complete,3,3,4,4,4,4,4,0,2,0,0,0,0,4,0,2,0,0,0,0
+80003,"Westminster / Arvada",Adams,boundary_complete,2,2,5,5,5,5,3,1,1,0,0,0,0,3,1,1,0,0,0,0
+80004,"Arvada",Jefferson,boundary_complete,0,0,2,2,2,2,8,0,0,0,0,0,0,8,0,0,0,0,0,0
+80005,"Arvada",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,0,7,0,0,0,0,0,0
+80007,"Arvada",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,0,7,0,0,0,0,0,0
+80010,"Aurora",Adams,boundary_complete,6,6,6,6,6,6,1,1,2,0,0,0,0,1,1,2,0,0,0,0
+80011,"Aurora",Adams,boundary_complete,8,8,8,8,8,8,0,1,1,0,0,0,0,0,1,1,0,0,0,0
+80012,"Aurora",Arapahoe,boundary_complete,6,6,6,6,6,6,1,1,2,0,0,0,0,1,1,2,0,0,0,0
+80013,"Aurora",Arapahoe,boundary_complete,6,6,6,6,6,6,1,1,2,0,0,0,0,1,1,2,0,0,0,0
+80014,"Aurora",Arapahoe,boundary_complete,7,7,7,7,7,7,1,1,1,0,0,0,0,1,1,1,0,0,0,0
+80015,"Aurora",Arapahoe,boundary_complete,6,6,8,8,8,8,1,0,1,0,0,0,0,1,0,1,0,0,0,0
+80016,"Aurora",Arapahoe,boundary_complete,6,6,8,8,8,8,1,0,1,0,0,0,0,1,0,1,0,0,0,0
+80019,"Aurora",Adams,boundary_complete,7,7,7,7,8,8,1,0,2,0,0,0,0,1,0,1,0,0,0,0
+80020,"Broomfield",Broomfield,boundary_complete,0,0,0,0,2,2,0,0,0,0,0,0,10,0,0,0,0,0,0,8
+80021,"Broomfield",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,0,7,0,0,0,0,0,0
+80022,"Commerce City",Adams,boundary_complete,5,5,6,6,6,6,3,0,1,0,0,0,0,3,0,1,0,0,0,0
+80023,"Brighton / Broomfield",Adams,boundary_complete,2,2,4,4,4,4,2,1,2,1,0,0,0,2,1,2,1,0,0,0
+80026,"Lafayette",Boulder,boundary_complete,0,0,0,0,7,7,10,0,0,0,0,0,0,3,0,0,0,0,0,0
+80027,"Louisville / Superior",Boulder,boundary_complete,0,0,0,0,2,2,10,0,0,0,0,0,0,8,0,0,0,0,0,0
+80104,"Castle Rock",Douglas,boundary_complete,4,4,4,4,4,4,3,3,0,0,0,0,0,3,3,0,0,0,0,0
+80108,"Castle Rock",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,0,3,2,0,0,0,0,0
+80109,"Castle Rock",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,0,3,2,0,0,0,0,0
+80111,"Centennial",Arapahoe,boundary_complete,2,2,8,8,8,8,2,0,0,0,0,0,0,2,0,0,0,0,0,0
+80112,"Centennial",Arapahoe,boundary_complete,2,2,9,9,9,9,1,0,0,0,0,0,0,1,0,0,0,0,0,0
+80113,"Englewood",Arapahoe,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0,0,0,0,0,0
+80116,"Franktown",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,0,3,2,0,0,0,0,0
+80118,"Larkspur",Douglas,boundary_complete,3,3,5,5,5,5,3,2,0,0,0,0,0,3,2,0,0,0,0,0
+80121,"Centennial",Arapahoe,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,0,6,0,0,0,0,0,0
+80122,"Centennial",Arapahoe,boundary_complete,0,0,6,6,6,6,4,0,0,0,0,0,0,4,0,0,0,0,0,0
+80123,"Littleton",Jefferson,boundary_complete,3,3,5,5,5,5,4,0,1,0,0,0,0,4,0,1,0,0,0,0
+80124,"Lone Tree",Douglas,boundary_complete,4,4,4,4,4,4,3,3,0,0,0,0,0,3,3,0,0,0,0,0
+80125,"Roxborough",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,0,3,2,0,0,0,0,0
+80126,"Highlands Ranch",Douglas,boundary_complete,3,3,4,4,4,4,3,2,1,0,0,0,0,3,2,1,0,0,0,0
+80127,"Littleton",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,0,7,0,0,0,0,0,0
+80129,"Highlands Ranch",Douglas,boundary_complete,4,4,5,5,5,5,2,2,1,0,0,0,0,2,2,1,0,0,0,0
+80130,"Highlands Ranch",Douglas,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80134,"Parker",Douglas,boundary_complete,5,5,6,6,6,6,2,2,0,0,0,0,0,2,2,0,0,0,0,0
+80135,"Sedalia",Douglas,boundary_complete,4,4,6,6,6,6,3,1,0,0,0,0,0,3,1,0,0,0,0,0
+80138,"Parker",Douglas,boundary_complete,4,4,5,5,5,5,3,2,0,0,0,0,0,3,2,0,0,0,0,0
+80150,"Littleton",Arapahoe,not_measured,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0
+80163,"Highlands Ranch",Douglas,not_measured,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0
+80202,"Denver",Denver,boundary_complete,4,4,4,4,4,4,2,4,0,0,0,0,0,2,4,0,0,0,0,0
+80203,"Denver",Denver,boundary_complete,5,5,5,5,5,5,2,3,0,0,0,0,0,2,3,0,0,0,0,0
+80204,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80205,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80206,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80207,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80209,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80210,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80211,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80212,"Denver",Denver,boundary_complete,4,4,4,4,4,4,3,1,2,0,0,0,0,3,1,2,0,0,0,0
+80216,"Denver",Denver,boundary_complete,8,8,8,8,8,8,2,0,0,0,0,0,0,2,0,0,0,0,0,0
+80218,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80219,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80220,"Denver",Denver,boundary_complete,3,3,4,4,4,4,3,2,1,0,0,0,0,3,2,1,0,0,0,0
+80222,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80223,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80224,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80227,"Denver",Denver,boundary_complete,2,2,2,2,2,2,3,3,2,0,0,0,0,3,3,2,0,0,0,0
+80229,"Thornton",Adams,boundary_complete,6,6,7,7,7,7,2,0,1,0,0,0,0,2,0,1,0,0,0,0
+80230,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80231,"Denver",Denver,boundary_complete,4,4,4,4,4,4,3,2,1,0,0,0,0,3,2,1,0,0,0,0
+80233,"Northglenn",Adams,boundary_complete,0,0,0,0,0,0,3,4,3,0,0,0,0,3,4,3,0,0,0,0
+80234,"Westminster",Adams,boundary_complete,0,0,0,0,0,0,3,7,0,0,0,0,0,3,7,0,0,0,0,0
+80237,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80238,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80239,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80246,"Denver",Denver,boundary_complete,3,3,3,3,3,3,3,3,1,0,0,0,0,3,3,1,0,0,0,0
+80247,"Denver",Denver,boundary_complete,6,6,6,6,6,6,2,1,1,0,0,0,0,2,1,1,0,0,0,0
+80301,"Boulder",Boulder,boundary_complete,5,5,8,8,8,8,2,0,0,0,0,0,0,2,0,0,0,0,0,0
+80302,"Boulder",Boulder,boundary_complete,5,5,8,8,8,8,1,1,0,0,0,0,0,1,1,0,0,0,0,0
+80303,"Boulder",Boulder,boundary_complete,6,6,7,7,7,7,2,1,0,0,0,0,0,2,1,0,0,0,0,0
+80304,"Boulder",Boulder,boundary_complete,5,5,6,6,6,6,3,1,0,0,0,0,0,3,1,0,0,0,0,0
+80305,"Boulder",Boulder,boundary_complete,3,3,6,6,6,6,3,1,0,0,0,0,0,3,1,0,0,0,0,0
+80310,"Boulder",Boulder,boundary_complete,0,0,0,0,0,0,3,7,0,0,0,0,0,3,7,0,0,0,0,0
+80401,"Golden",Jefferson,boundary_complete,2,2,6,6,7,7,4,0,0,0,0,0,0,3,0,0,0,0,0,0
+80403,"Golden",Jefferson,boundary_complete,0,0,3,3,4,4,7,0,0,0,0,0,0,6,0,0,0,0,0,0
+80439,"Evergreen",Jefferson,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,0,7,0,0,0,0,0,0
+80501,"Longmont",Boulder,boundary_complete,0,0,5,5,5,5,3,1,1,0,0,0,0,3,1,1,0,0,0,0
+80503,"Longmont",Boulder,boundary_complete,7,7,9,9,9,9,1,0,0,0,0,0,0,1,0,0,0,0,0,0
+80504,"Longmont",Weld,boundary_complete,0,0,7,7,7,7,3,0,0,0,0,0,0,3,0,0,0,0,0,0
+80511,"Estes Park",Larimer,not_measured,0,0,4,4,4,4,0,0,0,0,0,6,0,0,0,0,0,0,6,0
+80512,"Bellvue",Larimer,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,0,6,0,0,0,0,0,0
+80513,"Berthoud",Larimer,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,0,6,0,0,0,0,0,0
+80514,"Dacono",Weld,boundary_complete,0,0,0,0,0,0,6,1,1,2,0,0,0,6,1,1,2,0,0,0
+80516,"Erie",Weld,boundary_complete,0,0,2,2,3,3,8,0,0,0,0,0,0,7,0,0,0,0,0,0
+80521,"Fort Collins",Larimer,boundary_complete,0,0,3,3,3,3,3,0,0,4,0,0,0,3,0,0,4,0,0,0
+80524,"Fort Collins",Larimer,boundary_complete,0,0,5,5,5,5,3,1,0,1,0,0,0,3,1,0,1,0,0,0
+80525,"Fort Collins",Larimer,boundary_complete,0,0,2,2,2,2,3,1,0,4,0,0,0,3,1,0,4,0,0,0
+80526,"Fort Collins",Larimer,boundary_complete,0,0,6,6,6,6,3,1,0,0,0,0,0,3,1,0,0,0,0,0
+80528,"Fort Collins",Larimer,boundary_complete,0,0,5,5,5,5,3,1,0,1,0,0,0,3,1,0,1,0,0,0
+80534,"Johnstown",Larimer,boundary_complete,0,0,6,6,6,6,4,0,0,0,0,0,0,4,0,0,0,0,0,0
+80537,"Loveland",Larimer,boundary_complete,0,0,7,7,7,7,3,0,0,0,0,0,0,3,0,0,0,0,0,0
+80538,"Loveland",Larimer,boundary_complete,0,0,6,6,6,6,4,0,0,0,0,0,0,4,0,0,0,0,0,0
+80542,"Mead",Weld,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0,0,0,0,0,0
+80543,"Milliken",Weld,boundary_complete,0,0,3,3,3,3,7,0,0,0,0,0,0,7,0,0,0,0,0,0
+80546,"Lucerne",Weld,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0,0,0,0,0,0
+80547,"Timnath",Larimer,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,0,6,0,0,0,0,0,0
+80549,"Wellington",Larimer,boundary_complete,0,0,4,4,4,4,6,0,0,0,0,0,0,6,0,0,0,0,0,0
+80601,"Brighton",Adams,boundary_complete,5,5,6,6,6,6,3,0,1,0,0,0,0,3,0,1,0,0,0,0
+80602,"Brighton",Adams,boundary_complete,4,4,5,5,5,5,3,1,1,0,0,0,0,3,1,1,0,0,0,0
+80603,"Brighton",Adams,boundary_complete,5,5,6,6,6,6,3,0,1,0,0,0,0,3,0,1,0,0,0,0
+80620,"Evans",Weld,boundary_complete,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0,0,0,0,0,0
+80631,"Greeley",Weld,boundary_complete,0,0,3,3,3,3,0,1,0,1,0,0,5,0,1,0,1,0,0,5
+80634,"Greeley",Weld,boundary_complete,0,0,2,2,2,2,0,0,0,0,0,0,8,0,0,0,0,0,0,8
+80642,"Keenesburg",Weld,boundary_complete,0,0,3,3,6,6,7,0,0,0,0,0,0,4,0,0,0,0,0,0
+80651,"Platteville",Weld,boundary_complete,0,0,3,3,3,3,5,1,0,1,0,0,0,5,1,0,1,0,0,0
+80654,"Wiggins",Morgan,boundary_complete,0,0,0,0,2,2,0,0,0,0,0,0,10,0,0,0,0,0,0,8
+80808,"Calhan",El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
+80809,"Cascade",El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
+80817,"Fountain",El Paso,boundary_complete,0,0,0,0,0,0,0,1,3,0,0,0,6,0,1,3,0,0,0,6
+80829,"Manitou Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
+80831,"Peyton",El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
+80840,"U.S. Air Force Academy",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,2,0,0,6,0,1,1,2,0,0,6
+80903,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,0,1,7,0,0,2,0,0,1,7,0,0,2
+80904,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,5,0,0,3,0,1,1,5,0,0,3
+80905,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,6,0,0,2,0,1,1,6,0,0,2
+80906,"Colorado Springs",El Paso,boundary_complete,3,3,3,3,3,3,0,2,0,4,0,0,1,0,2,0,4,0,0,1
+80907,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,5,0,0,3,0,1,1,5,0,0,3
+80908,"Colorado Springs",El Paso,boundary_complete,2,2,2,2,2,2,0,1,0,6,0,0,1,0,1,0,6,0,0,1
+80909,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,6,0,0,2,0,1,1,6,0,0,2
+80910,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,5,0,0,3,0,1,1,5,0,0,3
+80911,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,4,1,2,0,0,3,0,4,1,2,0,0,3
+80915,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,2,1,4,0,0,3,0,2,1,4,0,0,3
+80916,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,0,1,8,0,0,1,0,0,1,8,0,0,1
+80917,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,2,1,4,0,0,3,0,2,1,4,0,0,3
+80918,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,6,0,0,2,0,1,1,6,0,0,2
+80919,"Colorado Springs",El Paso,boundary_complete,2,2,2,2,2,2,0,2,0,4,0,0,2,0,2,0,4,0,0,2
+80920,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,5,0,0,3,0,1,1,5,0,0,3
+80921,"Colorado Springs",El Paso,boundary_complete,2,2,2,2,2,2,0,1,0,5,0,0,2,0,1,0,5,0,0,2
+80922,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,6,0,0,2,0,1,1,6,0,0,2
+80923,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,0,1,6,0,0,3,0,0,1,6,0,0,3
+80924,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,5,0,0,3,0,1,1,5,0,0,3
+80925,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,7,0,0,1,0,1,1,7,0,0,1
+80926,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,3,1,3,0,0,3,0,3,1,3,0,0,3
+80927,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,2,1,5,0,0,2,0,2,1,5,0,0,2
+80928,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,4,1,2,0,0,3,0,4,1,2,0,0,3
+80929,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,5,0,0,3,0,1,1,5,0,0,3
+80930,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,7,0,0,0,0,3,0,7,0,0,0,0,3
+80938,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,1,1,6,0,0,2,0,1,1,6,0,0,2
+80939,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,7,0,0,0,0,3,0,7,0,0,0,0,3
+80951,"Colorado Springs",El Paso,boundary_complete,0,0,0,0,0,0,0,7,0,0,0,0,3,0,7,0,0,0,0,3
+81137,"Ignacio",La Plata,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10

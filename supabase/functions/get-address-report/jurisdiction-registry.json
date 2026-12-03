@@ -18256,6 +18256,65 @@
       "incremental_field": "AppDate",
       "record_url_precision": "dataset",
       "_receipts": "2026-12-03 Colorado chip-coverage pass round 2 (ZIP 80547 Timnath). The town's own ArcGIS Online org (services8.arcgis.com/3YIR96vhqaHuYDYU, owner GIS_Administration), layer 'Development Applications Status Public' behind the town's 'Development Applications Map' web map. esriGeometryPoint, 25 rows, public, no login (HTTP 200). AppDate populated on 25 of 25 (2026-02-05..2026-09-16). Fields NGBHMeeting, PCHearing, TCHearing, COIssued also exist (COIssued carries a 1900 sentinel and is not mapped). ApplicationType (Administrative Plat, Annexation, Change of Use, Comprehensive Plan Amendment, Concept Review, Conditional Use, Disconnection, Final Plat, Minor Subdivision, Modification to Prior Approval, Preliminary Plat, Site Plan, Waiver, Zoning Map Amendment) names the application, not a building class, so use_type_const 'Development'. Status has 3 values, verbatim: Approved, In Review, Under Construction; 'Under Construction' is approved (an entitlement that is being built, Longmont UC precedent), never operating. Per-record Link is populated on a minority of rows, so the link is the layer itself (dataset precision). Terms UNSTATED by the layer. Not deployed; engine fetch NOT VERIFIED. Source limit: TOWN OF TIMNATH ONLY."
+    },
+    {
+      "registry_id": "weld-county-oil-gas-location-assessments",
+      "platform": "arcgis",
+      "service_url": "https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Weld_Oil_and_Gas_Location_Assessment_open_data/FeatureServer/37",
+      "dataset_url": "https://gishub.weldgov.com",
+      "jurisdiction": "Weld County, Colorado (Planning Services; unincorporated areas)",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Weld"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "B1_APP_TYPE_ALIAS",
+          "B1_ALT_ID"
+        ],
+        "status_raw": "B1_APPL_STATUS",
+        "file_date": "B1_FILE_DD",
+        "case_number": "B1_ALT_ID",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "file_date_kind": "filed",
+      "use_type_const": "Industrial",
+      "status_to_bucket": {
+        "proposed": [
+          "Application Under Review"
+        ],
+        "approved": [
+          "Permit Approved",
+          "Construction Phase",
+          "Drilling Phase",
+          "Completion Phase"
+        ],
+        "operating": [
+          "Production Phase"
+        ],
+        "withdrawn": [
+          "Withdrawn"
+        ],
+        "denied": [
+          "Permit Denied"
+        ],
+        "exclude": [
+          "Expired",
+          "Fully Reclaimed",
+          "Plugged and Abandoned",
+          "Superseded by Parent Permit",
+          "Closed",
+          "Rescinded"
+        ]
+      },
+      "recency_days": 1825,
+      "spatial_zip_radius_mi": 5,
+      "incremental_field": "B1_FILE_DD",
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass round 4 (Weld County, 11 ZIPs, the stale site-plan source). Weld County's own ArcGIS Online org (services.arcgis.com/ewjSqmSyHJnkfBLL, the county's GIS Hub gishub.weldgov.com), layer 37 of Weld_Oil_and_Gas_Location_Assessment_open_data, esriGeometryPoint, 809 rows, public, no login, layer dataLastEditDate 2026-12-02. B1_FILE_DD (the application's file date) populated on 809 of 809 (2017-02-22..2026-08-19; 14 in the last 365 days, 0 in the last 45), REC_DATE 2019-09-03..2026-08-27. Point coordinates are the county's own. B1_APPL_STATUS has 14 values, copied from a full read: Production Phase 555, Expired 150, Permit Approved 28, Construction Phase 23, Drilling Phase 17, Withdrawn 12, Completion Phase 11, Fully Reclaimed 4, Plugged and Abandoned 2, Superseded by Parent Permit 2, Closed 2, Permit Denied 1, Application Under Review 1, Rescinded 1 (sum 809). Each is placed in exactly one bucket: Production Phase is operating (the location is producing); the permit, construction, drilling and completion phases are approved; Application Under Review is proposed; expiry, reclamation, plugging, closure, supersession and rescission end the record and are excluded; Withdrawn and Permit Denied have their own decision buckets. B1_PER_TYPE and B1_APP_TYPE_ALIAS name an oil and gas location assessment, so use_type_const is Industrial (an oil and gas pad; the layer carries no operator name). The layer states no licence, copyright or use limit (serviceDescription and copyrightText empty), and no payment, login or token is needed. The layer is a program with a low rate of new filings, so the 5-year window (recency_days 1825) keeps producing locations on the map. Not deployed; engine fetch NOT VERIFIED. Source limit: UNINCORPORATED WELD COUNTY. This supplements weld-county-site-plan-review (a recorded-plans index whose newest date is 2026-09-16), it does not replace it."
     }
   ],
   "ckan": [

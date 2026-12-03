@@ -1742,6 +1742,12 @@
         "county": "Wake"
       }
     ],
+    "weld-county-oil-gas-location-assessments": [
+      {
+        "state": "CO",
+        "county": "Weld"
+      }
+    ],
     "weld-county-site-plan-review": [
       {
         "state": "CO",
