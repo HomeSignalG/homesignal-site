@@ -717,6 +717,18 @@
         "county": "Hartford"
       }
     ],
+    "hawaii-county-final-subdivisions": [
+      {
+        "state": "HI",
+        "county": "Hawaii"
+      }
+    ],
+    "hawaii-county-special-permits": [
+      {
+        "state": "HI",
+        "county": "Hawaii"
+      }
+    ],
     "hdot-active-design-projects": [
       {
         "state": "HI"
