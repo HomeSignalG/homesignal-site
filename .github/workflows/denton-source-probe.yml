@@ -24,4 +24,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: probe (read-only)
-        run: node scripts/denton-source-probe.mjs
+        run: node scripts/denton-source-probe.mjs 2>&1 | tee /tmp/p.log
