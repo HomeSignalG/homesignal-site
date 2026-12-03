@@ -2946,5 +2946,5 @@ whether a Stage chip must have records behind it.
 counting" was written in the session 33 audit prompt only. No repo rule defines it, the freshness window it
 uses is not a chip rule (the repo's 45-day window belongs to MAPS post eligibility,
 `docs/maps-datacenter-theme-2026-09-15.md`), and it does not yet say how programme-class sources (STIP, CIP)
-are dated. §0 above (programme entry date, not "stale") governs that question. Until the founder adopts the
+are dated; that is governed by §0h and "Window choice" above (programme entry date, not "stale"). Until the founder adopts the
 standard as a rule, an audit against it is an audit against a proposal, and its report must say so.
