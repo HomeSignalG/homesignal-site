@@ -88,6 +88,31 @@ ok(verdict({ registry_id: 'dekalb-county-building-permits', type_raw: 'New Homes
              name: 'Repairs to Existing Structure 1188 DRUID WALK' }) === 'ROUTINE',
   '15b: the WORK-TYPE column outranks the OCCUPANCY column (adversarial: DeKalb)');
 
+// ── JACKSON COUNTY OR: PERMITTYPE is only Residential, the work is in the description (Oregon Phase 1, 2026-12-03) ─
+const JK = 'jackson-county-or-building-permits';
+for (const nm of ['Residential 3 BEDROOM 2 BATHROOM INITIAL DWELLING WITH ATTACHED GARAGE',
+                  'Residential 27 X 48 3 BEDROOM 2 BATHROOM REPLACEMENT MANUFACTURED DWELLING',
+                  'Residential 4 BEDROOM 2 BATH REPLACEMENT DWELLING WITH ATTACHED GARAGE',
+                  'Residential 2 BEDROOM 2 BATHROOM INITIAL ADU WITH ATTACHED GARAGE',
+                  'Residential 27 X 52 3 BEDROOM 2 BATH INITIAL MANUFACTURED DWELLING']) {
+  ok(verdict({ registry_id: JK, type_raw: 'Residential', name: nm }) === 'DEVELOPMENT', '16a: Jackson new or replacement dwelling qualifies: ' + nm);
+}
+for (const nm of ['Residential New 200 amp service and 30 circuits for new shop.',
+                  'Residential NEW PRESCRIPTIVE PV SYSTEM: 24.640 KWP ON ROOF OF EXISTING DWELLING',
+                  'Residential New septic pump system FOR MANUFACTURED DWELLING',
+                  'Residential NEW SEWER LINE INSTALL',
+                  'Residential FIRE SPRINKLER SYSTEM FOR INITIAL DWELLING',
+                  'Residential AWNING FOR REPLACEMENT MANUFACTURED DWELLING',
+                  'Residential TEMP POWER FOR NEW DWELLING',
+                  'Residential NEW PANEL FOR 27 X 48 3 BEDROOM 2 BATHROOM REPLACEMENT MANUFACTURED DWELLING',
+                  'Residential new wood stove IN DWELLING']) {
+  ok(verdict({ registry_id: JK, type_raw: 'Residential', name: nm }) === 'ROUTINE', '16b: Jackson trade or add-on work is not a dwelling: ' + nm);
+}
+// KNOWN MISS, stated rather than hidden: a real new-house permit that also names its electrical service reads as trade work.
+ok(verdict({ registry_id: JK, type_raw: 'Residential', name: 'Residential New house with 400 Amp Service (439-25-002338-DWL)' }) === 'ROUTINE',
+  '16d: known miss: "New house with 400 Amp Service" is read as trade work (1 row in the 2026-12-03 export)');
+ok(verdict({ registry_id: 'some-other-county', type_raw: 'Residential', name: 'Residential 3 BEDROOM 2 BATHROOM INITIAL DWELLING WITH ATTACHED GARAGE' }) !== 'DEVELOPMENT',
+  '16c: the Jackson name rules are keyed on the registry id, not on the words');
 // ── SALEM OR: the class field names the dwelling (founder 2026-12-03, Oregon Phase 1) ─
 for (const [tr, nm] of [['Single Family', 'Single Family 976 CHURCH ST NE'], ['Duplex', 'Duplex 551 BROWNING AV SE'],
     ['Triplex/Quadplex', 'Triplex/Quadplex 2751 WILMAR LN NW'], ['Multi Family', 'Multi Family 5502 LUNAR ST NE'],

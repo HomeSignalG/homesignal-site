@@ -128,7 +128,11 @@ for (const rid of REGISTRIES) {
     corpus.push(project({ registry_id: rid, type_raw: 'Residential', name: ph, status: STATUS_FOR[k] }));
   }
   for (const fam of Object.values(V.family_rules)) {
-    for (const tr of fam.dev_type_raw) corpus.push(project({ registry_id: rid, type_raw: tr, name: '12 MAIN ST' }));
+    for (const tr of (fam.dev_type_raw || [])) corpus.push(project({ registry_id: rid, type_raw: tr, name: '12 MAIN ST' }));
+    // Families with name evidence (Jackson OR): their own phrases and trade words, as the project name.
+    for (const ph of [].concat(fam.dev_name_phrases || [], fam.routine_name_extra || [])) {
+      corpus.push(project({ registry_id: rid, type_raw: 'Residential', name: ph.trim() + ' 12 MAIN ST' }));
+    }
   }
 }
 let builtRes = 0, drawnRes = 0, verdictMismatch = 0, builtNotDev = 0, devNotBuilt = 0, oldDrops = 0;

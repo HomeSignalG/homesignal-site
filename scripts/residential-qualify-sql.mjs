@@ -31,8 +31,13 @@ const has = (col, ps) => `${col} ~ ${q(' (' + alt(ps) + ') ')}`;
 const head = (col, ps) => `${col} ~ ${q('^ (' + alt(ps) + ') ')}`;
 
 const both = '(tr || nm)';
-const fam = Object.entries(V.family_rules).map(([rid, r]) =>
+const fam = Object.entries(V.family_rules).filter(([, r]) => r.dev_type_raw).map(([rid, r]) =>
   `(registry_id = ${q(rid)} and tr in (${r.dev_type_raw.map(t => q(' ' + t + ' ')).join(', ')}))`).join(' or ');
+// Per-family NAME evidence (step 1b): trade work first, then the family's own development phrases.
+const famRoutine = Object.entries(V.family_rules).filter(([, r]) => r.routine_name_extra).map(([rid, r]) =>
+  `(registry_id = ${q(rid)} and ${has('nm', r.routine_name_extra)})`).join(' or ') || 'false';
+const famDev = Object.entries(V.family_rules).filter(([, r]) => r.dev_name_phrases).map(([rid, r]) =>
+  `(registry_id = ${q(rid)} and ${has('nm', r.dev_name_phrases)})`).join(' or ') || 'false';
 const inList = (col, xs) => `${col} in (${xs.map(q).join(', ')})`;
 
 // `name` is a plan / case / address LABEL for these families, so the four place-ambiguous
@@ -62,6 +67,8 @@ const routineRest = `(${has('tr', V.routine_anywhere)}`
 const sql = `case
   when ${has('tr', V.routine_anywhere)} then 'ROUTINE'
   when ${head('nm', V.routine_anywhere)} then 'ROUTINE'
+  when ${famRoutine} then 'ROUTINE'
+  when ${famDev} then 'DEVELOPMENT'
   when (${devPhrase} or ${devHead} or ${weak}) and ${accessory} and not ${scale} then 'ROUTINE'
   when ${devPhrase} or ${devHead} or ${weak} then 'DEVELOPMENT'
   when ${routineRest} then 'ROUTINE'
