@@ -618,6 +618,10 @@
    "agency": "Louisville Metro, Kentucky",
    "dataset": "services1.arcgis.com, service active_construction_permits"
   },
+  "loveland-current-development-activity": {
+   "agency": "City of Loveland, Colorado (Current Planning Division)",
+   "dataset": "mapserv.cityofloveland.org, service layers/CurrentDevelopmentActivity"
+  },
   "madison-planning-projects": {
    "agency": "City of Madison",
    "dataset": "maps.cityofmadison.com, service Planning/Current_Planning_Projects"
@@ -1041,6 +1045,10 @@
    "agency": "Tillamook County Community Development",
    "dataset": "www.tillamookcounty.gov",
    "date_label": "Date of Notice on the county's case page"
+  },
+  "timnath-development-applications": {
+   "agency": "Town of Timnath, Colorado",
+   "dataset": "services8.arcgis.com, service Development_Applications_Status_Public"
   },
   "topeka-building-permits": {
    "agency": "City of Topeka, Kansas",

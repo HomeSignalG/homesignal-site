@@ -13581,3 +13581,15 @@ Branch `claude/gifted-mccarthy-030wqb`. Registry-only change; no deploy, no prod
   CDOT dtdapps Projects (no status or real dates).
 - **Not used (cost/login):** Pikes Peak Regional Building Department daily files (subscription) and commercial aggregators (PermitStack, Builty, ContractorRecords).
 - **No feed found via ArcGIS Online search:** Windsor (only bike/golf-cart/safe-routes layers), Frederick, Larimer County (parcel layers only), school-construction, Colorado DWR.
+
+### COLORADO CHIP-COVERAGE PASS, ROUND 2 (2026-12-03)
+- **Added (2, not deployed):** `loveland-current-development-activity` (96 rows, START dated, per-project PDF link, publisher legend gives the 4 TYPE codes),
+  `timnath-development-applications` (25 rows, AppDate dated). Receipts are in each entry's `_receipts`.
+- **Jefferson layer terms recorded (2026-12-03):** layer copyrightText empty, service `useLimit` empty, no credit line, no token. The hub's CC BY 4.0 credit request is a courtesy, not a condition.
+- **Rejected after a re-look, with reason:**
+  - Erie `TOE_Projects_Edit_ViewOnly` (eags.erieco.gov, 61 rows): the only dates are GIS creation and edit timestamps (`creationdate`, `editdate`); `plancommdate` and `bot_date` are null on 61 of 61. 100% undated is the disqualifier (maps-go-live-governance.md, Toledo ruling). Erie `OpenData/11` Residential Development Activity: polygons with no date.
+  - El Paso County `PlanningProjectPoints2020Pilot` (463 rows): integer `Year` plus `File_Number` only, no date field. Same class as Toledo `Program_Year`, rejected by precedent.
+  - Colorado Springs `PlanDevTracker_PRO` (1,067 rows): no date field; `record_id` carries a 2-digit year (22: 6, 23: 53, 24: 367, 25: 374, 26: 267). An id year is not a date, and the governance doc does not allow approximating dates for an undated source, so no change.
+  - Fort Collins `Building_Permits` (2,116 rows): no date field; `B1_PER_ID1` carries the permit year (26: 901, 25: 235, HI: 137). Same decision as Colorado Springs, so no change.
+  - Berthoud `Development_Activity_2_view` (48 rows): only Substantial_Completion and warranty dates, null on nearly all rows. Larimer County `LcSubdivisionMajor`: 5,494 historic plats whose dates are GIS update times, not development activity.
+  - Johnstown `gis.johnstownco.gov/server` PD and Hosted folders: HTTP 499 Token Required, skipped (login). Windsor: web map holds boundaries and parcels only. Estes Park: no layer found.

@@ -261,6 +261,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'kcmo-capital-projects': 1,
     'kdot-wincpms-project-locations': 1,
     'lee-county-fl-development-orders': 1,
+    'loveland-current-development-activity': 1,
     'mdot-sha-project-portal': 1,
     'mt-mdt-stip-lines': 1,
     'nddot-special-road-fund-projects': 1,
@@ -279,6 +280,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'scdot-project-viewer-lines': 1,
     'stamford-major-developments': 1,
     'summit-county-oh-planning-commission-items': 1,
+    'timnath-development-applications': 1,
     'weld-county-site-plan-review': 1,
     'york-county-pa-planning-subdivisions': 1
   };

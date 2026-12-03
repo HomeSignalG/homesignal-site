@@ -1,0 +1,28 @@
+DRAFT, NOT SENT. Saved 2026-12-03 for the founder to review, edit and send.
+To: Pikes Peak Regional Building Department (contact from pprbd.org; address to be confirmed)
+Subject: Data-use terms and subscription cost for the daily permit files
+
+Hello,
+
+I run JODY Tracks (jodytracks.com), a free public service that shows residents what is being built near their
+home, linking every item to the official record. Colorado Springs and El Paso County residents ask us about
+building permits, and we understand the Department publishes daily permit files by subscription.
+
+We would like to understand the options before deciding anything:
+
+1. What does a subscription to the daily permit files cost, and is there a lower-cost or public-interest
+   tier for a free resident service?
+2. What do the files contain (permit number, issue and application dates, permit type and description, status,
+   address or coordinates), and which jurisdictions do they cover?
+3. May we show permit records from the files on a public map, with the Department named as the source and a
+   link to its own record page? Are there terms that restrict redistribution, commercial use, or storing
+   the data, and is a written agreement needed?
+4. Is there a public API, open-data portal or one-time historical file that is free to use?
+
+We will not use or copy any of this data until we have your written answer.
+
+Thank you.
+
+(name)
+JODY Tracks
+(contact details)

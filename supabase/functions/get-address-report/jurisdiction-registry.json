@@ -18164,7 +18164,98 @@
       "spatial_zip_radius_mi": 5,
       "incremental_field": "INDATE",
       "record_url_precision": "dataset",
-      "_receipts": "2026-12-03 Colorado chip-coverage pass (session 36; Jefferson County had 8 of 11 ZIPs with no development rows). Jefferson County's own ArcGIS Server (gisportal.jeffco.us/server2), MapServer 'PZ_Dashboard_Permits_V7' layer 8, esriGeometryPoint, 861 rows, probed live (HTTP 200, public, no login). INDATE (application received) newest 2026-12-03; 57 rows in the last 45 days; ISSUEDATE and FINALDATE also present. FOLDERTYPE has 13 codes (RZ SU PF FPA STRL MA PA SA SD MAA GPA PFP BP); FOLDTYPELONG 12 values (Site Approval, Rezoning, Minor Adjustment Application, Floodplain Development Permit, Short Term Rental License, Building Permit, Site Development Plan, Special Use, Preliminary Application, Grading Permit Application, Minor Adjustment, Preliminary - Final Plat). Short-term-rental licences (STRL) are dropped at source. STATUSDESC has 33 distinct values (returnDistinctValues, copied from the response): 22 mapped proposed, 2 approved, 1 excluded; 8 are deliberately UNMAPPED (see status_unresolved) because the word does not state a lifecycle. The layer is a mix of planning cases and Building Permits whose free-text WORKDESC/FOLDERDESC states no building class, so use_type_const 'Development' (Rule 5, free text). No per-record public link exists in the layer, so the link is the layer itself (dataset precision). LICENCE: Jefferson County's open-data hub states CC BY 4.0 and the county asks that Planning and Zoning be credited; whether that notice applies to this specific MapServer is UNVERIFIED. Not deployed; engine fetch NOT VERIFIED. Source limit: UNINCORPORATED JEFFERSON COUNTY ONLY."
+      "_receipts": "2026-12-03 Colorado chip-coverage pass (session 36; Jefferson County had 8 of 11 ZIPs with no development rows). Jefferson County's own ArcGIS Server (gisportal.jeffco.us/server2), MapServer 'PZ_Dashboard_Permits_V7' layer 8, esriGeometryPoint, 861 rows, probed live (HTTP 200, public, no login). INDATE (application received) newest 2026-12-03; 57 rows in the last 45 days; ISSUEDATE and FINALDATE also present. FOLDERTYPE has 13 codes (RZ SU PF FPA STRL MA PA SA SD MAA GPA PFP BP); FOLDTYPELONG 12 values (Site Approval, Rezoning, Minor Adjustment Application, Floodplain Development Permit, Short Term Rental License, Building Permit, Site Development Plan, Special Use, Preliminary Application, Grading Permit Application, Minor Adjustment, Preliminary - Final Plat). Short-term-rental licences (STRL) are dropped at source. STATUSDESC has 33 distinct values (returnDistinctValues, copied from the response): 22 mapped proposed, 2 approved, 1 excluded; 8 are deliberately UNMAPPED (see status_unresolved) because the word does not state a lifecycle. The layer is a mix of planning cases and Building Permits whose free-text WORKDESC/FOLDERDESC states no building class, so use_type_const 'Development' (Rule 5, free text). No per-record public link exists in the layer, so the link is the layer itself (dataset precision). TERMS, read 2026-12-03 at layer level: layer 8 description 'Planning and Zoning Permits V7', copyrightText empty; the service's own metadata (/info/metadata) has an EMPTY useLimit and an empty credit line, and its stated purpose is 'Select Planning and Zoning permits for Jefferson County, Colorado, pulled from the Amanda 7 platform'. So the layer states NO licence, NO use limit and NO restriction. The county's open-data hub separately states CC BY 4.0 for its catalogue and asks that Planning and Zoning be credited; that hub notice is not repeated on this layer, so it is recorded as a courtesy credit (Jefferson County Planning and Zoning), not as a condition. No payment, login or token is required (HTTP 200 anonymous). No commercial-use restriction found (national source policy). Not deployed; engine fetch NOT VERIFIED. Source limit: UNINCORPORATED JEFFERSON COUNTY ONLY."
+    },
+    {
+      "registry_id": "loveland-current-development-activity",
+      "platform": "arcgis",
+      "service_url": "https://mapserv.cityofloveland.org/arcgis/rest/services/layers/CurrentDevelopmentActivity/MapServer/0",
+      "dataset_url": "https://experience.arcgis.com/experience/1d46ba73d5ac4785bab2cca79a9cc72e",
+      "jurisdiction": "City of Loveland, Colorado (Current Planning Division)",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Larimer"
+        }
+      ],
+      "column_map": {
+        "title": "NAME",
+        "status_raw": "PROGRESS",
+        "type_source": "TYPE",
+        "file_date": "START",
+        "address": "NAME",
+        "case_number": "PZ",
+        "record_url": "LINK",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "file_date_kind": "filed",
+      "type_map": {
+        "RO": "Residential",
+        "RR": "Residential",
+        "CO": "Commercial",
+        "CR": "Commercial"
+      },
+      "status_to_bucket": {
+        "proposed": [
+          "UnderReview",
+          "PendingNeighborhood",
+          "PendingPlanning",
+          "PendingCityCouncil",
+          "PendingZBA"
+        ],
+        "approved": [
+          "Approved"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "recency_days": 1095,
+      "spatial_zip_radius_mi": 3,
+      "incremental_field": "LASTUPDATE",
+      "record_url_precision": "record",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass round 2 (Larimer County, ZIPs 80537/80538 had 0 backed chips). Found through the city's own Current Development Activity web experience (item 1d46ba73..., owner COLGIS3) whose map layers are on mapserv.cityofloveland.org. Layer 0 'Current Development Activity', esriGeometryPoint, 96 rows, public, no login (HTTP 200). START populated on 96 of 96 rows (2006-11-13..2026-10-09; 48 on or after 2025-12-03), LINK populated on 96 of 96 (a per-project PDF on maps.cityofloveland.org/CDA/, record precision). TYPE is a 4-code field whose meaning is the layer's OWN legend (read from drawingInfo.renderer.uniqueValueInfos, not guessed): RO 'Residential without public review' (also 'Residential Approved' when PROGRESS=Approved), RR 'Residential with public review', CO 'Commercial without public review', CR 'Commercial with public review'. PROGRESS has 5 values in the data, verbatim: Approved 45, UnderReview 40, PendingNeighborhood 6, PendingPlanning 1, PendingCityCouncil 4 (the legend also names PendingZBA, mapped for completeness). CAVEAT: the publisher's 'Commercial' class also holds public-works style items (e.g. 'Kinston Drainage Improvements', '14th St SW & Roosevelt Intersection'); the type is the publisher's, and a record is not reclassified from its title. START is read as the date the project entered the city's review (file_date_kind 'filed'): INFERRED, the layer does not define it. No status states construction or completion, so operating is empty. The layer's own metadata (description, copyright) is empty, so terms are UNSTATED; it is a city-hosted public layer behind the city's own web experience. Not deployed; engine fetch from the edge runtime NOT VERIFIED. Source limit: CITY OF LOVELAND ONLY. NOT WIRED from the same org: High_Value_BPs (35 rows, no status field, $1M+ permits only)."
+    },
+    {
+      "registry_id": "timnath-development-applications",
+      "platform": "arcgis",
+      "service_url": "https://services8.arcgis.com/3YIR96vhqaHuYDYU/arcgis/rest/services/Development_Applications_Status_Public/FeatureServer/0",
+      "dataset_url": "https://services8.arcgis.com/3YIR96vhqaHuYDYU/arcgis/rest/services/Development_Applications_Status_Public/FeatureServer/0",
+      "jurisdiction": "Town of Timnath, Colorado",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Larimer"
+        }
+      ],
+      "column_map": {
+        "title": "Name",
+        "status_raw": "Status",
+        "file_date": "AppDate",
+        "address": "Name",
+        "case_number": "RecordNum",
+        "record_url": "Link",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "file_date_kind": "filed",
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [
+          "In Review"
+        ],
+        "approved": [
+          "Approved",
+          "Under Construction"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "recency_days": 730,
+      "spatial_zip_radius_mi": 5,
+      "incremental_field": "AppDate",
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass round 2 (ZIP 80547 Timnath). The town's own ArcGIS Online org (services8.arcgis.com/3YIR96vhqaHuYDYU, owner GIS_Administration), layer 'Development Applications Status Public' behind the town's 'Development Applications Map' web map. esriGeometryPoint, 25 rows, public, no login (HTTP 200). AppDate populated on 25 of 25 (2026-02-05..2026-09-16). Fields NGBHMeeting, PCHearing, TCHearing, COIssued also exist (COIssued carries a 1900 sentinel and is not mapped). ApplicationType (Administrative Plat, Annexation, Change of Use, Comprehensive Plan Amendment, Concept Review, Conditional Use, Disconnection, Final Plat, Minor Subdivision, Modification to Prior Approval, Preliminary Plat, Site Plan, Waiver, Zoning Map Amendment) names the application, not a building class, so use_type_const 'Development'. Status has 3 values, verbatim: Approved, In Review, Under Construction; 'Under Construction' is approved (an entitlement that is being built, Longmont UC precedent), never operating. Per-record Link is populated on a minority of rows, so the link is the layer itself (dataset precision). Terms UNSTATED by the layer. Not deployed; engine fetch NOT VERIFIED. Source limit: TOWN OF TIMNATH ONLY."
     }
   ],
   "ckan": [

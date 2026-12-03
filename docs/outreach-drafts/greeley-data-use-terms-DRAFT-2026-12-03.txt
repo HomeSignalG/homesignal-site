@@ -1,0 +1,28 @@
+DRAFT, NOT SENT. Saved 2026-12-03 for the founder to review, edit and send.
+To: (City of Greeley GIS / Community Development contact; address to be confirmed from greeleygov.com)
+Subject: Question about data-use terms for the City Developments map layer
+
+Hello,
+
+I run JODY Tracks (jodytracks.com), a free public service that shows residents what is being built and
+proposed near their home, with a link to the official record for every item. We would like to show records
+from the City of Greeley's "City Developments" layer (planning and development projects) on our map, with the
+City named as the source and a link back to the City's own page for each project.
+
+Before we do, we want to be sure that is welcome. Could you tell us:
+
+1. Is this layer published for public reuse, and under what terms or license? Does anything restrict
+   commercial or non-commercial use, or require a particular credit line?
+2. Is there a stable, supported way to read it (a public ArcGIS REST endpoint or a download), and are there
+   any rate limits or an access agreement we should follow?
+3. Which date does each record carry (for example the date an application was received), and how often is
+   the layer updated? We want to show only current information and say plainly when it was last updated.
+4. Is there a named contact we should write to if a record looks wrong?
+
+We will not use the data until we hear from you, and we will follow whatever terms you describe.
+
+Thank you for your time.
+
+(name)
+JODY Tracks
+(contact details)

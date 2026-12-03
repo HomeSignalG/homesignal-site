@@ -996,6 +996,12 @@
         "county": "Jefferson"
       }
     ],
+    "loveland-current-development-activity": [
+      {
+        "state": "CO",
+        "county": "Larimer"
+      }
+    ],
     "madison-planning-projects": [
       {
         "state": "WI",
@@ -1640,6 +1646,12 @@
       {
         "state": "OR",
         "county": "Tillamook"
+      }
+    ],
+    "timnath-development-applications": [
+      {
+        "state": "CO",
+        "county": "Larimer"
       }
     ],
     "topeka-building-permits": [
