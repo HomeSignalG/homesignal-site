@@ -360,7 +360,20 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'denton-county-dev-permits': { dev_type_raw: ['house', 'duplex', 'mobile home'] },
     // type_source = OccupancyTypeDescription; "New Homes" is the one occupancy value that
     // states construction rather than a building class.
-    'dekalb-county-building-permits': { dev_type_raw: ['new homes'] }
+    'dekalb-county-building-permits': { dev_type_raw: ['new homes'] },
+    // Jackson County OR. PERMITTYPE (type_raw) is only Residential / Commercial / Disaster Relief, so the class
+    // field says nothing; the work is in PERMITDESC (`name`). Measured 2026-12-03 over 6,344 distinct residential
+    // rows: the DEV_HEAD word "New" fired on 88 electrical / PV / sewer / stove permits ("New 200 amp service"),
+    // while the county's own new-home wording ("INITIAL DWELLING", "REPLACEMENT MANUFACTURED DWELLING") matched
+    // nothing, because " replacement " and " garage " are routine words.
+    //   routine_name_extra: trade or add-on work that is never a new structure, even when it is FOR one
+    //                       ("FIRE SPRINKLER SYSTEM FOR INITIAL DWELLING"). Checked first.
+    //   dev_name_phrases:   the county's own words for a dwelling being built. A replacement dwelling counts
+    //                       (founder, 2026-12-03). Outranks the generic routine words (garage, deck, replacement).
+    'jackson-county-or-building-permits': {
+      routine_name_extra: [' service ', ' services ', ' circuit ', ' circuits ', ' amp ', ' amps ', ' amperage ', ' panel ', ' subpanel ', ' feeder ', ' conduit ', ' wiring ', ' rewire ', ' temp power ', ' temporary power ', ' power pole ', ' pv ', ' pv system ', ' kw ', ' kwp ', ' sewer ', ' septic ', ' well ', ' propane ', ' gas line ', ' tank set ', ' low volt ', ' low voltage ', ' heat pump ', ' ductless ', ' ducting ', ' hrv ', ' venting ', ' beam ', ' sprinkler system ', ' sprinkler systems ', ' sprinklers system ', ' sprinkler for ', ' sprinklers for ', ' awning for ', ' air handler ', ' woodstove ', ' wood stove ', ' wood burning ', ' mini split ', ' heatpump ', ' ac unit ', ' water line ', ' water heater ', ' pump ', ' tank ', ' pipe ', ' window ', ' power feed ', ' new shop ', ' new studio ', ' new building electrical ', ' new resi ', ' hvac ', ' air conditioner ', ' furnace ', ' ductwork ', ' roof ', ' roofing ', ' siding ', ' meter base ', ' plumbing ', ' electric ', ' electrical ', ' mechanical ', ' solar ', ' photovoltaic ', ' shingles ', ' new bathroom ', ' minisplit ', ' minisplits ', ' bath fan ', ' bath vent '],
+      dev_name_phrases: [' initial dwelling ', ' initail dwelling ', ' initial adu ', ' initial accessory dwelling ', ' initial detached living ', ' initial 2 story ', ' initial 3 story ', ' initial manufactured ', ' initial manufacture ', ' replacement dwelling ', ' replacement manufactured ', ' replacement manufacture ', ' replacement mobile home ', ' install manufactured dwelling ', ' manufactured dwelling install ', ' initial duplex ', ' initial single family ', ' initial studio ', ' initial 2nd dwelling ', ' initial farm worker ', ' initial 1 bedroom ', ' initial 2 bedroom ', ' initial 3 bedroom ', ' initial 4 bedroom ', ' initial twin ', ' bath adu ', ' bathroom adu ', ' bathrooms adu ', ' bedroom adu ', ' zero lot line ', ' replacement of second dwelling ', ' replacment ', ' replaement ', ' replacemnt ', ' manfactured ', ' manufcatured ', ' maufactured ', ' manufactuered ', ' bathroom manufactured dwelling ', ' bathrooms manufactured dwelling ', ' bath manufactured dwelling ', ' tmh manufactured ', ' hardship manufactured ', ' initial manufactured ', ' intial dwelling ', ' inital dwelling ', ' initial dweling ', ' initial dwelings ', ' new dwelling ', ' new house ']
+    }
   };
 
   HS.RESIDENTIAL_VOCABULARY = {
@@ -414,6 +427,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
   //                      Structure" outranks EVERY development rule below, which is what stops
   //                      a remodel qualifying because its ADDRESS contains "CLARION LAKE
   //                      SUBDIVISION" (measured: 144 such records before this change).
+  //   1b FAMILY NAME      a per-family name rule (FAMILY_RULES routine_name_extra, then dev_name_phrases).
   //   2 DEV_HEAD         an explicit construction phrase in activity text, accessory-overridden.
   //   3 ROUTINE_ANYWHERE routine evidence anywhere else - minus the place-ambiguous words when
   //                      the family's `name` is a plan/case/address label.
@@ -434,6 +448,18 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     if (hit) return { verdict: 'ROUTINE', rule: 'ROUTINE_TYPE_RAW', evidence: hit.trim(), field: 'type_raw' };
     hit = headHas(nm, ROUTINE_ANYWHERE);
     if (hit) return { verdict: 'ROUTINE', rule: 'ROUTINE_NAME_HEAD', evidence: hit.trim(), field: 'name' };
+
+    // 1b — PER-FAMILY NAME EVIDENCE. For a family whose class field carries no activity (Jackson OR).
+    // Trade / add-on work first, so a permit FOR a new dwelling is not itself the dwelling.
+    const famN = FAMILY_RULES[registryId];
+    if (famN && famN.routine_name_extra) {
+      hit = has(nm, famN.routine_name_extra);
+      if (hit) return { verdict: 'ROUTINE', rule: 'FAMILY_ROUTINE_NAME', evidence: hit.trim(), field: 'name' };
+    }
+    if (famN && famN.dev_name_phrases) {
+      hit = has(nm, famN.dev_name_phrases);
+      if (hit) return { verdict: 'DEVELOPMENT', rule: 'FAMILY_NAME_PHRASE', evidence: hit.trim(), field: 'name' };
+    }
 
     // 2 — EXPLICIT CONSTRUCTION. A development head is only development if what is being built
     // is not a standalone accessory object.

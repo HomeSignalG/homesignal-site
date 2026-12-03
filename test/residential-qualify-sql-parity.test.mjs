@@ -59,6 +59,9 @@ function sqlVerdict(p) {
   const isLabel = !!V.name_kind_label[rid];
   if (RE.routineAny.test(tr)) return 'ROUTINE';
   if (RE.routineHead.test(nm)) return 'ROUTINE';
+  const famN = V.family_rules[rid];   // step 1b, per-family NAME evidence
+  if (famN && famN.routine_name_extra && rHas(famN.routine_name_extra).test(nm)) return 'ROUTINE';
+  if (famN && famN.dev_name_phrases && rHas(famN.dev_name_phrases).test(nm)) return 'DEVELOPMENT';
   const devPhrase = RE.devPhrase.test(tr) || (!isLabel && RE.devPhrase.test(nm));
   const devHead = RE.devHead.test(tr) || (!isLabel && RE.devHead.test(nm));
   const weak = (RE.devWeak.test(tr) && RE.devNoun.test(tr))
@@ -70,7 +73,7 @@ function sqlVerdict(p) {
   if (RE.devAny.test(both)) return 'DEVELOPMENT';
   if (V.dev_provenance[rid]) return 'DEVELOPMENT';
   const fam = V.family_rules[rid];
-  if (fam && fam.dev_type_raw.some((t) => tr === ' ' + t + ' ')) return 'DEVELOPMENT';
+  if (fam && fam.dev_type_raw && fam.dev_type_raw.some((t) => tr === ' ' + t + ' ')) return 'DEVELOPMENT';
   return 'UNRESOLVED';
 }
 
@@ -95,6 +98,10 @@ const CORPUS = [
   ['dekalb-county-building-permits', 'New Homes', 'New Single Family Home 3200 PEACHTREE'],
   ['denton-county-dev-permits', 'HOUSE', 'HOUSE LENNAR HOMES OF TEXAS INC'],
   ['denton-county-dev-permits', 'ADDITION TO HOUSE', 'ADDITION TO HOUSE SMITH'],
+  ['jackson-county-or-building-permits', 'Residential', 'Residential 3 BEDROOM 2 BATHROOM INITIAL DWELLING WITH ATTACHED GARAGE'],
+  ['jackson-county-or-building-permits', 'Residential', 'Residential 27 X 48 3 BEDROOM 2 BATHROOM REPLACEMENT MANUFACTURED DWELLING'],
+  ['jackson-county-or-building-permits', 'Residential', 'Residential New 200 amp service and 30 circuits for new shop.'],
+  ['jackson-county-or-building-permits', 'Residential', 'Residential FIRE SPRINKLER SYSTEM FOR INITIAL DWELLING'],
   ['overland-park-building-permits', 'Deck', 'Building (Residential) 11513 W 115TH ST'],
   ['henderson-residential-permits', 'BLDG - Dwelling', 'BLDG - Dwelling'],
   ['minneapolis-ccs-permits', 'Res', 'Res Replace 2 windows same size'],
