@@ -1,0 +1,31 @@
+Larimer County Building Certificate of Occupancy Permits Issued
+Permit #: 26-RES0378
+Parcel #: 8621000004
+Permit Type: BLD Residential
+Work Class: New
+Permit Status: BLD CO
+Inspection Area: 2
+Finaled Date: 10/30/2026
+Square Feet: 530.00
+8200 S County Road 9, Fort Collins, CO 80528
+Valuation: 34,450.00 Fees Req: $4,912.53 Fees Col: $4,912.53 Bal Due: $0.00
+Permit #: 25-COM0030
+Parcel #: 9609000902
+Permit Type: BLD Commercial
+Work Class: New
+Permit Status: BLD CO
+Inspection Area: 2
+Finaled Date: 10/22/2026
+Square Feet: 43,902.00
+2388 W Trilby Rd, Fort Collins, CO 80526
+Valuation: 17,784,628.44 Fees Req: $236,573.42 Fees Col: $236,573.42 Bal Due: $0.00
+Permit #: 88-F2106
+Parcel #: 9810000008
+Permit Type: BLD Pre-1998
+Work Class: Pre-1998
+Permit Status: BLD CO
+Inspection Area:
+Finaled Date: 10/07/2026
+Square Feet: 0.00
+5900 N Taft Hill Rd, Fort Collins, CO
+Valuation: 0.00 Fees Req: Fees Col: Bal Due:

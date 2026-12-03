@@ -589,6 +589,18 @@
    "agency": "Lake County, Illinois Division of Transportation",
    "dataset": "services3.arcgis.com, service AnnualConstructionProgram"
   },
+  "larimer-county-building-permits-applied": {
+   "agency": "Larimer County, Colorado Building Department (county-issued permits)",
+   "dataset": "www.larimer.gov"
+  },
+  "larimer-county-building-permits-issued": {
+   "agency": "Larimer County, Colorado Building Department (county-issued permits)",
+   "dataset": "www.larimer.gov"
+  },
+  "larimer-county-certificates-of-occupancy": {
+   "agency": "Larimer County, Colorado Building Department (county-issued permits)",
+   "dataset": "www.larimer.gov"
+  },
   "lee-county-fl-development-orders": {
    "agency": "Lee County, Florida",
    "dataset": "services2.arcgis.com, service DevelopmentOrders"
