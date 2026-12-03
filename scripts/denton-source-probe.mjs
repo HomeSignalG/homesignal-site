@@ -1,83 +1,74 @@
-// READ-ONLY recon, GET only. Throwaway.
+// READ-ONLY recon pass 2. GET only. Throwaway.
 const UA = { "User-Agent": "HomeSignal-source-recon/1.0 (+https://jodytracks.com)" };
-const T = (ms = 40000) => AbortSignal.timeout(ms);
 const log = (tag, o) => console.log(tag, typeof o === "string" ? o : JSON.stringify(o));
-async function get(url, asText = false, ms) {
-  try { const r = await fetch(url, { headers: UA, signal: T(ms), redirect: "follow" });
-    const body = asText ? await r.text() : await r.json().catch(async () => null);
-    return { status: r.status, ct: r.headers.get("content-type"), len: r.headers.get("content-length"), lm: r.headers.get("last-modified"), body, finalUrl: r.url };
-  } catch (e) { return { status: 0, err: String(e).slice(0, 160) }; }
-}
-const DAY = 864e5, now = Date.now();
+async function get(url, text = false, ms = 40000) {
+  try { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(ms), redirect: "follow" });
+    const b = text ? await r.text() : await r.json().catch(() => null);
+    return { status: r.status, ct: r.headers.get("content-type"), len: r.headers.get("content-length"), lm: r.headers.get("last-modified"), body: b, url: r.url };
+  } catch (e) { return { status: 0, err: String(e).slice(0, 150) }; } }
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
-
-// ---------- 1. Hub site / page ----------
-const HUB = "https://hawaii-county-public-works-hawaiicountygis.hub.arcgis.com";
-let r = await get(HUB + "/pages/blg-permit-info", true);
-log("S1.PAGE", { status: r.status, ct: r.ct, len: (r.body || "").length, title: ((r.body || "").match(/<title>([^<]*)/) || [])[1], hasAnchors: ((r.body || "").match(/href="[^"]+"/g) || []).length });
-// 2. DCAT feed
-r = await get(HUB + "/api/feed/dcat-us/1.1.json");
-log("S2.DCAT.STATUS", { status: r.status, n: r.body && r.body.dataset ? r.body.dataset.length : null });
-if (r.body && r.body.dataset) for (const d of r.body.dataset) log("S2.DCAT", { title: d.title, modified: d.modified, ids: (d.distribution || []).map(x => x.format + ":" + (x.accessURL || x.downloadURL || "")).slice(0, 4), desc: (d.description || "").replace(/<[^>]+>/g, " ").slice(0, 140) });
-// 3. org-wide item inventory (ArcGIS Online org that hosts the county's services)
-const ORG = "C2LPusZs5OXNGFDn";
-let start = 1, all = [];
-for (let i = 0; i < 12 && start > 0; i++) {
-  const q = encodeURIComponent(`orgid:${ORG}`);
-  const s = await get(`https://www.arcgis.com/sharing/rest/search?q=${q}&num=100&start=${start}&sortField=modified&sortOrder=desc&f=json`);
-  if (!s.body || !s.body.results) { log("S3.SEARCH.ERR", { status: s.status, err: s.err, body: JSON.stringify(s.body).slice(0, 200) }); break; }
-  all.push(...s.body.results); start = s.body.nextStart; }
-log("S3.ORG.COUNT", { n: all.length });
-for (const it of all) log("S3.ITEM", { id: it.id, type: it.type, title: it.title, access: it.access, modified: iso(it.modified), url: it.url || null, tags: (it.tags || []).slice(0, 4) });
-// 4. Hub pages: get data of any Hub Page / Site item and extract links
-for (const it of all.filter(x => /Hub Page|Hub Site|Site Application|Web Mapping Application|Hub Initiative/i.test(x.type))) {
-  const d = await get(`https://www.arcgis.com/sharing/rest/content/items/${it.id}/data?f=json`);
+const NOW = Date.now(), D = 864e5;
+const A = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services";
+const q = (base, params) => get(`${base}/query?${new URLSearchParams({ f: "json", ...params })}`);
+// ---- C. Hub page content ----
+for (const id of ["0dbb2ca9d428492a9db40b7589a5f3eb", "86982b6e19b345318ca623fc78647f27"]) {
+  const d = await get(`https://www.arcgis.com/sharing/rest/content/items/${id}/data?f=json`);
   const txt = JSON.stringify(d.body || {});
-  const links = [...new Set((txt.match(/https?:\\?\/\\?\/[^"\\ <>)]+/g) || []).map(s => s.replace(/\\\//g, "/")))];
-  const isPermit = /permit|blg|build/i.test(it.title + txt.slice(0, 20000));
-  log("S4.PAGE", { id: it.id, type: it.type, title: it.title, permitish: isPermit, nLinks: links.length, links: links.filter(l => /\.(csv|pdf|xlsx?|zip)|arcgis|hub\.arcgis|hawaii/i.test(l)).slice(0, 60) });
+  const plain = txt.replace(/\\u003c[^>]*?\\u003e/g, " ").replace(/<[^>]+>/g, " ").replace(/\\n|\\"/g, " ");
+  log("C.PAGE." + id.slice(0, 6), { len: txt.length, hits: [...plain.matchAll(/.{0,160}(Listing|Metrics|Issuance|Report).{0,200}/gi)].slice(0, 12).map(m => m[0]) });
+  log("C.HREFS." + id.slice(0, 6), [...new Set([...txt.matchAll(/(?:href\\?=\\?"|https?:\\?\/\\?\/)([^"\\ <>]+)/g)].map(m => m[0]))].slice(0, 60));
+  log("C.KEYS." + id.slice(0, 6), Object.keys((d.body && d.body.values) || d.body || {}).slice(0, 20));
 }
-// ---------- 5. Planning dept MapServer ----------
-const MS = "https://gis.hawaiicounty.gov/arcgis/rest/services/Planning_Department_GIS_Public_Layers/MapServer";
-const root = await get(MS + "?f=json");
-log("S5.ROOT", { status: root.status, err: root.err, keys: root.body ? Object.keys(root.body).slice(0, 12) : null, error: root.body && root.body.error, nLayers: root.body && root.body.layers ? root.body.layers.length : null });
-const cat = await get("https://gis.hawaiicounty.gov/arcgis/rest/services?f=json");
-log("S5.CATALOG", { status: cat.status, folders: cat.body && cat.body.folders, services: cat.body && (cat.body.services || []).map(s => s.name + ":" + s.type) });
-const folder = await get("https://gis.hawaiicounty.gov/arcgis/rest/services/Planning_Department_GIS_Public_Layers?f=json");
-log("S5.FOLDER", { status: folder.status, services: folder.body && (folder.body.services || []).map(s => s.name + ":" + s.type), error: folder.body && folder.body.error });
-
-async function analyze(tag, base, id, name) {
-  const meta = await get(`${base}/${id}?f=json`);
-  const m = meta.body;
-  if (!m || m.error) { log(tag, { id, name, status: meta.status, error: m && m.error, err: meta.err }); return; }
-  const fields = (m.fields || []).map(f => f.name + ":" + f.type.replace("esriFieldType", ""));
-  const dateFields = (m.fields || []).filter(f => f.type === "esriFieldTypeDate").map(f => f.name);
-  const cnt = await get(`${base}/${id}/query?where=1%3D1&returnCountOnly=true&f=json`);
-  const out = { id, name: m.name || name, type: m.type, geom: m.geometryType, count: cnt.body && cnt.body.count, countErr: cnt.body && cnt.body.error, nFields: fields.length, fields: fields.join(","), editing: m.editFieldsInfo ? "yes" : "no", dateFields };
-  for (const df of dateFields) {
-    const st = encodeURIComponent(JSON.stringify([{ statisticType: "max", onStatisticField: df, outStatisticFieldName: "mx" }, { statisticType: "min", onStatisticField: df, outStatisticFieldName: "mn" }]));
-    const s = await get(`${base}/${id}/query?where=1%3D1&outStatistics=${st}&f=json`);
-    const a = s.body && s.body.features && s.body.features[0] && s.body.features[0].attributes;
-    const cut = iso(now - 45 * DAY);
-    const c45 = await get(`${base}/${id}/query?where=${encodeURIComponent(`${df} >= DATE '${cut}'`)}&returnCountOnly=true&f=json`);
-    out["date_" + df] = { max: a && a.mx ? iso(a.mx) : null, min: a && a.mn ? iso(a.mn) : null, last45: c45.body && (c45.body.count ?? JSON.stringify(c45.body.error)) };
-  }
-  log(tag, out);
-  const smp = await get(`${base}/${id}/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=20&orderByFields=${encodeURIComponent(m.objectIdFieldName || "OBJECTID")}%20DESC&f=json`);
-  if (smp.body && smp.body.features) for (const f of smp.body.features.slice(0, 20)) log(tag + ".ROW." + id, Object.fromEntries(Object.entries(f.attributes).filter(([, v]) => v !== null && v !== "").map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 80) : (dateFields.includes(k) ? iso(v) : v)])));
-  else log(tag + ".ROWERR." + id, { status: smp.status, error: smp.body && smp.body.error });
+const pg = await get("https://hawaii-county-public-works-hawaiicountygis.hub.arcgis.com/pages/blg-permit-info", true);
+log("C.SSR", { hits: [...(pg.body || "").matchAll(/.{0,120}(Listing|Metrics|Issuance).{0,200}/gi)].slice(0, 8).map(m => m[0].replace(/\s+/g, " ")) });
+for (const u of ["https://hawaiicountyhi-energovpub.tylerhost.net/Apps/SelfService", "https://records.hawaiicounty.gov/weblink/Browse.aspx?dbid=1&startid=24977", "https://www.dpw.hawaiicounty.gov/home/showpublisheddocument/14/638630376990370000"]) {
+  const r = await get(u, true, 30000); log("C.LINK", { u, status: r.status, ct: r.ct, len: r.len, lm: r.lm, final: r.url, head: (r.body || "").slice(0, 120).replace(/\s+/g, " "), login: /sign in|log in|login/i.test((r.body || "").slice(0, 8000)) });
 }
-if (root.body && root.body.layers) for (const l of root.body.layers) await analyze("S5.LAYER", MS, l.id, l.name);
-// ---------- 6. the two existing entries ----------
-const SP = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Special_Permits/FeatureServer";
-const FS = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Final_Subdivisions/FeatureServer";
-await analyze("S6.SPECIAL", SP, 25, "Special_Permits");
-await analyze("S6.FINALSUB", FS, 10, "Final_Subdivisions");
-// ---------- 7. permit-ish hosted feature layers from the org inventory ----------
-for (const it of all.filter(x => /Feature Service|Map Service/.test(x.type) && /permit|inspect|applic|plan|subdiv|zoning|build|grading|SMA|shoreline|variance|use/i.test(x.title) && x.url && !/Special_Permits|Final_Subdivisions/.test(x.url))) {
-  const j = await get(it.url + "?f=json");
-  const layers = ((j.body && j.body.layers) || []).concat((j.body && j.body.tables) || []);
-  log("S7.SERVICE", { title: it.title, url: it.url, nLayers: layers.length, status: j.status });
-  for (const l of layers.slice(0, 6)) await analyze("S7.LAYER", it.url, l.id, l.name);
+for (const [slug] of [["dpw-project-info"], ["dpw-project-map"]]) { const r = await get(`https://hawaii-county-public-works-hawaiicountygis.hub.arcgis.com/pages/${slug}`, true); log("C.DPWPROJ", { slug, status: r.status, title: ((r.body || "").match(/<title>([^<]*)/) || [])[1] }); }
+// ---- D. Planning MapServer token check (several shapes) ----
+for (const u of ["https://gis.hawaiicounty.gov/arcgis/rest/info?f=json", "https://gis.hawaiicounty.gov/arcgis/rest/services/Planning_Department_GIS_Public_Layers/MapServer/0?f=json", "https://gis.hawaiicounty.gov/arcgis/rest/services/Planning_Department_GIS_Public_Layers/MapServer/layers?f=json", "https://gis.hawaiicounty.gov/arcgis/rest/services/Planning_Department_GIS_Public_Layers/MapServer/legend?f=json"]) {
+  const r = await get(u); log("D.TOKEN", { u: u.slice(36), status: r.status, err: r.err, body: JSON.stringify(r.body).slice(0, 220) }); }
+// ---- A. DPW Building Permits ----
+const BP = A + "/DPW_Building_Permits/FeatureServer/14";
+const lo = iso(NOW - 45 * D), hi = iso(NOW), y1 = iso(NOW - 365 * D);
+const cnt = async (where, extra = {}) => { const r = await q(BP, { where, returnCountOnly: "true", ...extra }); return r.body && (r.body.count ?? r.body.error); };
+log("A.COUNTS", { all: await cnt("1=1"), valid_le_today: await cnt(`APRVD_DATE <= DATE '${hi}' AND APRVD_DATE >= DATE '1900-01-01'`), last45: await cnt(`APRVD_DATE >= DATE '${lo}' AND APRVD_DATE <= DATE '${hi}'`), last365: await cnt(`APRVD_DATE >= DATE '${y1}' AND APRVD_DATE <= DATE '${hi}'`), future: await cnt(`APRVD_DATE > DATE '${hi}'`), null_date: await cnt("APRVD_DATE IS NULL") });
+const mx = await q(BP, { where: `APRVD_DATE <= DATE '${hi}'`, outStatistics: JSON.stringify([{ statisticType: "max", onStatisticField: "APRVD_DATE", outStatisticFieldName: "mx" }]) });
+log("A.MAXVALID", mx.body && mx.body.features && mx.body.features[0].attributes.mx && iso(mx.body.features[0].attributes.mx));
+const byYear = await q(BP, { where: `APRVD_DATE >= DATE '2018-01-01' AND APRVD_DATE <= DATE '${hi}'`, outFields: "APRVD_DATE", returnGeometry: "false", resultRecordCount: "5000" });
+const yc = {}; ((byYear.body && byYear.body.features) || []).forEach(f => { const y = iso(f.attributes.APRVD_DATE).slice(0, 4); yc[y] = (yc[y] || 0) + 1; }); log("A.BYYEAR", yc);
+const newest = await q(BP, { where: `APRVD_DATE <= DATE '${hi}'`, outFields: "OBJECTID,TMK,DISTRICT,PERMIT_NO,APRVD_DATE,ISSUED_TO,COMMENTS", returnGeometry: "true", orderByFields: "APRVD_DATE DESC", resultRecordCount: "30" });
+((newest.body && newest.body.features) || []).forEach(f => log("A.NEWEST", { ...f.attributes, APRVD_DATE: iso(f.attributes.APRVD_DATE), x: f.geometry && f.geometry.x, y: f.geometry && f.geometry.y }));
+const dist = await q(BP, { where: `APRVD_DATE >= DATE '${y1}' AND APRVD_DATE <= DATE '${hi}'`, outFields: "DISTRICT,COMMENTS,PERMIT_NO", returnGeometry: "false", resultRecordCount: "3000" });
+const dc = {}, cc = {}, pc = {}; ((dist.body && dist.body.features) || []).forEach(f => { const a = f.attributes; dc[a.DISTRICT] = (dc[a.DISTRICT] || 0) + 1; const c = (a.COMMENTS || "").slice(0, 40); cc[c] = (cc[c] || 0) + 1; const p = (a.PERMIT_NO || "").replace(/[0-9-]+$/, ""); pc[p] = (pc[p] || 0) + 1; });
+log("A.LAST365.DISTRICT", dc); log("A.LAST365.PERMITPREFIX", pc); log("A.LAST365.COMMENTS", Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 60));
+// Kona area (5 mi of 96740 centre 19.6531,-155.9798)
+const geo = { geometry: JSON.stringify({ x: -155.9798, y: 19.6531, spatialReference: { wkid: 4326 } }), geometryType: "esriGeometryPoint", inSR: "4326", spatialRel: "esriSpatialRelIntersects", distance: "5", units: "esriSRUnit_StatuteMile" };
+const kc = async (where) => { const r = await q(BP, { where, returnCountOnly: "true", ...geo }); return r.body && (r.body.count ?? r.body.error); };
+log("A.KONA5MI", { all: await kc("1=1"), last45: await kc(`APRVD_DATE >= DATE '${lo}' AND APRVD_DATE <= DATE '${hi}'`), last365: await kc(`APRVD_DATE >= DATE '${y1}' AND APRVD_DATE <= DATE '${hi}'`) });
+const kn = await q(BP, { where: `APRVD_DATE <= DATE '${hi}'`, outFields: "PERMIT_NO,APRVD_DATE,COMMENTS,DISTRICT,ISSUED_TO", returnGeometry: "false", orderByFields: "APRVD_DATE DESC", resultRecordCount: "20", ...geo });
+((kn.body && kn.body.features) || []).forEach(f => log("A.KONA.NEWEST", { ...f.attributes, APRVD_DATE: iso(f.attributes.APRVD_DATE) }));
+const fl = await get(A + "/DPW_Building_Permits/FeatureServer/14?f=json"); log("A.META", { lastEdit: fl.body && fl.body.editingInfo, cap: fl.body && fl.body.capabilities, maxRec: fl.body && fl.body.maxRecordCount, svcdesc: (fl.body && fl.body.description || "").slice(0, 200) });
+const si = await get(A + "/DPW_Building_Permits/FeatureServer?f=json"); log("A.SVC", { lastEdit: si.body && si.body.editingInfo, desc: (si.body && si.body.serviceDescription || "").slice(0, 200), copyright: si.body && si.body.copyrightText });
+// ---- B. text-date planning layers: fields + 20 rows + Kona-area recent ----
+const LAY = { ohana: [A + "/Ohana_Permits/FeatureServer/16"], variances: [A + "/Variances/FeatureServer/22"], use_permits: [A + "/Use_Permits/FeatureServer/21"], sma_major: [A + "/SMA_Major/FeatureServer/18"], sma_minor: [A + "/SMA_Minor/FeatureServer/19"], sma_exempt: [A + "/SMA_Exemptions/FeatureServer/17"], planned_unit_dev: [A + "/Planned_Unit_Developments/FeatureServer/60"], pw_subdiv: [A + "/Public_Works_Subdivisions/FeatureServer/53"], gp_amend: [A + "/General_Plan_Amendments/FeatureServer/0"] };
+for (const [k, [u]] of Object.entries(LAY)) {
+  const m = await get(u + "?f=json"); const fs = ((m.body && m.body.fields) || []).map(f => f.name + ":" + f.type.replace("esriFieldType", ""));
+  const rows = await q(u, { where: "1=1", outFields: "*", returnGeometry: "false", orderByFields: "OBJECTID DESC", resultRecordCount: "20" });
+  log("B." + k + ".META", { u: u.slice(60), geom: m.body && m.body.geometryType, fields: fs.join(",") });
+  ((rows.body && rows.body.features) || []).forEach(f => log("B." + k + ".ROW", Object.fromEntries(Object.entries(f.attributes).filter(([kk, v]) => v !== null && v !== "" && !/^(GlobalID|LINK|IMAGE|MapSymbol)/.test(kk)).map(([kk, v]) => [kk, typeof v === "string" ? v.slice(0, 70) : v]))));
+  const kr = await q(u, { where: "1=1", returnCountOnly: "true", ...geo }); log("B." + k + ".KONA5MI", kr.body && kr.body.count);
 }
-// ---------- 8. DPW links found on the page (CSV/PDF probing) ----------
+// ---- 5. existing entries: Special Permits within 5mi + status/type distribution ----
+const SPU = A + "/Special_Permits/FeatureServer/25";
+const spk = await q(SPU, { where: "1=1", outFields: "TYPE,STATUS,DATE,DISTRICT,PERMIT_NO", returnGeometry: "false", orderByFields: "OBJECTID DESC", resultRecordCount: "400", ...geo });
+((spk.body && spk.body.features) || []).slice(0, 40).forEach(f => log("SP.KONA", f.attributes));
+const sp = await q(SPU, { where: "1=1", outFields: "STATUS,DISTRICT", returnGeometry: "false", resultRecordCount: "2000" });
+const sc = {}; ((sp.body && sp.body.features) || []).forEach(f => { const k = f.attributes.STATUS + "|" + f.attributes.DISTRICT; sc[k] = (sc[k] || 0) + 1; }); log("SP.STATUS_DISTRICT", sc);
+const FSU = A + "/Final_Subdivisions/FeatureServer/10";
+const lud = await q(FSU, { where: "1=1", outFields: "LUDCODE", returnGeometry: "false", returnDistinctValues: "true", resultRecordCount: "100" }); log("FS.LUDCODE", ((lud.body && lud.body.features) || []).map(f => f.attributes.LUDCODE));
+const fsk = await q(FSU, { where: "Approved_D >= DATE '2024-01-01'", outFields: "SUB_NO,LUDCODE,Approved_D", returnGeometry: "false", resultRecordCount: "20", ...geo }); ((fsk.body && fsk.body.features) || []).forEach(f => log("FS.KONA", { ...f.attributes, Approved_D: iso(f.attributes.Approved_D) }));
+const fsm = await get(FSU + "?f=json"); log("FS.META", { desc: (fsm.body && fsm.body.description || "").slice(0, 300), alias: (fsm.body && fsm.body.fields || []).map(f => f.name + "=" + f.alias).join(",") });
+const spm = await get(SPU + "?f=json"); log("SP.META", { desc: (spm.body && spm.body.description || "").slice(0, 300), alias: (spm.body && spm.body.fields || []).map(f => f.name + "=" + f.alias).join(",") });
+// item licence / description for the two services
+for (const id of ["ccb35005", "89b99e95", "8c2ae4fe"]) { }
