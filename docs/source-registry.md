@@ -13577,9 +13577,9 @@ Branch `claude/gifted-mccarthy-030wqb`. Registry-only change; no deploy, no prod
   `centennial-active-development-plans` (80), `jefferson-county-co-planning-zoning-permits` (607). Receipts are in each entry's `_receipts`.
   Source limits: Centennial = city limits only; Jefferson = unincorporated county only.
 - **Probed, not added:** Loveland `High_Value_BPs` (services1.arcgis.com/d4MV7N9xmuHYbLrF, 35 rows, 2023-10-17..2026-10-06, no status field, empty description,
-  $1M+ permits only, cadence unverified); Greeley/Evans (terms); Erie, El Paso County Planning, Arvada (no usable date); El Paso ROW (noise);
+  $1M+ permits only, cadence unverified); Greeley/Evans (published GIS terms, see the leads file); Erie, El Paso County Planning, Arvada (no usable date); El Paso ROW (noise);
   CDOT dtdapps Projects (no status or real dates).
-- **Not used (cost/login):** Pikes Peak Regional Building Department daily files (subscription) and commercial aggregators (PermitStack, Builty, ContractorRecords).
+- **Not used (cost/login):** Pikes Peak Regional Building Department tab-delimited permit reports (Premium web account, $19.95/mo) and commercial aggregators (PermitStack, Builty, ContractorRecords). Full lead log: `docs/colorado-source-leads-2026-12-03.md`.
 - **No feed found via ArcGIS Online search:** Windsor (only bike/golf-cart/safe-routes layers), Frederick, Larimer County (parcel layers only), school-construction, Colorado DWR.
 
 ### COLORADO CHIP-COVERAGE PASS, ROUND 2 (2026-12-03)
