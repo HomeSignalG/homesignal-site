@@ -113,6 +113,17 @@ ok(verdict({ registry_id: JK, type_raw: 'Residential', name: 'Residential New ho
   '16d: known miss: "New house with 400 Amp Service" is read as trade work (1 row in the 2026-12-03 export)');
 ok(verdict({ registry_id: 'some-other-county', type_raw: 'Residential', name: 'Residential 3 BEDROOM 2 BATHROOM INITIAL DWELLING WITH ATTACHED GARAGE' }) !== 'DEVELOPMENT',
   '16c: the Jackson name rules are keyed on the registry id, not on the words');
+// ── SALEM OR: the class field names the dwelling (founder 2026-12-03, Oregon Phase 1) ─
+for (const [tr, nm] of [['Single Family', 'Single Family 976 CHURCH ST NE'], ['Duplex', 'Duplex 551 BROWNING AV SE'],
+    ['Triplex/Quadplex', 'Triplex/Quadplex 2751 WILMAR LN NW'], ['Multi Family', 'Multi Family 5502 LUNAR ST NE'],
+    ['Multi Family Phased', 'Multi Family Phased 5518 LUNAR ST NE'], ['Accessory Dwelling Unit', 'Accessory Dwelling Unit 1485 BARNES AV SE UNIT A'],
+    ['Manufactured Dwelling', 'Manufactured Dwelling 1652 WILTSEY RD SE SPC 12']]) {
+  ok(verdict({ registry_id: 'salem-structure-permits', type_raw: tr, name: nm }) === 'DEVELOPMENT', '15c: Salem "' + tr + '" is a dwelling being built');
+}
+ok(verdict({ registry_id: 'salem-structure-permits', type_raw: 'Single Family', name: 'Single Family 2335 ELECTRIC ST SE' }) === 'ROUTINE',
+  '15d: known miss, accepted by the founder 2026-12-03: a routine word anywhere outranks the Salem class rule, so "Single Family 2335 ELECTRIC ST SE" is read as routine (no street-name handling)');
+ok(verdict({ registry_id: 'some-other-city', type_raw: 'Single Family', name: 'Single Family 976 CHURCH ST NE' }) !== 'DEVELOPMENT',
+  '15e: the Salem rule is keyed on the registry id, not on the words');
 
 // ── EXCLUDED RECORDS CANNOT RE-ENTER, AND ARE NOT RETYPED ────────────────────────────
 // lib/map.js NAME_RULES matches a bare /residential/, so without the gate running BEFORE
