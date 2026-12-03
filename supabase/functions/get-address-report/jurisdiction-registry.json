@@ -12681,7 +12681,10 @@
           "RPT_RTE_NAME",
           "RPT_LOC_DESC"
         ],
-        "status_raw": "PHASE_STATUS",
+        "status_raw": [
+          "PHASE_STATUS",
+          "STIP_STAT_DESC"
+        ],
         "file_date": "PHASE_SCHD_OBLG_DATE",
         "address": "RPT_LOC_DESC",
         "lat": "__lat",
@@ -12692,17 +12695,19 @@
       "use_type_const": "Utility",
       "status_to_bucket": {
         "proposed": [
-          "Programmed"
+          "Programmed Pending"
         ],
         "approved": [
-          "Active"
+          "Programmed Approved",
+          "Active Approved"
         ],
         "operating": [
-          "Completed"
+          "Completed Approved"
         ],
         "exclude": [
-          "Abandoned",
-          "Suspended"
+          "Abandoned Approved",
+          "Abandoned Pending",
+          "Suspended Approved"
         ]
       },
       "extra_where": "PHASE_STATUS NOT IN ('Abandoned','Suspended')",
@@ -12737,10 +12742,10 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
+        "proposed": [],
+        "approved": [
           "Programmed"
         ],
-        "approved": [],
         "operating": [],
         "exclude": []
       },
