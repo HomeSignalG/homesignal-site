@@ -96,7 +96,7 @@ for (const [tr, nm] of [['Single Family', 'Single Family 976 CHURCH ST NE'], ['D
   ok(verdict({ registry_id: 'salem-structure-permits', type_raw: tr, name: nm }) === 'DEVELOPMENT', '15c: Salem "' + tr + '" is a dwelling being built');
 }
 ok(verdict({ registry_id: 'salem-structure-permits', type_raw: 'Single Family', name: 'Single Family 2335 ELECTRIC ST SE' }) === 'ROUTINE',
-  '15d: a routine word anywhere still outranks the Salem class rule (a street named ELECTRIC is the one known casualty)');
+  '15d: known miss, accepted by the founder 2026-12-03: a routine word anywhere outranks the Salem class rule, so "Single Family 2335 ELECTRIC ST SE" is read as routine (no street-name handling)');
 ok(verdict({ registry_id: 'some-other-city', type_raw: 'Single Family', name: 'Single Family 976 CHURCH ST NE' }) !== 'DEVELOPMENT',
   '15e: the Salem rule is keyed on the registry id, not on the words');
 
