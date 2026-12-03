@@ -360,7 +360,12 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'denton-county-dev-permits': { dev_type_raw: ['house', 'duplex', 'mobile home'] },
     // type_source = OccupancyTypeDescription; "New Homes" is the one occupancy value that
     // states construction rather than a building class.
-    'dekalb-county-building-permits': { dev_type_raw: ['new homes'] }
+    'dekalb-county-building-permits': { dev_type_raw: ['new homes'] },
+    // type_source = SUBDESCRIPTION, the permit's building class (Salem OR). Each value below names a dwelling
+    // being built; Salem's other classes (Commercial, Parking Lot, Wireless Installation, civil site work) are
+    // not Residential in the registry type_map and never reach this gate. Measured 2026-12-03: 451 distinct
+    // residential-typed rows, 450 qualify; the one that does not is a street name ("ELECTRIC ST").
+    'salem-structure-permits': { dev_type_raw: ['single family', 'duplex', 'triplex quadplex', 'multi family', 'multi family phased', 'adu dwelling unit', 'manufactured dwelling'] }
   };
 
   HS.RESIDENTIAL_VOCABULARY = {
