@@ -13548,3 +13548,23 @@ Superior, Broomfield or the City of Boulder, and the registry label says so. Whe
 - **Disclosure** (registry `scope_note`, printed by the report as "Source scope"): "Boulder County records shown are applications filed within the last 365 days. Older applications are excluded, including those with pending statuses, so this report is not a complete inventory of ongoing projects. County record statuses do not confirm that construction is underway." Geographic coverage wording is separate and unchanged (the jurisdiction label and the City of Boulder scope note).
 - **Stored rows are not changed by this edit.** Rows already saved from the earlier rule stay in `development_reports` / `app_projects` until their ZIP is refreshed under the new rule. Any removal of stored rows, refresh or generation is a separate, founder-approved production step and is not part of this change.
 - Tests: `test/boulder-county-accela-connector.test.mjs`, `test/boulder-permit-scope-note.test.mjs`.
+
+## SUBSCRIBER-ZIP PERMIT SOURCE AUDIT (2026-12-03)
+
+Scope: subscriber ZIPs with no working local permit feed. Probed from a GitHub runner (the sandbox has no egress); GET only, no logins.
+Wired: **96740 Kailua-Kona (Hawaiʻi County)**, two ArcGIS entries. Nothing else qualified. The source ledger
+(`docs/source-ledger/`) is frozen at the 2026-11-19 snapshot, so these findings live here, not in the ledger.
+
+| ZIP | Source | Result |
+|---|---|---|
+| 96740 | `hawaii-county-special-permits` (Special_Permits FeatureServer/25), `hawaii-county-final-subdivisions` (Final_Subdivisions FeatureServer/10) | WIRED. Connector dry-run on a runner for 96740 (5 mi scope): Special Permits fetched 5 / emitted 5, Final Subdivisions fetched 14 / emitted 14, 0 quarantined, 0 unmapped statuses, 0 missing record links. |
+| 07001 | NJ DCA Socrata `w9se-dmra` | Not wired: no ZIP or coordinates, so a township-level filter cannot place a record on a ZIP page; dataset carries junk dates. |
+| 85755 | Pima Development Permits layer / perm_all; Tucson feeds | Not wired: no qualifying records for the ZIP in the window; the ZIP's pinned centre sits at the ZIP edge, so the Tucson 3 mi scope reaches little of it. |
+| 46124 | Johnson County IN portals (jcmaps.org, Edinburgh planning page) | Not wired: jcmaps.org unreachable from the runner; no ZIP-matching layer found. |
+| 55024 | Dakota County / MN Geospatial Commons, Farmington ePermits | No automatable source (permit search needs a login; not bypassed). |
+| 48854 | Mason / Ingham | No automatable source found. |
+
+Caveats on the 96740 entries (unverified or inferred):
+- `file_date_kind: "hearing"` for Special Permits is inferred from sibling layers naming the date HEARING_DA; the connector ignores `file_date_label`.
+- Special Permit dates are M/D/YYYY text, so the window is applied by PERMIT_NO year prefix (`>= 2025000000`); 85 of 136 in-ZIP rows have unparseable dates and stay dateless.
+- Special Permits type is free text (unclassified); Final Subdivisions has an opaque id as title and the generic Development type. No license is stated on either item.
