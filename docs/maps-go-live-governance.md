@@ -2915,3 +2915,36 @@ not-built. The fix shipped on the word; the control was recorded as **UNAVAILABL
 **Always pair a control with a positive case.** If the field you are testing is empty on the records
 you suspect, check whether it is populated on records you do *not* suspect. If it is empty there
 too, the instrument is dark and must say so.
+
+---
+
+## §0m — LIFECYCLE-UNKNOWN STAGE CHIP: EXEMPT FROM THE BACKED COUNT ⚖️ FOUNDER RULING (2026-12-03)
+
+Decided while auditing the Map 1 chips of the nine subscriber ZIPs (session 33). The repo had no ruling:
+`CLAUDE.md` says the seven Type chips "always render, always clickable, even at zero matches" (§7.1), and
+`test/map1-stage-filter-chips.browser.test.mjs` checks that all four Stage chips render, but neither says
+whether a Stage chip must have records behind it.
+
+**The ruling: the "Lifecycle unknown" Stage chip may sit empty.**
+1. **Exempt from the backed count.** It is a catch-all by design. An empty chip means the development data is
+   cleanly classified, not that a source is missing. In a scorecard it reads **"N/A, empty by design"**: neither
+   a pass nor a fail.
+2. **The denominator is 10, not 11.** Seven Type chips plus the three Stage chips that can be populated.
+   Shipped Stage labels (`lib/project-type.js` `LIFECYCLE_LABELS`, pinned by the chip browser test):
+   "Completed or listed as operating", "Approved", "Proposed", and "Lifecycle unknown".
+   Do not use "Operating now" or "Operating / built" in a scorecard.
+3. **It is a defect only in two cases:**
+   - a **development** record with an **unmapped status** exists while the chip is empty (the record should
+     have landed in the chip), or
+   - **EPA-only records are counted as development backing** for the chip. EPA facilities resolve to `unknown`
+     by design (CLAUDE.md §7.13) and do not back a development chip.
+   Requiring the chip to be backed would reward bad data, since the only ways to fill it are to leave statuses
+   unmapped or to push EPA records into development chips; both are forbidden.
+
+**Status of the chip-population standard itself: a PROPOSED rule, not yet a repo rule.** The standard that
+"every Type chip and Stage chip must be backed by real development rows from a populating feed, EPA points not
+counting" was written in the session 33 audit prompt only. No repo rule defines it, the freshness window it
+uses is not a chip rule (the repo's 45-day window belongs to MAPS post eligibility,
+`docs/maps-datacenter-theme-2026-09-15.md`), and it does not yet say how programme-class sources (STIP, CIP)
+are dated. §0 above (programme entry date, not "stale") governs that question. Until the founder adopts the
+standard as a rule, an audit against it is an audit against a proposal, and its report must say so.
