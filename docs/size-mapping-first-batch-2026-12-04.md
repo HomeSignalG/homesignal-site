@@ -1,0 +1,44 @@
+# First-batch size mappings: decisions, coverage and dictionary findings (2026-12-04)
+
+Founder decisions of 2026-12-04, applied by registry `size` blocks (this PR). 0 and null are "not stated" in every mapping
+(`sources/size-field.ts`). The coverage gate is `test/size-mapping-gate.test.mjs`: a `size` block needs a receipt in
+`docs/size-coverage/<registry_id>.json` showing at least 20% of the source's records with a usable value in a mapped column.
+
+**What the share is.** Counted at the publisher by read-only count queries (homesignal-ingest `scripts/size_coverage.mjs`, run on a
+GitHub runner; raw output `docs/size-coverage/runner-output-2026-12-04.jsonl`): non-null and greater than zero, inside the connector's
+recency window where the entry sets one (DeKalb and Sioux Falls: 730 days). It is the publisher's dataset, not HomeSignal's stored subset,
+and the connector's status buckets are not reproduced. A text column (DeKalb `squareFootage`) was counted by excluding '', '0', '00',
+'0.0', '0.00', '0.000'. Re-measure on stored rows once a stored size field exists.
+
+| Source | Column | Usable / total | Share | Source share (any mapped column) | Decision |
+|---|---|---:|---:|---:|---|
+| dekalb-county-building-permits | squareFootage | 12,407 / 25,655 | 48.4% | **48.4%** | **Mapped** (floor area). Passes the gate. |
+| austin-subdivision-cases | proposed_no_of_lots | 9,418 / 15,381 | 61.2% | | **Mapped** |
+| | proposed_no_of_units | 4,230 / 15,381 | 27.5% | | **Mapped** |
+| | gross_site_area_acres | 6,746 / 15,381 | 43.9% | **78.5%** | **Mapped**, scope `project`, the project's own gross site area. `legal_description` is never read. |
+| austin-zoning-cases | gross_site_area_acres | 1,508 / 6,974 | 21.6% | 21.6% | **Not mapped.** Clears the gate, but the dictionary does not confirm project scope (below). |
+| huntsville-building-permits | NumberOfUnits | 19,225 / 19,225 | 100% | 100% | **Not mapped.** The dictionary does not confirm project scope (below). |
+| | BuildingSize | 6,410 / 19,225 | 33.3% | | **Not mapped**, same reason. |
+| sioux-falls-building-permits | DwellingUnits | 1,667 / 26,356 | 6.3% | **6.3%** | **Held; fails the 20% gate.** |
+| overland-park-building-permits | SquareFeet | 2,971 / 14,648 | 20.3% | **20.3%** | **Held.** Clears the gate by 0.3 points on the publisher's count; awaiting your call. |
+| | NumberUnits | 1,055 / 14,648 | 7.2% | | Held; fails the gate on its own. |
+
+## What the data dictionaries say (read from the publishers, 2026-12-04)
+- **austin-zoning-cases** (Socrata "Zoning Cases"): the column description of `gross_site_area_acres` is **empty**. The dataset description says
+  only that the data "contains information about zoning cases submitted for review ... including case status, case number, proposed use,
+  applicant, owner, and location." No attachments, no data-dictionary file. **Project scope is not confirmed.**
+- **huntsville-building-permits** (ArcGIS layer): the layer description is empty; the service description reads "Map of locations issued
+  building permits". The only definition-like text is the field aliases "Number of Units" and "Building Size". No item description. **Project
+  scope is not confirmed.** (In 8 sample rows every permit has 1 unit.)
+- **austin-subdivision-cases**: `proposed_no_of_lots` "Proposed number of lots", `proposed_no_of_units` "Proposed number of units",
+  `gross_site_area_acres` "Area in acres" (whose area is not said; scope `project` is the founder's decision, with the sample evidence
+  recorded in the receipt).
+- **dekalb-county-building-permits**, **sioux-falls**, **overland-park**: no field definition published. Layer text only
+  (Sioux Falls: "Point locations of all residential and commercial building permits"; Overland Park: "Includes all BLD cases with a status of Issued, TCO, or Complete/Finaled in the past two years").
+
+## What this PR does not do
+- No database write, no migration, no deploy. The registry blocks and the connector change take effect only when this merges and the
+  edge function is deployed.
+- A record now carries `size` in the report-sites payload, but **`public.app_projects` has no size column**, so nothing reaches the
+  quality-of-life score until a stored size field and its materializer change exist (a separate, approved database change).
+- Connectors other than Socrata and ArcGIS do not read `size`; the gate refuses a `size` block on any other platform.

@@ -1,0 +1,18 @@
+{
+ "registry_id": "overland-park-building-permits",
+ "measured_at": "2026-12-04",
+ "measured_by": "homesignal-ingest scripts/size_coverage.mjs (runner, read-only count queries at the publisher)",
+ "method": "usable = non-null and greater than zero; 0 and null are not stated. Counted over the connector's recency window where the entry sets one; the connector's status buckets are NOT reproduced. This is the publisher's dataset, not HomeSignal's stored subset.",
+ "window_days": null,
+ "total": 14648,
+ "any_of": 2979,
+ "share": 0.2034,
+ "columns": {
+  "SquareFeet": 2971,
+  "NumberUnits": 1055
+ },
+ "column_types": {
+  "SquareFeet": "esriFieldTypeInteger",
+  "NumberUnits": "esriFieldTypeInteger"
+ }
+}

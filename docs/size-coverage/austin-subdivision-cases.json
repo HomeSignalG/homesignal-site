@@ -1,0 +1,16 @@
+{
+ "registry_id": "austin-subdivision-cases",
+ "measured_at": "2026-12-04",
+ "measured_by": "homesignal-ingest scripts/size_coverage.mjs (runner, read-only count queries at the publisher)",
+ "method": "usable = non-null and greater than zero; 0 and null are not stated. Counted over the connector's recency window where the entry sets one; the connector's status buckets are NOT reproduced. This is the publisher's dataset, not HomeSignal's stored subset.",
+ "window_days": null,
+ "total": 15381,
+ "any_of": 12070,
+ "share": 0.7847,
+ "columns": {
+  "proposed_no_of_lots": 9418,
+  "proposed_no_of_units": 4230,
+  "gross_site_area_acres": 6746
+ },
+ "scope_basis": "Founder-approved 2026-12-04: gross_site_area_acres is this project's own gross site area (scope project). Publisher definition, in full: \"Area in acres\"; it does not say whose area. Evidence for project scope: in 8 recent rows it sits beside the proposed lot count at ordinary densities (262 lots with 37 acres, 5 with 7.67, 2 with 0.37). legal_description is never read."
+}
