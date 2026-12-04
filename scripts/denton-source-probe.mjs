@@ -64,17 +64,15 @@ for (const l of ["nov", "oct", "sep"]) { const rs = ALL[l].rows;
   log("R.DEDUP." + l, { rows: rs.length, tmk_len_dist: lens, rows_with_cpr_unit: cpr, distinct_parent_tmk: new Set(rs.map(r => parent(r.PARCELNUMBER))).size, distinct_permit_numbers: new Set(rs.map(r => r.PERMITNUMBER)).size, groups_strict: Object.keys(g).length, groups_loose: Object.keys(g2).length, top });
 }
 // ---- parcel layers ----
-const sw = await J("https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer?f=json");
-log("J.STATEWIDE", { err: sw._raw || sw.error, layers: (sw.layers || []).filter(l => /parcel/i.test(l.name)).map(l => l.id + ":" + l.name).slice(0, 12) });
+const SWB = "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/5";
 const COH = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/1offMapAssignments_gdb/FeatureServer/2";
-const cm = await J(COH + "?f=json"); log("J.COH", { name: cm.name, geom: cm.geometryType, fields: (cm.fields || []).map(f => f.name + ":" + f.type.replace("esriFieldType", "")).join(","), err: cm._raw || cm.error });
-const swLayer = (sw.layers || []).find(l => /^parcels?$/i.test(l.name)) || (sw.layers || []).find(l => /parcel/i.test(l.name));
-let swMeta = null; if (swLayer) { swMeta = await J(`https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/${swLayer.id}?f=json`); log("J.SWLAYER", { id: swLayer.id, name: swMeta.name, geom: swMeta.geometryType, fields: (swMeta.fields || []).map(f => f.name + ":" + f.type.replace("esriFieldType", "")).join(","), count: (await J(`https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/${swLayer.id}/query?where=1%3D1&returnCountOnly=true&f=json`)).count }); }
-const tmkField = (meta, re) => ((meta && meta.fields) || []).find(f => re.test(f.name));
-const cohF = tmkField(cm, /^tmk/i), swF = tmkField(swMeta, /^tmk/i);
-log("J.TMKFIELDS", { coh: cohF && cohF.name, sw: swF && swF.name });
-function centroid(rings) { let A = 0, cx = 0, cy = 0; for (const ring of rings) { for (let i = 0, n = ring.length - 1; i < n; i++) { const [x0, y0] = ring[i], [x1, y1] = ring[i + 1]; const a = x0 * y1 - x1 * y0; A += a; cx += (x0 + x1) * a; cy += (y0 + y1) * a; } } if (!A) { const p = rings[0][0]; return p; } return [cx / (3 * A), cy / (3 * A)]; }
+const swMeta = await J(SWB + "?f=json"); log("J.SWLAYER", { name: swMeta.name, geom: swMeta.geometryType, fields: (swMeta.fields || []).map(f => f.name + ":" + f.type.replace("esriFieldType", "")).join(","), err: swMeta._raw || (swMeta.error && JSON.stringify(swMeta.error)), count: (await J(SWB + "/query?where=1%3D1&returnCountOnly=true&f=json")).count, desc: (swMeta.description || "").slice(0, 200), copyright: swMeta.copyrightText });
+for (const [n, base] of [["sw", SWB], ["coh", COH]]) { const r = await J(`${base}/query?` + new URLSearchParams({ f: "json", where: "1=1", outFields: "*", returnGeometry: "false", resultRecordCount: "3" })); log("J.SAMPLE." + n, (r.features || []).map(f => f.attributes)); }
+const cm = await J(COH + "?f=json"); log("J.COH", { name: cm.name, count: (await J(COH + "/query?where=1%3D1&returnCountOnly=true&f=json")).count });
+const swF = ((swMeta.fields || []).find(f => /^tmk$/i.test(f.name)) || (swMeta.fields || []).find(f => /tmk/i.test(f.name)));
 const allParents = [...new Set(rowsAll.map(r => parent(r.PARCELNUMBER)).filter(Boolean))];
+log("J.PARENTS", { unique_parent_tmk_3mo: allParents.length, swField: swF && swF.name });
+function centroid(rings) { let A = 0, cx = 0, cy = 0; for (const ring of rings) { for (let i = 0, n = ring.length - 1; i < n; i++) { const [x0, y0] = ring[i], [x1, y1] = ring[i + 1]; const a = x0 * y1 - x1 * y0; A += a; cx += (x0 + x1) * a; cy += (y0 + y1) * a; } } if (!A) { const p = rings[0][0]; return p; } return [cx / (3 * A), cy / (3 * A)]; }
 log("J.PARENTS", { unique_parent_tmk_3mo: allParents.length });
 async function lookup(base, field, tmks, cohStyle) {
   const found = {};
@@ -86,19 +84,15 @@ async function lookup(base, field, tmks, cohStyle) {
     for (const f of r.features || []) { const k = String(f.attributes[field]).trim(); if (f.geometry && f.geometry.rings) { const [x, y] = centroid(f.geometry.rings); (found[k] ||= []).push([y, x]); } else (found[k] ||= []).push(null); }
   } return found; }
 const results = {};
-if (cohF) results.coh = await lookup(COH, cohF.name, allParents, true);
-if (swLayer && swF) results.sw = await lookup(`https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/${swLayer.id}`, swF.name, allParents, false);
+const fmtDash = (t) => `${t[1]}-${t[2]}-${t.slice(3, 6)}-${t.slice(6, 9)}`;
+async function tryFmt(base, field, fmt) { const sample = allParents.slice(0, 30).map(fmt); const r = await lookup(base, field, sample); return Object.keys(r).length; }
+if (swF) { const m9 = await tryFmt(SWB, swF.name, t => t); const m8 = await tryFmt(SWB, swF.name, t => t.slice(1)); log("J.FMT.sw", { m9, m8 }); const fmt = m8 > m9 ? (t => t.slice(1)) : (t => t); const raw = await lookup(SWB, swF.name, allParents.map(fmt)); results.sw = {}; allParents.forEach(t => { if (raw[fmt(t)]) results.sw[t] = raw[fmt(t)]; }); }
+{ const fm = [["raw9", t => t], ["raw8", t => t.slice(1)], ["dash", fmtDash]]; let bestF = null, bm = -1; for (const [n, f] of fm) { const m = await tryFmt(COH, "Name", f); log("J.FMT.coh", { n, m }); if (m > bm) { bm = m; bestF = f; } } if (bm > 0) { const raw = await lookup(COH, "Name", allParents.map(bestF)); results.coh = {}; allParents.forEach(t => { if (raw[bestF(t)]) results.coh[t] = raw[bestF(t)]; }); } }
 for (const [k, v] of Object.entries(results)) log("J.MATCH." + k, { parents_queried: allParents.length, matched: Object.keys(v).length, rate: +(Object.keys(v).length / allParents.length).toFixed(3), multi_polygon: Object.values(v).filter(a => a.length > 1).length });
+const best = (results.sw && Object.keys(results.sw).length >= Object.keys(results.coh || {}).length) ? "sw" : "coh"; log("J.BEST", best);
 // per-month row match with best layer
-const best = (results.sw && Object.keys(results.sw).length >= Object.keys(results.coh || {}).length) ? "sw" : "coh";
 for (const l of ["nov", "oct", "sep"]) { const rs = ALL[l].rows; const m = rs.filter(r => results[best] && results[best][parent(r.PARCELNUMBER)]).length; log("J.ROWMATCH." + l, { layer: best, rows: rs.length, matched: m, unmatched: rs.length - m, unmatched_sample: rs.filter(r => !(results[best] && results[best][parent(r.PARCELNUMBER)])).slice(0, 6).map(r => [r.PARCELNUMBER, r.MAL1])}); }
 // centroids for zone 7x parents (for ZIP polygon test) + compact rows
 const out = []; for (const t of allParents) { if (!/^37[2-8]/.test(t)) continue; const c = results[best] && results[best][t]; if (c && c[0]) out.push([t, +c[0][0].toFixed(6), +c[0][1].toFixed(6)]); }
 console.log("CENT>>>" + JSON.stringify(out));
 for (const r of rowsAll) { const p = parent(r.PARCELNUMBER); if (!p || !/^37[2-8]/.test(p)) continue; console.log("ROW " + JSON.stringify([r._m, r.PERMITNUMBER, (r.ISSUEDATE || "").slice(0, 10), p, r.TypeOfUse, r.ScopeofWork, r.ProjectType, r.ProjectClassCategory, r.ProjectClassCode, r.OccupancyCode, r.NumberofUnits, r.MajorFloorAreaSqFt, r.VALUATION, r.MAL1])); }
-// ---- rights ----
-for (const u of ["https://records.hawaiicounty.gov/robots.txt", "https://records.hawaiicounty.gov/weblink/Welcome.aspx?dbid=1", "https://www.hawaiicounty.gov/terms-of-use", "https://www.hawaiicounty.gov/website-policies", "https://www.hawaiicounty.gov/our-county/legislative/office-of-the-county-clerk/open-records", "https://hawaii-county-public-works-hawaiicountygis.hub.arcgis.com/pages/about-public-works"]) {
-  const r = await T(u); const txt = r.body.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  log("L.PAGE", { u: u.slice(8, 90), status: r.status, len: r.body.length, terms: [...txt.matchAll(/.{0,140}(terms of use|terms and conditions|disclaimer|public domain|copyright|reuse|commercial use|open data|license|licence|may not be|prohibited).{0,180}/gi)].slice(0, 5).map(m => m[0]) });
-}
-const rb = await T("https://records.hawaiicounty.gov/robots.txt"); log("L.ROBOTS", rb.body.slice(0, 300));
