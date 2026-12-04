@@ -95,6 +95,11 @@ export interface ArcgisRegistryEntry {
    *  "filed" | "issued" | "scheduled" | "estimated" | "decided". Absent ⇒ "filed".
    *  Declared, never inferred; it is what the page labels the date with. */
   file_date_kind?: FileDateKind;
+  /** Optional: a second date COLUMN read ONLY for a row whose `column_map.file_date` is empty. The row then carries that date
+   *  with `file_date_kind: "filed"` (never the primary's kind): it says when the request was made, not when it was issued.
+   *  Absent ⇒ unchanged. A row with both columns empty keeps no date. Pair with `recency_expr` so the source-side window
+   *  admits the same rows (an undated row would otherwise be dropped by the primary column alone). */
+  file_date_fallback?: string;
   /** Optional: what `column_map.file_date` IS, as the SOURCE establishes it — "filing" (the filing / application date) or "record_created" (the day the agency
    *  created the record in its own system). Absent ⇒ unstated: the legacy label stays and the mapping is a follow-up (scripts/audit-date-basis.mjs). Declared,
    *  never inferred. Read by the report engine through the generated publisher file, never by the connector. */
@@ -719,6 +724,11 @@ async function normalizeRow(
     ...geoQuality,
   };
   if (row[SCOPE_ORIGIN_KEY] === SCOPE_ORIGIN_MEMBER) rec.scope_origin = SCOPE_ORIGIN_MEMBER;
+  // file_date_fallback: only where the primary date column is empty, and the date is then a "filed" date.
+  if (entry.file_date_fallback && !rec.file_date) {
+    const fb = isoDay(row[entry.file_date_fallback]);
+    if (fb) { rec.file_date = fb; rec.file_date_kind = "filed"; }
+  }
   return rec;
 }
 
