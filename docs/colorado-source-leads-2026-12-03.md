@@ -4,22 +4,20 @@ Rule applied to every lead: add a source to the registry only if it has a real d
 with no restrictive published terms. No approximated dates (Toledo ruling, `docs/maps-go-live-governance.md`). A source needing payment, a login or a token is skipped.
 All probes were live reads of the publisher's own public endpoints.
 
-## Added (9, none deployed)
+## Added (6, none deployed)
 | Source | Layer | Rows | Date field |
 |---|---|---|---|
 | Centennial permits | `maps.centennialco.gov/arcgis/rest/services/Active_Development_Permits/FeatureServer/0` | 212 in window | APPLICATION_DATE |
 | Centennial plans | `.../ActiveDevelopment_Plans/FeatureServer/0` | 80 | APPLY_DATE |
 | Jefferson County P&Z | `gisportal.jeffco.us/server2/rest/services/PZ_Dashboard_Permits_V7/MapServer/8` | 607 | INDATE |
 | Loveland Current Development Activity | `mapserv.cityofloveland.org/arcgis/rest/services/layers/CurrentDevelopmentActivity/MapServer/0` | 96 | START |
-| Larimer County issued permits (monthly PDF) | `larimer.gov/building/activity-reports`, `*-issued-permits.pdf` | 253 in CO scorecard ZIPs | Issued date |
-| Larimer County applied permits (monthly PDF) | same page, `*-applied-permits.pdf` | 204 | Applied date |
-| Larimer County certificates of occupancy (monthly PDF) | same page, `*-cofo-permits.pdf` | 76 | CofO date |
 | Weld County oil and gas location assessments | Weld County GIS (ArcGIS) | industrial chips in 11 ZIPs | assessment date |
 | Timnath Development Applications | `services8.arcgis.com/3YIR96vhqaHuYDYU/.../Development_Applications_Status_Public/FeatureServer/0` | 25 | AppDate |
 
 ## Rejected, with reason
 | Lead | What was probed | Reason |
 |---|---|---|
+| Larimer County monthly permit reports (Issued, Applied, Certificate of Occupancy PDFs) | `larimer.gov/building/activity-reports`; terms read at `larimer.gov/bocc/legal` on 2026-12-04 | Terms forbid it: Larimer County's legal page says "Re-use, reproduction, or distribution for commercial purposes is prohibited" for materials on the site, and requires a copyright notice on any reproduction. The PDFs parsed cleanly (ISO dates, addresses with ZIP, permit types), but HomeSignal is a commercial service, so the three registry entries, the `pdf_reports` input to the csv connector and its test were removed. They remain in git history (commit `e6b373f8`) if the county ever grants written permission. Runbook if that happens: the parser reads fixed PDF text layout, so a layout change breaks it silently; if row counts drop, re-run `unpdf` text extraction on the newest file and compare the `Permit #:` block count with the rows emitted (the test `larimer-pdf-reports` checked 5,033 of 5,106 blocks). |
 | El Paso EDARP | `epcdevplanreview.com/Public` | Same system class as PPRBD: per-lookup form, not bulk; no submittal or hearing date confirmed on detail pages. Not used. |
 | Colorado Springs Development Tracker and LDRS | Development Tracker layer, LDRS | No submittal-date field; a year inside an id is not a date. |
 | Boulder County hub active-permits layer, CivicData "Building Permits 2020 and After" | compared with `boulder-county-accela-applications` | Add no new ZIPs beyond the wired Accela source and the city permits already in. |
@@ -44,3 +42,6 @@ All probes were live reads of the publisher's own public endpoints.
 | Socrata catalogs | `data.colorado.gov` and Colorado city domains | Statewide aggregates and Grand Junction (outside the scope list). No ZIP-level development source. |
 | Erie, El Paso County Planning Project Points, Colorado Springs PlanDevTracker, Fort Collins Building_Permits | see `docs/source-registry.md` | No date field. A year inside an id is not a date. |
 | Commercial aggregators (PermitStack, Builty, ContractorRecords) | not probed | Paid. |
+
+## Cause code NS (scorecards)
+**NS = no usable public source.** Public data may exist but is undated, restricted (published terms), token-gated, or not bulk-accessible. It is separate from A (a source may exist but is not wired yet). Applied to El Paso, La Plata, Morgan, Broomfield, Larimer (county permit reports restricted by terms) and the Greeley ZIPs.

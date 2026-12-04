@@ -42,7 +42,6 @@ import type {
 } from "./socrata.ts";
 import { fenceGeocode, filedZipOf, noteFenceOutcome } from "./geo-fence.ts";
 import { buildGeocodeInput } from "./geo-input.ts";
-import { loadPdfReports, PDF_ROW_COLUMNS, type PdfReportsConfig, type PdfTextFn } from "./pdf-reports.ts";
 import {
   coverageMatches,
   statusLookupFor, stageModelEnabled, stageFieldsFor, buildTypeLookup, resolveNormalized, noteCaseFold, caseFoldList,
@@ -54,11 +53,8 @@ import { browsingBucketFor, decisionFor, decisionEvidenceLevel } from "./decisio
 export interface CsvRegistryEntry {
   registry_id: string;
   platform: "csv";
-  /** The published CSV file URL (https). For a `pdf_reports` entry: the landing page that links the files. */
+  /** The published CSV file URL (https). */
   url: string;
-  /** OPT-IN: read the entry from a county's monthly PDF permit reports instead of a CSV (sources/pdf-reports.ts).
-   *  Absent ⇒ the entry is a CSV, exactly as before. */
-  pdf_reports?: PdfReportsConfig;
   /** Human landing page; the record_url fallback when no per-row URL is derivable. */
   dataset_url: string;
   jurisdiction: string;
@@ -134,8 +130,6 @@ export interface CsvRunReport {
 
 export interface CsvDeps {
   fetch: typeof fetch;
-  /** PDF text extractor for `pdf_reports` entries (default: unpdf). Tests inject their own. */
-  pdfText?: PdfTextFn;
   geocode?: (address: string) => Promise<
     { lat: number; lng: number; match_type?: string; matched_address?: string | null; geocode_source?: string; needs_review?: boolean } | null
   >;
@@ -474,20 +468,14 @@ async function loadFile(entry: CsvRegistryEntry, deps: CsvDeps): Promise<Record<
   const cached = FILE_CACHE.get(entry.registry_id);
   if (cached && Date.now() - cached.at < ttlMs) return cached.rows;
 
-  let parsed: string[][];
-  if (entry.pdf_reports) {
-    // PDF permit reports → the same header + rows shape a CSV parses to, so everything below is shared.
-    const pdf = await loadPdfReports(entry.pdf_reports, { fetch: deps.fetch, pdfText: deps.pdfText });
-    parsed = [[...PDF_ROW_COLUMNS], ...pdf.rows.map((r) => PDF_ROW_COLUMNS.map((c) => String(r[c] ?? "")))];
-  } else {
-    const res = await deps.fetch(entry.url, {
-      headers: { "Accept": "text/csv", "User-Agent": "HomeSignal public-records refresh (contact: admin@homesignal.net)" },
-      signal: AbortSignal.timeout(120000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${entry.url}`);
-    const text = await res.text();
-    parsed = parseCsv(text);
-  }
+  const res = await deps.fetch(entry.url, {
+    headers: { "Accept": "text/csv", "User-Agent": "HomeSignal public-records refresh (contact: admin@homesignal.net)" },
+    signal: AbortSignal.timeout(120000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${entry.url}`);
+  const text = await res.text();
+
+  const parsed = parseCsv(text);
   if (!parsed.length) throw new Error("empty CSV");
   const header = parsed.shift() as string[];
   const hIdx = new Map<string, number>();
