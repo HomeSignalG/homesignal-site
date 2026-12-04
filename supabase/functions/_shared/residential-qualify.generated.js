@@ -261,7 +261,6 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'kcmo-capital-projects': 1,
     'kdot-wincpms-project-locations': 1,
     'lee-county-fl-development-orders': 1,
-    'loveland-current-development-activity': 1,
     'mdot-sha-project-portal': 1,
     'mt-mdt-stip-lines': 1,
     'nddot-special-road-fund-projects': 1,
