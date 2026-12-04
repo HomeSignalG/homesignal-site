@@ -19,34 +19,26 @@ async function list(id) {
   const j = JSON.parse(r.body); return { total: j.data.totalEntries, name: j.data.name, items: (j.data.results || []).map(e => ({ id: e.entryId, name: e.name, ext: e.extension, folder: e.type === 0 && !e.extension, pages: e.data[1], created: e.data[3], modified: e.data[4], mime: e.mediaMimeType })) };
 }
 mkdirSync("/tmp/dl", { recursive: true });
-const targets = [["PERMITS_ISSUED/2026", 153372], ["PERMITS_ISSUED/2025", 144356], ["PERMITS_ISSUED/2024", 127465], ["METRICS/2025", 153395], ["METRICS/2024", 145961], ["METRICS/2023", 143142], ["METRICS/root", 143133], ["PERMITS_ISSUED/root", 24977]];
-const lists = {};
-for (const [name, id] of targets) { try { const L = await list(id); lists[name] = L; log("F." + name, { folder: L.name, total: L.total, n: L.items.length }); L.items.forEach(it => log("F." + name + ".E", it)); } catch (e) { log("F." + name, "ERR " + String(e).slice(0, 150)); } }
-// newest 3 files per branch
-const pick = (L) => (L ? L.items.filter(i => !i.folder) : []).sort((a, b) => Date.parse(b.modified) - Date.parse(a.modified) || Date.parse(b.created) - Date.parse(a.created));
-const newest = { "PERMITS_ISSUED": pick(lists["PERMITS_ISSUED/2026"]).slice(0, 3), "METRICS": pick(lists["METRICS/root"]).slice(0, 3) };
-if (!newest.PERMITS_ISSUED.length) newest.PERMITS_ISSUED = pick(lists["PERMITS_ISSUED/2025"]).slice(0, 3);
-for (const [br, files] of Object.entries(newest)) {
-  let k = 0; for (const f of files) { k++;
-    const d = await bin(`${BASE}/ElectronicFile.aspx?docid=${f.id}&dbid=1&repo=${REPO}`);
-    log(`D.${br}.${k}`, { name: f.name, ext: f.ext, created: f.created, modified: f.modified, status: d.status, ct: d.ct, cd: d.cd && d.cd.slice(0, 90), size: d.b.length, magic: d.b.slice(0, 6).toString("latin1").replace(/[^\x20-\x7e]/g, ".") });
-    if (d.status !== 200 || d.b.length < 500 || /html/i.test(d.ct || "")) continue;
-    const file = `/tmp/dl/${br}_${k}`; writeFileSync(file, d.b);
-    const t = execSync(`file -b "${file}"`).toString().trim(); log(`P.${br}.${k}.TYPE`, t.slice(0, 100));
+
+try { execSync("sudo apt-get install -y -q poppler-utils >/dev/null 2>&1", { timeout: 170000 }); } catch {}
+const wk = await list(153373); log("F.WEEKLY", { folder: wk.name, total: wk.total }); wk.items.slice(-8).forEach(e => log("F.WEEKLY.E", e));
+const FILES = [["Nov extract", 160702, "xlsx"], ["Oct extract", 160271, "xlsx"], ["Sep extract", 159395, "xlsx"], ["Nov Public Projects", 160704, ""], ["Nov Private Projects", 160703, ""], ["Nov Details", 160705, ""]];
+let k = 0;
+for (const [label, id, ext] of FILES) { k++;
+  const variants = [`${BASE}/ElectronicFile.aspx?docid=${id}&dbid=1&repo=${REPO}`, `${BASE}/PDF10/${encodeURIComponent(label)}.pdf?docid=${id}&dbid=1&repo=${REPO}`, `${BASE}/GeneratePDF10.aspx?id=${id}&dbid=1&repo=${REPO}`, `${BASE}/GeneratePDF.aspx?id=${id}&dbid=1&repo=${REPO}`];
+  for (const u of variants) {
+    let d; try { d = await bin(u); } catch (e) { log("D." + label, { u: u.slice(36, 90), err: String(e).slice(0, 100) }); continue; }
+    log("D." + label, { u: u.slice(36, 90), status: d.status, ct: d.ct, cd: d.cd && d.cd.slice(0, 100), size: d.b.length, magic: d.b.slice(0, 6).toString("latin1").replace(/[^\x20-\x7e]/g, ".") });
+    if (d.status !== 200 || d.b.length < 800 || /html/i.test(d.ct || "")) continue;
+    const file = `/tmp/dl/f${k}`; writeFileSync(file, d.b); const t = execSync(`file -b "${file}"`).toString().trim(); log("P." + label + ".TYPE", t.slice(0, 100));
     try {
-      if (/PDF/i.test(t)) {
-        const tx = execSync(`pdftotext -layout "${file}" - 2>&1 | head -80`, { timeout: 60000 }).toString();
-        log(`P.${br}.${k}.PDFTEXT`, { chars: tx.length, text: tx.slice(0, 3500) });
-        if (tx.replace(/\s/g, "").length < 40) {
-          log(`P.${br}.${k}.PDFINFO`, execSync(`pdfimages -list "${file}" 2>&1 | head -6; pdffonts "${file}" 2>&1 | head -4`).toString());
-          try { execSync("pip install -q pypdf 2>&1 | tail -1", { timeout: 90000 }); const o = execSync(`python3 -c "import pypdf,sys;r=pypdf.PdfReader(sys.argv[1]);print(len(r.pages));print(''.join((p.extract_text() or '') for p in r.pages)[:2500])" "${file}"`).toString(); log(`P.${br}.${k}.PYPDF`, o.slice(0, 2600)); } catch (e) { log(`P.${br}.${k}.PYPDFERR`, String(e).slice(0, 150)); }
-          if (br === "METRICS" && k === 1) { try { execSync("sudo apt-get install -y -q tesseract-ocr poppler-utils >/dev/null 2>&1", { timeout: 170000 }); execSync(`pdftoppm -r 150 -png "${file}" /tmp/dl/m1`); const o = execSync(`for p in /tmp/dl/m1*.png; do tesseract "$p" - 2>/dev/null; done | head -90`, { timeout: 170000 }).toString(); log(`P.${br}.${k}.OCR`, o.slice(0, 4500)); } catch (e) { log(`P.${br}.${k}.OCRERR`, String(e).slice(0, 200)); } }
-        }
-      } else if (/Excel|Composite|Zip|OOXML/i.test(t)) {
+      if (/PDF/i.test(t)) log("P." + label + ".PDFTEXT", execSync(`pdftotext -layout -l 3 "${file}" - 2>&1 | head -70`, { timeout: 60000 }).toString().slice(0, 4200));
+      else if (/Excel|Composite|Zip|OOXML/i.test(t)) {
         execSync("pip install -q openpyxl xlrd 2>&1 | tail -1", { timeout: 120000 });
-        writeFileSync("/tmp/x.py", `import sys\nf=sys.argv[1]\ntry:\n  import openpyxl\n  wb=openpyxl.load_workbook(f,read_only=True,data_only=True)\n  for ws in wb.worksheets[:4]:\n    print('SHEET',ws.title,ws.max_row,ws.max_column)\n    for i,r in enumerate(ws.iter_rows(values_only=True)):\n      if i>=10:break\n      print([str(c)[:28] if c is not None else None for c in r][:18])\nexcept Exception as e:\n  import xlrd\n  wb=xlrd.open_workbook(f)\n  for ws in wb.sheets()[:4]:\n    print('SHEET',ws.name,ws.nrows,ws.ncols)\n    for i in range(min(10,ws.nrows)): print([str(c)[:28] for c in ws.row_values(i)][:18])\n`);
-        log(`P.${br}.${k}.SHEETS`, execSync(`python3 /tmp/x.py "${file}"`, { timeout: 120000 }).toString().slice(0, 4500));
-      } else log(`P.${br}.${k}.HEAD`, execSync(`head -c 2500 "${file}"`).toString());
-    } catch (e) { log(`P.${br}.${k}.ERR`, String(e).slice(0, 220)); }
+        writeFileSync("/tmp/x.py", `import sys,collections\nf=sys.argv[1]\nimport openpyxl\nwb=openpyxl.load_workbook(f,read_only=True,data_only=True)\nfor ws in wb.worksheets[:4]:\n  print('SHEET',ws.title,ws.max_row,ws.max_column)\n  rows=list(ws.iter_rows(values_only=True))\n  for r in rows[:8]: print([str(c)[:30] if c is not None else None for c in r][:20])\n  if len(rows)>1:\n    hdr=[str(c) if c is not None else '' for c in rows[0]]\n    for i,h in enumerate(hdr):\n      vals=[r[i] for r in rows[1:] if i<len(r) and r[i] not in (None,'')]\n      c=collections.Counter(str(v)[:40] for v in vals)\n      if 0<len(c)<=25 and len(vals)>3: print('DISTINCT',h,dict(c.most_common(12)))\n`);
+        log("P." + label + ".SHEETS", execSync(`python3 /tmp/x.py "${file}"`, { timeout: 120000 }).toString().slice(0, 6000));
+      } else log("P." + label + ".HEAD", execSync(`head -c 1500 "${file}"`).toString());
+    } catch (e) { log("P." + label + ".ERR", String(e).slice(0, 220)); }
+    break;
   }
 }
