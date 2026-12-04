@@ -29,8 +29,8 @@ ok(FP.length > 0 && FP.every(([, v]) => v === 'other project'), 'every FP type i
 ok(Object.entries(PHX.type_map).filter(([, v]) => v === 'Civic/Public').map(([k]) => k).join() === 'AVIATION FACILITY', 'AVIATION FACILITY is still the one Civic/Public type');
 
 // The keyword helper.
-const yes = ['ELEMENTARY SCHOOL FIRE ALARM', 'Desert View School', 'HIGH SCHOOL SPRINKLER'];
-const no = ['2301 E INDIAN SCHOOL', 'W INDIAN SCHOOL RD TENANT', 'BACK TO SCHOOL BASH', 'Aqua Ducks Swim School', 'Gattis School Rd', 'FIRE ALARM REPLACEMENT', 'Truck Driving School'];
+const yes = ['MADISON ROSE LANE ELEMENTARY SCHOOL', 'THRIVE POINT HIGH SCHOOL - SPRINKLERS', 'ST AGNES CATHOLIC SCHOOL', 'ELEMENTARY SCHOOL FIRE ALARM', 'Desert View School', 'HIGH SCHOOL SPRINKLER'];
+const no = ['2301 E INDIAN SCHOOL', 'W INDIAN SCHOOL RD TENANT', 'BACK TO SCHOOL BASH', 'Aqua Ducks Swim School', 'Gattis School Rd', 'FIRE ALARM REPLACEMENT', 'Truck Driving School', 'ARCHANGEL MICHAEL SUNDAY SCHOOL', 'THE LABORERS TRAINING SCHOOL', 'LABORERS TRAINING SCHOOL - F/A'];
 yes.forEach((n) => ok(HS.projectType.civicSubjectName(n) === true, 'school subject: ' + n));
 no.forEach((n) => ok(HS.projectType.civicSubjectName(n) === false, 'not a school subject: ' + n));
 
