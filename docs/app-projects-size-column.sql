@@ -19,8 +19,8 @@ begin;
 set local lock_timeout = '3s';        -- if the table is busy, fail fast instead of queueing behind (and blocking) the refresh jobs
 set local statement_timeout = '30s';
 
--- NOTE: app_projects already has a legacy TEXT column called `size` (always NULL; still written as NULL by app_refresh_zip and read for display
--- by lib/data.js and development.html). It is left exactly as it is. The new column is named stated_size so the two never collide.
+-- NOTE: app_projects already has a legacy TEXT column called `size`. IT IS UNUSED AND MUST NOT BE WRITTEN (founder, 2026-12-04): always NULL, still
+-- written as NULL by app_refresh_zip and read for display by lib/data.js and development.html. It is left exactly as it is. The new column is named stated_size so the two never collide.
 -- guard: refuse if a column called stated_size already exists with a different type
 do $$
 declare t text;

@@ -15,12 +15,12 @@ and the connector's status buckets are not reproduced. A text column (DeKalb `sq
 | dekalb-county-building-permits | squareFootage | 12,407 / 25,655 | 48.4% | **48.4%** | **Mapped** (floor area). Passes the gate. |
 | austin-subdivision-cases | proposed_no_of_lots | 9,418 / 15,381 | 61.2% | | **Mapped** |
 | | proposed_no_of_units | 4,230 / 15,381 | 27.5% | | **Mapped** |
-| | gross_site_area_acres | 6,746 / 15,381 | 43.9% | **78.5%** (all three) | **Withdrawn 2026-12-04:** the 30-row spot-check against legal-description acreage FAILED (3 of 30; `docs/size-coverage/austin-subdivision-scope-check-2026-12-04.md`). Not mapped. |
+| | gross_site_area_acres | 6,746 / 15,381 | 43.9% | **78.5%** (all three) | **Out (founder, 2026-12-04):** the 30-row comparison with legal-description acreage was inconclusive (`docs/size-coverage/austin-subdivision-scope-check-2026-12-04.md`). Revisit only with corroboration. Not mapped. |
 | austin-zoning-cases | gross_site_area_acres | 1,508 / 6,974 | 21.6% | 21.6% | **Not mapped.** Clears the gate, but the dictionary does not confirm project scope (below). |
-| huntsville-building-permits | NumberOfUnits | 19,225 / 19,225 | 100% | 100% | **Not mapped.** The dictionary does not confirm project scope (below). |
+| huntsville-building-permits | NumberOfUnits | 19,225 / 19,225 | 100% | 100% | **Unmapped (founder).** The dictionary does not confirm project scope; in 20 sampled permits the value is 1 every time, including 3 'Multi Apt' permits. |
 | | BuildingSize | 6,410 / 19,225 | 33.3% | | **Not mapped**, same reason. |
 | sioux-falls-building-permits | DwellingUnits | 1,667 / 26,356 | 6.3% | **6.3%** | **Held; fails the 20% gate.** |
-| overland-park-building-permits | SquareFeet | 2,971 / 14,648 | 20.3% | **20.3%** | **Held.** Clears the gate by 0.3 points on the publisher's count; awaiting your call. |
+| overland-park-building-permits | SquareFeet | 2,971 / 14,648 | 20.3% | **20.3%** | **Unmapped (founder, 2026-12-04).** Re-measured on stored rows: 20.2% of distinct permits but 16.4% of stored rows (ZIP copies), so it does not clear 20%. |
 | | NumberUnits | 1,055 / 14,648 | 7.2% | | Held; fails the gate on its own. |
 
 ## What the data dictionaries say (read from the publishers, 2026-12-04)
@@ -44,4 +44,5 @@ and the connector's status buckets are not reproduced. A text column (DeKalb `sq
   measurement), still written as NULL by `app_refresh_zip` and read for display by `lib/data.js` and `development.html`. It is not reused.
   The new column is `stated_size` (jsonb), parked in `docs/app-projects-size-column.sql`; nothing reaches the quality-of-life score until
   that column and a materializer change exist (separate, approved database changes).
+- `app_projects.size` (text) is a legacy column that is unused and must not be written. The new value goes in `stated_size`.
 - Connectors other than Socrata and ArcGIS do not read `size`; the gate refuses a `size` block on any other platform.
