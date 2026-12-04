@@ -4974,10 +4974,14 @@ proven load-bearing by mutation). **Units 1 and 3 are untouched; `data_quality`,
   Self-describing values were resolved against the layer's **own `PER_TYPE` department code**
   (a live `PER_TYPE × PER_TYPE_DESC × SCOPE_DESC` crosstab): `F####` is the Fire range, and
   **63 of its 136 values are not `FP `/`FIRE`-prefixed** (DEDICATED FUNCTION MONITORING F175,
-  PRE-ACTION SYSTEM F107, PRIVATE FIRE FLOW TEST F810 …) — Civic/Public on the code, never a
-  guess; where the fire permit's SUBJECT is industrial (INDUSTRIAL OVEN, WRECKING YARDS, HIGH
-  PILE COMBUSTIBLE STORAGE …) the subject wins, and solar PV (5,558 rows) is Utility, not a fire
-  inspection.
+  PRE-ACTION SYSTEM F107, PRIVATE FIRE FLOW TEST F810 …). 🛑 **CORRECTED 2026-12-04 (founder):
+  the fire range is NOT Civic/Public.** Fire-prevention (FP) types are a code-compliance class, not a
+  subject, and all 96 stay mapped to "other project". A permit is Civic by its SUBJECT: its own title
+  names a school (`HS.projectType.civicSubjectName`, opt-in `civic_subject` on this entry), or the source itself
+  states a Civic/Public class (AVIATION FACILITY). Nothing else is inferred; see
+  `docs/maps-go-live-governance.md` §0ab. Where the fire permit's SUBJECT is industrial (INDUSTRIAL
+  OVEN, WRECKING YARDS, HIGH PILE COMBUSTIBLE STORAGE …) the subject wins, and solar PV (5,558 rows)
+  is Utility, not a fire inspection.
   ⚠️ **CI status, so nobody re-investigates: `verify-development` FAILED (run 30319267075) but
   NO Phoenix page is in its failure list** — 390 lines over 165 ZIPs, the only Arizona-range
   entries being 85724 + 85745, **both Tucson/Pima**; **0 of the 136 Maricopa ZIPs failed**. It is

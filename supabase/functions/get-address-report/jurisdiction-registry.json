@@ -7260,6 +7260,7 @@
     {
       "registry_id": "phoenix-building-permits",
       "geocode_assemble": true,
+      "civic_subject": true,
       "platform": "arcgis",
       "service_url": "https://maps.phoenix.gov/pub/rest/services/Public/Planning_Permit/MapServer/1",
       "dataset_url": "https://apps-secure.phoenix.gov/pdd/search/permits",
