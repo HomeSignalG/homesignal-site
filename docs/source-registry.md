@@ -13568,3 +13568,15 @@ Caveats on the 96740 entries (unverified or inferred):
 - `file_date_kind: "hearing"` for Special Permits is inferred from sibling layers naming the date HEARING_DA; the connector ignores `file_date_label`.
 - Special Permit dates are M/D/YYYY text, so the window is applied by PERMIT_NO year prefix (`>= 2025000000`); 85 of 136 in-ZIP rows have unparseable dates and stay dateless.
 - Special Permits type is free text (unclassified); Final Subdivisions has an opaque id as title and the generic Development type. No license is stated on either item.
+
+## PORTLAND COMMERCIAL CONSTRUCTION PERMITS (2026-12-04) — `portland-commercial-construction-permits`
+
+City of Portland BDS, `Public/BDS_Permit_Commercial_Construction/MapServer/15` (portlandmaps.com, ArcGIS). Point layer, 5,123 rows on 2026-12-03, every row `WORK_DESCRIPTION = New Construction`, newest `ISSUED` 2026-11-25. `MaxRecordCount` 4,000: the connector pages by offset (read 5,123 unique rows at 1,000 and at 4,000 per page).
+- **Type** is the building occupancy (`TYPE`, 13 values). 12 are mapped; **Utility (1,342 rows) is excluded** at source (`extra_where`): a 30-row sample was trash enclosures, tanks, a monopole and site work, none a dwelling. Assembly maps to Development, which draws as **Other project**.
+- **Status:** approved = Issued, Approved to Issue, Under Inspection; operating = Final; proposed = Application, Under Review; excluded = Expired, Abandoned, Admin Hold.
+- **Dates:** `ISSUED`, and for a row with no `ISSUED` (457 on 2026-12-03, every one with an `INTAKECOMPLETEDATE`) the intake date, read as a `filed` date (new connector option `file_date_fallback`). Window 730 days, expressed once in `recency_expr`.
+- **Case number** is `FOLDERKEY`; the record link is the row's own `PORTLAND_MAPS_URL` (`…/detail/permit/<FOLDERKEY>_did/`, FOLDERKEY in the link on 5,123 of 5,123 rows). **UNVERIFIED:** the portlandmaps.com detail page is a JavaScript shell (the same 26,927-byte page for a real and a made-up id), so it cannot be shown that the link opens the right record.
+- **Coverage:** Multnomah and Washington (the layer's own `COUNTY`: Multnomah 5,079, Washington 5, blank 39). Not Clackamas, so 97222 and 97267 (labelled Clackamas) do not run this source; 97267 has no layer point in its bounding box.
+- **Known miss, pinned in a test:** a permit the city cancelled can still read `STATUS = Final` (e.g. FOLDERKEY 2454923, "[16-JAN-09] Cancelled by …"); it is emitted as operating.
+- **Residential gate (not changed here):** 88% of the in-window Residential-typed rows read UNRESOLVED to the shared gate ("PDOX PS - NEW 31 UNIT APARTMENT BUILDING"), so most would not draw as Residential until a family rule is approved.
+- Tests: `test/portland-commercial-construction.test.ts`, `test/portland-commercial-chips.test.mjs`.
