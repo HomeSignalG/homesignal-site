@@ -729,6 +729,12 @@
         "county": "Hartford"
       }
     ],
+    "hawaii-county-building-permits-extract": [
+      {
+        "state": "HI",
+        "county": "Hawaii"
+      }
+    ],
     "hawaii-county-final-subdivisions": [
       {
         "state": "HI",

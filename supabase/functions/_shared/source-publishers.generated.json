@@ -461,6 +461,10 @@
    "agency": "City of Hartford",
    "dataset": "utility.arcgis.com, service HartfordOpenDataTables"
   },
+  "hawaii-county-building-permits-extract": {
+   "agency": "County of Hawaiʻi Department of Public Works — Building Division (monthly Building Permits Extract)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
   "hawaii-county-final-subdivisions": {
    "agency": "County of Hawaiʻi Planning Department — Final Subdivisions",
    "dataset": "services1.arcgis.com, service Final_Subdivisions",
