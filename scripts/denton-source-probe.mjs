@@ -1,73 +1,104 @@
-// READ-ONLY recon pass 6: anonymous WebLink listing + downloads. Throwaway.
-import { execSync } from "node:child_process"; import { writeFileSync, mkdirSync, statSync } from "node:fs";
+// READ-ONLY recon pass 7 (plan phase for the monthly extract). Anonymous GET + the WebLink browse call. Throwaway.
+import { execSync } from "node:child_process"; import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 const UA = "HomeSignal-source-recon/1.0 (+https://jodytracks.com)";
 const log = (tag, o) => console.log(tag, typeof o === "string" ? o : JSON.stringify(o));
 const jar = {};
-async function req(url, opts = {}, hops = 0) {
+async function req(url, opts = {}, hops = 0, nojar = false) {
   const h = { "User-Agent": UA, ...(opts.headers || {}) };
-  const host = new URL(url).host; const ck = Object.entries(jar[host] || {}).map(([k, v]) => k + "=" + v).join("; "); if (ck) h.Cookie = ck;
+  const host = new URL(url).host; const ck = nojar ? "" : Object.entries(jar[host] || {}).map(([k, v]) => k + "=" + v).join("; "); if (ck) h.Cookie = ck;
   const r = await fetch(url, { ...opts, headers: h, redirect: "manual", signal: AbortSignal.timeout(90000) });
-  (r.headers.getSetCookie ? r.headers.getSetCookie() : []).forEach(c => { const [kv] = c.split(";"); const i = kv.indexOf("="); (jar[host] ||= {})[kv.slice(0, i).trim()] = kv.slice(i + 1); });
-  if ([301, 302, 303, 307, 308].includes(r.status) && hops < 8) return req(new URL(r.headers.get("location"), url).href, { headers: opts.headers }, hops + 1);
+  if (!nojar) (r.headers.getSetCookie ? r.headers.getSetCookie() : []).forEach(c => { const [kv] = c.split(";"); const i = kv.indexOf("="); (jar[host] ||= {})[kv.slice(0, i).trim()] = kv.slice(i + 1); });
+  if ([301, 302, 303, 307, 308].includes(r.status) && hops < 8) return req(new URL(r.headers.get("location"), url).href, { headers: opts.headers }, hops + 1, nojar);
   return r; }
+const T = async (u, o, nojar) => { try { const r = await req(u, o, 0, nojar); return { status: r.status, ct: r.headers.get("content-type"), body: await r.text(), url: r.url }; } catch (e) { return { status: 0, err: String(e).slice(0, 120), body: "" }; } };
+const B = async (u, nojar) => { const r = await req(u, {}, 0, nojar); return { status: r.status, ct: r.headers.get("content-type"), cd: r.headers.get("content-disposition"), b: Buffer.from(await r.arrayBuffer()) }; };
+const J = async (u) => { const r = await T(u); try { return JSON.parse(r.body); } catch { return { _raw: r.body.slice(0, 200), _status: r.status }; } };
 const BASE = "https://records.hawaiicounty.gov/weblink"; const REPO = "PublicDocuments";
-const text = async (u, o) => { const r = await req(u, o); return { status: r.status, body: await r.text() }; };
-const bin = async (u) => { const r = await req(u); return { status: r.status, ct: r.headers.get("content-type"), cd: r.headers.get("content-disposition"), b: Buffer.from(await r.arrayBuffer()) }; };
-await text(`${BASE}/Browse.aspx?dbid=1&startid=24977`);
-async function list(id) {
-  const r = await text(`${BASE}/FolderListingService.aspx/GetFolderListing2`, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8", Accept: "application/json", "X-Requested-With": "XMLHttpRequest", Referer: `${BASE}/Browse.aspx?dbid=1&startid=${id}` }, body: JSON.stringify({ repoName: REPO, folderId: id, getNewListing: true, start: 0, end: 500, sortColumn: "", sortAscending: true }) });
-  const j = JSON.parse(r.body); return { total: j.data.totalEntries, name: j.data.name, items: (j.data.results || []).map(e => ({ id: e.entryId, name: e.name, ext: e.extension, folder: e.type === 0 && !e.extension, pages: e.data[1], created: e.data[3], modified: e.data[4], mime: e.mediaMimeType })) };
-}
-mkdirSync("/tmp/dl", { recursive: true });
-
-
-import { readFileSync } from "node:fs";
-
-const FILES = [["nov", 160702], ["oct", 160271], ["sep", 159395]];
-writeFileSync("/tmp/k.py", `import sys,collections,datetime
-import openpyxl,warnings
+await T(`${BASE}/Browse.aspx?dbid=1&startid=24977`);
+// does the download need the session cookie?
+const nc = await B(`${BASE}/ElectronicFile.aspx?docid=160702&dbid=1&repo=${REPO}`, true);
+log("R.NOCOOKIE", { status: nc.status, ct: nc.ct, size: nc.b.length, magic: nc.b.slice(0, 4).toString("latin1").replace(/[^\x20-\x7e]/g, ".") });
+// files
+const FILES = [["nov", 160702], ["oct", 160271], ["sep", 159395]]; mkdirSync("/tmp/dl", { recursive: true });
+for (const [l, id] of FILES) { const d = await B(`${BASE}/ElectronicFile.aspx?docid=${id}&dbid=1&repo=${REPO}`); writeFileSync(`/tmp/dl/${l}.xlsx`, d.b); log("R.FILE", { l, id, status: d.status, size: d.b.length, cd: d.cd && decodeURIComponent(d.cd.split("filename*=UTF-8''")[1] || "").slice(0, 60) }); }
+execSync("pip install -q openpyxl 2>&1 | tail -1", { timeout: 120000 });
+writeFileSync("/tmp/parse.py", `import sys,json,warnings,datetime
 warnings.filterwarnings('ignore')
-f,label=sys.argv[1],sys.argv[2]
-wb=openpyxl.load_workbook(f,data_only=True); ws=wb.worksheets[0]
-rows=list(ws.iter_rows(values_only=True))
-hi=0
-for i,r in enumerate(rows[:12]):
-  if r and r[0]=='PERMITNUMBER': hi=i;break
-H=[str(c) if c is not None else '' for c in rows[hi]]
-idx={h:i for i,h in enumerate(H) if h}
-def g(r,k):
-  i=idx.get(k); v=r[i] if i is not None and i<len(r) else None
-  return '' if v is None else str(v).strip()
-data=[r for r in rows[hi+1:] if r and r[0]]
-def zone(r):
-  t=g(r,'PARCELNUMBER'); return t[:2]
-kona=[r for r in data if g(r,'PARCELNUMBER')[:1]=='7' and g(r,'PARCELNUMBER')[:2] in ('73','74','75','76','77')]
-addrk=[r for r in data if g(r,'MAL1').lstrip().startswith(('74-','75-','73-'))]
-print(label,'total',len(data),'TMK-zone7(73-77):',len(kona),'MAL1 73-/74-/75-:',len(addrk))
-print(label,'TMK prefix counts',dict(collections.Counter(g(r,'PARCELNUMBER')[:2] for r in data).most_common(14)))
-cut=datetime.datetime(2026,10,20)
-def d(r):
-  v=g(r,'ISSUEDATE')[:10]
-  try: return datetime.datetime.strptime(v,'%Y-%m-%d')
-  except: return None
-for r in kona[:60]:
-  print('KONA',label,g(r,'PERMITNUMBER'),'|',g(r,'ISSUEDATE')[:10],'|',g(r,'TypeOfUse'),'|',g(r,'ScopeofWork'),'|',g(r,'ProjectType'),'|',g(r,'ProjectClassCategory')[:26],g(r,'ProjectClassCode'),'|occ',g(r,'OccupancyCode'),'|units',g(r,'NumberofUnits'),'|sf',g(r,'MajorFloorAreaSqFt'),'|val',g(r,'VALUATION'),'|',g(r,'PARCELNUMBER')[:12],'|',g(r,'MAL1')[:34])
-print(label,'KONA by scope',dict(collections.Counter(g(r,'ScopeofWork') for r in kona)))
-print(label,'KONA by TypeOfUse',dict(collections.Counter(g(r,'TypeOfUse') or '(blank)' for r in kona)))
-print(label,'KONA by ProjectType',dict(collections.Counter(g(r,'ProjectType') for r in kona)))
-print(label,'ISLAND non-residential TypeOfUse sample',[ (g(r,'TypeOfUse'),g(r,'ScopeofWork'),g(r,'ProjectType'),g(r,'VALUATION'),g(r,'MAL1')[:24]) for r in data if g(r,'TypeOfUse') not in ('Single-Family Dwelling','Accessory','','Farm Dwelling','Other')][:14])
-print(label,'DATE range',min(d(r) for r in data if d(r)),max(d(r) for r in data if d(r)))
+import openpyxl
+out={}
+for l in ['nov','oct','sep']:
+  wb=openpyxl.load_workbook('/tmp/dl/%s.xlsx'%l,data_only=True); ws=wb.worksheets[0]; rows=list(ws.iter_rows(values_only=True))
+  hi=next(i for i,r in enumerate(rows[:12]) if r and r[0]=='PERMITNUMBER')
+  H=[str(c).strip() if c is not None else '' for c in rows[hi]]
+  rec=None
+  for r in rows[:hi]:
+    for c in r:
+      if c and str(c).startswith('Rec Cnt'): rec=str(c)
+  data=[]
+  for r in rows[hi+1:]:
+    if not r or not r[0]: continue
+    d={H[i]:(None if (c is None or str(c).strip()=='') else (c.isoformat() if hasattr(c,'isoformat') else str(c).strip())) for i,c in enumerate(r) if i<len(H) and H[i]}
+    data.append(d)
+  out[l]={'header':[h for h in H if h],'header_row':hi+1,'rec_cnt':rec,'sheet':ws.title,'rows':data,'first_cell':str(rows[0][0])[:30]}
+json.dump(out,open('/tmp/dl/all.json','w'))
 `);
-for (const [label, id] of FILES) {
-  const d = await bin(`${BASE}/ElectronicFile.aspx?docid=${id}&dbid=1&repo=${REPO}`); const file = `/tmp/dl/${label}.xlsx`; writeFileSync(file, d.b);
-  try { execSync("pip install -q openpyxl 2>&1 | tail -1", { timeout: 120000 }); console.log("K>>>" + label + "\n" + execSync(`python3 /tmp/k.py "${file}" ${label} 2>&1`, { timeout: 120000 }).toString().slice(0, 9000)); } catch (e) { console.log("K.ERR " + String(e.stdout || e).slice(0, 1200)); }
+execSync("python3 /tmp/parse.py"); const ALL = JSON.parse(readFileSync("/tmp/dl/all.json", "utf8"));
+const rowsAll = []; 
+for (const l of ["nov", "oct", "sep"]) { const X = ALL[l]; const ds = X.rows.map(r => (r.ISSUEDATE || "").slice(0, 10)).filter(Boolean).sort();
+  log("R.MONTH", { l, sheet: X.sheet, header_row: X.header_row, title_cell: X.first_cell, rec_cnt: X.rec_cnt, rows: X.rows.length, min_issue: ds[0], max_issue: ds[ds.length - 1], header: X.header.join(",") });
+  const nb = {}; X.header.forEach(h => nb[h] = X.rows.filter(r => r[h] != null).length); log("R.NONBLANK." + l, nb);
+  X.rows.forEach(r => rowsAll.push({ ...r, _m: l })); }
+// ---- PII ----
+const personLike = (s) => s && !/\(|owner|none|llc|inc|corp|co\b|company|construction|builders?|electric|plumbing|solar|roofing|hawaii|county|state|llp|ltd|enterprises|services|contracting|pacific|energy|power|homes|development/i.test(s);
+for (const l of ["nov", "oct", "sep"]) { const rs = ALL[l].rows;
+  log("R.PII." + l, { OWNERNAME_nonblank: rs.filter(r => r.OWNERNAME).length, OWNERNAME_sample: rs.filter(r => r.OWNERNAME).slice(0, 4).map(r => r.OWNERNAME), CONTRACTOR_nonblank: rs.filter(r => r.CONTRACTOR).length, CONTRACTOR_owner_builder: rs.filter(r => /owner-builder/i.test(r.CONTRACTOR || "")).length, CONTRACTOR_person_like: rs.filter(r => personLike(r.CONTRACTOR)).length, CONTRACTOR_person_sample: rs.filter(r => personLike(r.CONTRACTOR)).slice(0, 4).map(r => r.CONTRACTOR), PLANSBY_nonblank: rs.filter(r => r.PLANSBY).length, PLANSBY_sample: rs.filter(r => r.PLANSBY).slice(0, 3).map(r => r.PLANSBY) }); }
+// ---- TMK structure + dedup ----
+const parent = (t) => { const d = (t || "").replace(/\D/g, ""); return d.length >= 8 ? "3" + d.slice(0, 8) : null; };
+for (const l of ["nov", "oct", "sep"]) { const rs = ALL[l].rows;
+  const lens = {}; rs.forEach(r => { const n = (r.PARCELNUMBER || "").replace(/\D/g, "").length; lens[n] = (lens[n] || 0) + 1; });
+  const cpr = rs.filter(r => (r.PARCELNUMBER || "").replace(/\D/g, "").slice(8) !== "0000" && (r.PARCELNUMBER || "").replace(/\D/g, "").length === 12).length;
+  const key = (r) => [parent(r.PARCELNUMBER), r.ScopeofWork, r.ProjectType, r.ProjectClassCode, r.TypeOfUse, r.VALUATION].join("|");
+  const keyLoose = (r) => [parent(r.PARCELNUMBER), r.ScopeofWork, r.ProjectClassCode, (r.ISSUEDATE || "").slice(0, 7)].join("|");
+  const g = {}; rs.forEach(r => (g[key(r)] ||= []).push(r)); const g2 = {}; rs.forEach(r => (g2[keyLoose(r)] ||= []).push(r));
+  const top = Object.entries(g).sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([k, v]) => ({ k, n: v.length, addr: v[0].MAL1 }));
+  log("R.DEDUP." + l, { rows: rs.length, tmk_len_dist: lens, rows_with_cpr_unit: cpr, distinct_parent_tmk: new Set(rs.map(r => parent(r.PARCELNUMBER))).size, distinct_permit_numbers: new Set(rs.map(r => r.PERMITNUMBER)).size, groups_strict: Object.keys(g).length, groups_loose: Object.keys(g2).length, top });
 }
-// TMK join check against the county parcel layer (2024 snapshot) in the org
-const P = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services";
-const sv = await (await fetch(`${P}/Hilo_Bay_Watershed_Management_Plan_RFP_GIS/FeatureServer/2?f=json`, { headers: { "User-Agent": UA } })).json().catch(() => null);
-log("TMK.PARCELLAYER", { name: sv && sv.name, fields: sv && (sv.fields || []).map(f => f.name + ":" + f.type.replace("esriFieldType", "")).join(",") });
-for (const tmk of ["750230130000", "810220910000", "150500630000"]) {
-  const r = await (await fetch(`${P}/Hilo_Bay_Watershed_Management_Plan_RFP_GIS/FeatureServer/2/query?` + new URLSearchParams({ where: `1=1`, returnCountOnly: "true", f: "json" }), { headers: { "User-Agent": UA } })).json().catch(() => null);
-  log("TMK.COUNT", r);
-  break;
+// ---- parcel layers ----
+const sw = await J("https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer?f=json");
+log("J.STATEWIDE", { err: sw._raw || sw.error, layers: (sw.layers || []).filter(l => /parcel/i.test(l.name)).map(l => l.id + ":" + l.name).slice(0, 12) });
+const COH = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/1offMapAssignments_gdb/FeatureServer/2";
+const cm = await J(COH + "?f=json"); log("J.COH", { name: cm.name, geom: cm.geometryType, fields: (cm.fields || []).map(f => f.name + ":" + f.type.replace("esriFieldType", "")).join(","), err: cm._raw || cm.error });
+const swLayer = (sw.layers || []).find(l => /^parcels?$/i.test(l.name)) || (sw.layers || []).find(l => /parcel/i.test(l.name));
+let swMeta = null; if (swLayer) { swMeta = await J(`https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/${swLayer.id}?f=json`); log("J.SWLAYER", { id: swLayer.id, name: swMeta.name, geom: swMeta.geometryType, fields: (swMeta.fields || []).map(f => f.name + ":" + f.type.replace("esriFieldType", "")).join(","), count: (await J(`https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/${swLayer.id}/query?where=1%3D1&returnCountOnly=true&f=json`)).count }); }
+const tmkField = (meta, re) => ((meta && meta.fields) || []).find(f => re.test(f.name));
+const cohF = tmkField(cm, /^tmk/i), swF = tmkField(swMeta, /^tmk/i);
+log("J.TMKFIELDS", { coh: cohF && cohF.name, sw: swF && swF.name });
+function centroid(rings) { let A = 0, cx = 0, cy = 0; for (const ring of rings) { for (let i = 0, n = ring.length - 1; i < n; i++) { const [x0, y0] = ring[i], [x1, y1] = ring[i + 1]; const a = x0 * y1 - x1 * y0; A += a; cx += (x0 + x1) * a; cy += (y0 + y1) * a; } } if (!A) { const p = rings[0][0]; return p; } return [cx / (3 * A), cy / (3 * A)]; }
+const allParents = [...new Set(rowsAll.map(r => parent(r.PARCELNUMBER)).filter(Boolean))];
+log("J.PARENTS", { unique_parent_tmk_3mo: allParents.length });
+async function lookup(base, field, tmks, cohStyle) {
+  const found = {};
+  for (let i = 0; i < tmks.length; i += 100) {
+    const chunk = tmks.slice(i, i + 100); const lst = chunk.map(t => `'${t}'`).join(",");
+    const p = new URLSearchParams({ f: "json", where: `${field} IN (${lst})`, outFields: field, returnGeometry: "true", outSR: "4326", maxAllowableOffset: "0.00005", resultRecordCount: "2000" });
+    const r = await J(`${base}/query?${p}`);
+    if (r.error || r._raw) { log("J.QERR", { base: base.slice(-50), err: JSON.stringify(r.error || r._raw).slice(0, 200) }); continue; }
+    for (const f of r.features || []) { const k = String(f.attributes[field]).trim(); if (f.geometry && f.geometry.rings) { const [x, y] = centroid(f.geometry.rings); (found[k] ||= []).push([y, x]); } else (found[k] ||= []).push(null); }
+  } return found; }
+const results = {};
+if (cohF) results.coh = await lookup(COH, cohF.name, allParents, true);
+if (swLayer && swF) results.sw = await lookup(`https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/${swLayer.id}`, swF.name, allParents, false);
+for (const [k, v] of Object.entries(results)) log("J.MATCH." + k, { parents_queried: allParents.length, matched: Object.keys(v).length, rate: +(Object.keys(v).length / allParents.length).toFixed(3), multi_polygon: Object.values(v).filter(a => a.length > 1).length });
+// per-month row match with best layer
+const best = (results.sw && Object.keys(results.sw).length >= Object.keys(results.coh || {}).length) ? "sw" : "coh";
+for (const l of ["nov", "oct", "sep"]) { const rs = ALL[l].rows; const m = rs.filter(r => results[best] && results[best][parent(r.PARCELNUMBER)]).length; log("J.ROWMATCH." + l, { layer: best, rows: rs.length, matched: m, unmatched: rs.length - m, unmatched_sample: rs.filter(r => !(results[best] && results[best][parent(r.PARCELNUMBER)])).slice(0, 6).map(r => [r.PARCELNUMBER, r.MAL1])}); }
+// centroids for zone 7x parents (for ZIP polygon test) + compact rows
+const out = []; for (const t of allParents) { if (!/^37[2-8]/.test(t)) continue; const c = results[best] && results[best][t]; if (c && c[0]) out.push([t, +c[0][0].toFixed(6), +c[0][1].toFixed(6)]); }
+console.log("CENT>>>" + JSON.stringify(out));
+for (const r of rowsAll) { const p = parent(r.PARCELNUMBER); if (!p || !/^37[2-8]/.test(p)) continue; console.log("ROW " + JSON.stringify([r._m, r.PERMITNUMBER, (r.ISSUEDATE || "").slice(0, 10), p, r.TypeOfUse, r.ScopeofWork, r.ProjectType, r.ProjectClassCategory, r.ProjectClassCode, r.OccupancyCode, r.NumberofUnits, r.MajorFloorAreaSqFt, r.VALUATION, r.MAL1])); }
+// ---- rights ----
+for (const u of ["https://records.hawaiicounty.gov/robots.txt", "https://records.hawaiicounty.gov/weblink/Welcome.aspx?dbid=1", "https://www.hawaiicounty.gov/terms-of-use", "https://www.hawaiicounty.gov/website-policies", "https://www.hawaiicounty.gov/our-county/legislative/office-of-the-county-clerk/open-records", "https://hawaii-county-public-works-hawaiicountygis.hub.arcgis.com/pages/about-public-works"]) {
+  const r = await T(u); const txt = r.body.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  log("L.PAGE", { u: u.slice(8, 90), status: r.status, len: r.body.length, terms: [...txt.matchAll(/.{0,140}(terms of use|terms and conditions|disclaimer|public domain|copyright|reuse|commercial use|open data|license|licence|may not be|prohibited).{0,180}/gi)].slice(0, 5).map(m => m[0]) });
 }
+const rb = await T("https://records.hawaiicounty.gov/robots.txt"); log("L.ROBOTS", rb.body.slice(0, 300));
