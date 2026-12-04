@@ -47,6 +47,8 @@ nav.tabs button.active{background:var(--accent);color:#fff;border-color:var(--ac
 .winbtn:hover{color:var(--ink)}
 main{padding-block:20px}  /* width and gutters: .hs-container (layout.css) */
 .tab{display:none}.tab.active{display:block}
+/* Tab 2: reserved space per card so a late read cannot move the cards under it (content longer than the reserve still grows downward, never reorders). */
+#zch-host{min-height:260px}#szh-host{min-height:220px}#zfh-host{min-height:260px}#feed-inv-slot{min-height:140px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin:8px 0 18px}
 .tile{background:var(--panel);border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:13px 14px;box-shadow:var(--shadow-sm)}
 .tile.s-real{border-left-color:var(--real)}.tile.s-persist{border-left-color:var(--persist)}
@@ -215,7 +217,15 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
   <nav class="tabs"><button class="active" data-tab="exec">1 · Executive Summary</button><button data-tab="feed">2 · Feed Intelligence</button><button data-tab="projects">3 · Project Pipeline</button><button data-tab="outreach">4 · Outreach Tracker</button><button data-tab="engagement">5 · Engagement Tracker</button><button data-tab="website">6 · Website Behavior</button><button data-tab="tags">7 · Tag Intelligence</button><button data-tab="alertperf">8 · Alert Performance</button><button data-tab="homeowners">9 · Homeowner Intelligence</button><button data-tab="acquisition">10 · Acquisition Metrics</button><button data-tab="videoproducer">11 · Video Producer</button><button data-tab="bluesky">12 · Bluesky Posts</button><button data-tab="premium">13 · Premium Waitlist</button><button data-tab="arearequests">14 · Area requests</button><button data-tab="saleshandy">15 · Saleshandy</button><button data-tab="youtubevideos">16 · YouTube Videos</button><button data-tab="impactstories">17 · Impact Stories</button><button data-tab="dossiers">18 · Development Dossiers</button><button data-tab="claimcheck">19 · Claim Check</button><button data-tab="weeklyreport">20 · Weekly Report</button></nav>
   <main class="hs-container">
     <div class="tab active" id="tab-exec"></div>
-    <div class="tab" id="tab-feed"></div>
+    <div class="tab" id="tab-feed">
+      <!-- Tab 2 card order is fixed here, not by script timing: Chip population, Subscriber ZIP Health, ZIP-feed roll-up, Feed Inventory, then the snapshot.
+           Each slot has reserved space, and the scripts fill the slot that is already there (they never insert a card). -->
+      <div id="zch-host" class="zch tab2-slot" data-slot="chip-population"><h3>Chip population</h3><p class="muted">Loading…</p></div>
+      <div id="szh-host" class="szh tab2-slot" data-slot="subscriber-zip-health"><h3>Subscriber ZIP Health</h3><p class="muted">Loading…</p></div>
+      <div id="zfh-host" class="zfh tab2-slot" data-slot="zip-feed-rollup"><h3>ZIP pages and feeds</h3><p class="muted">Loading…</p></div>
+      <div id="feed-inv-slot" class="tab2-slot" data-slot="feed-inventory"></div>
+      <div id="feed-snapshot"></div>
+    </div>
     <div class="tab" id="tab-projects"></div>
     <div class="tab" id="tab-outreach"></div>
     <div class="tab" id="tab-engagement"></div>
@@ -313,7 +323,7 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
 <script src="lib/residential-qualify.js?v=e929b792"></script>
 <script src="lib/n5-radius.js?v=4f9e7a28"></script>
 <script src="lib/zip-authoritative.js?v=20261029a"></script>
-<script src="lib/acq-zip-chip-health.js?v=b341e5da"></script>
+<script src="lib/acq-zip-chip-health.js?v=08e93c96"></script>
 <script src="lib/acq-youtube-videos.js?v=93a936a9"></script>
 <script src="lib/acq-video-suggest.js?v=b1284c80"></script>
 <script src="lib/acq-video-endings.js?v=6e124c92"></script>
@@ -578,6 +588,8 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
       if(id==='dossiers') return;
       if(id==='claimcheck') return;
       if(id==='weeklyreport') return;
+      // Tab 2: the cards live in the page, so the snapshot goes into its own slot below them.
+      if(id==='feed' && $('feed-snapshot')) el=$('feed-snapshot');
       el.innerHTML=tabs[id];
     });
     var vpEl=$('tab-videoproducer');
@@ -2368,7 +2380,8 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
         '<div style="overflow-x:auto"><table class="tbl" id="feed-inv-tbl">'+
         '<thead><tr><th>Tile</th><th>Topic</th><th>Sources</th><th>URL</th><th>Grade policy</th><th>Last published</th><th style="text-align:right">Items</th><th>Grade breakdown</th></tr></thead>'+
         '<tbody><tr><td colspan="8" class="muted">Loading…</td></tr></tbody></table></div>';
-      host.insertBefore(card, host.firstChild);
+      var slot=document.getElementById('feed-inv-slot');
+      if(slot) slot.appendChild(card); else host.insertBefore(card, host.firstChild);
     }
     refreshFeedInv();
     if(feedTimer) clearInterval(feedTimer);
