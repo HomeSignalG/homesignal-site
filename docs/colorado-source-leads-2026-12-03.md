@@ -52,6 +52,5 @@ All probes were live reads of the publisher's own public endpoints.
 
 ## Terms recorded for the sources kept (2026-12-04)
 - Jefferson County P&Z permits: county disclaimer page read; all-rights-reserved copyright and an accuracy disclaimer; no ban on commercial use or redistribution; the layer states no licence. Recorded in the entry's `_receipts`.
-- Centennial permits and plans: layer metadata states no use limit. The Website Terms of Use PDF (linked from the Privacy Policy page) was NOT read. Recorded as such.
-- Timnath: layer metadata states no use limit. The Privacy Policy and Disclaimer page answered HTTP 406 to an automated request and was NOT read. Recorded as such.
-
+- Centennial permits and plans: the Website Policies and Disclosures PDF (Administrative Directive 2018-CO-AD-01) was fetched by a plain request (HTTP 200) and read in full; no restriction on reuse or commercial use, an accuracy disclaimer only. Recorded in the entries' `_receipts`.
+- Timnath: layer metadata states no use limit. `https://timnath.org/website-accessibility/` answered HTTP 406 to an automated request on 2026-12-04; terms UNKNOWN, no workaround attempted. Recorded in the entry's `_receipts`.
