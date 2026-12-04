@@ -39,6 +39,9 @@ and the connector's status buckets are not reproduced. A text column (DeKalb `sq
 ## What this PR does not do
 - No database write, no migration, no deploy. The registry blocks and the connector change take effect only when this merges and the
   edge function is deployed.
-- A record now carries `size` in the report-sites payload, but **`public.app_projects` has no size column**, so nothing reaches the
-  quality-of-life score until a stored size field and its materializer change exist (a separate, approved database change).
+- A record now carries `size` in the report-sites payload, but nothing stores it. CORRECTION 2026-12-04: `public.app_projects` DOES have a
+  column called `size`, but it is a legacy **text** column, null on every row (pg_stats null_frac = 1; 0 of 479 rows in the 2026 shipped-corpus
+  measurement), still written as NULL by `app_refresh_zip` and read for display by `lib/data.js` and `development.html`. It is not reused.
+  The new column is `stated_size` (jsonb), parked in `docs/app-projects-size-column.sql`; nothing reaches the quality-of-life score until
+  that column and a materializer change exist (separate, approved database changes).
 - Connectors other than Socrata and ArcGIS do not read `size`; the gate refuses a `size` block on any other platform.
