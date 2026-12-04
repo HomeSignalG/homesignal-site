@@ -55,6 +55,23 @@ const ctx = await browser.newContext();
 const page = await ctx.newPage();
 const pageErrors = [];
 page.on('pageerror', e => pageErrors.push(String(e).slice(0, 200)));
+// DIAGNOSTICS ONLY (no assertion changes): when the property page never shows its action button, say WHY.
+// This suite loads the real supabase-js and the live Supabase reads, so a timeout can be a script that did not
+// load, a request that failed, or a read that never answered. The first failing CI run printed only the timeout.
+const diag = { consoleErrors: [], failed: [], pending: new Map(), slow: [] };
+page.on('console', m => { if (m.type() === 'error') diag.consoleErrors.push(m.text().slice(0, 200)); });
+page.on('requestfailed', r => diag.failed.push(r.method() + ' ' + r.url().slice(0, 140) + ' :: ' + ((r.failure() || {}).errorText || '')));
+page.on('request', r => diag.pending.set(r, Date.now()));
+page.on('requestfinished', r => { const t = Date.now() - (diag.pending.get(r) || Date.now()); diag.pending.delete(r); if (t > 3000) diag.slow.push(t + 'ms ' + r.url().slice(0, 140)); });
+page.on('requestfailed', r => diag.pending.delete(r));
+const printDiag = () => {
+  console.log('--- DIAGNOSTICS (property page never showed its action button) ---');
+  console.log('page errors: ' + JSON.stringify(pageErrors.slice(0, 10)));
+  console.log('console errors: ' + JSON.stringify(diag.consoleErrors.slice(0, 10)));
+  console.log('failed requests: ' + JSON.stringify(diag.failed.slice(0, 15)));
+  console.log('slow requests (>3s): ' + JSON.stringify(diag.slow.slice(0, 15)));
+  console.log('still pending: ' + JSON.stringify([...diag.pending.keys()].slice(0, 15).map(r => r.url().slice(0, 140))));
+};
 
 const waitShell = () => page.waitForFunction(() => !!document.querySelector('.hs-nav a'), null, { timeout: 30000 });
 const waitDecided = () => page.waitForFunction(() => window.__HS_REPORTS_READY === true, null, { timeout: 30000 });
@@ -79,7 +96,7 @@ console.log('='.repeat(78));
 // ═══ A/B. Property context + Premium surface ═══
 await page.goto(base + '/property.html?id=p2', { waitUntil: 'domcontentloaded' });
 await waitShell();
-await page.waitForSelector('#propReportBtn, .doact .btn', { timeout: 30000 });
+try { await page.waitForSelector('#propReportBtn, .doact .btn', { timeout: 30000 }); } catch (e) { printDiag(); throw e; }
 const fromProperty = await page.evaluate(() => {
   const p = (HS.state.properties || []).filter(function (x) { return x && x.id === 'p2'; })[0] || {};
   return {
