@@ -1,0 +1,25 @@
+name: bisect-prp
+on:
+  push:
+    branches: ['bisect/**']
+permissions:
+  contents: read
+jobs:
+  prp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install playwright
+        working-directory: ${{ github.workspace }}/..
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1.56.0 leaflet@1.9.4
+          npx playwright install --with-deps chromium
+      - name: property-reports-premium only
+        run: |
+          echo "COMMIT $(git rev-parse HEAD~1) (tested tree)"
+          node test/property-reports-premium.browser.test.mjs
