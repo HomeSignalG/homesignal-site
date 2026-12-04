@@ -67,9 +67,7 @@
       ],
       "size": {
         "lots": "proposed_no_of_lots",
-        "units": "proposed_no_of_units",
-        "acres": "gross_site_area_acres",
-        "scope": "project"
+        "units": "proposed_no_of_units"
       },
       "column_map": {
         "title": "case_name",

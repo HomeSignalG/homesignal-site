@@ -12,5 +12,6 @@
   "proposed_no_of_units": 4230,
   "gross_site_area_acres": 6746
  },
- "scope_basis": "Founder-approved 2026-12-04: gross_site_area_acres is this project's own gross site area (scope project). Publisher definition, in full: \"Area in acres\"; it does not say whose area. Evidence for project scope: in 8 recent rows it sits beside the proposed lot count at ordinary densities (262 lots with 37 acres, 5 with 7.67, 2 with 0.37). legal_description is never read."
+ "scope_basis": "NOT IN USE. gross_site_area_acres was approved for project scope on condition of a 30-row spot-check against legal_description acreage; the check FAILED on 2026-12-04 (see docs/size-coverage/austin-subdivision-scope-check-2026-12-04.md), so only lots and units are mapped.",
+ "any_of_note": "share measured over lots, units and gross_site_area_acres; lots + units alone are usable on a smaller share, re-measure before relying on it"
 }

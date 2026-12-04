@@ -15,7 +15,7 @@ and the connector's status buckets are not reproduced. A text column (DeKalb `sq
 | dekalb-county-building-permits | squareFootage | 12,407 / 25,655 | 48.4% | **48.4%** | **Mapped** (floor area). Passes the gate. |
 | austin-subdivision-cases | proposed_no_of_lots | 9,418 / 15,381 | 61.2% | | **Mapped** |
 | | proposed_no_of_units | 4,230 / 15,381 | 27.5% | | **Mapped** |
-| | gross_site_area_acres | 6,746 / 15,381 | 43.9% | **78.5%** | **Mapped**, scope `project`, the project's own gross site area. `legal_description` is never read. |
+| | gross_site_area_acres | 6,746 / 15,381 | 43.9% | **78.5%** (all three) | **Withdrawn 2026-12-04:** the 30-row spot-check against legal-description acreage FAILED (3 of 30; `docs/size-coverage/austin-subdivision-scope-check-2026-12-04.md`). Not mapped. |
 | austin-zoning-cases | gross_site_area_acres | 1,508 / 6,974 | 21.6% | 21.6% | **Not mapped.** Clears the gate, but the dictionary does not confirm project scope (below). |
 | huntsville-building-permits | NumberOfUnits | 19,225 / 19,225 | 100% | 100% | **Not mapped.** The dictionary does not confirm project scope (below). |
 | | BuildingSize | 6,410 / 19,225 | 33.3% | | **Not mapped**, same reason. |
