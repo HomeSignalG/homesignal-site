@@ -1,0 +1,14 @@
+county,zips,before_10,served_10,projected_10,core_before,core_served,core_projected,zips_at_10_served,zips_at_10_projected,served_missing_A,served_missing_B,served_missing_D,served_missing_E,served_missing_F,served_missing_NB,served_missing_NS,projected_missing_A,projected_missing_B,projected_missing_D,projected_missing_E,projected_missing_F,projected_missing_NB,projected_missing_NS
+Jefferson,11,8,35,37,8,35,37,0,0,62,0,3,0,0,10,0,60,0,3,0,0,10,0
+Adams,12,50,60,61,45,55,56,0,0,27,16,16,1,0,0,0,27,16,15,1,0,0,0
+Arapahoe,11,35,62,62,26,52,52,0,0,28,3,7,0,0,10,0,28,3,7,0,0,10,0
+Broomfield,1,0,0,2,0,0,2,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,8
+Boulder,10,31,49,58,30,44,52,0,0,38,12,1,0,0,0,0,29,12,1,0,0,0,0
+Douglas,14,50,62,62,50,62,62,0,0,37,28,3,0,0,10,0,37,28,3,0,0,10,0
+Denver,25,87,88,88,86,87,87,0,0,71,67,24,0,0,0,0,71,67,24,0,0,0,0
+Weld,11,0,5,14,0,5,14,0,0,75,4,4,7,0,0,15,68,3,3,7,0,0,15
+Larimer,13,0,12,12,0,12,12,0,0,0,5,0,22,0,10,81,0,5,0,22,0,10,81
+Morgan,1,0,0,2,0,0,2,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,8
+El Paso,34,9,9,9,9,9,9,0,0,0,58,25,129,0,0,119,0,58,25,129,0,0,119
+La Plata,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
+ALL,144,270,382,407,254,361,385,,,338,193,83,159,0,40,245,320,192,81,159,0,40,241

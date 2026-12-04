@@ -24,6 +24,7 @@
 // geometry {x:lng,y:lat} is flattened into __lng/__lat so the column_map reads it uniformly.
 
 import { http1Client } from "./http1.ts";
+import "../../_shared/project-type.generated.js";
 import { attemptFetch } from "./fetch-retry.ts";
 import { dropNullIsland } from "./null-island.ts";
 import { scopeField } from "./scope-text.ts";
@@ -194,6 +195,12 @@ export interface ArcgisRegistryEntry {
    *  explains why this is not expressible as `extra_where` on a mixed-type entry.
    *  Absent ⇒ behaviour unchanged. */
   commercial_work_evidence?: CommercialWorkEvidence;
+  /** CIVIC SUBJECT (founder ruling 2026-12-04, ITEM 4; docs/maps-go-live-governance.md §0ab).
+   *  Civic is the permit's SUBJECT, not its permit class. Opt-in: a record whose own title names a
+   *  school (HS.projectType.civicSubjectName, lib/project-type.js — the one explicit keyword list) is typed
+   *  Civic/Public even when its permit class (e.g. a fire-prevention type) maps elsewhere. The
+   *  type_map is never changed. Absent => behaviour unchanged. */
+  civic_subject?: boolean;
   /** MINOR-REPAIR NOISE FILTER (additive, opt-in; sources/record-hygiene.ts). Drops a record only when
    *  its type_source value is listed in `types` AND its scope text names a routine minor repair (furnace,
    *  fire-alarm replacement, water-damage repair ...) AND states no development evidence (new
@@ -621,7 +628,11 @@ async function normalizeRow(
     (col) => readCol(row, col), soleTypeCol(entry),
   );
   if (commercialGate.downgraded) report.commercial_downgraded++;
-  const useType = commercialGate.useType;
+  // CIVIC SUBJECT (opt-in, ITEM 4): the record's own title names a school -> Civic/Public. Only
+  // the explicit keyword list in lib/project-type.js decides; nothing is inferred.
+  const civicSubject = entry.civic_subject === true
+    && (globalThis as any).HS?.projectType?.civicSubjectName?.(title) === true;
+  const useType = civicSubject ? "Civic/Public" : commercialGate.useType;
 
   // geography: source coords → point; else geocode a full address → address; else jurisdiction.
   let lat = numOrNull(readCol(row, cm.lat));

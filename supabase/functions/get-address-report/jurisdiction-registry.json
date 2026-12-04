@@ -4178,6 +4178,53 @@
       "out_fields": ["FOLDERKEY", "APPLICATION", "STATUS", "TYPE", "DESCRIPTION", "ISSUED", "INTAKECOMPLETEDATE", "HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE", "PORTLAND_MAPS_URL", "NUMNEWUNITS", "TOTALSQFT"]
     },
     {
+      "registry_id": "portland-commercial-demolition-permits",
+      "platform": "arcgis",
+      "service_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Demo/MapServer/15",
+      "dataset_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Demo/MapServer/15",
+      "jurisdiction": "City of Portland",
+      "coverage": [{ "state": "OR", "county": "Multnomah" }, { "state": "OR", "county": "Washington" }],
+      "column_map": {
+        "title": ["WORK_DESCRIPTION", "TYPE", "DESCRIPTION"],
+        "status_raw": "STATUS",
+        "type_source": "TYPE",
+        "file_date": "ISSUED",
+        "address": ["HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE"],
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "FOLDERKEY",
+        "record_url": "PORTLAND_MAPS_URL"
+      },
+      "file_date_kind": "issued",
+      "file_date_fallback": "INTAKECOMPLETEDATE",
+      "extra_where": "TYPE <> 'Utility'",
+      "recency_days": 730,
+      "recency_expr": "(ISSUED >= DATE '{cutoff}' OR (ISSUED IS NULL AND INTAKECOMPLETEDATE >= DATE '{cutoff}'))",
+      "type_map": {
+        "Apartments/Condos (3 or more units)": "Residential",
+        "Rowhouse (3 or more units)": "Residential",
+        "Special Residential": "Residential",
+        "Business": "Commercial",
+        "Mercantile": "Commercial",
+        "Hotel/Motel": "Commercial",
+        "Factory/Industrial": "Industrial",
+        "Storage": "Industrial",
+        "Hazardous": "Industrial",
+        "Institutional": "Civic/Public",
+        "Educational": "Civic/Public",
+        "Assembly": "Development"
+      },
+      "status_to_bucket": {
+        "approved": ["Issued", "Approved to Issue", "Under Inspection"],
+        "operating": ["Final"],
+        "proposed": ["Application", "Under Review"],
+        "exclude": ["Expired"]
+      },
+      "record_url_precision": "record",
+      "spatial_zip_radius_mi": 3,
+      "out_fields": ["FOLDERKEY", "APPLICATION", "STATUS", "TYPE", "DESCRIPTION", "ISSUED", "INTAKECOMPLETEDATE", "HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE", "PORTLAND_MAPS_URL", "WORK_DESCRIPTION"]
+    },
+    {
       "registry_id": "madison-planning-projects",
       "geocode_assemble": true,
       "platform": "arcgis",
@@ -7310,6 +7357,7 @@
     {
       "registry_id": "phoenix-building-permits",
       "geocode_assemble": true,
+      "civic_subject": true,
       "platform": "arcgis",
       "service_url": "https://maps.phoenix.gov/pub/rest/services/Public/Planning_Permit/MapServer/1",
       "dataset_url": "https://apps-secure.phoenix.gov/pdd/search/permits",
@@ -17972,6 +18020,295 @@
       "spatial_zip_radius_mi": 5,
       "record_url_precision": "record",
       "_receipts": "2026-12-03 SUBSCRIBER-ZIP PERMIT AUDIT, ZIP 96740 (Kailua Kona, Hawaii County HI). County of Hawai\u02bbi Planning Department layer on the county's own ArcGIS Online org C2LPusZs5OXNGFDn. Layer 10 of Final_Subdivisions/FeatureServer, esriGeometryPolygon, 10,874 rows island-wide (approvals back to 1918), 1,533 inside the ZCTA 96740 polygon, lastEditDate 2026-11-19. Approved_D is a real esriFieldTypeDate, so recency_days applies as a DATE literal (730 days). There is no status column: every row is a final-subdivision approval by construction, so status_const 'Final Subdivision Approved' feeds the approved bucket and file_date_kind is 'decided' (Approved_D is the approval date). Fields: SUB_NO, FP_NO, LCT_NO, IMAGE1 (a county file-share path, not used), IMAGE2 (public URL), LUDCODE (land-use district: U 5,524, A 4,981, R 220, C 137, mixed forms and 2 null), Approved_D. IN-WINDOW (45 days to 2026-12-03): 1 row in ZIP 96740, SUB_NO pls2024-000236, Approved_D 2026-10-26, LUDCODE R; 4 island-wide. The next in-ZIP approvals are 2026-10-14, 2026-06-16, 2026-05-16, 2026-04-01 and 2025-11-13, so the 730-day window holds a handful of records, not the 1,533. record_url = IMAGE2, the county's plat image (HEAD 200 image/tiff, 978,496 bytes, for the in-window row), RECORD precision. A second row's IMAGE2 names pls2024-000367 against SUB_NO pls2025-000367 (a county data-entry mismatch); the link is used as published. TITLE is the subdivision number only: the layer carries no name or description, so the pin reads like 'pls2024-000236' and the use type is the generic Development. Polygon geometry: the connector derives the pin from the rings (featurePoint); spatial_zip_radius_mi 5 matches Special Permits (the ZIP is large and its pinned centre is the Kailua-Kona point). Licence: none stated on the item; cadence: edited as approvals are recorded (last edit 2026-11-19)."
+    },
+    {
+      "registry_id": "centennial-active-development-permits",
+      "platform": "arcgis",
+      "service_url": "https://maps.centennialco.gov/arcgis/rest/services/Active_Development_Permits/FeatureServer/0",
+      "dataset_url": "https://maps.centennialco.gov/arcgis/rest/services/Active_Development_Permits/FeatureServer/0",
+      "jurisdiction": "City of Centennial, Colorado",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Arapahoe"
+        }
+      ],
+      "column_map": {
+        "title": "DESCRIPTION",
+        "status_raw": "PERMIT_STATUS",
+        "type_source": "PERMIT_TYPE",
+        "file_date": "APPLICATION_DATE",
+        "decision_date": "ISSUE_DATE",
+        "address": [
+          "MAIN_ADDRESS_LINE1",
+          "MAIN_ADDRESS_LINE2"
+        ],
+        "case_number": "PERMIT_NUMBER",
+        "record_url": "Permit_Link",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "extra_where": "WORK_CLASS IN ('New','Addition','Demolition','Development Permit','Accessory Dwelling Unit (ADU)')",
+      "type_map": {
+        "Residential": "Residential",
+        "Multi-Family": "Residential",
+        "Accessory Dwelling Unit (ADU)": "Residential",
+        "Commercial": "Commercial",
+        "Development Permit": "Development"
+      },
+      "commercial_work_evidence": {
+        "column": "WORK_CLASS",
+        "qualifying": [
+          "New",
+          "Addition"
+        ],
+        "note": "PERMIT_TYPE is the building class; WORK_CLASS is the work (New / Addition / Demolition), the Douglas County pattern. Tenant Improvement, Alterations, Low Voltage, Roof and Sign classes are dropped at source."
+      },
+      "status_to_bucket": {
+        "proposed": [
+          "In Review",
+          "Submitted - Online",
+          "Needs Attention"
+        ],
+        "approved": [
+          "Issued"
+        ],
+        "operating": [
+          "Complete"
+        ],
+        "exclude": [
+          "On Hold",
+          "Plan Approval Expired",
+          "Stop Work Order",
+          "Expired"
+        ],
+        "denied": [
+          "Denied"
+        ]
+      },
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 3,
+      "incremental_field": "APPLICATION_DATE",
+      "record_url_precision": "record",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass (session 36, ZIPs 80111/80112/80121/80122 had 0 development rows). Found in the city's own open-data hub (open-centennial.opendata.arcgis.com, item 'Active Development Permits', hub licence 'User is Liable' = disclaimer only) and probed live on the city's own ArcGIS Server (maps.centennialco.gov, HTTP 200, public, no login). Layer 0 'Retail_ActiveDevelopment_Permits', esriGeometryPoint, 3,398 rows, APPLICATION_DATE 2021-12-06..2026-12-02 (3,398 of 3,398 dated; 82 in the last 45 days), ISSUE_DATE newest 2026-12-01. Per-record Tyler EnerGov link in Permit_Link (record precision). VOCABULARIES enumerated with returnDistinctValues in the connector's own scope (extra_where + 365 days): PERMIT_TYPE 5 values (ADU, Commercial, Development Permit, Multi-Family, Residential), WORK_CLASS 5, PERMIT_STATUS 7 of the layer's 10 (the other three, 'Plan Approval Expired', 'Stop Work Order', 'Denied', exist in the full layer and are mapped too). Status words copied from the response. 'Complete' -> operating (a finaled permit, Adams 'Case Finaled' precedent); 'Issued' -> approved (issued permit = Approved, CLAUDE.md 7.12a); 'On Hold'/'Expired' -> exclude (2026-08-18 fleet ruling). 'Needs Attention' (69 rows) is mapped proposed: the city's word for an application awaiting corrections; UNVERIFIED beyond that. No ZIP column and the address line carries 'Centennial, CO 80122' text only, so spatial_zip_radius_mi 3 around the ZIP centroid scopes it (Boulder County precedent). NOT VERIFIED: engine fetch from the Supabase edge runtime (WAF) and production routing; this entry is not deployed. Source limit: CITY LIMITS ONLY. TERMS CHECK 2026-12-04: the layer's own metadata states no use limit. The city's Website Policies and Disclosures (Administrative Directive 2018-CO-AD-01, https://www.centennialco.gov/files/sharedassets/public/v/2/documents/ada-notice-and-website-policy/website-terms-of-use-signed.pdf, linked from https://www.centennialco.gov/Site-Footer/Sub-Footer-Links/Website-Terms-of-Use/Privacy-Policy) was fetched with a plain automated request (HTTP 200) and read in full: cookies, third-party disclosure, link policy and an accuracy disclaimer; it states no restriction on reuse, commercial use or redistribution of city data. No bar found."
+    },
+    {
+      "registry_id": "centennial-active-development-plans",
+      "platform": "arcgis",
+      "service_url": "https://maps.centennialco.gov/arcgis/rest/services/ActiveDevelopment_Plans/FeatureServer/0",
+      "dataset_url": "https://maps.centennialco.gov/arcgis/rest/services/ActiveDevelopment_Plans/FeatureServer/0",
+      "jurisdiction": "City of Centennial, Colorado",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Arapahoe"
+        }
+      ],
+      "column_map": {
+        "title": "DESCRIPTION",
+        "status_raw": "PLAN_STATUS",
+        "file_date": "APPLY_DATE",
+        "address": [
+          "MAIN_ADDRESS_LINE1",
+          "MAIN_ADDRESS_LINE2"
+        ],
+        "case_number": "PLAN_NUMBER",
+        "record_url": "Plan_Link",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [
+          "In Review"
+        ],
+        "approved": [
+          "Approved"
+        ],
+        "operating": [],
+        "exclude": [
+          "Review Expired",
+          "Approval Expired",
+          "On Hold"
+        ],
+        "denied": [
+          "Denied"
+        ],
+        "withdrawn": [
+          "Withdrawn"
+        ]
+      },
+      "status_unresolved": [
+        {
+          "value": "Closed",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 38,
+          "asked": "NOT YET ASKED. 'Closed' on a land-use plan does not say whether the plan was completed, abandoned or superseded, so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        }
+      ],
+      "recency_days": 730,
+      "spatial_zip_radius_mi": 3,
+      "incremental_field": "APPLY_DATE",
+      "record_url_precision": "record",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass (session 36). City of Centennial own ArcGIS Server, layer 0 'Active Development Plans', esriGeometryPoint, 207 rows, APPLY_DATE 2021-12-14..2026-11-20 (207 of 207 dated; 3 in the last 45 days), per-record link in Plan_Link. PLAN_TYPE (Annexation, Conditional Use, Final Plat, Planned Unit Development, Regulating Plan, Rezoning Plan, Sign Design Program, Site Plan, Variance, City Initiated Rezoning) is a closed list but describes the application, not a building class, so use_type_const 'Development' (Weld / Sussex precedent). PLAN_STATUS 8 values enumerated in the full layer: Approval Expired 4, Approved 82, Closed 38, Denied 4, In Review 67, On Hold 2, Review Expired 6, Withdrawn 4. A planning tracker has no operating end state, so operating is empty. Hub licence 'User is Liable'. Not deployed; engine fetch NOT VERIFIED. Source limit: CITY LIMITS ONLY. TERMS CHECK 2026-12-04: the layer's own metadata states no use limit. The city's Website Policies and Disclosures (Administrative Directive 2018-CO-AD-01, https://www.centennialco.gov/files/sharedassets/public/v/2/documents/ada-notice-and-website-policy/website-terms-of-use-signed.pdf, linked from https://www.centennialco.gov/Site-Footer/Sub-Footer-Links/Website-Terms-of-Use/Privacy-Policy) was fetched with a plain automated request (HTTP 200) and read in full: cookies, third-party disclosure, link policy and an accuracy disclaimer; it states no restriction on reuse, commercial use or redistribution of city data. No bar found."
+    },
+    {
+      "registry_id": "jefferson-county-co-planning-zoning-permits",
+      "platform": "arcgis",
+      "service_url": "https://gisportal.jeffco.us/server2/rest/services/PZ_Dashboard_Permits_V7/MapServer/8",
+      "dataset_url": "https://gisportal.jeffco.us/server2/rest/services/PZ_Dashboard_Permits_V7/MapServer/8",
+      "jurisdiction": "Jefferson County, Colorado Planning and Zoning (unincorporated areas only; not municipal)",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Jefferson"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "FOLDTYPELONG",
+          "PROPERTYNAME"
+        ],
+        "status_raw": "STATUSDESC",
+        "file_date": "INDATE",
+        "decision_date": "ISSUEDATE",
+        "address": "PROPERTYNAME",
+        "case_number": "CASENUMBER",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "extra_where": "FOLDERTYPE <> 'STRL'",
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [
+          "New",
+          "Case Intake",
+          "Case Assignment",
+          "Initial App Review",
+          "Sufficiency Review",
+          "Staff Review",
+          "Review",
+          "Zoning Plan Review",
+          "1st Referral",
+          "1st Referral Response",
+          "2nd Referral",
+          "2nd Referral Response",
+          "3rd Referral Response",
+          "4th Referral Response",
+          "5th Referral Response",
+          "Report/Response Preparation",
+          "Scheduling Hearing(s)",
+          "PC Hearing Stage",
+          "Post Hearing Review",
+          "Internet Pending",
+          "Accepted",
+          "Ready to Issue"
+        ],
+        "approved": [
+          "Approved",
+          "Plans Approved"
+        ],
+        "operating": [],
+        "exclude": [
+          "License Active"
+        ]
+      },
+      "status_unresolved": [
+        {
+          "value": "Pending",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 56,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Open",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 1,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Active",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 4,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Final Documents",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 2,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Recording",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 2,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Active Finals",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 2,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Complete",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 1,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Closed",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 89,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        }
+      ],
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 5,
+      "incremental_field": "INDATE",
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass (session 36; Jefferson County had 8 of 11 ZIPs with no development rows). Jefferson County's own ArcGIS Server (gisportal.jeffco.us/server2), MapServer 'PZ_Dashboard_Permits_V7' layer 8, esriGeometryPoint, 861 rows, probed live (HTTP 200, public, no login). INDATE (application received) newest 2026-12-03; 57 rows in the last 45 days; ISSUEDATE and FINALDATE also present. FOLDERTYPE has 13 codes (RZ SU PF FPA STRL MA PA SA SD MAA GPA PFP BP); FOLDTYPELONG 12 values (Site Approval, Rezoning, Minor Adjustment Application, Floodplain Development Permit, Short Term Rental License, Building Permit, Site Development Plan, Special Use, Preliminary Application, Grading Permit Application, Minor Adjustment, Preliminary - Final Plat). Short-term-rental licences (STRL) are dropped at source. STATUSDESC has 33 distinct values (returnDistinctValues, copied from the response): 22 mapped proposed, 2 approved, 1 excluded; 8 are deliberately UNMAPPED (see status_unresolved) because the word does not state a lifecycle. The layer is a mix of planning cases and Building Permits whose free-text WORKDESC/FOLDERDESC states no building class, so use_type_const 'Development' (Rule 5, free text). No per-record public link exists in the layer, so the link is the layer itself (dataset precision). TERMS, read 2026-12-03 at layer level: layer 8 description 'Planning and Zoning Permits V7', copyrightText empty; the service's own metadata (/info/metadata) has an EMPTY useLimit and an empty credit line, and its stated purpose is 'Select Planning and Zoning permits for Jefferson County, Colorado, pulled from the Amanda 7 platform'. So the layer states NO licence, NO use limit and NO restriction. The county's open-data hub separately states CC BY 4.0 for its catalogue and asks that Planning and Zoning be credited; that hub notice is not repeated on this layer, so it is recorded as a courtesy credit (Jefferson County Planning and Zoning), not as a condition. No payment, login or token is required (HTTP 200 anonymous). No commercial-use restriction found (national source policy). Not deployed; engine fetch NOT VERIFIED. Source limit: UNINCORPORATED JEFFERSON COUNTY ONLY. TERMS CHECK 2026-12-04: the county website disclaimer page (read) carries an all-rights-reserved copyright notice and an accuracy disclaimer and states no ban on commercial use or redistribution; the layer itself states no licence. No bar found."
+    },
+    {
+      "registry_id": "timnath-development-applications",
+      "platform": "arcgis",
+      "service_url": "https://services8.arcgis.com/3YIR96vhqaHuYDYU/arcgis/rest/services/Development_Applications_Status_Public/FeatureServer/0",
+      "dataset_url": "https://services8.arcgis.com/3YIR96vhqaHuYDYU/arcgis/rest/services/Development_Applications_Status_Public/FeatureServer/0",
+      "jurisdiction": "Town of Timnath, Colorado",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Larimer"
+        }
+      ],
+      "column_map": {
+        "title": "Name",
+        "status_raw": "Status",
+        "file_date": "AppDate",
+        "address": "Name",
+        "case_number": "RecordNum",
+        "record_url": "Link",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "file_date_kind": "filed",
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [
+          "In Review"
+        ],
+        "approved": [
+          "Approved",
+          "Under Construction"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "recency_days": 730,
+      "spatial_zip_radius_mi": 5,
+      "incremental_field": "AppDate",
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass round 2 (ZIP 80547 Timnath). The town's own ArcGIS Online org (services8.arcgis.com/3YIR96vhqaHuYDYU, owner GIS_Administration), layer 'Development Applications Status Public' behind the town's 'Development Applications Map' web map. esriGeometryPoint, 25 rows, public, no login (HTTP 200). AppDate populated on 25 of 25 (2026-02-05..2026-09-16). Fields NGBHMeeting, PCHearing, TCHearing, COIssued also exist (COIssued carries a 1900 sentinel and is not mapped). ApplicationType (Administrative Plat, Annexation, Change of Use, Comprehensive Plan Amendment, Concept Review, Conditional Use, Disconnection, Final Plat, Minor Subdivision, Modification to Prior Approval, Preliminary Plat, Site Plan, Waiver, Zoning Map Amendment) names the application, not a building class, so use_type_const 'Development'. Status has 3 values, verbatim: Approved, In Review, Under Construction; 'Under Construction' is approved (an entitlement that is being built, Longmont UC precedent), never operating. Per-record Link is populated on a minority of rows, so the link is the layer itself (dataset precision). Terms UNSTATED by the layer. Not deployed; engine fetch NOT VERIFIED. Source limit: TOWN OF TIMNATH ONLY. TERMS CHECK 2026-12-04: the layer's own metadata states no use limit. The town's Privacy Policy and Disclaimer page could NOT be read by an automated request: https://timnath.org/website-accessibility/ answered HTTP 406 (tried 2026-12-04, plain request, no browser spoofing or other workaround attempted). Its terms are therefore UNKNOWN, not 'none stated'. No commercial-use bar found on anything that could be read."
     }
   ],
   "ckan": [
@@ -18218,6 +18555,66 @@
       "record_url_template": "https://opendsd.sandiego.gov/web/approvals/{APPROVAL_ID}",
       "spatial_zip_radius_mi": 3,
       "_receipts": "2026-07-16 CA wire pass (FIRST csv entry - new additive sources/csv.ts, fetch-once memo). FRESH SAME-DAY: max APPROVAL_ISSUE_DATE 2026-07-15 over 28,515 rows (15.0 MB YTD-2026 file; runner csv_stats receipt, run 29508593119). Vocabulary VERBATIM from the same run: statuses Issued/Closed/Inspecting/Inspection Followup/Cancelled -> Issued+Inspecting+Inspection Followup=approved, Closed=operating (Boston precedent), Cancelled=exclude; 151 type|status combos enumerated - kept 10 construction/land-use types, DROPPED at parse: Traffic Control (5,807), No-Plan trades combos, Photovoltaic SB 379 (rooftop solar), Construction Noise, Transportation, Right Of Way Pmt-Const Plan, Electrical/Mechanical/Plumbing Pmt, Fire Pmt variants, Sign Pmt, Zone History Letter + paperwork classes. NO ZIP column -> spatial_zip_radius_mi 3 on each row's OWN GIS_LATITUDE/GIS_LONGITUDE (which also self-excludes the file's garbage-coordinate rows: max GIS_LONGITUDE=324108.6 observed - a bad point can never sit near a centroid). RECORD-PRECISION record_url VERIFIED: opendsd.sandiego.gov API discriminates (ApprovalId 2618042 -> full record matching the CSV row; 999999999 -> 'could not be found') so /web/approvals/{APPROVAL_ID} is a real per-record official page. PROJECT_STATUS NOT used (17,813 blanks); APPROVAL_STATUS is the status column. File is YTD-2026 (inherent recency window). | 2026-07-27 icon-completeness pass: the dataset is APPROVED/issued permits by construction (its own title), so no pre-issuance status exists in the published domain and proposed:[] is the truth. Existing approved/operating/exclude assignments were left untouched. | SUPERSEDED 2026-07-30. The 2026-07-16 enumeration (28,515 rows, 151 type|status combos) was correct when run and found 5 statuses. The 2026-07-27 icon-completeness line then inferred from the dataset title that no pre-issuance status COULD exist - that inference is what is wrong. Live drift check 2026-07-30 returned 'Pending Invoice Payment' with 11 in-window records. The vocabulary grew; the original enumeration is not being called incorrect. || file_date_kind 'issued' \u2014 SWEPT AND CONFIRMED 2026-08-09 against the live source, not inferred from the column name. The mapped column `APPROVAL_ISSUE_DATE` was verified to exist and to be the issue-dated one, and production confirms it PARSES (the entry emits dates). Method + per-entry verdict: docs/accuracy-audit-2026-08.md \u00a7Y6/\u00a7Y7/\u00a7Y8."
+    },
+    {
+      "registry_id": "hawaii-county-building-permits-extract",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/email-assets/permits/hawaii-county-building-permits.csv",
+      "dataset_url": "https://records.hawaiicounty.gov/weblink/Browse.aspx?dbid=1&startid=24977",
+      "jurisdiction": "County of Hawai\u02bbi Department of Public Works \u2014 Building Division (monthly Building Permits Extract)",
+      "coverage": [
+        {
+          "state": "HI",
+          "county": "Hawaii"
+        }
+      ],
+      "column_map": {
+        "title": "work_description",
+        "status_raw": "status",
+        "type_source": "scope_of_work",
+        "file_date": "issue_date",
+        "address": "address",
+        "lat": "lat",
+        "lng": "lng",
+        "case_number": "permit_number"
+      },
+      "file_date_kind": "issued",
+      "include_types": [
+        "New",
+        "Addition",
+        "Alteration",
+        "Demolition",
+        "Swimming Pool/Hot Tub/Jacuzzi",
+        "Emergency Demo/Repair/Reconstruction",
+        "Non-Res Emergency Demo/Repair/Reconstruction"
+      ],
+      "type_map": {
+        "New": "Development",
+        "Addition": "Development",
+        "Alteration": "Development",
+        "Demolition": "Development",
+        "Swimming Pool/Hot Tub/Jacuzzi": "Development",
+        "Emergency Demo/Repair/Reconstruction": "Development",
+        "Non-Res Emergency Demo/Repair/Reconstruction": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Issued"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "observed_types_unreviewed": [
+        "Photovoltaic",
+        "Electrical Only",
+        "Plumbing Only",
+        "Solar Water Heater"
+      ],
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 14,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-04 SUBSCRIBER-ZIP PERMIT WIRING, ZIP 96740 (Kailua-Kona, Hawaii County HI). The County publishes issued building permits only as a monthly xlsx in its WebLink folder 'Permits Issued' (startid 24977; one sub-folder per year; files posted about the 3rd of the following month, e.g. the November 2026 file uploaded 12/3/2026). The edge function has no xlsx connector and must not get one, so homesignal-ingest scripts/hawaii_permits_convert.py (daily 10:41 UTC, .github/workflows/hawaii-permits-convert.yml) converts the newest file into the CSV this entry reads and stores it in the public bucket email-assets/permits/ (state object alongside it). The converter lists the folder each run (no docid is hardcoded), records each file's docid and upload date, and reads an allowlist of columns only: OWNERNAME, CONTRACTOR and PLANSBY are never read or stored. Parent TMK ('3' + the first 8 digits of the 12-digit PARCELNUMBER) is joined to the County's own parcel layer (1offMapAssignments_gdb/FeatureServer/2, 880 of 887 parents = 99.2% on the Sep-Nov files); an interior point of the parcel is the record's lat/lng; a TMK with no parcel is quarantined, never guessed. Unit permits of one building (same parent TMK + scope + Private/Govt + use + valuation) are one row with unit_permits. STATUS: the file has no status column and every row is an issued permit, so the converter writes status 'Issued' and it maps to approved (CLAUDE.md 7.12a: an issued permit authorises work, it does not say the building is in use). Nothing is Operating or Proposed. Dry run on a runner 2026-12-04 over the 2025 annual extract and Jan-Nov 2026: 4,485 unit permits, 4,459 located (99.4%), 4,161 CSV rows, 28 quarantined. TYPE: type_source is ScopeofWork; include_types drops the four trades scopes at parse (Photovoltaic 394, Electrical Only 159, Plumbing Only 38, Solar Water Heater 28 island-wide in Sep-Nov), as the San Diego entry drops its trades noise; every kept scope maps to Development, so the Type comes from the shipped classifier on the work_description column ('<scope> - <TypeOfUse>') and the Residential gate. The county's OccupancyCode, ProjectClassCode and Private/Govt are in the CSV but are NOT used to assign Commercial or Civic: the founder's Commercial rule (sources/commercial-eligibility.ts) says occupancy alone does not establish Commercial work, and sources/csv.ts has no work-evidence gate. spatial_zip_radius_mi 14: ZIP 96740 spans about 13 miles from its centre (home point 19.6531,-155.9798) and a 3-mile circle reaches only 41% of its permit rows (5 mi 77%, 12 mi 99%); polygon membership on Map 1 is decided by N5, not by this radius. RIGHTS: terms of use for this file UNVERIFIED; a written terms request to the County records office is pending (founder). record_url is the WebLink folder (dataset precision): the files carry no per-permit link."
     }
   ],
   "carto": [

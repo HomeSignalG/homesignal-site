@@ -13569,6 +13569,34 @@ Caveats on the 96740 entries (unverified or inferred):
 - Special Permit dates are M/D/YYYY text, so the window is applied by PERMIT_NO year prefix (`>= 2025000000`); 85 of 136 in-ZIP rows have unparseable dates and stay dateless.
 - Special Permits type is free text (unclassified); Final Subdivisions has an opaque id as title and the generic Development type. No license is stated on either item.
 
+## COLORADO CHIP-COVERAGE PASS (2026-12-03, session 36 follow-up)
+
+Branch `claude/gifted-mccarthy-030wqb`. Registry-only change; no deploy, no production write. Scorecard: `docs/colorado-zip-chip-scorecard-2026-12-03.csv`
+(`projected_*` columns are a PROJECTION from live source rows assigned by ZCTA polygon, not a measured serving result).
+- **Added (3, none deployed; engine fetch from the edge runtime NOT VERIFIED):** `centennial-active-development-permits` (212 in-window rows),
+  `centennial-active-development-plans` (80), `jefferson-county-co-planning-zoning-permits` (607). Receipts are in each entry's `_receipts`.
+  Source limits: Centennial = city limits only; Jefferson = unincorporated county only.
+- **Probed, not added:** Loveland `High_Value_BPs` (services1.arcgis.com/d4MV7N9xmuHYbLrF, 35 rows, 2023-10-17..2026-10-06, no status field, empty description,
+  $1M+ permits only, cadence unverified); Greeley/Evans (published GIS terms, see the leads file); Erie, El Paso County Planning, Arvada (no usable date); El Paso ROW (noise);
+  CDOT dtdapps Projects (no status or real dates).
+- **Not used (cost/login):** Pikes Peak Regional Building Department tab-delimited permit reports (Premium web account, $19.95/mo) and commercial aggregators (PermitStack, Builty, ContractorRecords). Full lead log: `docs/colorado-source-leads-2026-12-03.md`.
+- **No feed found via ArcGIS Online search:** Windsor (only bike/golf-cart/safe-routes layers), Frederick, Larimer County (parcel layers only), school-construction, Colorado DWR.
+
+### COLORADO CHIP-COVERAGE PASS, ROUND 2 (2026-12-03)
+- **Added (1, not deployed):** `timnath-development-applications` (25 rows, AppDate dated). `loveland-current-development-activity` was added and then REMOVED 2026-12-04: its own service metadata says "Not for public use outside of the city." Receipts are in each entry's `_receipts`.
+- **Jefferson layer terms recorded (2026-12-03):** layer copyrightText empty, service `useLimit` empty, no credit line, no token. The hub's CC BY 4.0 credit request is a courtesy, not a condition.
+- **Rejected after a re-look, with reason:**
+  - Erie `TOE_Projects_Edit_ViewOnly` (eags.erieco.gov, 61 rows): the only dates are GIS creation and edit timestamps (`creationdate`, `editdate`); `plancommdate` and `bot_date` are null on 61 of 61. 100% undated is the disqualifier (maps-go-live-governance.md, Toledo ruling). Erie `OpenData/11` Residential Development Activity: polygons with no date.
+  - El Paso County `PlanningProjectPoints2020Pilot` (463 rows): integer `Year` plus `File_Number` only, no date field. Same class as Toledo `Program_Year`, rejected by precedent.
+  - Colorado Springs `PlanDevTracker_PRO` (1,067 rows): no date field; `record_id` carries a 2-digit year (22: 6, 23: 53, 24: 367, 25: 374, 26: 267). An id year is not a date, and the governance doc does not allow approximating dates for an undated source, so no change.
+  - Fort Collins `Building_Permits` (2,116 rows): no date field; `B1_PER_ID1` carries the permit year (26: 901, 25: 235, HI: 137). Same decision as Colorado Springs, so no change.
+  - Berthoud `Development_Activity_2_view` (48 rows): only Substantial_Completion and warranty dates, null on nearly all rows. Larimer County `LcSubdivisionMajor`: 5,494 historic plats whose dates are GIS update times, not development activity.
+  - Johnstown `gis.johnstownco.gov/server` PD and Hosted folders: HTTP 499 Token Required, skipped (login). Windsor: web map holds boundaries and parcels only. Estes Park: no layer found.
+
+### COLORADO CHIP-COVERAGE PASS, ROUND 3 (2026-12-04): Larimer rejected on terms
+`larimer.gov/building/activity-reports` publishes monthly issued, applied and certificate-of-occupancy permit PDFs that parse cleanly. Larimer County's legal page (`larimer.gov/bocc/legal`) states: "Re-use, reproduction, or distribution for commercial purposes is prohibited." Registry entries, the `pdf_reports` csv input and its test were removed; recoverable from commit `e6b373f8` only with the county's written permission. Added instead this round: `weld-county-oil-gas-location-assessments`. Rejected with reasons: El Paso EDARP (per-lookup form, no confirmed dates), Colorado Springs Development Tracker/LDRS (no submittal date), Boulder County hub and CivicData (no new ZIPs), Weld Permit Data (no bulk dated table). Scorecards now carry cause `NS` = no usable public source (public data may exist but is undated, restricted, token-gated, or not bulk-accessible) and a `core_chips_backed` column (the 10 chips minus Roads & infrastructure and Civic & public; the 10-chip standard is unchanged).
+
+
 ## PORTLAND COMMERCIAL CONSTRUCTION PERMITS (2026-12-04) — `portland-commercial-construction-permits`
 
 City of Portland BDS, `Public/BDS_Permit_Commercial_Construction/MapServer/15` (portlandmaps.com, ArcGIS). Point layer, 5,123 rows on 2026-12-03, every row `WORK_DESCRIPTION = New Construction`, newest `ISSUED` 2026-11-25. `MaxRecordCount` 4,000: the connector pages by offset (read 5,123 unique rows at 1,000 and at 4,000 per page).
@@ -13580,3 +13608,25 @@ City of Portland BDS, `Public/BDS_Permit_Commercial_Construction/MapServer/15` (
 - **Known miss, pinned in a test:** a permit the city cancelled can still read `STATUS = Final` (e.g. FOLDERKEY 2454923, "[16-JAN-09] Cancelled by …"); it is emitted as operating.
 - **Residential gate (not changed here):** 88% of the in-window Residential-typed rows read UNRESOLVED to the shared gate ("PDOX PS - NEW 31 UNIT APARTMENT BUILDING"), so most would not draw as Residential until a family rule is approved.
 - Tests: `test/portland-commercial-construction.test.ts`, `test/portland-commercial-chips.test.mjs`.
+
+## HAWAII COUNTY BUILDING PERMITS EXTRACT (2026-12-04, ZIP 96740)
+
+`hawaii-county-building-permits-extract` (csv, registry 265). The County publishes issued permits only as a monthly xlsx (WebLink folder "Permits Issued", startid 24977, one sub-folder per year, uploaded about the 3rd of the next month). No xlsx connector is added: homesignal-ingest `scripts/hawaii_permits_convert.py` (daily 10:41 UTC) lists the folder, takes the newest file, records its docid and upload date, joins the parent TMK to the County's own parcel layer, collapses unit permits per building, and publishes `email-assets/permits/hawaii-county-building-permits.csv` (the entry's `url`) plus a state object beside it. Name fields are never read. Status: every row is an issued permit, converter writes `Issued`, registry maps it to `approved`. The four trades scopes (Photovoltaic, Electrical Only, Plumbing Only, Solar Water Heater) are dropped at parse by `include_types`. Radius 14 mi because ZIP 96740 reaches about 13 mi from its home point (3 mi = 41% of its permit rows). Rights UNVERIFIED (written request to the County pending); see `docs/source-ledger/registered-since-audit.json`.
+
+### COLORADO TERMS REVIEW (2026-12-04)
+- **Removed on terms:** `loveland-current-development-activity` (service iteminfo/metadata: "Not for public use outside of the city.") and `weld-county-oil-gas-location-assessments` (Weld County website disclaimer prohibits personal or commercial use of the site's information; reinstating needs written permission).
+- **Kept, terms recorded in each entry's `_receipts`:** Jefferson (no commercial bar; all-rights-reserved and accuracy disclaimer), Centennial permits and plans (Website Terms of Use PDF not read), Timnath (disclaimer page HTTP 406, not read).
+- **Scorecards recomputed without the two removed sources:** 10-chip standard 270 before, 382 served, 407 projected; core chips 254, 361, 385. Missing chips (served): A 338, B 193, D 83, E 159, F 0, NB 40, NS 245.
+
+
+## PORTLAND COMMERCIAL DEMOLITION PERMITS (2026-12-04) — `portland-commercial-demolition-permits`
+City of Portland BDS, `BDS_Permit_Commercial_Demo/MapServer/15` (point, 2,163 rows). Sibling of the construction entry above, same columns,
+same type map, same status map, same 730-day window (ISSUED, else INTAKECOMPLETEDATE as kind `filed`). `WORK_DESCRIPTION` is the single
+value "Demolition" on all 2,163 rows, so it leads the title ("Demolition <TYPE> <DESCRIPTION>") and no connector change was needed.
+- **Statuses:** Issued, Approved to Issue, Under Inspection -> approved; Final -> operating; Application, Under Review -> proposed; Expired -> excluded.
+- **Utility** (228 rows) excluded at source (`TYPE <> 'Utility'`).
+- **In window 2026-12-04: 197 rows** (38 dated by the intake fallback). Backing by chip: Commercial 88, Industrial 50, Civic/Public 17, Other project 22.
+- **20 Apartments/Condos demolitions are typed Residential and DROPPED by the shared residential gate** (it classes demolition as ROUTINE).
+  Founder ruling 2026-12-04: leave them dropped; a demolished apartment building is residential and no other chip would say so.
+  No FAMILY_RULES entry was added for this source.
+- Terms and record links: same Portland Maps `PORTLAND_MAPS_URL` per-record link as the construction entry.

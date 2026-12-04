@@ -314,6 +314,18 @@
         "county": "Pinal"
       }
     ],
+    "centennial-active-development-permits": [
+      {
+        "state": "CO",
+        "county": "Arapahoe"
+      }
+    ],
+    "centennial-active-development-plans": [
+      {
+        "state": "CO",
+        "county": "Arapahoe"
+      }
+    ],
     "centre-county-pa-building-permits": [
       {
         "state": "PA",
@@ -717,6 +729,12 @@
         "county": "Hartford"
       }
     ],
+    "hawaii-county-building-permits-extract": [
+      {
+        "state": "HI",
+        "county": "Hawaii"
+      }
+    ],
     "hawaii-county-final-subdivisions": [
       {
         "state": "HI",
@@ -824,6 +842,12 @@
       {
         "state": "OR",
         "county": "Jackson"
+      }
+    ],
+    "jefferson-county-co-planning-zoning-permits": [
+      {
+        "state": "CO",
+        "county": "Jefferson"
       }
     ],
     "johns-creek-building-permits": [
@@ -1368,6 +1392,16 @@
         "county": "Washington"
       }
     ],
+    "portland-commercial-demolition-permits": [
+      {
+        "state": "OR",
+        "county": "Multnomah"
+      },
+      {
+        "state": "OR",
+        "county": "Washington"
+      }
+    ],
     "portland-neighborhood-contact-applications": [
       {
         "state": "OR",
@@ -1632,6 +1666,12 @@
       {
         "state": "OR",
         "county": "Tillamook"
+      }
+    ],
+    "timnath-development-applications": [
+      {
+        "state": "CO",
+        "county": "Larimer"
       }
     ],
     "topeka-building-permits": [

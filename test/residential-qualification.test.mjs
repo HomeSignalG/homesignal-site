@@ -125,6 +125,34 @@ ok(verdict({ registry_id: 'salem-structure-permits', type_raw: 'Single Family', 
 ok(verdict({ registry_id: 'some-other-city', type_raw: 'Single Family', name: 'Single Family 976 CHURCH ST NE' }) !== 'DEVELOPMENT',
   '15e: the Salem rule is keyed on the registry id, not on the words');
 
+// ── PORTLAND COMMERCIAL CONSTRUCTION: the occupancy names the dwelling building; the layer is new construction only (founder 2026-12-04) ─
+const PDX = 'portland-commercial-construction-permits';
+const PDX_T = 'Apartments/Condos (3 or more units)';
+for (const [tr, d] of [[PDX_T, 'PDOX PS - NEW 31 UNIT APARTMENT BUILDING - W/21-081017/21-MT'],
+                       [PDX_T, 'SINGLE PDF - NEW 3 STORY APARTMENT BUILDING WITH 9 UNITS.'],
+                       [PDX_T, 'New 5-story 25-unit apartment bldg. and associated site work. w/20-217527-MT, 20-217530-CO'],
+                       [PDX_T, 'PEACEFUL VILLA - SOUTH BLDG #1 - New 4 story, 117-unit affordable housing building with community room'],
+                       [PDX_T, 'SINGLE PDF - NEW APARTMENT BUILDING WITH 4 UNITS.'],
+                       ['Rowhouse (3 or more units)', 'NEW ROWHOUSE UNIT 1 OF 4-PLEX MIRROR OF UNIT 4'],
+                       ['Special Residential', 'NEW GROUP HOME BUILDING']]) {
+  ok(verdict({ registry_id: PDX, type_raw: tr, name: tr + ' ' + d }) === 'DEVELOPMENT', '17a: Portland new dwelling building qualifies: ' + d.slice(0, 60));
+}
+// the connector caps a title at 120 characters, so the real name of FOLDERKEY 5030572 ends before its "rooftop solar" and the building qualifies
+ok(verdict({ registry_id: PDX, type_raw: PDX_T, name: "Apartments/Condos (3 or more units) JAMII COURT APTS - New 5 story, 96-unit affordable housing building with rooftop sol" }) === 'DEVELOPMENT', '17a2: a real 120-character-capped name (JAMII COURT, 96 units) qualifies');
+ok(verdict({ registry_id: PDX, type_raw: PDX_T, name: PDX_T + ' SINGLE PDF - NEW ORNAMENTAL METAL FENCE AND GATE.' }) === 'ROUTINE',
+  '17b: a fence on an apartment-typed permit stays routine (FOLDERKEY 4994412)');
+// KNOWN MISS, accepted by the founder 2026-12-04, same class as the Salem ELECTRIC ST row: a routine word anywhere outranks the family rule.
+ok(verdict({ registry_id: PDX, type_raw: PDX_T, name: PDX_T + ' PATH HOME APARTMENTS -**9/22/26 UPDATED - SOLAR and BESS SEPARATE PERMITS** 4-story 38-unit affordable multi-family' }) === 'ROUTINE',
+  '17c: known miss, accepted by the founder 2026-12-04: "PATH HOME APARTMENTS ... SOLAR and BESS SEPARATE PERMITS" (FOLDERKEY 5253718, a 38-unit building) reads routine because of "solar"');
+ok(verdict({ registry_id: 'some-other-city', type_raw: PDX_T, name: PDX_T + ' PDOX PS - NEW 31 UNIT APARTMENT BUILDING' }) !== 'DEVELOPMENT',
+  '17d: the Portland rule is keyed on the registry id, not on the words');
+// KNOWN FALSE POSITIVE, outside the 730-day window (FOLDERKEY 2590449): a foundation permit on an apartment-typed record is kept.
+ok(verdict({ registry_id: PDX, type_raw: PDX_T, name: PDX_T + ' UNDERPIN EAST WALL WITH HELICAL ANCHORS AS PART OF LANE BUILDING PROJECT 06-125618CO' }) === 'DEVELOPMENT',
+  '17e: known false positive (outside the window): "UNDERPIN EAST WALL WITH HELICAL ANCHORS" is kept');
+// KNOWN ORDERING ISSUE, out of scope (shared vocabulary untouched): older dwellings with a routine word are dropped.
+ok(verdict({ registry_id: PDX, type_raw: PDX_T, name: PDX_T + ' NEW 23 UNIT CONDOMINIUMS OVER PARKING GARAGE' }) === 'ROUTINE',
+  '17f: known routine-word ordering issue: "NEW 23 UNIT CONDOMINIUMS OVER PARKING GARAGE" reads routine because of "garage"');
+
 // ── EXCLUDED RECORDS CANNOT RE-ENTER, AND ARE NOT RETYPED ────────────────────────────
 // lib/map.js NAME_RULES matches a bare /residential/, so without the gate running BEFORE
 // type resolution these would be readmitted as Residential by their own names.
