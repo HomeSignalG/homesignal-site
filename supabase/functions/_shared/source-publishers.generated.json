@@ -618,10 +618,6 @@
    "agency": "Louisville Metro, Kentucky",
    "dataset": "services1.arcgis.com, service active_construction_permits"
   },
-  "loveland-current-development-activity": {
-   "agency": "City of Loveland, Colorado (Current Planning Division)",
-   "dataset": "mapserv.cityofloveland.org, service layers/CurrentDevelopmentActivity"
-  },
   "madison-planning-projects": {
    "agency": "City of Madison",
    "dataset": "maps.cityofmadison.com, service Planning/Current_Planning_Projects"
@@ -1109,10 +1105,6 @@
   "wake-county-building-permits": {
    "agency": "Wake County",
    "dataset": "maps.wake.gov, service Inspections/Building_Permits"
-  },
-  "weld-county-oil-gas-location-assessments": {
-   "agency": "Weld County, Colorado (Planning Services; unincorporated areas)",
-   "dataset": "services.arcgis.com, service Weld_Oil_and_Gas_Location_Assessment_open_data"
   },
   "weld-county-site-plan-review": {
    "agency": "Weld County, Colorado",

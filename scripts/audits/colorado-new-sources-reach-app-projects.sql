@@ -18,9 +18,7 @@ with src(id, zips) as (values
   ('centennial-active-development-permits',   array['80111','80112','80121','80122']),
   ('centennial-active-development-plans',     array['80111','80112','80121','80122']),
   ('jefferson-county-co-planning-zoning-permits', array['80002','80004','80005','80007','80020','80021','80033','80401','80403','80465','80127']),
-  ('loveland-current-development-activity',   array['80537','80538']),
-  ('timnath-development-applications',        array['80547']),
-  ('weld-county-oil-gas-location-assessments', array['80504','80513','80516','80534','80537','80543','80603','80631','80634','80642','80651'])
+  ('timnath-development-applications',        array['80547'])
 ),
 cache as (
   select x->>'source_registry_id' id, count(*) sites, count(distinct r.zip) zips,

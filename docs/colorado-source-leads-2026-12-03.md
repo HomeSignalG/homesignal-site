@@ -4,14 +4,12 @@ Rule applied to every lead: add a source to the registry only if it has a real d
 with no restrictive published terms. No approximated dates (Toledo ruling, `docs/maps-go-live-governance.md`). A source needing payment, a login or a token is skipped.
 All probes were live reads of the publisher's own public endpoints.
 
-## Added (6, none deployed)
+## Added (4, none deployed)
 | Source | Layer | Rows | Date field |
 |---|---|---|---|
 | Centennial permits | `maps.centennialco.gov/arcgis/rest/services/Active_Development_Permits/FeatureServer/0` | 212 in window | APPLICATION_DATE |
 | Centennial plans | `.../ActiveDevelopment_Plans/FeatureServer/0` | 80 | APPLY_DATE |
 | Jefferson County P&Z | `gisportal.jeffco.us/server2/rest/services/PZ_Dashboard_Permits_V7/MapServer/8` | 607 | INDATE |
-| Loveland Current Development Activity | `mapserv.cityofloveland.org/arcgis/rest/services/layers/CurrentDevelopmentActivity/MapServer/0` | 96 | START |
-| Weld County oil and gas location assessments | Weld County GIS (ArcGIS) | industrial chips in 11 ZIPs | assessment date |
 | Timnath Development Applications | `services8.arcgis.com/3YIR96vhqaHuYDYU/.../Development_Applications_Status_Public/FeatureServer/0` | 25 | AppDate |
 
 ## Rejected, with reason
@@ -45,3 +43,15 @@ All probes were live reads of the publisher's own public endpoints.
 
 ## Cause code NS (scorecards)
 **NS = no usable public source.** Public data may exist but is undated, restricted (published terms), token-gated, or not bulk-accessible. It is separate from A (a source may exist but is not wired yet). Applied to El Paso, La Plata, Morgan, Broomfield, Larimer (county permit reports restricted by terms) and the Greeley ZIPs.
+
+## Removed on published terms (2026-12-04, terms review)
+| Source | Terms found | Action |
+|---|---|---|
+| Loveland Current Development Activity (`mapserv.cityofloveland.org/.../CurrentDevelopmentActivity/MapServer/0`) | The service's own item info and metadata (`.../MapServer/info/iteminfo?f=pjson`, `.../info/metadata`), read 2026-12-04: "General depictions of the current development activity for the City of Loveland. Not for public use outside of the city." | Entry removed. Not for use outside the city. |
+| Weld County oil and gas location assessments (`gishub.weldgov.com`, ArcGIS org `ewjSqmSyHJnkfBLL`) | Weld County's website disclaimer (read 2026-12-04): using or modifying the site's information for personal or commercial purposes is prohibited. The GIS hub's own terms page was not separately read. | Entry removed on the county's stated terms. Reinstating needs the county's written permission. |
+
+## Terms recorded for the sources kept (2026-12-04)
+- Jefferson County P&Z permits: county disclaimer page read; all-rights-reserved copyright and an accuracy disclaimer; no ban on commercial use or redistribution; the layer states no licence. Recorded in the entry's `_receipts`.
+- Centennial permits and plans: layer metadata states no use limit. The Website Terms of Use PDF (linked from the Privacy Policy page) was NOT read. Recorded as such.
+- Timnath: layer metadata states no use limit. The Privacy Policy and Disclaimer page answered HTTP 406 to an automated request and was NOT read. Recorded as such.
+

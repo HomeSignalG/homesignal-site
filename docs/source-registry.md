@@ -13583,8 +13583,7 @@ Branch `claude/gifted-mccarthy-030wqb`. Registry-only change; no deploy, no prod
 - **No feed found via ArcGIS Online search:** Windsor (only bike/golf-cart/safe-routes layers), Frederick, Larimer County (parcel layers only), school-construction, Colorado DWR.
 
 ### COLORADO CHIP-COVERAGE PASS, ROUND 2 (2026-12-03)
-- **Added (2, not deployed):** `loveland-current-development-activity` (96 rows, START dated, per-project PDF link, publisher legend gives the 4 TYPE codes),
-  `timnath-development-applications` (25 rows, AppDate dated). Receipts are in each entry's `_receipts`.
+- **Added (1, not deployed):** `timnath-development-applications` (25 rows, AppDate dated). `loveland-current-development-activity` was added and then REMOVED 2026-12-04: its own service metadata says "Not for public use outside of the city." Receipts are in each entry's `_receipts`.
 - **Jefferson layer terms recorded (2026-12-03):** layer copyrightText empty, service `useLimit` empty, no credit line, no token. The hub's CC BY 4.0 credit request is a courtesy, not a condition.
 - **Rejected after a re-look, with reason:**
   - Erie `TOE_Projects_Edit_ViewOnly` (eags.erieco.gov, 61 rows): the only dates are GIS creation and edit timestamps (`creationdate`, `editdate`); `plancommdate` and `bot_date` are null on 61 of 61. 100% undated is the disqualifier (maps-go-live-governance.md, Toledo ruling). Erie `OpenData/11` Residential Development Activity: polygons with no date.
@@ -13609,3 +13608,9 @@ City of Portland BDS, `Public/BDS_Permit_Commercial_Construction/MapServer/15` (
 - **Known miss, pinned in a test:** a permit the city cancelled can still read `STATUS = Final` (e.g. FOLDERKEY 2454923, "[16-JAN-09] Cancelled by …"); it is emitted as operating.
 - **Residential gate (not changed here):** 88% of the in-window Residential-typed rows read UNRESOLVED to the shared gate ("PDOX PS - NEW 31 UNIT APARTMENT BUILDING"), so most would not draw as Residential until a family rule is approved.
 - Tests: `test/portland-commercial-construction.test.ts`, `test/portland-commercial-chips.test.mjs`.
+
+### COLORADO TERMS REVIEW (2026-12-04)
+- **Removed on terms:** `loveland-current-development-activity` (service iteminfo/metadata: "Not for public use outside of the city.") and `weld-county-oil-gas-location-assessments` (Weld County website disclaimer prohibits personal or commercial use of the site's information; reinstating needs written permission).
+- **Kept, terms recorded in each entry's `_receipts`:** Jefferson (no commercial bar; all-rights-reserved and accuracy disclaimer), Centennial permits and plans (Website Terms of Use PDF not read), Timnath (disclaimer page HTTP 406, not read).
+- **Scorecards recomputed without the two removed sources:** 10-chip standard 270 before, 382 served, 407 projected; core chips 254, 361, 385. Missing chips (served): A 338, B 193, D 83, E 159, F 0, NB 40, NS 245.
+

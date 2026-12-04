@@ -80,22 +80,22 @@ zip,city,county,n5_status,before_10,before_11,core_before,core_served,core_proje
 80439,"Evergreen",Jefferson,boundary_complete,0,0,0,3,3,3,3,3,3,7,0,0,0,0,0,0,7,0,0,0,0,0,0
 80501,"Longmont",Boulder,boundary_complete,0,0,0,5,5,5,5,5,5,3,1,1,0,0,0,0,3,1,1,0,0,0,0
 80503,"Longmont",Boulder,boundary_complete,7,7,7,8,8,9,9,9,9,1,0,0,0,0,0,0,1,0,0,0,0,0,0
-80504,"Longmont",Weld,boundary_complete,0,0,0,7,7,7,7,7,7,3,0,0,0,0,0,0,3,0,0,0,0,0,0
+80504,"Longmont",Weld,boundary_complete,0,0,0,5,7,5,5,7,7,3,1,1,0,0,0,0,3,0,0,0,0,0,0
 80511,"Estes Park",Larimer,not_measured,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0
 80512,"Bellvue",Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
-80513,"Berthoud",Larimer,boundary_complete,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,8,0,0,0,0,0,0,8
+80513,"Berthoud",Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
 80514,"Dacono",Weld,boundary_complete,0,0,0,0,0,0,0,0,0,6,1,1,2,0,0,0,6,1,1,2,0,0,0
-80516,"Erie",Weld,boundary_complete,0,0,0,2,3,2,2,3,3,8,0,0,0,0,0,0,7,0,0,0,0,0,0
+80516,"Erie",Weld,boundary_complete,0,0,0,0,2,0,0,2,2,10,0,0,0,0,0,0,8,0,0,0,0,0,0
 80521,"Fort Collins",Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,0,1,0,6,0,0,3,0,1,0,6,0,0,3
 80524,"Fort Collins",Larimer,boundary_complete,0,0,0,2,2,2,2,2,2,0,1,0,4,0,0,3,0,1,0,4,0,0,3
 80525,"Fort Collins",Larimer,boundary_complete,0,0,0,2,2,2,2,2,2,0,1,0,4,0,0,3,0,1,0,4,0,0,3
-80526,"Fort Collins",Larimer,boundary_complete,0,0,0,2,2,2,2,2,2,0,1,0,4,0,0,3,0,1,0,4,0,0,3
+80526,"Fort Collins",Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,0,1,0,6,0,0,3,0,1,0,6,0,0,3
 80528,"Fort Collins",Larimer,boundary_complete,0,0,0,4,4,4,4,4,4,0,1,0,2,0,0,3,0,1,0,2,0,0,3
-80534,"Johnstown",Larimer,boundary_complete,0,0,0,3,3,3,3,3,3,0,0,0,0,0,0,7,0,0,0,0,0,0,7
-80537,"Loveland",Larimer,boundary_complete,0,0,0,6,6,6,6,6,6,0,0,0,0,0,0,4,0,0,0,0,0,0,4
-80538,"Loveland",Larimer,boundary_complete,0,0,0,4,4,4,4,4,4,0,0,0,0,0,0,6,0,0,0,0,0,0,6
+80534,"Johnstown",Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
+80537,"Loveland",Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
+80538,"Loveland",Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
 80542,"Mead",Weld,boundary_complete,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0,0,0,0,0,0
-80543,"Milliken",Weld,boundary_complete,0,0,0,3,3,3,3,3,3,7,0,0,0,0,0,0,7,0,0,0,0,0,0
+80543,"Milliken",Weld,boundary_complete,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0,0,0,0,0,0
 80546,"Lucerne",Weld,boundary_complete,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0,0,0,0,0,0
 80547,"Timnath",Larimer,boundary_complete,0,0,0,4,4,4,4,4,4,0,0,0,0,0,0,6,0,0,0,0,0,0,6
 80549,"Wellington",Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
@@ -103,10 +103,10 @@ zip,city,county,n5_status,before_10,before_11,core_before,core_served,core_proje
 80602,"Brighton",Adams,boundary_complete,4,4,4,5,5,5,5,5,5,3,1,1,0,0,0,0,3,1,1,0,0,0,0
 80603,"Brighton",Adams,boundary_complete,5,5,5,6,6,6,6,6,6,3,0,1,0,0,0,0,3,0,1,0,0,0,0
 80620,"Evans",Weld,boundary_complete,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10,0,0,0,0,0,0
-80631,"Greeley",Weld,boundary_complete,0,0,0,3,3,3,3,3,3,0,1,0,1,0,0,5,0,1,0,1,0,0,5
-80634,"Greeley",Weld,boundary_complete,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,8,0,0,0,0,0,0,8
-80642,"Keenesburg",Weld,boundary_complete,0,0,0,3,6,3,3,6,6,7,0,0,0,0,0,0,4,0,0,0,0,0,0
-80651,"Platteville",Weld,boundary_complete,0,0,0,3,3,3,3,3,3,5,1,0,1,0,0,0,5,1,0,1,0,0,0
+80631,"Greeley",Weld,boundary_complete,0,0,0,0,0,0,0,0,0,0,1,1,3,0,0,5,0,1,1,3,0,0,5
+80634,"Greeley",Weld,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
+80642,"Keenesburg",Weld,boundary_complete,0,0,0,0,5,0,0,5,5,10,0,0,0,0,0,0,5,0,0,0,0,0,0
+80651,"Platteville",Weld,boundary_complete,0,0,0,0,0,0,0,0,0,6,1,1,2,0,0,0,6,1,1,2,0,0,0
 80654,"Wiggins",Morgan,boundary_complete,0,0,0,0,2,0,0,2,2,0,0,0,0,0,0,10,0,0,0,0,0,0,8
 80808,"Calhan",El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10
 80809,"Cascade",El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,10

@@ -996,12 +996,6 @@
         "county": "Jefferson"
       }
     ],
-    "loveland-current-development-activity": [
-      {
-        "state": "CO",
-        "county": "Larimer"
-      }
-    ],
     "madison-planning-projects": [
       {
         "state": "WI",
@@ -1732,12 +1726,6 @@
       {
         "state": "NC",
         "county": "Wake"
-      }
-    ],
-    "weld-county-oil-gas-location-assessments": [
-      {
-        "state": "CO",
-        "county": "Weld"
       }
     ],
     "weld-county-site-plan-review": [
