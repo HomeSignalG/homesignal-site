@@ -13,7 +13,18 @@
 -- Only quantities the source states are present; 0 and null are NOT STATED and are absent, never zero. The scorer
 -- (homesignal-ingest bluesky/lib/size-normalize.mjs) re-checks scope and plausibility when it reads this.
 --
+-- ALSO IN THIS FILE (founder, 2026-12-04): public.app_zip_fingerprint(text) hashes to_jsonb(p.*) of every app_projects row, and to_jsonb
+-- includes NULL columns, so merely adding stated_size would change every ZIP's `projects` fingerprint. It is excluded (`- 'stated_size'`) in the
+-- same transaction, so the hash is byte-identical while the column is null. The only caller is public.app_refresh_sweep(integer), which compares
+-- the fingerprint before and after a refresh (skip probe); nothing stores it across the change.
+--   TODO(size-backfill): REMOVE THE EXCLUSION DELIBERATELY when stated_size is first backfilled/written, in its own reviewed migration.
+--   Until then it hides a real content change from the fingerprint. Tracked by the guard below: the exclusion is the ONLY edit to the function.
+--
+-- ALSO KNOWN (not changed here): app_authoritative_projects_for_zip, app_development_projects_for_zips and geo.n5_zip_projects_markers_at emit
+-- `to_jsonb(a.*) || ...` of the representative row, so their per-project JSON objects gain a `"stated_size": null` key. Named-key readers are unaffected.
+--
 -- ROLLBACK: alter table public.app_projects drop column stated_size;   (safe while nothing reads it)
+--           and re-create app_zip_fingerprint from the pre-change body md5 5a127ebadeeb96920728dd8c311ed963 (kept in the guard below).
 
 begin;
 set local lock_timeout = '3s';        -- if the table is busy, fail fast instead of queueing behind (and blocking) the refresh jobs
@@ -41,6 +52,22 @@ begin
   if c.data_type is distinct from 'jsonb' or c.is_nullable <> 'YES' or c.column_default is not null then raise exception 'stated_size column is not jsonb, nullable and default-free'; end if;
   select count(*) into n from public.app_projects where stated_size is not null;
   if n <> 0 then raise exception '% existing rows carry a size value; expected none', n; end if;
+end $$;
+
+-- app_zip_fingerprint: exclude stated_size from the projects hash. Spliced from the LIVE definition (never retyped); refuses unless the live body is
+-- the one reviewed (md5 of prosrc, read 2026-12-04) and the anchor occurs exactly once. CREATE OR REPLACE keeps owner, grants and attributes.
+do $$
+declare d text; nd text; src text;
+begin
+  select pg_get_functiondef(p.oid), p.prosrc into d, src from pg_proc p where p.oid = 'public.app_zip_fingerprint(text)'::regprocedure;
+  if md5(src) <> '5a127ebadeeb96920728dd8c311ed963' then raise exception 'app_zip_fingerprint body changed (md5 %); re-review before applying', md5(src); end if;
+  if (length(d) - length(replace(d, '- ''last_seen_at'')::text)', ''))) / length('- ''last_seen_at'')::text)') <> 1 then raise exception 'anchor not found exactly once'; end if;
+  nd := replace(d, '- ''last_seen_at'')::text)', '- ''last_seen_at'' - ''stated_size'')::text)');
+  execute nd;
+  select prosrc into src from pg_proc where oid = 'public.app_zip_fingerprint(text)'::regprocedure;
+  if position('- ''last_seen_at'' - ''stated_size''' in src) = 0 then raise exception 'exclusion not applied'; end if;
+  -- the exclusion is the only change: removing it reproduces the reviewed body
+  if md5(replace(src, ' - ''stated_size''', '')) <> '5a127ebadeeb96920728dd8c311ed963' then raise exception 'unexpected difference beyond the exclusion'; end if;
 end $$;
 commit;
 
