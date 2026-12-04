@@ -22,34 +22,52 @@ mkdirSync("/tmp/dl", { recursive: true });
 
 
 import { readFileSync } from "node:fs";
-const FILES = [["Nov extract", 160702], ["Oct extract", 160271], ["Sep extract", 159395]];
-writeFileSync("/tmp/x.py", `import sys,collections,zipfile,re
-f=sys.argv[1]
-z=zipfile.ZipFile(f)
-print('ZIPNAMES',[n for n in z.namelist()][:12])
-try:
-  import openpyxl
-  wb=openpyxl.load_workbook(f,data_only=True)
-  for ws in wb.worksheets[:4]:
-    print('SHEET',ws.title,ws.max_row,ws.max_column)
-    rows=list(ws.iter_rows(values_only=True))
-    for r in rows[:7]: print([str(c)[:34] if c is not None else None for c in r][:22])
-    hdr=None
-    for ri,r in enumerate(rows[:12]):
-      if sum(1 for c in r if c not in (None,''))>=4: hdr=ri;break
-    if hdr is None: continue
-    H=[str(c) if c is not None else '' for c in rows[hdr]]
-    print('HEADER',hdr,H)
-    body=rows[hdr+1:]
-    for i,h in enumerate(H):
-      vals=[r[i] for r in body if i<len(r) and r[i] not in (None,'')]
-      c=collections.Counter(str(v)[:45] for v in vals)
-      if vals and len(c)<=30: print('DISTINCT',h,len(vals),dict(c.most_common(14)))
-      elif vals: print('COL',h,len(vals),'e.g.',[str(v)[:40] for v in vals[:3]])
-except Exception as e:
-  print('OPENPYXL_ERR',repr(e)[:300])
+
+const FILES = [["nov", 160702], ["oct", 160271], ["sep", 159395]];
+writeFileSync("/tmp/k.py", `import sys,collections,datetime
+import openpyxl,warnings
+warnings.filterwarnings('ignore')
+f,label=sys.argv[1],sys.argv[2]
+wb=openpyxl.load_workbook(f,data_only=True); ws=wb.worksheets[0]
+rows=list(ws.iter_rows(values_only=True))
+hi=0
+for i,r in enumerate(rows[:12]):
+  if r and r[0]=='PERMITNUMBER': hi=i;break
+H=[str(c) if c is not None else '' for c in rows[hi]]
+idx={h:i for i,h in enumerate(H) if h}
+def g(r,k):
+  i=idx.get(k); v=r[i] if i is not None and i<len(r) else None
+  return '' if v is None else str(v).strip()
+data=[r for r in rows[hi+1:] if r and r[0]]
+def zone(r):
+  t=g(r,'PARCELNUMBER'); return t[:2]
+kona=[r for r in data if g(r,'PARCELNUMBER')[:1]=='7' and g(r,'PARCELNUMBER')[:2] in ('73','74','75','76','77')]
+addrk=[r for r in data if g(r,'MAL1').lstrip().startswith(('74-','75-','73-'))]
+print(label,'total',len(data),'TMK-zone7(73-77):',len(kona),'MAL1 73-/74-/75-:',len(addrk))
+print(label,'TMK prefix counts',dict(collections.Counter(g(r,'PARCELNUMBER')[:2] for r in data).most_common(14)))
+cut=datetime.datetime(2026,10,20)
+def d(r):
+  v=g(r,'ISSUEDATE')[:10]
+  try: return datetime.datetime.strptime(v,'%Y-%m-%d')
+  except: return None
+for r in kona[:60]:
+  print('KONA',label,g(r,'PERMITNUMBER'),'|',g(r,'ISSUEDATE')[:10],'|',g(r,'TypeOfUse'),'|',g(r,'ScopeofWork'),'|',g(r,'ProjectType'),'|',g(r,'ProjectClassCategory')[:26],g(r,'ProjectClassCode'),'|occ',g(r,'OccupancyCode'),'|units',g(r,'NumberofUnits'),'|sf',g(r,'MajorFloorAreaSqFt'),'|val',g(r,'VALUATION'),'|',g(r,'PARCELNUMBER')[:12],'|',g(r,'MAL1')[:34])
+print(label,'KONA by scope',dict(collections.Counter(g(r,'ScopeofWork') for r in kona)))
+print(label,'KONA by TypeOfUse',dict(collections.Counter(g(r,'TypeOfUse') or '(blank)' for r in kona)))
+print(label,'KONA by ProjectType',dict(collections.Counter(g(r,'ProjectType') for r in kona)))
+print(label,'ISLAND non-residential TypeOfUse sample',[ (g(r,'TypeOfUse'),g(r,'ScopeofWork'),g(r,'ProjectType'),g(r,'VALUATION'),g(r,'MAL1')[:24]) for r in data if g(r,'TypeOfUse') not in ('Single-Family Dwelling','Accessory','','Farm Dwelling','Other')][:14])
+print(label,'DATE range',min(d(r) for r in data if d(r)),max(d(r) for r in data if d(r)))
 `);
 for (const [label, id] of FILES) {
-  const d = await bin(`${BASE}/ElectronicFile.aspx?docid=${id}&dbid=1&repo=${REPO}`); const file = `/tmp/dl/${label.replace(/ /g, "_")}.xlsx`; writeFileSync(file, d.b);
-  try { execSync("pip install -q openpyxl 2>&1 | tail -1", { timeout: 120000 }); log("X." + label, execSync(`python3 /tmp/x.py "${file}" 2>&1`, { timeout: 120000 }).toString().slice(0, 7000)); } catch (e) { log("X." + label + ".ERR", String(e.stdout || e).slice(0, 1500)); }
+  const d = await bin(`${BASE}/ElectronicFile.aspx?docid=${id}&dbid=1&repo=${REPO}`); const file = `/tmp/dl/${label}.xlsx`; writeFileSync(file, d.b);
+  try { execSync("pip install -q openpyxl 2>&1 | tail -1", { timeout: 120000 }); console.log("K>>>" + label + "\n" + execSync(`python3 /tmp/k.py "${file}" ${label} 2>&1`, { timeout: 120000 }).toString().slice(0, 9000)); } catch (e) { console.log("K.ERR " + String(e.stdout || e).slice(0, 1200)); }
+}
+// TMK join check against the county parcel layer (2024 snapshot) in the org
+const P = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services";
+const sv = await (await fetch(`${P}/Hilo_Bay_Watershed_Management_Plan_RFP_GIS/FeatureServer/2?f=json`, { headers: { "User-Agent": UA } })).json().catch(() => null);
+log("TMK.PARCELLAYER", { name: sv && sv.name, fields: sv && (sv.fields || []).map(f => f.name + ":" + f.type.replace("esriFieldType", "")).join(",") });
+for (const tmk of ["750230130000", "810220910000", "150500630000"]) {
+  const r = await (await fetch(`${P}/Hilo_Bay_Watershed_Management_Plan_RFP_GIS/FeatureServer/2/query?` + new URLSearchParams({ where: `1=1`, returnCountOnly: "true", f: "json" }), { headers: { "User-Agent": UA } })).json().catch(() => null);
+  log("TMK.COUNT", r);
+  break;
 }
