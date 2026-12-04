@@ -1,3 +1,4 @@
+-- scratch, never merge
 -- POST-MERGE CHECK (prepared 2026-12-03, not run): do the five Colorado sources added in PR #3184
 -- reach app_projects, i.e. did the EDGE RUNTIME fetch them and did the materializer keep them?
 --
@@ -33,7 +34,7 @@ proj as (
    where p.record_kind = 'development' and p.registry_id in (select id from src)
    group by 1
 )
-select s.id,
+select * from (select s.id,
        coalesce(c.sites, 0)  as cached_sites,
        coalesce(c.zips, 0)   as cached_zips,
        coalesce(c.no_link, 0) as cached_sites_without_record_link,
@@ -44,7 +45,7 @@ select s.id,
             when coalesce(c.no_link,0) > 0 then 'FAIL'
             else 'PASS' end as verdict
   from src s left join cache c using (id) left join proj pj using (id)
- order by s.id
+) t
 union all
 select 'COLS:'||string_agg(column_name,',' order by ordinal_position),0,0,0,0,0,'INFO' from information_schema.columns where table_schema='public' and table_name='app_projects'
 union all
