@@ -858,6 +858,10 @@
    "agency": "City of Portland",
    "dataset": "www.portlandmaps.com, service COP_OpenData_PlanningDevelopment"
   },
+  "portland-commercial-construction-permits": {
+   "agency": "City of Portland",
+   "dataset": "www.portlandmaps.com, service Public/BDS_Permit_Commercial_Construction"
+  },
   "portland-neighborhood-contact-applications": {
    "agency": "City of Portland",
    "dataset": "www.portlandmaps.com, service COP_OpenData_PlanningDevelopment",

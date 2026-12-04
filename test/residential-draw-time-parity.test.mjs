@@ -65,6 +65,8 @@ const n5Sites = (projects) => HS.n5SitesFrom(
 const CLASS_ONLY = [
   { registry_id: 'denton-county-dev-permits', type_raw: 'HOUSE', name: '1234 OAK ST' },            // FAMILY_TYPE_RAW
   { registry_id: 'dekalb-county-building-permits', type_raw: 'New Homes', name: '55 ELM DR' },      // FAMILY_TYPE_RAW
+  { registry_id: 'salem-structure-permits', type_raw: 'Single Family', name: 'Single Family 976 CHURCH ST NE' }, // FAMILY_TYPE_RAW
+  { registry_id: 'salem-structure-permits', type_raw: 'Accessory Dwelling Unit', name: 'Accessory Dwelling Unit 1485 BARNES AV SE UNIT A' }, // FAMILY_TYPE_RAW, ADU rewrite
   { registry_id: 'miami-building-permits', type_raw: 'New Construction', name: '2 NW 5 AVE' },      // DEV_PHRASE in type_raw
   { registry_id: 'x', type_raw: 'NEW SFR', name: '9 PINE CT' },                                     // DEV_HEAD in type_raw
   { registry_id: 'x', type_raw: 'Preliminary Plat', name: '44 CEDAR LN' },                          // DEV_ANYWHERE in type_raw
@@ -126,7 +128,11 @@ for (const rid of REGISTRIES) {
     corpus.push(project({ registry_id: rid, type_raw: 'Residential', name: ph, status: STATUS_FOR[k] }));
   }
   for (const fam of Object.values(V.family_rules)) {
-    for (const tr of fam.dev_type_raw) corpus.push(project({ registry_id: rid, type_raw: tr, name: '12 MAIN ST' }));
+    for (const tr of (fam.dev_type_raw || [])) corpus.push(project({ registry_id: rid, type_raw: tr, name: '12 MAIN ST' }));
+    // Families with name evidence (Jackson OR): their own phrases and trade words, as the project name.
+    for (const ph of [].concat(fam.dev_name_phrases || [], fam.routine_name_extra || [])) {
+      corpus.push(project({ registry_id: rid, type_raw: 'Residential', name: ph.trim() + ' 12 MAIN ST' }));
+    }
   }
 }
 let builtRes = 0, drawnRes = 0, verdictMismatch = 0, builtNotDev = 0, devNotBuilt = 0, oldDrops = 0;

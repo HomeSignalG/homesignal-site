@@ -2918,7 +2918,7 @@ too, the instrument is dark and must say so.
 
 ---
 
-## §0m — LIFECYCLE-UNKNOWN STAGE CHIP: EXEMPT FROM THE BACKED COUNT ⚖️ FOUNDER RULING (2026-12-03)
+## §0m-b — LIFECYCLE-UNKNOWN STAGE CHIP: EXEMPT FROM THE BACKED COUNT ⚖️ FOUNDER RULING (2026-12-03)
 
 Decided while auditing the Map 1 chips of the nine subscriber ZIPs (session 33). The repo had no ruling:
 `CLAUDE.md` says the seven Type chips "always render, always clickable, even at zero matches" (§7.1), and
@@ -2948,3 +2948,35 @@ uses is not a chip rule (the repo's 45-day window belongs to MAPS post eligibili
 `docs/maps-datacenter-theme-2026-09-15.md`), and it does not yet say how programme-class sources (STIP, CIP)
 are dated; that is governed by §0h and "Window choice" above (programme entry date, not "stale"). Until the founder adopts the
 standard as a rule, an audit against it is an audit against a proposal, and its report must say so.
+
+---
+
+## §0aa — "PROGRAMMED" IN AN ADOPTED PROGRAMME IS APPROVED, NOT PROPOSED ⚖️ FOUNDER RULING (2026-12-03)
+
+**Rule.** A record from an ADOPTED programme source (STIP, CIP, capital programme) whose status is "Programmed" maps to
+Stage = **Approved**. Reasons: a STIP lists only projects with reasonably anticipated full funding (23 CFR 450.218), and
+FHWA treats a programmed project as selected and eligible for further development. "Programmed" is NOT construction-ready or
+obligated, and it is NOT Completed or Operating. **Proposed stays** for draft or candidate lists, unfunded or illustrative
+projects, and any record whose own status field says proposed, candidate, pending or unfunded. **A feed that mixes adopted
+and draft records is mapped by the status field per record, never per source.** Freshness is unchanged: a programme year or
+an old programme date is not STALE (§0h, "Window choice").
+
+**Applied in this change (PR for item 1, 2026-12-03), NJ and MI only:**
+- `mdot-stip-projects` (MI): the layer mixes adopted and pending records. Live groupBy 2026-12-03, PHASE_STATUS x
+  STIP_STAT_DESC: Programmed/Approved 1,690 · Programmed/Pending 396 · Active/Approved 1,726 · Completed/Approved 17 ·
+  Abandoned 236+18 · Suspended 8. `status_raw` now reads both fields; Programmed+Approved -> approved, Programmed+Pending ->
+  proposed. A combination the feed has never published (e.g. Active+Pending) is unmapped and flagged, not guessed.
+- `nj-stip-projects` (NJ): the layer is the FY2024-2033 STIP (approved by FHWA/FTA 2023-12-18 per NJDOT's approval
+  document). It has no usable status column (CMSSTATUS blank on 253 of 264), so `status_const` Programmed -> approved.
+- Not changed: MN (`mndot-stip-roadway-projects`), MO (`modot-stip-locations-accepted`), AZ (`adot-tip-fy2026-2030`) already map to
+  approved; `mndot-chip-roadway-projects` (planned, years 5-10) stays proposed.
+- Test: `test/dot-programmed-is-approved.test.mjs`.
+
+**Not yet decided / not changed here.** Other DOT sources still map a constant "Programmed" (or an equivalent) to proposed:
+`wisdot-highway-program-6yr`, `okdot-workplan-roadways`, `ndot-program-book-segments`, `ndot-program-book-points`,
+`mt-mdt-stip-lines`, `sd-stip-*` (6), `nddot-special-road-fund-projects`, `nysdot-capital-program-projects` (3 entries),
+`itd-itip-projects` (+ lines), `wydot-stip-projects` (+ lines), `ncdot-stip-projects-points/lines`, `oregon-dot-stip-projects`
+(+ lines), `iowa-dot-five-year-program`. Whether each is an adopted programme (so the rule applies) has not been checked
+feed by feed. `nj-stip-projects` also reads a service URL that now answers "Token Required" (28 `fetch_failed` events in 24 h,
+`v_dev_refresh_source_health`); the public layer has moved to `..._STIP_Project_Locations__FY_24_33__` layer 1. Neither is
+fixed by this section.

@@ -108,14 +108,15 @@ const REG = JSON.parse(readFileSync(join(ROOT, 'supabase/functions/get-address-r
 // ── 3. the registry fact this fix is aimed at ────────────────────────────────────────────
 {
   const arrayValued = (REG.arcgis || []).filter((e) => Array.isArray(e.column_map?.status_raw));
-  ok(arrayValued.length === 1 && arrayValued[0].registry_id === 'kytc-syp-highway-plan',
-    '3a exactly ONE arcgis entry has an array-valued status_raw, and it is kytc-syp-highway-plan '
-    + '— the one unreachable entry whose cause is provable without egress',
-    arrayValued.map((e) => e.registry_id).join(', ') || '(none)');
-  if (arrayValued.length === 1) {
-    ok(arrayValued[0].column_map.status_raw.length === 2,
-      '3b …with two fields, so the joined value is what the connector buckets');
-  }
+  // mdot-stip-projects joined PHASE_STATUS + STIP_STAT_DESC on 2026-12-03 (governance §0aa), so it is the
+  // second array-valued entry. The monitor's joined-value handling (5a-5d below) covers it; the unreachable
+  // one whose cause is provable without egress is still kytc-syp-highway-plan.
+  const ids = arrayValued.map((e) => e.registry_id).sort().join(', ');
+  ok(ids === 'kytc-syp-highway-plan, mdot-stip-projects',
+    '3a exactly TWO arcgis entries have an array-valued status_raw: kytc-syp-highway-plan (the unreachable one, '
+    + 'provable without egress) and mdot-stip-projects (PHASE_STATUS + STIP_STAT_DESC)', ids || '(none)');
+  ok(arrayValued.every((e) => e.column_map.status_raw.length === 2),
+    '3b …each with two fields, so the joined value is what the connector buckets');
 }
 
 // ── 4. the reason actually reaches the report — the composition, which is load-bearing ───

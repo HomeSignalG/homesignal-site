@@ -1801,10 +1801,10 @@
       "file_date_kind": "issued",
       "extra_where": "(starts_with(permit_type, 'CPPU - Building') OR starts_with(permit_type, 'CPPU - Demolition'))",
       "type_map": {
-        "CPPU - Building (Residential)": "Development",
-        "CPPU - Building (Commercial)": "Development",
-        "CPPU - Demolition (Residential)": "Development",
-        "CPPU - Demolition (Commercial)": "Development"
+        "CPPU - Building (Residential)": "Residential",
+        "CPPU - Building (Commercial)": "Commercial",
+        "CPPU - Demolition (Residential)": "Residential",
+        "CPPU - Demolition (Commercial)": "Commercial"
       },
       "status_to_bucket": {
         "proposed": [
@@ -4126,6 +4126,56 @@
         "widened_before_enforcement_2026_08_03",
         "file_date_kind 'issued' \u2014 SWEPT AND CONFIRMED 2026-08-09 against the live source, not inferred from the column name. The mapped column `ISSUEDATE` was verified to exist and to be the issue-dated one, and production confirms it PARSES (the entry emits dates). Method + per-entry verdict: docs/accuracy-audit-2026-08.md \u00a7Y6/\u00a7Y7/\u00a7Y8."
       ]
+    },
+    {
+      "registry_id": "portland-commercial-construction-permits",
+      "platform": "arcgis",
+      "service_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Construction/MapServer/15",
+      "dataset_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Construction/MapServer/15",
+      "jurisdiction": "City of Portland",
+      "coverage": [
+        { "state": "OR", "county": "Multnomah" },
+        { "state": "OR", "county": "Washington" }
+      ],
+      "column_map": {
+        "title": ["TYPE", "DESCRIPTION"],
+        "status_raw": "STATUS",
+        "type_source": "TYPE",
+        "file_date": "ISSUED",
+        "address": ["HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE"],
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "FOLDERKEY",
+        "record_url": "PORTLAND_MAPS_URL"
+      },
+      "file_date_kind": "issued",
+      "file_date_fallback": "INTAKECOMPLETEDATE",
+      "extra_where": "TYPE <> 'Utility'",
+      "recency_days": 730,
+      "recency_expr": "(ISSUED >= DATE '{cutoff}' OR (ISSUED IS NULL AND INTAKECOMPLETEDATE >= DATE '{cutoff}'))",
+      "type_map": {
+        "Apartments/Condos (3 or more units)": "Residential",
+        "Rowhouse (3 or more units)": "Residential",
+        "Special Residential": "Residential",
+        "Business": "Commercial",
+        "Mercantile": "Commercial",
+        "Hotel/Motel": "Commercial",
+        "Factory/Industrial": "Industrial",
+        "Storage": "Industrial",
+        "Hazardous": "Industrial",
+        "Institutional": "Civic/Public",
+        "Educational": "Civic/Public",
+        "Assembly": "Development"
+      },
+      "status_to_bucket": {
+        "approved": ["Issued", "Approved to Issue", "Under Inspection"],
+        "operating": ["Final"],
+        "proposed": ["Application", "Under Review"],
+        "exclude": ["Expired", "Abandoned", "Admin Hold"]
+      },
+      "record_url_precision": "record",
+      "spatial_zip_radius_mi": 3,
+      "out_fields": ["FOLDERKEY", "APPLICATION", "STATUS", "TYPE", "DESCRIPTION", "ISSUED", "INTAKECOMPLETEDATE", "HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE", "PORTLAND_MAPS_URL", "NUMNEWUNITS", "TOTALSQFT"]
     },
     {
       "registry_id": "madison-planning-projects",
@@ -12681,7 +12731,10 @@
           "RPT_RTE_NAME",
           "RPT_LOC_DESC"
         ],
-        "status_raw": "PHASE_STATUS",
+        "status_raw": [
+          "PHASE_STATUS",
+          "STIP_STAT_DESC"
+        ],
         "file_date": "PHASE_SCHD_OBLG_DATE",
         "address": "RPT_LOC_DESC",
         "lat": "__lat",
@@ -12692,17 +12745,19 @@
       "use_type_const": "Utility",
       "status_to_bucket": {
         "proposed": [
-          "Programmed"
+          "Programmed Pending"
         ],
         "approved": [
-          "Active"
+          "Programmed Approved",
+          "Active Approved"
         ],
         "operating": [
-          "Completed"
+          "Completed Approved"
         ],
         "exclude": [
-          "Abandoned",
-          "Suspended"
+          "Abandoned Approved",
+          "Abandoned Pending",
+          "Suspended Approved"
         ]
       },
       "extra_where": "PHASE_STATUS NOT IN ('Abandoned','Suspended')",
@@ -12737,10 +12792,10 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
+        "proposed": [],
+        "approved": [
           "Programmed"
         ],
-        "approved": [],
         "operating": [],
         "exclude": []
       },
