@@ -1,0 +1,26 @@
+{
+  "_doc": "Sources registered AFTER the frozen 2026-11-19 audit (source-integration-ledger.json, which is generated and never edited). One row per source, additive. Nothing here is a finding about hydration or report eligibility: those stay UNVERIFIED until the source is audited. Rights are recorded as found.",
+  "sources": [
+    {
+      "registry_id": "hawaii-county-building-permits-extract",
+      "registered_on": "2026-12-04",
+      "registered": true,
+      "connector": "csv",
+      "publishing_agency": "County of Hawaiʻi Department of Public Works, Building Division",
+      "jurisdiction": "Hawaii County, HI",
+      "coverage": [{"state": "HI", "county": "Hawaii"}],
+      "origin": "Monthly 'Building Permits Extract' xlsx in the County's Laserfiche WebLink folder 'Permits Issued' (https://records.hawaiicounty.gov/weblink/Browse.aspx?dbid=1&startid=24977), converted by homesignal-ingest scripts/hawaii_permits_convert.py (workflow hawaii-permits-convert) into email-assets/permits/hawaii-county-building-permits.csv. No xlsx connector exists in get-address-report.",
+      "classification": "UNVERIFIED",
+      "hydration_verification": "UNVERIFIED",
+      "report_eligibility_verification": "UNVERIFIED",
+      "publisher_freshness": "Files are posted about the 3rd of the following month (November 2026 file uploaded 12/3/2026). Measured 2026-12-04 from the live folder.",
+      "personal_data": "OWNERNAME, CONTRACTOR and PLANSBY are never read, stored or written by the converter (tests/test_hawaii_permits_convert.py fails if one is added).",
+      "rights": "UNVERIFIED",
+      "rights_note": "No terms of use for this file were found on the WebLink repository or the County pages (searched 2026-12-04). A written terms request to the County records office is pending; the founder is sending it. Until a written answer is on file, rights stay UNVERIFIED. National source policy (2026-11-01) wires a source unless its own written terms forbid commercial use, and none was found.",
+      "outstanding_defects": [
+        "OccupancyCode, ProjectClassCode and Private/Govt are carried in the CSV but not used to assign Commercial or Civic (founder Commercial rule; sources/csv.ts has no work-evidence gate).",
+        "record_url is the WebLink folder (dataset precision): the files carry no per-permit link."
+      ]
+    }
+  ]
+}

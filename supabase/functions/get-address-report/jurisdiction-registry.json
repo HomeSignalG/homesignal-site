@@ -18219,6 +18219,60 @@
       "record_url_template": "https://opendsd.sandiego.gov/web/approvals/{APPROVAL_ID}",
       "spatial_zip_radius_mi": 3,
       "_receipts": "2026-07-16 CA wire pass (FIRST csv entry - new additive sources/csv.ts, fetch-once memo). FRESH SAME-DAY: max APPROVAL_ISSUE_DATE 2026-07-15 over 28,515 rows (15.0 MB YTD-2026 file; runner csv_stats receipt, run 29508593119). Vocabulary VERBATIM from the same run: statuses Issued/Closed/Inspecting/Inspection Followup/Cancelled -> Issued+Inspecting+Inspection Followup=approved, Closed=operating (Boston precedent), Cancelled=exclude; 151 type|status combos enumerated - kept 10 construction/land-use types, DROPPED at parse: Traffic Control (5,807), No-Plan trades combos, Photovoltaic SB 379 (rooftop solar), Construction Noise, Transportation, Right Of Way Pmt-Const Plan, Electrical/Mechanical/Plumbing Pmt, Fire Pmt variants, Sign Pmt, Zone History Letter + paperwork classes. NO ZIP column -> spatial_zip_radius_mi 3 on each row's OWN GIS_LATITUDE/GIS_LONGITUDE (which also self-excludes the file's garbage-coordinate rows: max GIS_LONGITUDE=324108.6 observed - a bad point can never sit near a centroid). RECORD-PRECISION record_url VERIFIED: opendsd.sandiego.gov API discriminates (ApprovalId 2618042 -> full record matching the CSV row; 999999999 -> 'could not be found') so /web/approvals/{APPROVAL_ID} is a real per-record official page. PROJECT_STATUS NOT used (17,813 blanks); APPROVAL_STATUS is the status column. File is YTD-2026 (inherent recency window). | 2026-07-27 icon-completeness pass: the dataset is APPROVED/issued permits by construction (its own title), so no pre-issuance status exists in the published domain and proposed:[] is the truth. Existing approved/operating/exclude assignments were left untouched. | SUPERSEDED 2026-07-30. The 2026-07-16 enumeration (28,515 rows, 151 type|status combos) was correct when run and found 5 statuses. The 2026-07-27 icon-completeness line then inferred from the dataset title that no pre-issuance status COULD exist - that inference is what is wrong. Live drift check 2026-07-30 returned 'Pending Invoice Payment' with 11 in-window records. The vocabulary grew; the original enumeration is not being called incorrect. || file_date_kind 'issued' \u2014 SWEPT AND CONFIRMED 2026-08-09 against the live source, not inferred from the column name. The mapped column `APPROVAL_ISSUE_DATE` was verified to exist and to be the issue-dated one, and production confirms it PARSES (the entry emits dates). Method + per-entry verdict: docs/accuracy-audit-2026-08.md \u00a7Y6/\u00a7Y7/\u00a7Y8."
+    },
+    {
+      "registry_id": "hawaii-county-building-permits-extract",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/email-assets/permits/hawaii-county-building-permits.csv",
+      "dataset_url": "https://records.hawaiicounty.gov/weblink/Browse.aspx?dbid=1&startid=24977",
+      "jurisdiction": "County of Hawai\u02bbi Department of Public Works \u2014 Building Division (monthly Building Permits Extract)",
+      "coverage": [
+        {
+          "state": "HI",
+          "county": "Hawaii"
+        }
+      ],
+      "column_map": {
+        "title": "title",
+        "status_raw": "status",
+        "type_source": "scope_of_work",
+        "file_date": "issue_date",
+        "address": "address",
+        "lat": "lat",
+        "lng": "lng",
+        "case_number": "permit_number"
+      },
+      "file_date_kind": "issued",
+      "include_types": [
+        "New",
+        "Addition",
+        "Alteration",
+        "Demolition",
+        "Swimming Pool/Hot Tub/Jacuzzi",
+        "Emergency Demo/Repair/Reconstruction",
+        "Non-Res Emergency Demo/Repair/Reconstruction"
+      ],
+      "type_map": {
+        "New": "Development",
+        "Addition": "Development",
+        "Alteration": "Development",
+        "Demolition": "Development",
+        "Swimming Pool/Hot Tub/Jacuzzi": "Development",
+        "Emergency Demo/Repair/Reconstruction": "Development",
+        "Non-Res Emergency Demo/Repair/Reconstruction": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Issued"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 14,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-04 SUBSCRIBER-ZIP PERMIT WIRING, ZIP 96740 (Kailua-Kona, Hawaii County HI). The County publishes issued building permits only as a monthly xlsx in its WebLink folder 'Permits Issued' (startid 24977; one sub-folder per year; files posted about the 3rd of the following month, e.g. the November 2026 file uploaded 12/3/2026). The edge function has no xlsx connector and must not get one, so homesignal-ingest scripts/hawaii_permits_convert.py (daily 10:41 UTC, .github/workflows/hawaii-permits-convert.yml) converts the newest file into the CSV this entry reads and stores it in the public bucket email-assets/permits/ (state object alongside it). The converter lists the folder each run (no docid is hardcoded), records each file's docid and upload date, and reads an allowlist of columns only: OWNERNAME, CONTRACTOR and PLANSBY are never read or stored. Parent TMK ('3' + the first 8 digits of the 12-digit PARCELNUMBER) is joined to the County's own parcel layer (1offMapAssignments_gdb/FeatureServer/2, 880 of 887 parents = 99.2% on the Sep-Nov files); an interior point of the parcel is the record's lat/lng; a TMK with no parcel is quarantined, never guessed. Unit permits of one building (same parent TMK + scope + Private/Govt + use + valuation) are one row with unit_permits. STATUS: the file has no status column and every row is an issued permit, so the converter writes status 'Issued' and it maps to approved (CLAUDE.md 7.12a: an issued permit authorises work, it does not say the building is in use). Nothing is Operating or Proposed. Dry run on a runner 2026-12-04 over the 2025 annual extract and Jan-Nov 2026: 4,485 unit permits, 4,459 located (99.4%), 4,161 CSV rows, 28 quarantined. TYPE: type_source is ScopeofWork; include_types drops the four trades scopes at parse (Photovoltaic 394, Electrical Only 159, Plumbing Only 38, Solar Water Heater 28 island-wide in Sep-Nov), as the San Diego entry drops its trades noise; every kept scope maps to Development, so the Type comes from the shipped classifier on the title ('<scope> - <TypeOfUse>') and the Residential gate. The county's OccupancyCode, ProjectClassCode and Private/Govt are in the CSV but are NOT used to assign Commercial or Civic: the founder's Commercial rule (sources/commercial-eligibility.ts) says occupancy alone does not establish Commercial work, and sources/csv.ts has no work-evidence gate. spatial_zip_radius_mi 14: ZIP 96740 spans about 13 miles from its centre (home point 19.6531,-155.9798) and a 3-mile circle reaches only 41% of its permit rows (5 mi 77%, 12 mi 99%); polygon membership on Map 1 is decided by N5, not by this radius. RIGHTS: terms of use for this file UNVERIFIED; a written terms request to the County records office is pending (founder). record_url is the WebLink folder (dataset precision): the files carry no per-permit link."
     }
   ],
   "carto": [
