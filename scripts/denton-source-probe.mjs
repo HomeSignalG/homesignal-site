@@ -14,7 +14,7 @@ const text = async (url, opts) => { try { const r = await req(url, opts); return
 const bin = async (url) => { try { const r = await req(url); const b = Buffer.from(await r.arrayBuffer()); return { status: r.status, ct: r.headers.get("content-type"), cd: r.headers.get("content-disposition"), b }; } catch (e) { return { status: 0, err: String(e).slice(0, 160), b: Buffer.alloc(0) }; } };
 const BASE = "https://records.hawaiicounty.gov/weblink"; const REPO = "PublicDocuments";
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-function findItems(o) { if (Array.isArray(o) && o.length && typeof o[0] === "object" && o[0] && ("name" in o[0] || "Name" in o[0])) return o; if (o && typeof o === "object") for (const v of Object.values(o)) { const r = findItems(v); if (r) return r; } return null; }
+function findItems(o, key) { if (key === "colTypes") return null; if (Array.isArray(o) && o.length && typeof o[0] === "object" && o[0] && ("name" in o[0] || "Name" in o[0])) return o; if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { const r = findItems(v, k); if (r) return r; } return null; }
 async function tryParse(file, label) {
   const t = execSync(`file -b "${file}"`).toString().trim(); const sz = statSync(file).size;
   log(label + ".FILE", { type: t.slice(0, 80), size: sz });
@@ -37,9 +37,9 @@ for (const [name, id] of [["PERMITS_ISSUED", 24977], ["METRICS", 143133]]) {
   log("L." + name + ".RAW", { status: r.status, ct: r.ct, len: r.body.length, head: r.body.slice(0, 700) });
   let j = null; try { j = JSON.parse(r.body); } catch { }
   const items = j && findItems(j); if (!items) { log("L." + name, "no items parsed"); continue; }
-  log("L." + name + ".COUNT", { n: items.length, keys: Object.keys(items[0]).slice(0, 30) });
-  const dkey = Object.keys(items[0]).find(k => /modif|date|creat/i.test(k));
-  items.slice(0, 120).forEach(it => log("L." + name + ".ITEM", Object.fromEntries(Object.entries(it).filter(([k, v]) => v !== null && v !== "" && typeof v !== "object").slice(0, 14))));
+  log("L." + name + ".COUNT", { n: items.length, keys: Object.keys(items[0]).slice(0, 30), dataKeys: Object.keys(j.data || {}), total: j.data && (j.data.totalCount ?? j.data.total) }); log("L." + name + ".FIRST", JSON.stringify(items[0]).slice(0, 1200));
+  const dkey = Object.keys(items[0]).find(k => /modif|date|creat/i.test(k)) || "";
+  items.slice(0, 150).forEach(it => log("L." + name + ".ITEM", JSON.stringify(it).slice(0, 420)));
   writeFileSync(`/tmp/dl/${name}.json`, JSON.stringify(items));
   // newest 3 non-folder
   const files = items.filter(it => !(it.isFolder || it.IsFolder || /folder/i.test(String(it.type || it.entryType || it.EntryType || it.icon || "")))).filter(it => it.entryId || it.id || it.EntryId);
@@ -67,34 +67,5 @@ for (const s of [`${EG}/Apps/SelfService`, ...srcs.map(s => new URL(s, `${EG}/Ap
 }
 log("EG.HITS", hits.slice(0, 14));
 const cfg = await text(`${EG}/Apps/SelfService/api/energov/tenants/tenantlist`); log("EG.TENANTS", { status: cfg.status, head: cfg.body.slice(0, 160) });
-// ---- 5. DPW_Projects ----
-const A = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/DPW_Projects_2024_03_01v2/FeatureServer";
-const J = async (u) => { const r = await text(u); try { return JSON.parse(r.body); } catch { return { raw: r.body.slice(0, 200), status: r.status }; } };
-const item = await J("https://www.arcgis.com/sharing/rest/content/items/8062586a73c44b3f962edfd02aa26d7f?f=json");
-log("P.ITEM", { title: item.title, modified: item.modified && new Date(item.modified).toISOString().slice(0, 10), desc: (item.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 400), snippet: item.snippet, license: item.licenseInfo, access: item.access });
-const svc = await J(A + "?f=json"); log("P.SVC", { layers: (svc.layers || []).map(l => l.id + ":" + l.name), tables: (svc.tables || []).map(l => l.id + ":" + l.name), edit: svc.editingInfo, err: svc.error || svc.raw });
-const NOW = Date.now(), D = 864e5, iso = (m) => new Date(m).toISOString().slice(0, 10);
-const dLat = 5 / 69.0, dLng = 5 / (69.17 * Math.cos(19.6531 * Math.PI / 180));
-const env = JSON.stringify({ xmin: -155.9798 - dLng, ymin: 19.6531 - dLat, xmax: -155.9798 + dLng, ymax: 19.6531 + dLat, spatialReference: { wkid: 4326 } });
-for (const l of [...(svc.layers || []), ...(svc.tables || [])]) {
-  const m = await J(`${A}/${l.id}?f=json`); const fields = (m.fields || []);
-  log("P.LAYER", { id: l.id, name: m.name, geom: m.geometryType, fields: fields.map(f => f.name + ":" + f.type.replace("esriFieldType", "") + (f.alias && f.alias !== f.name ? "(" + f.alias + ")" : "")).join(","), srs: m.extent && m.extent.spatialReference && m.extent.spatialReference.wkid });
-  const c = await J(`${A}/${l.id}/query?where=1%3D1&returnCountOnly=true&f=json`); log("P.COUNT", { id: l.id, count: c.count, err: c.error });
-  const kona = await J(`${A}/${l.id}/query?` + new URLSearchParams({ where: "1=1", returnCountOnly: "true", geometry: env, geometryType: "esriGeometryEnvelope", inSR: "4326", spatialRel: "esriSpatialRelIntersects", f: "json" })); log("P.KONA5MI", { id: l.id, count: kona.count, err: kona.error });
-  for (const f of fields.filter(f => /status|phase|stage|type|categ|class|state|program|fund|island|district|dept|division/i.test(f.name) && f.type === "esriFieldTypeString")) {
-    const dv = await J(`${A}/${l.id}/query?` + new URLSearchParams({ where: "1=1", outFields: f.name, returnDistinctValues: "true", returnGeometry: "false", resultRecordCount: "60", f: "json" }));
-    log("P.DISTINCT." + f.name, ((dv.features || []).map(x => x.attributes[f.name])).slice(0, 60));
-  }
-  for (const f of fields.filter(f => f.type === "esriFieldTypeDate")) {
-    const st = await J(`${A}/${l.id}/query?` + new URLSearchParams({ where: "1=1", outStatistics: JSON.stringify([{ statisticType: "max", onStatisticField: f.name, outStatisticFieldName: "mx" }, { statisticType: "min", onStatisticField: f.name, outStatisticFieldName: "mn" }]), f: "json" }));
-    const a = st.features && st.features[0] && st.features[0].attributes; const cut = iso(NOW - 45 * D), cut365 = iso(NOW - 365 * D), hi = iso(NOW);
-    const n45 = await J(`${A}/${l.id}/query?` + new URLSearchParams({ where: `${f.name} >= DATE '${cut}' AND ${f.name} <= DATE '${hi}'`, returnCountOnly: "true", f: "json" }));
-    const n365 = await J(`${A}/${l.id}/query?` + new URLSearchParams({ where: `${f.name} >= DATE '${cut365}' AND ${f.name} <= DATE '${hi}'`, returnCountOnly: "true", f: "json" }));
-    log("P.DATE." + f.name, { min: a && a.mn && iso(a.mn), max: a && a.mx && iso(a.mx), last45: n45.count, last365: n365.count });
-  }
-  const rows = await J(`${A}/${l.id}/query?` + new URLSearchParams({ where: "1=1", outFields: "*", returnGeometry: "false", orderByFields: (m.objectIdField || "OBJECTID") + " DESC", resultRecordCount: "20", f: "json" }));
-  const dfs = fields.filter(f => f.type === "esriFieldTypeDate").map(f => f.name);
-  ((rows.features) || []).forEach(x => log("P.ROW." + l.id, Object.fromEntries(Object.entries(x.attributes).filter(([k, v]) => v !== null && v !== "" && !/^(GlobalID|Shape|CreationDate|Creator|EditDate|Editor)/.test(k)).map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 90) : (dfs.includes(k) ? iso(v) : v)]))));
-  const kr = await J(`${A}/${l.id}/query?` + new URLSearchParams({ where: "1=1", outFields: "*", returnGeometry: "false", geometry: env, geometryType: "esriGeometryEnvelope", inSR: "4326", spatialRel: "esriSpatialRelIntersects", resultRecordCount: "30", f: "json" }));
-  ((kr.features) || []).slice(0, 30).forEach(x => log("P.KONAROW." + l.id, Object.fromEntries(Object.entries(x.attributes).filter(([k, v]) => v !== null && v !== "" && !/^(GlobalID|Shape|CreationDate|Creator|EditDate|Editor)/.test(k)).map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 90) : (dfs.includes(k) ? iso(v) : v)]))));
-}
+
+const hh = home.body; log("EG.NAV", [...hh.matchAll(/.{0,90}(#\/search|PublicSearch|IsLoggedIn|isAnonymous|data-ng-if="[^"]*[Aa]nonym[^"]*")[^>]{0,90}/g)].slice(0, 10).map(m => m[0].replace(/\s+/g, " ")));
