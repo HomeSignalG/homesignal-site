@@ -496,6 +496,21 @@
                               : 'source states no project type and the record name states no building class'
     });
   }
+  // CIVIC SUBJECT (founder ruling 2026-12-04, ITEM 4): a permit is Civic by its SUBJECT, not its
+  // permit class. This is the ONE owner of the explicit subject keyword list. It is consulted only
+  // by a registry entry that opts in (`civic_subject: true`), after the source's own type_map has
+  // spoken, so a code-compliance class (Phoenix FP fire-prevention types) stays "other project"
+  // unless the record's own NAME shows it is at a school. KEYWORD LIST (explicit, closed): "school".
+  // Nothing is inferred: no fire station, library or city-building word is in the list; adding one
+  // needs the founder's approval. Guards: a street name ("Indian School Rd", "...INDIAN SCHOOL"
+  // at the end of an address), a private training business ("Swim School", "Trade School"), and
+  // an event ("Back to School Bash").
+  const CIVIC_SUBJECT_RE = /\bschools?\b/i;
+  const CIVIC_SUBJECT_NOT = /school\s+(?:rd|road|st|street|ave|avenue|ln|lane|dr|drive|blvd|boulevard|way|pkwy|parkway|ct|court)\b|\bindian\s+school\b|\bback[-\s]to[-\s]school\b|\bsunday\s+school\b|\btraining\s+school\b|\b(?:swim|martial\s+arts|driving|truck\s+driving|trade|business|beauty|barber|dance|music|flight|vocational|culinary|charm)\s+school\b/i;
+  function civicSubjectName(name) {
+    const t = String(name == null ? '' : name);
+    return CIVIC_SUBJECT_RE.test(t) && !CIVIC_SUBJECT_NOT.test(t);
+  }
   HS.classifyProjectType = classifyProjectType;
 
   // The Type keys — every registry category except the regulatory record kind. Map 1's PROJECT
@@ -850,6 +865,7 @@
     CATEGORY_REGISTRY: CATEGORY_REGISTRY,
     classifyProjectType: classifyProjectType,
     statedDataCenter: statedDataCenter,
+    civicSubjectName: civicSubjectName,
     canonicalProjectType: canonicalProjectType,
     heavyFacilityKind: heavyFacilityKind,
     HEAVY_FACILITY_KINDS: HEAVY_FACILITY_KINDS,

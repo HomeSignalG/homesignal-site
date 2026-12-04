@@ -2980,3 +2980,28 @@ an old programme date is not STALE (§0h, "Window choice").
 feed by feed. `nj-stip-projects` also reads a service URL that now answers "Token Required" (28 `fetch_failed` events in 24 h,
 `v_dev_refresh_source_health`); the public layer has moved to `..._STIP_Project_Locations__FY_24_33__` layer 1. Neither is
 fixed by this section.
+
+## §0ab — CIVIC IS THE PERMIT'S SUBJECT, NOT ITS PERMIT CLASS ⚖️ FOUNDER RULING (2026-12-04)
+
+**Rule.** A permit moves to Civic only if it is at a school or other clearly public institution, or the source itself states a
+Civic/Public class (terminal, `lib/project-type.js` `TERMINAL_NEUTRAL` / exact types). Fire-prevention (FP) permit types are a
+code-compliance class, not a subject: all 96 Phoenix types mapped to "other project" stay mapped there. AVIATION FACILITY stays
+Civic/Public. Public institutions are never inferred.
+
+**Why the existing school rules missed Phoenix.** The KEYWORD school rule (`lib/project-type.js` ~256) reads the TYPE fields only
+(`PER_TYPE_DESC`), where the word "school" never appears. The NAME_RULES civic rule reads the title, but it runs only when the
+type phases resolved to the generic bucket: a stored `other project` is terminal (`TERMINAL_NEUTRAL`) and a Commercial or Utility
+type is an exact hit, so the title is never reached. The school name lives in `PERMIT_NAME` (stored as `name`).
+
+**Minimum change.** `HS.projectType.civicSubjectName(name)` in `lib/project-type.js` is the one owner of the explicit subject keyword list
+(today: the word "school"), with guards for street names ("Indian School Rd", "...INDIAN SCHOOL"), private training businesses
+("Swim School") and events ("Back to School Bash"). A registry entry opts in with `civic_subject: true`; `sources/arcgis.ts` then
+types a record whose title passes it as Civic/Public. Only `phoenix-building-permits` opts in. The type_map is not touched.
+
+**Not enabled, awaiting approval:** fire stations, libraries, city buildings, "ISD". Adding any needs the founder's approval of the list.
+
+**Measured 2026-12-04 (stored `app_projects`, registry_id phoenix-building-permits):** other project 24,156 (22,745 FP), Civic/Public 5.
+School-named rows (same guards): other project 192, Development 70, Commercial 122, Utility 6 = 390. Predicted after the next
+generation: Civic/Public 395, other project 23,964. Takes effect after the edge function is deployed and each ZIP refreshes.
+
+Test: `test/phoenix-civic-subject.test.mjs`.
