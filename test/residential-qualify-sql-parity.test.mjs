@@ -58,7 +58,7 @@ function sqlVerdict(p) {
   const rid = String(p.registry_id || '');
   const isLabel = !!V.name_kind_label[rid];
   if (RE.routineAny.test(tr)) return 'ROUTINE';
-  if (!rHas(V.replacement_veto).test(nm) && (rHas(V.replacement_dwelling).test(nm) || (rHas(V.replacement_dwelling_weak).test(nm) && !rHas(V.replacement_veto_weak).test(nm)))) return 'DEVELOPMENT';   // step 1a, national
+  if (!rHas(V.land_use_class).test(tr) && !rHas(V.replacement_veto).test(nm) && (rHas(V.replacement_dwelling).test(nm) || (rHas(V.replacement_dwelling_weak).test(nm) && !rHas(V.replacement_veto_weak).test(nm)))) return 'DEVELOPMENT';   // step 1a, national
   if (RE.routineHead.test(nm)) return 'ROUTINE';
   const famN = V.family_rules[rid];   // step 1b, per-family NAME evidence
   if (famN && famN.routine_name_extra && rHas(famN.routine_name_extra).test(nm)) return 'ROUTINE';

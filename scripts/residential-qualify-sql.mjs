@@ -19,7 +19,7 @@ const V = globalThis.HS.RESIDENTIAL_VOCABULARY;
 const LITERAL = /^[a-z0-9 ]+$/;
 for (const key of ['dev_anywhere', 'dev_phrase_anywhere', 'dev_head', 'dev_head_weak', 'dev_noun',
                    'routine_anywhere', 'routine_object', 'scale_noun', 'place_ambiguous',
-                   'replacement_dwelling', 'replacement_dwelling_weak', 'replacement_veto', 'replacement_veto_weak']) {
+                   'replacement_dwelling', 'replacement_dwelling_weak', 'replacement_veto', 'replacement_veto_weak', 'land_use_class']) {
   for (const ph of V[key]) {
     if (!LITERAL.test(ph)) throw new Error(`non-literal phrase in ${key}: ${JSON.stringify(ph)}`);
   }
@@ -67,7 +67,7 @@ const routineRest = `(${has('tr', V.routine_anywhere)}`
 
 const sql = `case
   when ${has('tr', V.routine_anywhere)} then 'ROUTINE'
-  when not ${has('nm', V.replacement_veto)} and (${has('nm', V.replacement_dwelling)} or (${has('nm', V.replacement_dwelling_weak)} and not ${has('nm', V.replacement_veto_weak)})) then 'DEVELOPMENT'
+  when not ${has('tr', V.land_use_class)} and not ${has('nm', V.replacement_veto)} and (${has('nm', V.replacement_dwelling)} or (${has('nm', V.replacement_dwelling_weak)} and not ${has('nm', V.replacement_veto_weak)})) then 'DEVELOPMENT'
   when ${head('nm', V.routine_anywhere)} then 'ROUTINE'
   when ${famRoutine} then 'ROUTINE'
   when ${famDev} then 'DEVELOPMENT'

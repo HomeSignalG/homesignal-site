@@ -389,6 +389,11 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     ' awning for ', ' tank set ', ' new shop ', ' new studio ', ' new bathroom ', ' new resi ', ' new building electrical ',
     ' partition ', ' subdivision ', ' land division ', ' lot line ', ' parcel '
   ];
+  // LAND-USE CLASS (founder, 2026-12-04): a record whose own class field (type_raw) is a land-use or zoning
+  // entitlement (Zoning, Subdivision, Site Plan Review ...) is not a building permit for the dwelling, so step 1a
+  // never reads it: the replacement-dwelling rule applies to building-permit rows only.
+  const LAND_USE_CLASS = [' zoning ', ' zone ', ' rezone ', ' subdivision ', ' partition ', ' land division ', ' land use ', ' site plan ',
+    ' design review ', ' conditional use ', ' variance ', ' plat ', ' replat ', ' annexation ', ' planning '];
   const REPLACEMENT_VETO_WEAK = [' door ', ' doors ', ' deck ', ' porch ', ' fence ', ' garage door ', ' garage doors '];
 
   // PER-FAMILY RULES — the only place a registry-specific meaning is asserted, each with the
@@ -445,6 +450,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     replacement_dwelling_weak: REPLACEMENT_DWELLING_WEAK,
     replacement_veto: REPLACEMENT_VETO,
     replacement_veto_weak: REPLACEMENT_VETO_WEAK,
+    land_use_class: LAND_USE_CLASS,
     family_rules: FAMILY_RULES
   };
 
@@ -505,7 +511,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     let hit = has(tr, ROUTINE_ANYWHERE);
     if (hit) return { verdict: 'ROUTINE', rule: 'ROUTINE_TYPE_RAW', evidence: hit.trim(), field: 'type_raw' };
     // 1a — REPLACEMENT DWELLING (national). After the class field, before the name-head and generic-word checks that hid it.
-    if (!has(nm, REPLACEMENT_VETO)) {
+    if (!has(tr, LAND_USE_CLASS) && !has(nm, REPLACEMENT_VETO)) {
       hit = has(nm, REPLACEMENT_DWELLING) || (has(nm, REPLACEMENT_DWELLING_WEAK) && !has(nm, REPLACEMENT_VETO_WEAK) ? has(nm, REPLACEMENT_DWELLING_WEAK) : null);
       if (hit) return { verdict: 'DEVELOPMENT', rule: 'REPLACEMENT_DWELLING', evidence: hit.trim(), field: 'name' };
     }

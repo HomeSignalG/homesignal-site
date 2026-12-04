@@ -267,6 +267,10 @@ ok(verdict({ registry_id: 'denton-county-dev-permits', type_raw: 'HOUSE', name: 
   ok(verdict('jackson-county-or-building-permits', 'Residential', 'Residential REPLACEMENT MANUFACTURED DWELLING 439 24 000697 MD') === 'DEVELOPMENT', 'R4 Jackson replacement dwelling still qualifies');
   ok(!JSON.stringify(HS.RESIDENTIAL_VOCABULARY.family_rules['jackson-county-or-building-permits'].dev_name_phrases).includes('replacement dwelling'), 'R5 the replacement phrases live in the shared gate, not the Jackson block');
   ok(HS.RESIDENTIAL_VOCABULARY.replacement_dwelling.every((p) => /^ [a-z0-9 ]+ $/.test(p)) && HS.RESIDENTIAL_VOCABULARY.replacement_veto.every((p) => /^ [a-z0-9 ]+ $/.test(p)), 'R6 every replacement phrase is space-delimited literal text (the SQL twin can carry it)');
+  ok(verdict('jackson-county-or-land-use-permits', 'Zoning', 'Zoning REPLACEMENT MANUFACTURED DWELLING 439 24 000697 ZON') !== 'DEVELOPMENT', 'R7 a Zoning land-use row for a replacement dwelling is not drawn as Residential by the replacement rule');
+  ok(verdict('jackson-county-or-land-use-permits', 'Subdivision', 'Subdivision replacement dwelling lot 4') !== 'DEVELOPMENT', 'R8 a Subdivision row is excluded from the replacement rule');
+  ok(verdict('jackson-county-or-land-use-permits', 'Site Plan Review', 'Site Plan Review replacement dwelling') !== 'DEVELOPMENT', 'R9 a Site Plan Review row is excluded from the replacement rule');
+  ok(HS.RESIDENTIAL_VOCABULARY.land_use_class.every((p) => /^ [a-z0-9 ]+ $/.test(p)), 'R10 every land-use class phrase is space-delimited literal text');
 }
 
 // ── RAIL DE-DUP — one project = one card (the contract the card-grain probe enforces) ───
