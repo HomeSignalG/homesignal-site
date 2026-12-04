@@ -13614,3 +13614,15 @@ City of Portland BDS, `Public/BDS_Permit_Commercial_Construction/MapServer/15` (
 - **Kept, terms recorded in each entry's `_receipts`:** Jefferson (no commercial bar; all-rights-reserved and accuracy disclaimer), Centennial permits and plans (Website Terms of Use PDF not read), Timnath (disclaimer page HTTP 406, not read).
 - **Scorecards recomputed without the two removed sources:** 10-chip standard 270 before, 382 served, 407 projected; core chips 254, 361, 385. Missing chips (served): A 338, B 193, D 83, E 159, F 0, NB 40, NS 245.
 
+
+## PORTLAND COMMERCIAL DEMOLITION PERMITS (2026-12-04) — `portland-commercial-demolition-permits`
+City of Portland BDS, `BDS_Permit_Commercial_Demo/MapServer/15` (point, 2,163 rows). Sibling of the construction entry above, same columns,
+same type map, same status map, same 730-day window (ISSUED, else INTAKECOMPLETEDATE as kind `filed`). `WORK_DESCRIPTION` is the single
+value "Demolition" on all 2,163 rows, so it leads the title ("Demolition <TYPE> <DESCRIPTION>") and no connector change was needed.
+- **Statuses:** Issued, Approved to Issue, Under Inspection -> approved; Final -> operating; Application, Under Review -> proposed; Expired -> excluded.
+- **Utility** (228 rows) excluded at source (`TYPE <> 'Utility'`).
+- **In window 2026-12-04: 197 rows** (38 dated by the intake fallback). Backing by chip: Commercial 88, Industrial 50, Civic/Public 17, Other project 22.
+- **20 Apartments/Condos demolitions are typed Residential and DROPPED by the shared residential gate** (it classes demolition as ROUTINE).
+  Founder ruling 2026-12-04: leave them dropped; a demolished apartment building is residential and no other chip would say so.
+  No FAMILY_RULES entry was added for this source.
+- Terms and record links: same Portland Maps `PORTLAND_MAPS_URL` per-record link as the construction entry.

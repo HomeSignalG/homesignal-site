@@ -2,7 +2,7 @@
   "_generated": "AUTO-GENERATED — do not edit. Source: supabase/functions/get-address-report/jurisdiction-registry.json",
   "_regenerate": "node scripts/gen-county-sources.mjs",
   "_contract": "label is the entry jurisdiction verbatim, truncated at the first em-dash. scope is read from the entry, never guessed. The ONLY derived subject-matter fact is `commercial`: the entry maps a value to Commercial (or use_type_const is Commercial) AND its commercial_work_evidence is not unresolved. Nothing else is inferred from an id, family or name.",
-  "registry_entries": 268,
+  "registry_entries": 269,
   "statewide": {
     "AK": [
       {
@@ -1776,6 +1776,12 @@
         "commercial": true
       },
       {
+        "id": "portland-commercial-demolition-permits",
+        "label": "City of Portland",
+        "scope": "city",
+        "commercial": true
+      },
+      {
         "id": "portland-neighborhood-contact-applications",
         "label": "City of Portland",
         "scope": "city",
@@ -1805,6 +1811,12 @@
       },
       {
         "id": "portland-commercial-construction-permits",
+        "label": "City of Portland",
+        "scope": "city",
+        "commercial": true
+      },
+      {
+        "id": "portland-commercial-demolition-permits",
         "label": "City of Portland",
         "scope": "city",
         "commercial": true

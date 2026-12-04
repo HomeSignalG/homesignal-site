@@ -1386,6 +1386,16 @@
         "county": "Washington"
       }
     ],
+    "portland-commercial-demolition-permits": [
+      {
+        "state": "OR",
+        "county": "Multnomah"
+      },
+      {
+        "state": "OR",
+        "county": "Washington"
+      }
+    ],
     "portland-neighborhood-contact-applications": [
       {
         "state": "OR",

@@ -4178,6 +4178,53 @@
       "out_fields": ["FOLDERKEY", "APPLICATION", "STATUS", "TYPE", "DESCRIPTION", "ISSUED", "INTAKECOMPLETEDATE", "HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE", "PORTLAND_MAPS_URL", "NUMNEWUNITS", "TOTALSQFT"]
     },
     {
+      "registry_id": "portland-commercial-demolition-permits",
+      "platform": "arcgis",
+      "service_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Demo/MapServer/15",
+      "dataset_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Demo/MapServer/15",
+      "jurisdiction": "City of Portland",
+      "coverage": [{ "state": "OR", "county": "Multnomah" }, { "state": "OR", "county": "Washington" }],
+      "column_map": {
+        "title": ["WORK_DESCRIPTION", "TYPE", "DESCRIPTION"],
+        "status_raw": "STATUS",
+        "type_source": "TYPE",
+        "file_date": "ISSUED",
+        "address": ["HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE"],
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "FOLDERKEY",
+        "record_url": "PORTLAND_MAPS_URL"
+      },
+      "file_date_kind": "issued",
+      "file_date_fallback": "INTAKECOMPLETEDATE",
+      "extra_where": "TYPE <> 'Utility'",
+      "recency_days": 730,
+      "recency_expr": "(ISSUED >= DATE '{cutoff}' OR (ISSUED IS NULL AND INTAKECOMPLETEDATE >= DATE '{cutoff}'))",
+      "type_map": {
+        "Apartments/Condos (3 or more units)": "Residential",
+        "Rowhouse (3 or more units)": "Residential",
+        "Special Residential": "Residential",
+        "Business": "Commercial",
+        "Mercantile": "Commercial",
+        "Hotel/Motel": "Commercial",
+        "Factory/Industrial": "Industrial",
+        "Storage": "Industrial",
+        "Hazardous": "Industrial",
+        "Institutional": "Civic/Public",
+        "Educational": "Civic/Public",
+        "Assembly": "Development"
+      },
+      "status_to_bucket": {
+        "approved": ["Issued", "Approved to Issue", "Under Inspection"],
+        "operating": ["Final"],
+        "proposed": ["Application", "Under Review"],
+        "exclude": ["Expired"]
+      },
+      "record_url_precision": "record",
+      "spatial_zip_radius_mi": 3,
+      "out_fields": ["FOLDERKEY", "APPLICATION", "STATUS", "TYPE", "DESCRIPTION", "ISSUED", "INTAKECOMPLETEDATE", "HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE", "PORTLAND_MAPS_URL", "WORK_DESCRIPTION"]
+    },
+    {
       "registry_id": "madison-planning-projects",
       "geocode_assemble": true,
       "platform": "arcgis",
