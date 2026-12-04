@@ -279,6 +279,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'scdot-project-viewer-lines': 1,
     'stamford-major-developments': 1,
     'summit-county-oh-planning-commission-items': 1,
+    'timnath-development-applications': 1,
     'weld-county-site-plan-review': 1,
     'york-county-pa-planning-subdivisions': 1
   };
