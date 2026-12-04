@@ -1323,7 +1323,7 @@
         "id": "kcmo-building-permits",
         "label": "City of Kansas City, Missouri",
         "scope": "city",
-        "commercial": false
+        "commercial": true
       },
       {
         "id": "kcmo-capital-projects",
@@ -1343,7 +1343,7 @@
         "id": "kcmo-building-permits",
         "label": "City of Kansas City, Missouri",
         "scope": "city",
-        "commercial": false
+        "commercial": true
       },
       {
         "id": "kcmo-capital-projects",
@@ -1363,7 +1363,7 @@
         "id": "kcmo-building-permits",
         "label": "City of Kansas City, Missouri",
         "scope": "city",
-        "commercial": false
+        "commercial": true
       },
       {
         "id": "kcmo-capital-projects",
