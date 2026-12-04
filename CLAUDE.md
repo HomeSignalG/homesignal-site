@@ -3766,6 +3766,10 @@ its source used ("Solid Waste Transfer Station [Utility]"). This also changes th
   (`QOL_BY_FACILITY`). Reports saved before have no kind and read as before.
 - Test: `test/heavy-facility-type.test.mjs` (real production names, both directions).
 
+## 7.12a-1 A REPLACEMENT DWELLING IS NEW RESIDENTIAL DEVELOPMENT, IN EVERY COUNTY FEED (founder, 2026-12-03, national 2026-12-04)
+
+A dwelling built to replace one that is gone, torn down or burned qualifies as Residential development nationally. The tight phrase list and its roof, siding, window, trade and repair veto live in `lib/residential-qualify.js` (`REPLACEMENT_DWELLING`, `REPLACEMENT_VETO`); never "replace + house" alone. Measured 2026-12-04, old vs new gate over every `app_projects` row naming "replac": 8 Residential rows (6 keys) in 3 feeds change (Centre PA, Boulder, Montgomery MD), 0 Jackson building-permit rows.
+
 ## 7.12a AN ISSUED PERMIT IS "APPROVED", NOT "OPERATING NOW" ⚖️ FOUNDER RULING (2026-10-20)
 
 **A source whose only date is the permit's issue date (`file_date_kind: "issued"`) and that has no
