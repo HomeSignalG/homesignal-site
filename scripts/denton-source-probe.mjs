@@ -74,10 +74,10 @@ const allParents = [...new Set(rowsAll.map(r => parent(r.PARCELNUMBER)).filter(B
 log("J.PARENTS", { unique_parent_tmk_3mo: allParents.length, swField: swF && swF.name });
 function centroid(rings) { let A = 0, cx = 0, cy = 0; for (const ring of rings) { for (let i = 0, n = ring.length - 1; i < n; i++) { const [x0, y0] = ring[i], [x1, y1] = ring[i + 1]; const a = x0 * y1 - x1 * y0; A += a; cx += (x0 + x1) * a; cy += (y0 + y1) * a; } } if (!A) { const p = rings[0][0]; return p; } return [cx / (3 * A), cy / (3 * A)]; }
 log("J.PARENTS", { unique_parent_tmk_3mo: allParents.length });
-async function lookup(base, field, tmks, cohStyle) {
+async function lookup(base, field, tmks, numeric) {
   const found = {};
   for (let i = 0; i < tmks.length; i += 100) {
-    const chunk = tmks.slice(i, i + 100); const lst = chunk.map(t => `'${t}'`).join(",");
+    const chunk = tmks.slice(i, i + 100); const lst = chunk.map(t => numeric ? t : `'${t}'`).join(",");
     const p = new URLSearchParams({ f: "json", where: `${field} IN (${lst})`, outFields: field, returnGeometry: "true", outSR: "4326", maxAllowableOffset: "0.00005", resultRecordCount: "2000" });
     const r = await J(`${base}/query?${p}`);
     if (r.error || r._raw) { log("J.QERR", { base: base.slice(-50), err: JSON.stringify(r.error || r._raw).slice(0, 200) }); continue; }
@@ -86,7 +86,7 @@ async function lookup(base, field, tmks, cohStyle) {
 const results = {};
 const fmtDash = (t) => `${t[1]}-${t[2]}-${t.slice(3, 6)}-${t.slice(6, 9)}`;
 async function tryFmt(base, field, fmt) { const sample = allParents.slice(0, 30).map(fmt); const r = await lookup(base, field, sample); return Object.keys(r).length; }
-if (swF) { const m9 = await tryFmt(SWB, swF.name, t => t); const m8 = await tryFmt(SWB, swF.name, t => t.slice(1)); log("J.FMT.sw", { m9, m8 }); const fmt = m8 > m9 ? (t => t.slice(1)) : (t => t); const raw = await lookup(SWB, swF.name, allParents.map(fmt)); results.sw = {}; allParents.forEach(t => { if (raw[fmt(t)]) results.sw[t] = raw[fmt(t)]; }); }
+if (swF) { const m9 = 0, m8 = 0; log("J.FMT.sw", { m9, m8 }); const fmt = m8 > m9 ? (t => t.slice(1)) : (t => t); const raw = await lookup(SWB, swF.name, allParents.map(fmt), true); results.sw = {}; allParents.forEach(t => { if (raw[fmt(t)]) results.sw[t] = raw[fmt(t)]; }); }
 { const fm = [["raw9", t => t], ["raw8", t => t.slice(1)], ["dash", fmtDash]]; let bestF = null, bm = -1; for (const [n, f] of fm) { const m = await tryFmt(COH, "Name", f); log("J.FMT.coh", { n, m }); if (m > bm) { bm = m; bestF = f; } } if (bm > 0) { const raw = await lookup(COH, "Name", allParents.map(bestF)); results.coh = {}; allParents.forEach(t => { if (raw[bestF(t)]) results.coh[t] = raw[bestF(t)]; }); } }
 for (const [k, v] of Object.entries(results)) log("J.MATCH." + k, { parents_queried: allParents.length, matched: Object.keys(v).length, rate: +(Object.keys(v).length / allParents.length).toFixed(3), multi_polygon: Object.values(v).filter(a => a.length > 1).length });
 const best = (results.sw && Object.keys(results.sw).length >= Object.keys(results.coh || {}).length) ? "sw" : "coh"; log("J.BEST", best);
