@@ -1,58 +1,45 @@
-// READ-ONLY recon pass 3. GET only. Throwaway.
-const UA = { "User-Agent": "HomeSignal-source-recon/1.0 (+https://jodytracks.com)" };
+// READ-ONLY recon pass 4. GET (and the WebLink browse POST the page itself makes), anonymous only. Throwaway.
+import { execSync } from "node:child_process"; import { writeFileSync, mkdirSync } from "node:fs";
+const UA = "HomeSignal-source-recon/1.0 (+https://jodytracks.com)";
 const log = (tag, o) => console.log(tag, typeof o === "string" ? o : JSON.stringify(o));
-async function get(url, text = false, ms = 40000) {
-  try { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(ms), redirect: "follow" });
-    const b = text ? await r.text() : await r.json().catch(() => null);
-    return { status: r.status, ct: r.headers.get("content-type"), body: b, url: r.url };
-  } catch (e) { return { status: 0, err: String(e).slice(0, 150) }; } }
-const A = "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services";
-const NOW = Date.now(), D = 864e5;
-const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
-// envelope ±5 mi around 96740 centre (19.6531,-155.9798), WGS84
-const dLat = 5 / 69.0, dLng = 5 / (69.17 * Math.cos(19.6531 * Math.PI / 180));
-const env = JSON.stringify({ xmin: -155.9798 - dLng, ymin: 19.6531 - dLat, xmax: -155.9798 + dLng, ymax: 19.6531 + dLat, spatialReference: { wkid: 4326 } });
-function pdate(s) { if (s == null || s === "") return null; if (typeof s === "number") return s; const m = String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (!m) return null; let y = +m[3]; if (y < 100) y += 2000; return Date.UTC(y, +m[1] - 1, +m[2]); }
-const LAYERS = [
-  ["special_permits", A + "/Special_Permits/FeatureServer/25", "DATE", "TYPE", "STATUS"],
-  ["use_permits", A + "/Use_Permits/FeatureServer/21", "HEARING_DA", "TYPE___USE", "STATUS"],
-  ["variances", A + "/Variances/FeatureServer/22", "HEARING_DA", "TYPE_USE", "STATUS"],
-  ["sma_major", A + "/SMA_Major/FeatureServer/18", "HEARING_DA", "TYPE___USE", "STATUS"],
-  ["sma_minor", A + "/SMA_Minor/FeatureServer/19", "HEARING_DA", "TYPE_USE", "STATUS"],
-  ["sma_exempt", A + "/SMA_Exemptions/FeatureServer/17", "HEARING_DA", "TYPE_USE", "STATUS"],
-  ["ohana", A + "/Ohana_Permits/FeatureServer/16", "DATE_", "COMMENTS", "STATUS"],
-  ["dpw_bldg_permits", A + "/DPW_Building_Permits/FeatureServer/14", "APRVD_DATE", "COMMENTS", "DISTRICT"],
-  ["final_subdivisions", A + "/Final_Subdivisions/FeatureServer/10", "Approved_D", "LUDCODE", "SUB_NO"],
-  ["planned_unit_dev", A + "/Planned_Unit_Developments/FeatureServer/60", "ACTION_DAT", "PROJECT", "STATUS"],
-  ["pw_subdivisions", A + "/Public_Works_Subdivisions/FeatureServer/53", "APPROVED_D", "SUBD_NAME", "NOTES"],
-];
-for (const [k, u, dcol, tcol, scol] of LAYERS) {
-  const p = new URLSearchParams({ f: "json", where: "1=1", outFields: "*", returnGeometry: "false", geometry: env, geometryType: "esriGeometryEnvelope", inSR: "4326", spatialRel: "esriSpatialRelIntersects", resultRecordCount: "2000" });
-  const r = await get(`${u}/query?${p}`);
-  if (!r.body || !r.body.features) { log("E." + k, { status: r.status, err: r.err, body: JSON.stringify(r.body).slice(0, 300) }); continue; }
-  const rows = r.body.features.map(f => f.attributes);
-  const dated = rows.map(a => ({ a, t: pdate(a[dcol]) }));
-  const valid = dated.filter(x => x.t !== null && x.t <= NOW + D && x.t > Date.UTC(1990, 0, 1));
-  const mx = valid.length ? Math.max(...valid.map(x => x.t)) : null;
-  const n45 = valid.filter(x => NOW - x.t <= 45 * D).length, n365 = valid.filter(x => NOW - x.t <= 365 * D).length;
-  log("E." + k, { in_env: rows.length, exceeded: r.body.exceededTransferLimit || false, dated_valid: valid.length, undated_or_unparseable: rows.length - valid.length, newest: mx && iso(mx), last45: n45, last365: n365 });
-  const sorted = valid.sort((a, b) => b.t - a.t).slice(0, 12);
-  sorted.forEach(x => log("E." + k + ".NEW", { date: iso(x.t), type: String(x.a[tcol] ?? "").replace(/\s+/g, " ").slice(0, 70), status: String(x.a[scol] ?? "").slice(0, 40), district: x.a.DISTRICT, no: x.a.PERMIT_NO ?? x.a.SUB_NO ?? x.a.APP_NUMBER ?? x.a.OHD_NO }));
+const jar = {};
+async function req(url, opts = {}, hops = 0) {
+  const h = { "User-Agent": UA, ...(opts.headers || {}) };
+  const host = new URL(url).host; const ck = Object.entries(jar[host] || {}).map(([k, v]) => k + "=" + v).join("; "); if (ck) h.Cookie = ck;
+  const r = await fetch(url, { ...opts, headers: h, redirect: "manual", signal: AbortSignal.timeout(60000) });
+  (r.headers.getSetCookie ? r.headers.getSetCookie() : []).forEach(c => { const [kv] = c.split(";"); const i = kv.indexOf("="); (jar[host] ||= {})[kv.slice(0, i).trim()] = kv.slice(i + 1); });
+  if ([301, 302, 303, 307, 308].includes(r.status) && hops < 8) return req(new URL(r.headers.get("location"), url).href, { headers: opts.headers }, hops + 1);
+  return r;
 }
-// Laserfiche WebLink pages (Permit Listing Report / Permit Processing Metrics)
-for (const u of ["https://records.hawaiicounty.gov/WebLink/Browse.aspx?dbid=1&startid=24977&cr=1", "https://records.hawaiicounty.gov/weblink/Browse.aspx?dbid=1&startid=143133"]) {
-  const r = await get(u, true); const t = (r.body || ""); log("W.PAGE", { u: u.slice(36), status: r.status, final: r.url, len: t.length, text: t.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 700) });
+const text = async (url, opts) => { try { const r = await req(url, opts); return { status: r.status, ct: r.headers.get("content-type"), body: await r.text(), url: r.url }; } catch (e) { return { status: 0, err: String(e).slice(0, 160), body: "" }; } };
+const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const BASE = "https://records.hawaiicounty.gov/weblink";
+// ---- 1. WebLink: establish anonymous session, read page ----
+for (const [name, id] of [["PermitsIssued", 24977], ["PermitMetrics", 143133]]) {
+  const first = await text(`${BASE}/Browse.aspx?dbid=1&startid=${id}`);
+  const again = await text(`${BASE}/Browse.aspx?dbid=1&startid=${id}&cr=1`);
+  log("W1." + name, { s1: first.status, len1: first.body.length, s2: again.status, len2: again.body.length, cookies: Object.keys(jar["records.hawaiicounty.gov"] || {}), text: strip(again.body).slice(0, 500) });
+  const html = again.body.length > first.body.length ? again.body : first.body;
+  log("W1.JS." + name, { repoName: (html.match(/repoName['":\s=]+['"]?([A-Za-z0-9_ -]+)/) || [])[1], folderListing: [...html.matchAll(/(FolderBrowserService[^"' ]*|GetFolderListing\w*|DocView\.aspx[^"' ]*)/g)].map(m => m[1]).slice(0, 6), version: (html.match(/WebLink\s*(?:Version)?\s*([0-9.]+)/i) || [])[1] });
+  if (name === "PermitsIssued") writeFileSync("/tmp/wl_permits.html", html);
 }
-// EnerGov portal: anonymous page? (GET only)
-const en = await get("https://hawaiicountyhi-energovpub.tylerhost.net/Apps/SelfService", true);
-log("W.ENERGOV", { status: en.status, title: ((en.body || "").match(/<title>([^<]*)/) || [])[1], mentionsAnon: /anonymous|guest/i.test(en.body || "") });
-// the DPW project service
-const dp = await get("https://www.arcgis.com/sharing/rest/search?q=" + encodeURIComponent("orgid:C2LPusZs5OXNGFDn title:(DPW Project)") + "&num=20&f=json");
-((dp.body && dp.body.results) || []).forEach(i => log("P.DPW", { id: i.id, type: i.type, title: i.title, access: i.access, modified: iso(i.modified), url: i.url }));
-// item descriptions / licence for key services
-for (const id of ["ccb35005", "89b99e95", "8c2ae4fe", "d1ba42c4", "7e968a0b", "11315fe3"]) {
-  const s = await get("https://www.arcgis.com/sharing/rest/search?q=" + encodeURIComponent(`orgid:C2LPusZs5OXNGFDn id:${id}*`) + "&num=3&f=json");
-  const i = s.body && s.body.results && s.body.results.find(x => x.id.startsWith(id)); if (!i) { log("L." + id, "not found"); continue; }
-  const m = await get(`https://www.arcgis.com/sharing/rest/content/items/${i.id}?f=json`);
-  log("L." + id, { title: i.title, licenseInfo: (m.body && m.body.licenseInfo || "").replace(/<[^>]+>/g, " ").slice(0, 200), accessInformation: m.body && m.body.accessInformation, desc: (m.body && m.body.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 250) });
+// ---- 1b. Laserfiche public API (if enabled) ----
+for (const u of ["https://records.hawaiicounty.gov/LFRepositoryAPI/v1/Repositories", "https://records.hawaiicounty.gov/LFRepositoryAPI/v2/Repositories", "https://records.hawaiicounty.gov/weblink/api/v1/Repositories"]) {
+  const r = await text(u, { headers: { Accept: "application/json" } }); log("W1B.API", { u: u.slice(32), status: r.status, ct: r.ct, body: r.body.slice(0, 300) });
 }
+// ---- 1c. folder browse JSON (the call WebLink's own page makes) ----
+for (const [name, id] of [["PermitsIssued", 24977], ["PermitMetrics", 143133]]) {
+  const html = (await text(`${BASE}/Browse.aspx?dbid=1&startid=${id}&cr=1`)).body;
+  const repo = (html.match(/repoName['":\s=]+['"]([^'"]+)['"]/) || [])[1] || "";
+  for (const ep of ["FolderBrowserService.aspx/GetFolderListing2", "FolderBrowserService.aspx/GetFolderListing"]) {
+    const body = JSON.stringify({ repoName: repo, folderId: id, getNewListing: true, start: 0, end: 200, sortColumn: "", sortAscending: true });
+    const r = await text(`${BASE}/${ep}`, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8", Accept: "application/json", "X-Requested-With": "XMLHttpRequest", Referer: `${BASE}/Browse.aspx?dbid=1&startid=${id}&cr=1` }, body });
+    log("W1C." + name, { ep, repo, status: r.status, ct: r.ct, len: r.body.length, head: r.body.slice(0, 600) });
+    if (r.status === 200 && r.body.includes("data")) { writeFileSync(`/tmp/wl_${name}.json`, r.body); break; }
+  }
+}
+// dump whatever listing JSON we got
+for (const name of ["PermitsIssued", "PermitMetrics"]) {
+  try { const j = JSON.parse(require_fs(`/tmp/wl_${name}.json`)); const d = (j.data && j.data.results) || (j.d && j.d.results) || j.d || j; log("W1D." + name, JSON.stringify(d).slice(0, 4000)); } catch (e) { log("W1D." + name, "no listing json: " + String(e).slice(0, 80)); }
+}
+function require_fs(p) { return execSync(`cat ${p}`).toString(); }
