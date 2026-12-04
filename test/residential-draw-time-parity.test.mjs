@@ -67,6 +67,7 @@ const CLASS_ONLY = [
   { registry_id: 'dekalb-county-building-permits', type_raw: 'New Homes', name: '55 ELM DR' },      // FAMILY_TYPE_RAW
   { registry_id: 'salem-structure-permits', type_raw: 'Single Family', name: 'Single Family 976 CHURCH ST NE' }, // FAMILY_TYPE_RAW
   { registry_id: 'salem-structure-permits', type_raw: 'Accessory Dwelling Unit', name: 'Accessory Dwelling Unit 1485 BARNES AV SE UNIT A' }, // FAMILY_TYPE_RAW, ADU rewrite
+  { registry_id: 'portland-commercial-construction-permits', type_raw: 'Apartments/Condos (3 or more units)', name: 'Apartments/Condos (3 or more units) PDOX PS - NEW 31 UNIT APARTMENT BUILDING' }, // FAMILY_TYPE_RAW
   { registry_id: 'miami-building-permits', type_raw: 'New Construction', name: '2 NW 5 AVE' },      // DEV_PHRASE in type_raw
   { registry_id: 'x', type_raw: 'NEW SFR', name: '9 PINE CT' },                                     // DEV_HEAD in type_raw
   { registry_id: 'x', type_raw: 'Preliminary Plat', name: '44 CEDAR LN' },                          // DEV_ANYWHERE in type_raw
