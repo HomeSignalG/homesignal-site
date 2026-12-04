@@ -20,25 +20,36 @@ async function list(id) {
 }
 mkdirSync("/tmp/dl", { recursive: true });
 
-try { execSync("sudo apt-get install -y -q poppler-utils >/dev/null 2>&1", { timeout: 170000 }); } catch {}
-const wk = await list(153373); log("F.WEEKLY", { folder: wk.name, total: wk.total }); wk.items.slice(-8).forEach(e => log("F.WEEKLY.E", e));
-const FILES = [["Nov extract", 160702, "xlsx"], ["Oct extract", 160271, "xlsx"], ["Sep extract", 159395, "xlsx"], ["Nov Public Projects", 160704, ""], ["Nov Private Projects", 160703, ""], ["Nov Details", 160705, ""]];
-let k = 0;
-for (const [label, id, ext] of FILES) { k++;
-  const variants = [`${BASE}/ElectronicFile.aspx?docid=${id}&dbid=1&repo=${REPO}`, `${BASE}/PDF10/${encodeURIComponent(label)}.pdf?docid=${id}&dbid=1&repo=${REPO}`, `${BASE}/GeneratePDF10.aspx?id=${id}&dbid=1&repo=${REPO}`, `${BASE}/GeneratePDF.aspx?id=${id}&dbid=1&repo=${REPO}`];
-  for (const u of variants) {
-    let d; try { d = await bin(u); } catch (e) { log("D." + label, { u: u.slice(36, 90), err: String(e).slice(0, 100) }); continue; }
-    log("D." + label, { u: u.slice(36, 90), status: d.status, ct: d.ct, cd: d.cd && d.cd.slice(0, 100), size: d.b.length, magic: d.b.slice(0, 6).toString("latin1").replace(/[^\x20-\x7e]/g, ".") });
-    if (d.status !== 200 || d.b.length < 800 || /html/i.test(d.ct || "")) continue;
-    const file = `/tmp/dl/f${k}`; writeFileSync(file, d.b); const t = execSync(`file -b "${file}"`).toString().trim(); log("P." + label + ".TYPE", t.slice(0, 100));
-    try {
-      if (/PDF/i.test(t)) log("P." + label + ".PDFTEXT", execSync(`pdftotext -layout -l 3 "${file}" - 2>&1 | head -70`, { timeout: 60000 }).toString().slice(0, 4200));
-      else if (/Excel|Composite|Zip|OOXML/i.test(t)) {
-        execSync("pip install -q openpyxl xlrd 2>&1 | tail -1", { timeout: 120000 });
-        writeFileSync("/tmp/x.py", `import sys,collections\nf=sys.argv[1]\nimport openpyxl\nwb=openpyxl.load_workbook(f,read_only=True,data_only=True)\nfor ws in wb.worksheets[:4]:\n  print('SHEET',ws.title,ws.max_row,ws.max_column)\n  rows=list(ws.iter_rows(values_only=True))\n  for r in rows[:8]: print([str(c)[:30] if c is not None else None for c in r][:20])\n  if len(rows)>1:\n    hdr=[str(c) if c is not None else '' for c in rows[0]]\n    for i,h in enumerate(hdr):\n      vals=[r[i] for r in rows[1:] if i<len(r) and r[i] not in (None,'')]\n      c=collections.Counter(str(v)[:40] for v in vals)\n      if 0<len(c)<=25 and len(vals)>3: print('DISTINCT',h,dict(c.most_common(12)))\n`);
-        log("P." + label + ".SHEETS", execSync(`python3 /tmp/x.py "${file}"`, { timeout: 120000 }).toString().slice(0, 6000));
-      } else log("P." + label + ".HEAD", execSync(`head -c 1500 "${file}"`).toString());
-    } catch (e) { log("P." + label + ".ERR", String(e).slice(0, 220)); }
-    break;
-  }
+
+import { readFileSync } from "node:fs";
+const FILES = [["Nov extract", 160702], ["Oct extract", 160271], ["Sep extract", 159395]];
+writeFileSync("/tmp/x.py", `import sys,collections,zipfile,re
+f=sys.argv[1]
+z=zipfile.ZipFile(f)
+print('ZIPNAMES',[n for n in z.namelist()][:12])
+try:
+  import openpyxl
+  wb=openpyxl.load_workbook(f,data_only=True)
+  for ws in wb.worksheets[:4]:
+    print('SHEET',ws.title,ws.max_row,ws.max_column)
+    rows=list(ws.iter_rows(values_only=True))
+    for r in rows[:7]: print([str(c)[:34] if c is not None else None for c in r][:22])
+    hdr=None
+    for ri,r in enumerate(rows[:12]):
+      if sum(1 for c in r if c not in (None,''))>=4: hdr=ri;break
+    if hdr is None: continue
+    H=[str(c) if c is not None else '' for c in rows[hdr]]
+    print('HEADER',hdr,H)
+    body=rows[hdr+1:]
+    for i,h in enumerate(H):
+      vals=[r[i] for r in body if i<len(r) and r[i] not in (None,'')]
+      c=collections.Counter(str(v)[:45] for v in vals)
+      if vals and len(c)<=30: print('DISTINCT',h,len(vals),dict(c.most_common(14)))
+      elif vals: print('COL',h,len(vals),'e.g.',[str(v)[:40] for v in vals[:3]])
+except Exception as e:
+  print('OPENPYXL_ERR',repr(e)[:300])
+`);
+for (const [label, id] of FILES) {
+  const d = await bin(`${BASE}/ElectronicFile.aspx?docid=${id}&dbid=1&repo=${REPO}`); const file = `/tmp/dl/${label.replace(/ /g, "_")}.xlsx`; writeFileSync(file, d.b);
+  try { execSync("pip install -q openpyxl 2>&1 | tail -1", { timeout: 120000 }); log("X." + label, execSync(`python3 /tmp/x.py "${file}" 2>&1`, { timeout: 120000 }).toString().slice(0, 7000)); } catch (e) { log("X." + label + ".ERR", String(e.stdout || e).slice(0, 1500)); }
 }
