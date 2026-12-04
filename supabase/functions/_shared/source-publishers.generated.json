@@ -200,6 +200,14 @@
    "agency": "City of Casa Grande",
    "dataset": "rogue.casagrandeaz.gov, service Planning/Active_Development_Sites"
   },
+  "centennial-active-development-permits": {
+   "agency": "City of Centennial, Colorado",
+   "dataset": "maps.centennialco.gov, service Active_Development_Permits"
+  },
+  "centennial-active-development-plans": {
+   "agency": "City of Centennial, Colorado",
+   "dataset": "maps.centennialco.gov, service ActiveDevelopment_Plans"
+  },
   "centre-county-pa-building-permits": {
    "agency": "Centre County, Pennsylvania",
    "dataset": "gissites4.centrecountypa.gov, service Building_Permits"
@@ -539,6 +547,10 @@
   "jackson-county-or-land-use-permits": {
    "agency": "Jackson County, Oregon",
    "dataset": "jcportal.jacksoncountyor.gov, service Property/Permits_LandUse"
+  },
+  "jefferson-county-co-planning-zoning-permits": {
+   "agency": "Jefferson County, Colorado Planning and Zoning (unincorporated areas only; not municipal)",
+   "dataset": "gisportal.jeffco.us, service PZ_Dashboard_Permits_V7"
   },
   "johns-creek-building-permits": {
    "agency": "City of Johns Creek, Georgia",
@@ -1037,6 +1049,10 @@
    "agency": "Tillamook County Community Development",
    "dataset": "www.tillamookcounty.gov",
    "date_label": "Date of Notice on the county's case page"
+  },
+  "timnath-development-applications": {
+   "agency": "Town of Timnath, Colorado",
+   "dataset": "services8.arcgis.com, service Development_Applications_Status_Public"
   },
   "topeka-building-permits": {
    "agency": "City of Topeka, Kansas",
