@@ -36,6 +36,27 @@ and the connector's status buckets are not reproduced. A text column (DeKalb `sq
 - **dekalb-county-building-permits**, **sioux-falls**, **overland-park**: no field definition published. Layer text only
   (Sioux Falls: "Point locations of all residential and commercial building permits"; Overland Park: "Includes all BLD cases with a status of Issued, TCO, or Complete/Finaled in the past two years").
 
+## DeKalb: stored-record share, measured on a sample (2026-12-04)
+
+Read-only dry-run on a GitHub runner (homesignal-ingest `size-discovery`, run 47447009403, `scripts/size_backfill_dryrun.mjs`), against **1,500 stored
+DeKalb keys (19,628 stored rows)** read back from the publisher by case number:
+
+| | Permits | Share | Stored rows | Share |
+|---|---:|---:|---:|---:|
+| Would receive a size (`sqft`) | 845 | **56.3%** | 11,017 | **56.1%** |
+| No stated value | 655 | 43.7% | 8,611 | 43.9% |
+| Not found at the publisher | 0 | | 0 | |
+| Rejected by the scorer | 0 | | 0 | |
+
+- **Publisher-side share: 48.4%** (12,407 of 25,655 records in the 730-day window, table above). The stored-sample share (56.3% of permits) is higher.
+  They are different populations (all publisher records in a 730-day window against 1,500 stored keys in three key slices), so they need not match; the
+  reason for the gap was not measured.
+- **The sample is contiguous key slices, NOT a random sample.** Three pages of 500 distinct `source_key`s, each a keyset range: the lowest 500 keys
+  (3067973-3162441), the next 500 (3162443-3163618) and the highest 500 below the 4-prefix (3191353-3192433). Not drawn: keys 3163619-3191352 and the four
+  keys starting with 7 or 9. The shares above describe those slices only, not the whole stored table, and no table-wide count was taken.
+- The key lists were fingerprint-checked page by page against the database before the run; the committed list is homesignal-ingest
+  `data/size_stored/dekalb-county-building-permits.json`.
+
 ## What this PR does not do
 - No database write, no migration, no deploy. The registry blocks and the connector change take effect only when this merges and the
   edge function is deployed.
