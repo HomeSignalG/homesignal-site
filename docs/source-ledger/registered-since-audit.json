@@ -21,6 +21,28 @@
         "OccupancyCode, ProjectClassCode and Private/Govt are carried in the CSV but not used to assign Commercial or Civic (founder Commercial rule; sources/csv.ts has no work-evidence gate).",
         "record_url is the WebLink folder (dataset precision): the files carry no per-permit link."
       ]
+    },
+    {
+      "registry_id": "spokane-county-permits-xls",
+      "registered_on": "2026-12-05",
+      "registered": true,
+      "connector": "csv",
+      "publishing_agency": "Spokane County, Washington (GIS, org ozNll27nt9ZtPWOn)",
+      "jurisdiction": "Spokane County, WA",
+      "coverage": [{"state": "WA", "county": "Spokane"}],
+      "origin": "ArcGIS item 3fcb39ac614d41af9fd22b87af8ff245 'BuildingAndPlanningPermits' (legacy .xls, refreshed daily, CC BY), converted by a homesignal-ingest runner into county-permits/spokane/permits.csv beside manifest.json and LICENSE.txt. No .xls connector exists in get-address-report and none is added. Replaces the retired Avista-hosted layer spokane-county-building-planning-permits (retired-sources.json).",
+      "classification": "UNVERIFIED",
+      "hydration_verification": "UNVERIFIED",
+      "report_eligibility_verification": "UNVERIFIED",
+      "publisher_freshness": "UNVERIFIED until the first published run: the item's file md5 was dbebdd53a11f38118a25e76bcd247496 on 2026-12-04, newest Issued Date in the window file read at that time.",
+      "personal_data": "The spreadsheet has no applicant or owner columns. The runner writes an allowlist of columns only. Project Description is free text from the county and is carried as published.",
+      "rights": "CC BY (item licenseInfo); LICENSE.txt carries the item's own text and the credit line. Not yet published to the bucket.",
+      "outstanding_defects": [
+        "Status 'Proposed' (IN PROCESS) has 2 window rows; no Proposed chip is promised.",
+        "Rows the Census geocoder cannot match are published with blank coordinates (area-scope) and counted in manifest.json.",
+        "record_url is the item page (dataset precision): the spreadsheet carries no per-permit link.",
+        "The file carries permits under Spokane County and a few small towns (Millwood, Rockford, Fairfield, Spangle, Spokane Valley); no rows were found for the City of Spokane's own ZIPs 99201-99204 (the city issues its own permits). Counts by Jurisdiction on 2026-12-04: Spokane County 48,860, Millwood 301, Rockford 179, SPOKANE 153, Fairfield 95, Spangle 69, Spokane Valley 54."
+      ]
     }
   ]
 }

@@ -152,3 +152,9 @@ Kept classes are what Map 1 draws: "Residential" rows then go through the Reside
 | IN PROCESS | 2 | 2 | proposed |
 | APPROVED NOT ISSUED | 1 | 0 | excluded, counts logged |
 | REISSUED | 1 | 0 | excluded, counts logged |
+
+## Founder rulings, 2026-12-05 (final include_types: 59 of 108)
+
+- Dropped from the allowlist after review: Demolition (108 window rows), Grading (27), Blasting (7), Solar/Photovoltaic Install (32), and every other grading or land-clearing spelling: Grading - Residential (13), Grading - Commercial (10), Commercial Grading (0), Residential Grading (0), Timber Harvest (0). 49 spellings are dropped in all; the CSV still carries every window row, so any type can be re-added in the registry entry.
+- Kept: Tower (3), Residential Miscellaneous (156), Residential Multi Use Plan (29), Residential Relocation (1), Residential Retaining Wall (1); the Residential gate filters them.
+- Status: DENIED goes to the `denied` bucket (the 7.05 decision-history contract); the other 11 excluded statuses stay excluded.
