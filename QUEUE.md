@@ -40,6 +40,14 @@ per-ZIP/per-source state. Do not mirror queue items into the workbook; two queue
 
 ## RESUME POINT — read this first (updated 2026-08-13)
 
+### 2026-12-04 — BACKLOG (RECORDED, NOT ACTED ON): audit land-use vs building-permit double counting in feeds that draw both
+
+Founder ruling 2026-12-04, after #3193's first build newly drew 234 Jackson County OR land-use rows. VERIFIED (db-read, read-only, 2026-12-04): 130 of the 234 sit at the same point as a Jackson building-permit row Map 1 already draws, 135 within about 100 m; likely double counts, not confirmed pair by pair.
+- **Scope:** every feed whose land-use, zoning, subdivision or site-plan rows are drawn by the Residential gate (main already draws them) while the same jurisdiction's building-permit feed is also drawn. Named by the founder: Austin (site plan 12,290 rows drawn, subdivision 4,898, zoning 1,985), Fairfax (4,210), Delaware County PA (4,867), and others (York PA 2,363, Chester PA 2,341, San Luis Obispo 1,753, Bend 1,663, Kansas City 1,344: counts are rows the gate draws, 2026-12-04).
+- **Method:** the Jackson Q1 join (same ZIP, same point, within about 30 m, within about 100 m), then a sample of matched pairs checked by name; "likely double count" until a sample is read.
+- **Jackson land-use itself** is a separate later decision (possibly deduplicate against building permits). #3193 excludes land-use class rows from the replacement-dwelling rule until then.
+- **Not started.** No code, registry or gate change is planned until the founder rules on the audit.
+
 ### 2026-11-27 — SUBSCRIBER-ZIP FINDINGS (11 ZIPs): recorded, none built here
 
 Source: the subscriber-ZIP health audit (homesignal-ingest `docs/subscriber-zip-health-2026-11-26.md`, PRs #1170 and #1172). Each item below is

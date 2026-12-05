@@ -352,6 +352,50 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'casa-grande-active-development-sites': true
   };
 
+  // REPLACEMENT DWELLING (founder, 2026-12-03, national 2026-12-04). A dwelling built to replace one that is
+  // gone, torn down or burned is new residential development. The generic routine word ' replacement ' (roofs,
+  // windows, siding) and the name-head word 'replace' hid these everywhere, so a tight phrase list runs BEFORE
+  // them. Every phrase names a DWELLING being replaced; "replace + house" alone is never enough (it also reads
+  // "Roof Replacement - House", measured 2026-12-04: 64 roof permits in Minneapolis and Hartford alone). The
+  // class field (type_raw) still outranks this step, and any word in REPLACEMENT_VETO sends the record back
+  // to the ordinary ladder, which drops it, so a miss costs a pin and a false hit would cost a wrong one.
+  // Phrases were read off production names (Centre PA, Boulder, Montgomery MD, Jackson OR, Spokane WA).
+  // STRONG phrases name a dwelling being replaced; WEAK ones ("replacement house") also read roof, siding and
+  // window jobs, so they carry the extra veto. Both lists are vetoed by trade or part-of-building work, because a
+  // permit for a heat pump or a woodstove FOR a replacement dwelling is not the dwelling (the same words the
+  // Jackson OR family rule uses), and by land-division wording (a partition is not a building).
+  const REPLACEMENT_DWELLING = [
+    ' replacement dwelling ', ' replacement manufactured ', ' replacement manufacture ', ' replacement mobile home ',
+    ' replace mobile home ', ' replace existing mobile home ', ' replacing mobile home ', ' replacing existing mobile home ',
+    ' replace manufactured home ', ' replace existing manufactured home ', ' replacing manufactured home ',
+    ' replacing existing manufactured home ', ' replacing old manufactured home ',
+    ' replace existing mh ', ' replacing existing mh ', ' replace e mfh ', ' replace existing mfh ',
+    ' replace existing dwelling ', ' replacing existing dwelling ', ' to replace dwelling ', ' to replace existing dwelling ',
+    ' to replace sfd ', ' remove and replace sfr '
+  ];
+  const REPLACEMENT_DWELLING_WEAK = [
+    ' replacement home ', ' replacement house ', ' replacement residence ', ' replacing house with ', ' replacing existing house with '
+  ];
+  const REPLACEMENT_VETO = [
+    ' roof ', ' roofing ', ' reroof ', ' shingle ', ' shingles ', ' siding ', ' window ', ' windows ', ' gutter ', ' gutters ',
+    ' flooring ', ' plumbing ', ' hvac ', ' furnace ', ' water heater ', ' electric ', ' electrical ', ' mechanical ', ' panel ', ' subpanel ',
+    ' service ', ' services ', ' circuit ', ' circuits ', ' amp ', ' amps ', ' amperage ', ' feeder ', ' conduit ', ' wiring ', ' rewire ',
+    ' temp power ', ' temporary power ', ' power pole ', ' power feed ', ' meter base ', ' kw ', ' kwp ', ' pv ', ' pv system ', ' solar ',
+    ' photovoltaic ', ' sewer ', ' septic ', ' well ', ' propane ', ' gas line ', ' water line ', ' pump ', ' tank ', ' pipe ',
+    ' low volt ', ' low voltage ', ' heat pump ', ' heatpump ', ' mini split ', ' minisplit ', ' minisplits ', ' ductless ', ' ducting ',
+    ' ductwork ', ' hrv ', ' venting ', ' beam ', ' air handler ', ' air conditioner ', ' ac unit ', ' woodstove ', ' wood stove ',
+    ' wood burning ', ' bath fan ', ' bath vent ', ' sprinkler ', ' sprinklers ', ' sprinkler system ', ' sprinkler systems ',
+    ' repair ', ' repairs ', ' remodel ', ' remodeling ', ' interior ', ' fire damage ', ' fire damaged ', ' water damage ', ' smoke ',
+    ' awning for ', ' tank set ', ' new shop ', ' new studio ', ' new bathroom ', ' new resi ', ' new building electrical ',
+    ' partition ', ' subdivision ', ' land division ', ' lot line ', ' parcel '
+  ];
+  // LAND-USE CLASS (founder, 2026-12-04): a record whose own class field (type_raw) is a land-use or zoning
+  // entitlement (Zoning, Subdivision, Site Plan Review ...) is not a building permit for the dwelling, so step 1a
+  // never reads it: the replacement-dwelling rule applies to building-permit rows only.
+  const LAND_USE_CLASS = [' zoning ', ' zone ', ' rezone ', ' subdivision ', ' partition ', ' land division ', ' land use ', ' site plan ',
+    ' design review ', ' conditional use ', ' variance ', ' plat ', ' replat ', ' annexation ', ' planning '];
+  const REPLACEMENT_VETO_WEAK = [' door ', ' doors ', ' deck ', ' porch ', ' fence ', ' garage door ', ' garage doors '];
+
   // PER-FAMILY RULES — the only place a registry-specific meaning is asserted, each with the
   // column_map field it reads and why. Nothing here is applied nationally.
   const FAMILY_RULES = {
@@ -369,11 +413,12 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     // nothing, because " replacement " and " garage " are routine words.
     //   routine_name_extra: trade or add-on work that is never a new structure, even when it is FOR one
     //                       ("FIRE SPRINKLER SYSTEM FOR INITIAL DWELLING"). Checked first.
-    //   dev_name_phrases:   the county's own words for a dwelling being built. A replacement dwelling counts
-    //                       (founder, 2026-12-03). Outranks the generic routine words (garage, deck, replacement).
+    //   dev_name_phrases:   the county's own words for a dwelling being built. Outranks the generic routine words
+    //                       (garage, deck). A REPLACEMENT dwelling counts (founder, 2026-12-03) and is now a national
+    //                       rule (REPLACEMENT_DWELLING above), so its phrases are not repeated here.
     'jackson-county-or-building-permits': {
       routine_name_extra: [' service ', ' services ', ' circuit ', ' circuits ', ' amp ', ' amps ', ' amperage ', ' panel ', ' subpanel ', ' feeder ', ' conduit ', ' wiring ', ' rewire ', ' temp power ', ' temporary power ', ' power pole ', ' pv ', ' pv system ', ' kw ', ' kwp ', ' sewer ', ' septic ', ' well ', ' propane ', ' gas line ', ' tank set ', ' low volt ', ' low voltage ', ' heat pump ', ' ductless ', ' ducting ', ' hrv ', ' venting ', ' beam ', ' sprinkler system ', ' sprinkler systems ', ' sprinklers system ', ' sprinkler for ', ' sprinklers for ', ' awning for ', ' air handler ', ' woodstove ', ' wood stove ', ' wood burning ', ' mini split ', ' heatpump ', ' ac unit ', ' water line ', ' water heater ', ' pump ', ' tank ', ' pipe ', ' window ', ' power feed ', ' new shop ', ' new studio ', ' new building electrical ', ' new resi ', ' hvac ', ' air conditioner ', ' furnace ', ' ductwork ', ' roof ', ' roofing ', ' siding ', ' meter base ', ' plumbing ', ' electric ', ' electrical ', ' mechanical ', ' solar ', ' photovoltaic ', ' shingles ', ' new bathroom ', ' minisplit ', ' minisplits ', ' bath fan ', ' bath vent '],
-      dev_name_phrases: [' initial dwelling ', ' initail dwelling ', ' initial adu ', ' initial accessory dwelling ', ' initial detached living ', ' initial 2 story ', ' initial 3 story ', ' initial manufactured ', ' initial manufacture ', ' replacement dwelling ', ' replacement manufactured ', ' replacement manufacture ', ' replacement mobile home ', ' install manufactured dwelling ', ' manufactured dwelling install ', ' initial duplex ', ' initial single family ', ' initial studio ', ' initial 2nd dwelling ', ' initial farm worker ', ' initial 1 bedroom ', ' initial 2 bedroom ', ' initial 3 bedroom ', ' initial 4 bedroom ', ' initial twin ', ' bath adu ', ' bathroom adu ', ' bathrooms adu ', ' bedroom adu ', ' zero lot line ', ' replacement of second dwelling ', ' replacment ', ' replaement ', ' replacemnt ', ' manfactured ', ' manufcatured ', ' maufactured ', ' manufactuered ', ' bathroom manufactured dwelling ', ' bathrooms manufactured dwelling ', ' bath manufactured dwelling ', ' tmh manufactured ', ' hardship manufactured ', ' initial manufactured ', ' intial dwelling ', ' inital dwelling ', ' initial dweling ', ' initial dwelings ', ' new dwelling ', ' new house ']
+      dev_name_phrases: [' initial dwelling ', ' initail dwelling ', ' initial adu ', ' initial accessory dwelling ', ' initial detached living ', ' initial 2 story ', ' initial 3 story ', ' initial manufactured ', ' initial manufacture ', ' install manufactured dwelling ', ' manufactured dwelling install ', ' initial duplex ', ' initial single family ', ' initial studio ', ' initial 2nd dwelling ', ' initial farm worker ', ' initial 1 bedroom ', ' initial 2 bedroom ', ' initial 3 bedroom ', ' initial 4 bedroom ', ' initial twin ', ' bath adu ', ' bathroom adu ', ' bathrooms adu ', ' bedroom adu ', ' zero lot line ', ' replacement of second dwelling ', ' replacment ', ' replaement ', ' replacemnt ', ' manfactured ', ' manufcatured ', ' maufactured ', ' manufactuered ', ' bathroom manufactured dwelling ', ' bathrooms manufactured dwelling ', ' bath manufactured dwelling ', ' tmh manufactured ', ' hardship manufactured ', ' initial manufactured ', ' intial dwelling ', ' inital dwelling ', ' initial dweling ', ' initial dwelings ', ' new dwelling ', ' new house ']
     },
     // type_source = SUBDESCRIPTION, the permit's building class (Salem OR). Each value below names a dwelling
     // being built; Salem's other classes (Commercial, Parking Lot, Wireless Installation, civil site work) are
@@ -401,6 +446,11 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     routine_object: ROUTINE_OBJECT,
     scale_noun: SCALE_NOUN,
     routine_anywhere: ROUTINE_ANYWHERE,
+    replacement_dwelling: REPLACEMENT_DWELLING,
+    replacement_dwelling_weak: REPLACEMENT_DWELLING_WEAK,
+    replacement_veto: REPLACEMENT_VETO,
+    replacement_veto_weak: REPLACEMENT_VETO_WEAK,
+    land_use_class: LAND_USE_CLASS,
     family_rules: FAMILY_RULES
   };
 
@@ -440,6 +490,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
   //                      Structure" outranks EVERY development rule below, which is what stops
   //                      a remodel qualifying because its ADDRESS contains "CLARION LAKE
   //                      SUBDIVISION" (measured: 144 such records before this change).
+  //   1a REPLACEMENT      a dwelling replacing a dwelling (REPLACEMENT_DWELLING, unless REPLACEMENT_VETO), national.
   //   1b FAMILY NAME      a per-family name rule (FAMILY_RULES routine_name_extra, then dev_name_phrases).
   //   2 DEV_HEAD         an explicit construction phrase in activity text, accessory-overridden.
   //   3 ROUTINE_ANYWHERE routine evidence anywhere else - minus the place-ambiguous words when
@@ -459,6 +510,11 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     // 1 — STRONG ROUTINE. The class field, or the head of the class field inside `name`.
     let hit = has(tr, ROUTINE_ANYWHERE);
     if (hit) return { verdict: 'ROUTINE', rule: 'ROUTINE_TYPE_RAW', evidence: hit.trim(), field: 'type_raw' };
+    // 1a — REPLACEMENT DWELLING (national). After the class field, before the name-head and generic-word checks that hid it.
+    if (!has(tr, LAND_USE_CLASS) && !has(nm, REPLACEMENT_VETO)) {
+      hit = has(nm, REPLACEMENT_DWELLING) || (has(nm, REPLACEMENT_DWELLING_WEAK) && !has(nm, REPLACEMENT_VETO_WEAK) ? has(nm, REPLACEMENT_DWELLING_WEAK) : null);
+      if (hit) return { verdict: 'DEVELOPMENT', rule: 'REPLACEMENT_DWELLING', evidence: hit.trim(), field: 'name' };
+    }
     hit = headHas(nm, ROUTINE_ANYWHERE);
     if (hit) return { verdict: 'ROUTINE', rule: 'ROUTINE_NAME_HEAD', evidence: hit.trim(), field: 'name' };
 
