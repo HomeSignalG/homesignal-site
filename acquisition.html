@@ -317,7 +317,8 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
 <script src="lib/maps-dc-zip-order.js?v=1"></script>
 <script src="lib/acq-saleshandy.js?v=eca3a26c"></script>
 <script src="lib/acq-subscriber-zip-health.js?v=01cf7178"></script>
-<script src="lib/acq-zip-feed-health.js?v=e5099b19"></script>
+<script src="lib/acq-zip-feed-health.js?v=09e4a10c"></script>
+<script src="lib/acq-tab2-load.js?v=2870b57f"></script>
 <!-- Tab 2 chip population: reuses Map 1's own admission door and resolver (never a second classifier), so these load exactly as development-map.html loads them. -->
 <script src="lib/data.js?v=a09f47cd"></script>
 <script src="lib/residential-qualify.js?v=e929b792"></script>
@@ -609,15 +610,25 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
     if(window.HS && window.HS.acqEngagement) window.HS.acqEngagement.mount(window.hsClient, $('tab-engagement'), p.meta && p.meta.snapshot);
     if(window.HS && window.HS.acqYouTube) window.HS.acqYouTube.mount(window.hsClient, $('tab-engagement'));
     wireLive();
-    wireFeedInventory();
-    // Tab 2: subscriber ZIP health sits first, above the feed inventory (live, gated read; never part of the snapshot).
-    if(window.HS && window.HS.acqSubscriberZipHealth) window.HS.acqSubscriberZipHealth.mount(window.hsClient, $('tab-feed'));
-    // Tab 2: every ZIP page and feed, in counts, directly below the subscriber section (separate fact, separate section).
-    if(window.HS && window.HS.acqZipFeedHealth) window.HS.acqZipFeedHealth.mount(window.hsClient, $('tab-feed'));
-    // Tab 2: chip population (every Map 1 Type and Stage chip, per subscriber ZIP). Mounted last so it sits first: it is the headline.
-    if(window.HS && window.HS.acqZipChipHealth) window.HS.acqZipChipHealth.mount(window.hsClient, $('tab-feed'));
+    buildFeedInvCard();
+    // Tab 2 heavy reads run ONE AFTER ANOTHER, subscriber ZIP health first: four of them at once (subscriber ZIP health,
+    // feed inventory summary, feed inventory live, ZIP behavior) took 8+ s together and the database cancelled every one (2026-12-05).
+    // The modules only mount; each owns its own markup slot, so the order here never moves a card.
+    var tab2Client=window.hsClient, H=window.HS||{};
+    var tab2Steps=[
+      {name:'hs_subscriber_zip_health', start:function(){
+        // Subscriber ZIP Health and Chip population share this ONE read (lib/acq-subscriber-zip-health.js).
+        if(H.acqSubscriberZipHealth) H.acqSubscriberZipHealth.mount(tab2Client, $('tab-feed'));
+        if(H.acqZipChipHealth) H.acqZipChipHealth.mount(tab2Client, $('tab-feed'));
+        return H.subscriberZipHealthRead ? Promise.resolve(H.subscriberZipHealthRead(tab2Client)) : null;
+      }},
+      {name:'hs_feed_inventory_summary', start:function(){ return H.acqZipFeedHealth ? H.acqZipFeedHealth.mount(tab2Client, $('tab-feed')) : null; }},
+      {name:'hs_feed_inventory_live', start:function(){ return refreshFeedInv(); }},
+      {name:'hs_zip_behavior', start:function(){ return wireZipBehavior(); }}
+    ];
+    if(H.acqTab2Load) H.acqTab2Load.run(tab2Steps);
+    else tab2Steps.forEach(function(st){ try{ st.start(); }catch(e){} });
     wireAcqLive();
-    wireZipBehavior();
     wireAcqMetrics();
     wireChannelReport();
     wireBluesky();
@@ -2335,7 +2346,6 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
 
   // ---- LIVE Feed Inventory panel (reads public.feed_inventory_live directly
   //      via the anon key under RLS; auto-refreshes every 60s). No local data. ----
-  var feedTimer=null;
   function gradeBreakdown(gb){
     if(!gb || typeof gb!=='object') return '<span class="muted">—</span>';
     var order=[['BEST','t-real'],['MEDIUM','t-real'],['LOW','t-persist'],['REJECT','t-pending'],['ungraded','t-pending']];
@@ -2363,29 +2373,41 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
     }).join('');
     var st=document.getElementById('feed-inv-stamp'); if(st) st.textContent='updated '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   }
-  async function refreshFeedInv(){
-    try{
-      var r=await window.hsClient.rpc('hs_feed_inventory_live');   // founder-gated (dashboard_admins); the view itself is not readable by signed-in users
-      if(r.error) return;                 // leave prior content; empty cells mean no live items, not an error
-      renderFeedInv(r.data||[]);
-    }catch(e){}
+  // One poller for the card: it pauses itself on a failed read and says so on the card (lib/acq-tab2-load.js).
+  var feedPoll=null;
+  function feedPoller(){
+    if(feedPoll) return feedPoll;
+    feedPoll=window.HS.acqTab2Load.feedPoller({
+      read: function(){ return window.hsClient.rpc('hs_feed_inventory_live'); },   // founder-gated (dashboard_admins); the view itself is not readable by signed-in users
+      render: renderFeedInv,
+      note: function(state){
+        var n=document.getElementById('feed-inv-note'); if(!n) return;
+        var html=window.HS.acqTab2Load.feedNote(state);
+        n.innerHTML=html; n.style.display=html?'block':'none';
+        var st=document.getElementById('feed-inv-stamp');
+        if(st && html) st.textContent='not updating';
+        if(html){ var tb=document.querySelector('#feed-inv-tbl tbody'); if(tb && !state.lastGoodAt) tb.innerHTML='<tr><td colspan="8" class="muted">Could not load.</td></tr>'; }
+      }
+    });
+    return feedPoll;
   }
-  function wireFeedInventory(){
+  function refreshFeedInv(){ return feedPoller().start(); }
+  // Builds the card only. The read starts later, in the Tab 2 load order (see render()).
+  function buildFeedInvCard(){
     var host=$('tab-feed'); if(!host) return;
     if(!document.getElementById('feed-inv-card')){
       var card=document.createElement('div'); card.className='card'; card.id='feed-inv-card';
       card.innerHTML='<h3>Feed Inventory <span class="tile-tag t-real" style="margin-left:6px">live</span> '+
         '<span id="feed-inv-stamp" class="muted" style="font-size:11px;font-weight:400;margin-left:8px"></span></h3>'+
-        '<p class="sub">Live from <code>feed_inventory_live</code> — one row per feed, auto-refreshing every 60s. An empty cell means no live items yet.</p>'+
+        '<p class="sub">Live from <code>feed_inventory_live</code> — one row per feed, refreshing every 60s while it can be read; it pauses and says so when a read fails. An empty cell means no live items yet.</p>'+
+        '<div id="feed-inv-note" role="status" style="display:none;margin:0 0 12px;padding:8px 10px;border-left:3px solid var(--persist);background:rgba(196,122,26,.10);font-size:12.5px"></div>'+
         '<div style="overflow-x:auto"><table class="tbl" id="feed-inv-tbl">'+
         '<thead><tr><th>Tile</th><th>Topic</th><th>Sources</th><th>URL</th><th>Grade policy</th><th>Last published</th><th style="text-align:right">Items</th><th>Grade breakdown</th></tr></thead>'+
         '<tbody><tr><td colspan="8" class="muted">Loading…</td></tr></tbody></table></div>';
+      card.addEventListener('click', function(e){ if(e.target && e.target.id==='feed-inv-retry'){ e.target.disabled=true; e.target.textContent='Retrying…'; refreshFeedInv(); } });
       var slot=document.getElementById('feed-inv-slot');
       if(slot) slot.appendChild(card); else host.insertBefore(card, host.firstChild);
     }
-    refreshFeedInv();
-    if(feedTimer) clearInterval(feedTimer);
-    feedTimer=setInterval(refreshFeedInv, 60000);
   }
 
   // ---- live overlays fetched separately from the static snapshot ----
