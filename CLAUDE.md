@@ -3766,6 +3766,12 @@ its source used ("Solid Waste Transfer Station [Utility]"). This also changes th
   (`QOL_BY_FACILITY`). Reports saved before have no kind and read as before.
 - Test: `test/heavy-facility-type.test.mjs` (real production names, both directions).
 
+## 7.12a-1 A REPLACEMENT DWELLING IS NEW RESIDENTIAL DEVELOPMENT, IN EVERY COUNTY FEED (founder, 2026-12-03, national 2026-12-04)
+
+A dwelling built to replace one that is gone, torn down or burned qualifies as Residential development nationally. The tight phrase list and its roof, siding, window, trade and repair veto live in `lib/residential-qualify.js` (`REPLACEMENT_DWELLING`, `REPLACEMENT_VETO`); never "replace + house" alone. **The rule applies to building-permit rows only (founder, 2026-12-04).** A record whose class field (`type_raw`) is a land-use or zoning class (`LAND_USE_CLASS`: zoning, rezone, subdivision, partition, land division, land use, site plan, design review, conditional use, variance, plat, replat, annexation, planning) is left to the existing rules. Why: the first build also newly drew 234 Jackson County OR land-use rows (125 Approved, 109 Proposed; `jackson-county-or-land-use-permits`, class "Zoning"), and 130 of them sit at the same point as a Jackson building-permit row Map 1 already draws (135 within about 100 m): likely double counts, not confirmed pair by pair. How Jackson land-use is drawn is a separate later decision (possibly deduplicating against building permits).
+- Measured 2026-12-04 over every `app_projects` development row naming "replac" (16 id-range chunks on the read-only runner): the variant changes 12 building-permit rows and nothing else (Centre PA 6, Boulder 1, Montgomery MD 1, NYC DOB 4). Of those, 7 are typed Residential and so reach the gate on Map 1 and in the Development Activity Report (Boulder 1, Centre 2, NYC 4); the other 5 are typed non-residential and are unchanged in both. The 234 Jackson land-use rows stay as they were.
+- Other land-use feeds are unaffected: 33 land-use/zoning/planning feeds checked, 0 newly drawn outside Jackson. Several of them already draw land-use approvals (Austin, Fairfax, Delaware PA, ...); whether those double count building permits is a backlog item in `QUEUE.md`..
+
 ## 7.12a AN ISSUED PERMIT IS "APPROVED", NOT "OPERATING NOW" ⚖️ FOUNDER RULING (2026-10-20)
 
 **A source whose only date is the permit's issue date (`file_date_kind: "issued"`) and that has no
