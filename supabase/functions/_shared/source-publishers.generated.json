@@ -461,6 +461,10 @@
    "agency": "City of Hartford",
    "dataset": "utility.arcgis.com, service HartfordOpenDataTables"
   },
+  "hawaii-county-building-permits-extract": {
+   "agency": "County of Hawaiʻi Department of Public Works — Building Division (monthly Building Permits Extract)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
   "hawaii-county-final-subdivisions": {
    "agency": "County of Hawaiʻi Planning Department — Final Subdivisions",
    "dataset": "services1.arcgis.com, service Final_Subdivisions",
@@ -857,6 +861,10 @@
   "portland-commercial-construction-permits": {
    "agency": "City of Portland",
    "dataset": "www.portlandmaps.com, service Public/BDS_Permit_Commercial_Construction"
+  },
+  "portland-commercial-demolition-permits": {
+   "agency": "City of Portland",
+   "dataset": "www.portlandmaps.com, service Public/BDS_Permit_Commercial_Demo"
   },
   "portland-neighborhood-contact-applications": {
    "agency": "City of Portland",

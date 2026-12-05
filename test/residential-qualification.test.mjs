@@ -225,6 +225,54 @@ ok(verdict({ registry_id: 'denton-county-dev-permits', type_raw: 'ADDITION TO HO
 ok(verdict({ registry_id: 'denton-county-dev-permits', type_raw: 'HOUSE', name: 'HOUSE LENNAR HOMES OF TEXAS INC' }) === 'DEVELOPMENT',
   'A5: Denton PermitType=HOUSE is a new dwelling permit and qualifies');
 
+// ── REPLACEMENT DWELLING — national (founder 2026-12-03; own PR 2026-12-04) ───────────────
+// A dwelling built to replace a dwelling is new residential development, in every county feed. Strings are
+// VERBATIM production app_projects names (read 2026-12-04) or the county's own wording (Spokane WA). The roof,
+// siding, window and repair jobs that share the words "replace" and "house" must NOT qualify.
+{
+  const verdict = (registry_id, type_raw, name) => HS.residentialActivity({ registry_id, type_raw, name }).verdict;
+  const YES = [
+    ['centre-county-pa-building-permits', 'Mobile Home', 'PER OWNER REPLACING HOUSE WITH NEWER HSE'],
+    ['centre-county-pa-building-permits', 'Dwelling', 'Remove and Replace SFR'],
+    ['centre-county-pa-building-permits', 'Dwelling', 'Replace existing mobile home with new mo'],
+    ['centre-county-pa-building-permits', 'Dwelling', 'REPLACE MOBILE HOME W/ 1056SF MH'],
+    ['boulder-construction-permits', 'Building Permit - Single Family Detached Dwelling', 'One-bedroom, two-bathroom primary single family replacement dwelling. First floor (1,059 sf) includes gym, stu'],
+    ['montgomery-county-residential-permits', 'CONSTRUCT', 'CONSTRUCT Customer Wants To Use ePlans,Construct new SFD to replace SFD destroyed by fire, overall dimensions'],
+    ['x', 'Residential', 'MANUFACTURED HOME PLACEMENT/2026 -REPLACING EXISTING MH (GSL 71#)'],
+    ['x', 'Residential', 'MANUFACTURED HOME PLACEMENT-REPLACING EXISTING MANUFACTURED HOME (GSL 39#)'],
+    ['x', 'Residential', 'MANUFACTURED HOME PLACEMENT-REPLACING OLD MANUFACTURED HOME/2027 (GSL 55#)'],
+    ['x', 'Residential', 'REPLACE (E) MFH WITH NEW MFH IN DIFFERENT LOCATION- 39# GSL'],
+    ['jackson-county-or-building-permits', 'Residential', 'Residential 4 bedroom 3.5 bathroom replacement dwelling with attached garage and covered porch']
+  ];
+  for (const [r, t, n] of YES) ok(verdict(r, t, n) === 'DEVELOPMENT', 'R1 replacement dwelling qualifies: ' + n.slice(0, 62));
+  const NO = [
+    ['hartford-building-permits', 'Residential', 'Residential Full Roof Replacement - House.  Remove existing roof shingles and replace with 10 SQ new architect'],
+    ['minneapolis-ccs-permits', 'Res', 'Res Replace Dwelling Roof. Tear off old asphalt shingles, inspect flashings and repair as needed'],
+    ['minneapolis-ccs-permits', 'Res', 'Res LOWER, MAIN AND 2ND FLOOR REMODEL WORKS WITH WINDOWS REPLACEMENT OF EXISTING SINGLE FAMILY HOUSE. AAJ (PRO'],
+    ['baltimore-county-permits', 'Res. Permit - Alteration/Addition', 'Res. Permit - Alteration/Addition ALTERATIONS TO REPAIR/REPLACE SFD FIRE DAMAGES TO INCLUDE: ROOFING, SHEATHIN'],
+    ['memphis-dpd-building-permits', 'RES', 'ALT This was a house fire.  Replacing top of house, attic framing & replacing the house back to its original c'],
+    ['x', 'Residential', 'Window replacement house'],
+    ['x', 'Residential', 'Replacement house siding and gutters'],
+    ['x', 'Residential', 'Replacement home front door'],
+    ['x', 'Residential', 'Replacement home deck'],
+    ['jackson-county-or-building-permits', 'Residential', 'Residential SPACE # 18 - AWNING FOR REPLACEMENT MANUFACTURED DWELLING ** ALMEDA FIRE'],
+    ['jackson-county-or-building-permits', 'Residential', 'Residential woodstove for replacement manufactured dwelling 439 24 001389 md with spark arrestor'],
+    ['jackson-county-or-building-permits', 'Residential', 'Residential temp electrical service for replacement dwelling 439 25 002338 dwl'],
+    ['x', 'Residential', 'Replacement dwelling partition and parcel line change']
+  ];
+  for (const [r, t, n] of NO) ok(verdict(r, t, n) !== 'DEVELOPMENT', 'R2 not a replacement dwelling: ' + n.slice(0, 62));
+  // The class field still outranks the phrase.
+  ok(verdict('x', 'Interior Remodel', 'replacement dwelling') === 'ROUTINE', 'R3 a routine class field outranks the replacement phrase');
+  // The founder's Jackson rule survives the move out of the family block.
+  ok(verdict('jackson-county-or-building-permits', 'Residential', 'Residential REPLACEMENT MANUFACTURED DWELLING 439 24 000697 MD') === 'DEVELOPMENT', 'R4 Jackson replacement dwelling still qualifies');
+  ok(!JSON.stringify(HS.RESIDENTIAL_VOCABULARY.family_rules['jackson-county-or-building-permits'].dev_name_phrases).includes('replacement dwelling'), 'R5 the replacement phrases live in the shared gate, not the Jackson block');
+  ok(HS.RESIDENTIAL_VOCABULARY.replacement_dwelling.every((p) => /^ [a-z0-9 ]+ $/.test(p)) && HS.RESIDENTIAL_VOCABULARY.replacement_veto.every((p) => /^ [a-z0-9 ]+ $/.test(p)), 'R6 every replacement phrase is space-delimited literal text (the SQL twin can carry it)');
+  ok(verdict('jackson-county-or-land-use-permits', 'Zoning', 'Zoning REPLACEMENT MANUFACTURED DWELLING 439 24 000697 ZON') !== 'DEVELOPMENT', 'R7 a Zoning land-use row for a replacement dwelling is not drawn as Residential by the replacement rule');
+  ok(verdict('jackson-county-or-land-use-permits', 'Subdivision', 'Subdivision replacement dwelling lot 4') !== 'DEVELOPMENT', 'R8 a Subdivision row is excluded from the replacement rule');
+  ok(verdict('jackson-county-or-land-use-permits', 'Site Plan Review', 'Site Plan Review replacement dwelling') !== 'DEVELOPMENT', 'R9 a Site Plan Review row is excluded from the replacement rule');
+  ok(HS.RESIDENTIAL_VOCABULARY.land_use_class.every((p) => /^ [a-z0-9 ]+ $/.test(p)), 'R10 every land-use class phrase is space-delimited literal text');
+}
+
 // ── RAIL DE-DUP — one project = one card (the contract the card-grain probe enforces) ───
 // The functions are EXTRACTED FROM THE SHIPPED PAGE and executed, not re-implemented here: a
 // copy would pass while the page regressed. Narrowing Residential made room under the 12-row

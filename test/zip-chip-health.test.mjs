@@ -123,11 +123,13 @@ const html = HS.acqZipChipHealth.renderAll(results, hb, NOW, { readerNote: 'x' }
 ok(html.indexOf('Fresh means: this ZIP’s latest accepted refresh is within 72 h') > 0, '8a: the freshness wording is on screen');
 ok(/Sources with an expected schedule recorded: <b>0 of 13<\/b>/.test(html), '8b: it shows that no source has a schedule (0 of 13 distinct sources in the fixture)');
 ok(/0 \/ 9<\/div><div class="zch-l">ZIPs PASS/.test(html), '8c: headline scorecard is strict (0 / 9 PASS)');
-ok((html.match(/class="zch-cell /g) || []).length === 99, '8d: 11 cells per ZIP × 9 ZIPs');
-ok(html.indexOf('>07001<') > 0 && html.indexOf('FAIL') > 0 && html.indexOf('Feeds (subscriber ZIPs only)') > 0, '8e: ZIP rows and the feeds view are present');
+ok((html.match(/class="zch-cell /g) || []).length === 0 && !/class="zch-zipn"/.test(html), '8d: the summary block holds no per-ZIP tile or chip cell');
+ok(results.every((r) => (HS.acqZipChipHealth.blockHtml(r, NOW).match(/class="zch-cell /g) || []).length === 11), '8d2: each ZIP’s block (for its own Subscriber ZIP Health tile) has 11 cells (7 Type + 4 Stage)');
+ok(html.indexOf('FAIL') > 0 && html.indexOf('Feeds (subscriber ZIPs only)') > 0 && /PASS \/ FAIL line sit inside that ZIP/.test(html), '8e: the scorecard and the feeds view are present, and the summary says the per-ZIP strips are in the tiles');
+ok(/>FAIL<\/span>/.test(HS.acqZipChipHealth.blockHtml(results.find((r) => r.zip === '07001'), NOW)), '8e2: a ZIP’s block carries its PASS / FAIL pill');
 ok(HS.zipChipSort(results)[0].backed <= HS.zipChipSort(results)[8].backed, '8f: failing ZIPs sort worst-first');
 const evil = inputFor(HS, '46124'); evil.health.sources[0].registry_id = '<img src=x onerror=alert(1)>'; evil.auth.projects[0].registry_id = '<img src=x onerror=alert(1)>';
-const evilHtml = HS.acqZipChipHealth.renderAll([HS.zipChipCells(evil, NOW)], { '46124': evil.health }, NOW, {});
+const evilHtml = HS.acqZipChipHealth.renderAll([HS.zipChipCells(evil, NOW)], { '46124': evil.health }, NOW, {}) + HS.acqZipChipHealth.blockHtml(HS.zipChipCells(evil, NOW), NOW);
 ok(evilHtml.indexOf('<img') === -1 && evilHtml.indexOf('&lt;img') > 0, '8g: every value is escaped');
 const feeds = HS.zipChipFeeds(results, hb, NOW);
 ok(feeds.find((f) => f.registry === 'nj-stip-projects').stale['07001'] && feeds.find((f) => f.registry === 'phoenix-building-permits').fresh['85083'], '8h: feeds view: nj-stip is not fresh for 07001, phoenix is fresh for 85083');

@@ -729,6 +729,12 @@
         "county": "Hartford"
       }
     ],
+    "hawaii-county-building-permits-extract": [
+      {
+        "state": "HI",
+        "county": "Hawaii"
+      }
+    ],
     "hawaii-county-final-subdivisions": [
       {
         "state": "HI",
@@ -1377,6 +1383,16 @@
       }
     ],
     "portland-commercial-construction-permits": [
+      {
+        "state": "OR",
+        "county": "Multnomah"
+      },
+      {
+        "state": "OR",
+        "county": "Washington"
+      }
+    ],
+    "portland-commercial-demolition-permits": [
       {
         "state": "OR",
         "county": "Multnomah"
