@@ -1,13 +1,14 @@
 -- scratch, never merge
-select r.zip, r.refreshed_at::text, r.last_refresh_attempt_at::text, round(extract(epoch from (now()-r.last_refresh_attempt_at))/3600,1) as attempt_age_h,
-       (select count(*) from jsonb_array_elements(r.sites) x where x->>'source_registry_id' is not null) as source_sites
-  from public.development_reports r
- where r.zip in ('80111','80112','80121','80122','80002','80004','80005','80007','80020','80021','80033','80401','80403','80465','80127','80547')
+select 'registry' k, z zip, (select row_to_json(c)::text from public.canonical_zip_registry c where c.zip=z limit 1) v from unnest(array['80020','80021','80033','80465','80026','80027','80310']) z
 union all
-select 'NO_REPORT_ROW:'||z, null, null, null, (select count(*) from public.canonical_zip_registry c where c.zip=z)
-  from unnest(array['80021','80033','80465']) z where not exists (select 1 from public.development_reports d where d.zip=z)
+select 'communities', z, (select string_agg(name||'|'||level||'|'||coalesce(county,''),' ; ') from public.communities where zip_codes @> array[z]) from unnest(array['80020','80021','80033','80465']) z
 union all
-select 'ALL_ATTEMPTED_AFTER_DEPLOY', null, null, null, count(*) from public.development_reports where last_refresh_attempt_at > timestamptz '2026-12-04 17:29:02+00'
+select 'devreport', z, (select count(*)::text||' rows' from public.development_reports where zip=z) from unnest(array['80020','80021','80033','80465']) z
 union all
-select 'OLDEST_ATTEMPT_AGE_H', null, null, round(extract(epoch from (now()-min(last_refresh_attempt_at)))/3600,1), count(*) from public.development_reports
-order by 1;
+select 'meta', z, (select row_to_json(m)::text from public.app_community_meta m where m.zip=z limit 1) from unnest(array['80020','80021']) z
+union all
+select 'targets', z, (select row_to_json(t)::text from public.dev_refresh_targets t where t.zip=z limit 1) from unnest(array['80020','80021']) z
+union all
+select 'registry_cols', null, string_agg(column_name,',') from information_schema.columns where table_schema='public' and table_name='canonical_zip_registry'
+union all
+select 'boundary', z, (select count(*)::text from geo.zcta_boundary b where b.zcta5=z) from unnest(array['80020','80021','80033','80465']) z;
