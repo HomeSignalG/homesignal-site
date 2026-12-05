@@ -180,6 +180,25 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     ' townhomes ', ' townhouse ', ' townhouses ', ' condominium ', ' condominiums ',
     ' units ', ' dwellings ', ' subdivision ', ' residences '
   ];
+  // A DWELLING THAT IS BEING BUILT, WITH AN ATTACHED OBJECT (founder, 2026-12-05, pre-launch). "SINGLE-FAMILY DWELLING
+  // W/ATTACHED GARAGE AND ROOF MOUNTED SOLAR" names a house with parts; ROUTINE_OBJECT (' solar ', ' carport ', ' patio ',
+  // ' porch ') used to read it as a standalone accessory object and drop a real new home.
+  // The rule: a dwelling noun IMMEDIATELY followed by a connector (w, with, including) is the thing being built and the
+  // object is its attachment, PROVIDED nothing before that phrase is an accessory object or an existing-property word:
+  // "CARPORT FOR NEW HOME WITH SOLAR" and "ADD PATIO TO HOME WITH POOL" lead with the object or the work on a home, so
+  // they are unchanged, as is "NEW DWELLING GARAGE" (no connector). Words AFTER the phrase (a plat named "MEAD WORKS
+  // ADDITION") are not read. Generated as noun x connector so every phrase is a pure literal (the SQL twin relies on it).
+  const DWELLING_NOUN = [' dwelling ', ' residence ', ' home ', ' house ', ' sfr ', ' sfd ', ' adu ', ' duplex '];
+  const DWELLING_CONNECTOR = [' w ', ' with ', ' including '];
+  const DWELLING_WITH = [];
+  DWELLING_NOUN.forEach(function (n) {
+    DWELLING_CONNECTOR.forEach(function (c) { DWELLING_WITH.push(n.slice(0, -1) + c); });
+  });
+  const DWELLING_WITH_VETO = [
+    ' existing ', ' remodel ', ' remodeling ', ' repair ', ' repairs ', ' replace ', ' replacing ', ' convert ',
+    ' conversion ', ' add ', ' adding ', ' addition to ', ' additions to ', ' alter ', ' alteration ', ' upgrade ',
+    ' interior ', ' reroof '
+  ];
   const ROUTINE_ANYWHERE = [
     // Class 1 - trade-only permits
     ' hvac ', ' electric ', ' electrical ', ' plumbing ', ' plumb ', ' mechanical ',
@@ -445,6 +464,8 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     dev_noun: DEV_NOUN,
     routine_object: ROUTINE_OBJECT,
     scale_noun: SCALE_NOUN,
+    dwelling_with: DWELLING_WITH,
+    dwelling_with_veto: DWELLING_WITH_VETO,
     routine_anywhere: ROUTINE_ANYWHERE,
     replacement_dwelling: REPLACEMENT_DWELLING,
     replacement_dwelling_weak: REPLACEMENT_DWELLING_WEAK,
@@ -466,6 +487,24 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
       if (norm.indexOf(' ' + phrases[i].trim() + ' ') === 0) return phrases[i];
     }
     return null;
+  }
+
+  // The dwelling-with phrase that makes an attached object part of a home being built, or null. Read per field from the
+  // activity text (type_raw, and `name` unless it is a plan/case/address label). In each field the FIRST dwelling-with
+  // phrase counts only if no accessory object and no existing-property word comes before it.
+  function dwellingLeads(norm) {
+    let at = -1;
+    let phrase = null;
+    for (let i = 0; i < DWELLING_WITH.length; i++) {
+      const k = norm.indexOf(DWELLING_WITH[i]);
+      if (k !== -1 && (at === -1 || k < at)) { at = k; phrase = DWELLING_WITH[i]; }
+    }
+    if (phrase === null) return null;
+    const before = norm.slice(0, at + 1);
+    return has(before, ROUTINE_OBJECT) || has(before, DWELLING_WITH_VETO) ? null : phrase;
+  }
+  function dwellingBeingBuilt(tr, nm, nameIsLabel) {
+    return dwellingLeads(tr) || (nameIsLabel ? null : dwellingLeads(nm));
   }
 
   // The verdict for ONE app_projects row. Never throws; an unreadable row is UNRESOLVED, which
@@ -537,7 +576,11 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     const activityText = nameIsLabel ? tr : both;
     const devPhrase = has(activityText, DEV_PHRASE_ANYWHERE);
     const devHead = headHas(tr, DEV_HEAD) || (nameIsLabel ? null : headHas(nm, DEV_HEAD));
+    const dwellingWith = dwellingBeingBuilt(tr, nm, nameIsLabel);
     if (devPhrase || devHead) {
+      if (accessory && !scale && dwellingWith) {
+        return { verdict: 'DEVELOPMENT', rule: 'DWELLING_WITH_ATTACHED_OBJECT', evidence: dwellingWith.trim(), field: 'name' };
+      }
       if (accessory && !scale) {
         return { verdict: 'ROUTINE', rule: 'ACCESSORY_OBJECT_OUTRANKS_DEV_HEAD',
                  evidence: accessory.trim(), field: 'name' };
@@ -554,6 +597,9 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     const weakTr = headHas(tr, DEV_HEAD_WEAK);
     const weakNm = nameIsLabel ? null : headHas(nm, DEV_HEAD_WEAK);
     if ((weakTr && has(tr, DEV_NOUN)) || (weakNm && has(nm, DEV_NOUN))) {
+      if (accessory && !scale && dwellingWith) {
+        return { verdict: 'DEVELOPMENT', rule: 'DWELLING_WITH_ATTACHED_OBJECT', evidence: dwellingWith.trim(), field: 'name' };
+      }
       if (accessory && !scale) {
         return { verdict: 'ROUTINE', rule: 'ACCESSORY_OBJECT_OUTRANKS_DEV_HEAD',
                  evidence: accessory.trim(), field: 'name' };

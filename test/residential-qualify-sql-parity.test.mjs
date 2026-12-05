@@ -28,7 +28,7 @@ const V = HS.RESIDENTIAL_VOCABULARY;
 const LITERAL = /^[a-z0-9 ]+$/;
 const bad = [];
 for (const k of ['dev_anywhere', 'dev_phrase_anywhere', 'dev_head', 'dev_head_weak', 'dev_noun',
-                 'routine_anywhere', 'routine_object', 'scale_noun', 'place_ambiguous']) {
+                 'routine_anywhere', 'routine_object', 'scale_noun', 'place_ambiguous', 'dwelling_with', 'dwelling_with_veto']) {
   for (const p of V[k]) if (!LITERAL.test(p)) bad.push(k + ':' + JSON.stringify(p));
 }
 ok(bad.length === 0, '1: every vocabulary phrase is pure [a-z0-9 ] — ' + (bad.join(', ') || 'none'));
@@ -52,6 +52,10 @@ const RE = {
   accessory: rHas(V.routine_object), scale: rHas(V.scale_noun),
   routineNoPlace: rHas(V.routine_anywhere.filter((w) => V.place_ambiguous.indexOf(w) === -1))
 };
+// A dwelling noun + w/with/including leads the field (no accessory object or existing-property word before the first one).
+const DW_PATTERN = '^(?:(?! (' + alt([...V.routine_object, ...V.dwelling_with_veto]) + ') ).)* (' + alt(V.dwelling_with) + ') ';
+RE.dwLead = new RegExp(DW_PATTERN);
+ok(gen.includes(DW_PATTERN), '2b: the generated SQL carries the exact dwelling-with lookahead pattern this test evaluates');
 // The generated CASE ladder, re-expressed over those regexes. Same order as the SQL.
 function sqlVerdict(p) {
   const tr = HS.residentialNormalize(p.type_raw), nm = HS.residentialNormalize(p.name), both = tr + nm;
@@ -68,7 +72,8 @@ function sqlVerdict(p) {
   const weak = (RE.devWeak.test(tr) && RE.devNoun.test(tr))
             || (!isLabel && RE.devWeak.test(nm) && RE.devNoun.test(nm));
   if (devPhrase || devHead || weak) {
-    return (RE.accessory.test(both) && !RE.scale.test(both)) ? 'ROUTINE' : 'DEVELOPMENT';
+    const dw = RE.dwLead.test(tr) || (!isLabel && RE.dwLead.test(nm));
+    return (RE.accessory.test(both) && !RE.scale.test(both) && !dw) ? 'ROUTINE' : 'DEVELOPMENT';
   }
   if (RE.routineAny.test(tr) || (!isLabel && RE.routineAny.test(nm)) || RE.routineNoPlace.test(nm)) return 'ROUTINE';
   if (RE.devAny.test(both)) return 'DEVELOPMENT';
@@ -146,7 +151,16 @@ const CORPUS = [
   ['naperville-building-permits', 'RESIDENTIAL', 'RESIDENTIAL Single Family New Construction - Lot 168'],
   ['overland-park-building-permits', 'Deck', 'Building (Residential) 5804 NEWTON ST'],
   ['montgomery-county-residential-permits', 'CONSTRUCT', 'CONSTRUCT Build deck using Typical Deck Details, New Deck'],
-  ['slo-county-planning-permits', 'Residential New Structure', 'Residential New Structure 1234 MAIN ST']
+  ['slo-county-planning-permits', 'Residential New Structure', 'Residential New Structure 1234 MAIN ST'],
+  // A home being built with an attached object, and the shapes that must stay routine (2026-12-05).
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling SINGLE-FAMILY DWELLING W/GARAGE AND ROOF MOUNTED SOLAR, ELECTRIC (GSL 12) 1 MAIN ST'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling NEW SINGLE FAMILY RESIDENCE WITH CRAWL SPACE, COVERED PATIO, GARAGE, GAS HEAT'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling CONSTRUCT A DETACHED ADU W/ AN ATTACHED GARAGE AND COVERED PATIO'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling SINGLE-FAMILY DWELLING W/ATTACHED CARPORT, ELECTRIC'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling NEW CARPORT FOR EXISTING HOME'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling CARPORT FOR NEW HOME WITH SOLAR'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling NEW DECK ON EXISTING HOME WITH STAIRS'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling NEW DWELLING PATIO']
 ];
 let mismatches = 0;
 for (const [registry_id, type_raw, name] of CORPUS) {

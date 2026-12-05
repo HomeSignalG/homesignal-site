@@ -18,7 +18,7 @@ const V = globalThis.HS.RESIDENTIAL_VOCABULARY;
 
 const LITERAL = /^[a-z0-9 ]+$/;
 for (const key of ['dev_anywhere', 'dev_phrase_anywhere', 'dev_head', 'dev_head_weak', 'dev_noun',
-                   'routine_anywhere', 'routine_object', 'scale_noun', 'place_ambiguous',
+                   'routine_anywhere', 'routine_object', 'scale_noun', 'dwelling_with', 'dwelling_with_veto', 'place_ambiguous',
                    'replacement_dwelling', 'replacement_dwelling_weak', 'replacement_veto', 'replacement_veto_weak', 'land_use_class']) {
   for (const ph of V[key]) {
     if (!LITERAL.test(ph)) throw new Error(`non-literal phrase in ${key}: ${JSON.stringify(ph)}`);
@@ -54,6 +54,10 @@ const prov = inList('registry_id', Object.keys(V.dev_provenance));
 // ACTIVITY text: type_raw always; `name` only when it is not a pure label.
 const actHas = ps => `(${has('tr', ps)} or (not ${isLabel} and ${has('nm', ps)}))`;
 const accessory = has(both, V.routine_object);
+// A dwelling noun immediately followed by w / with / including is a home being built, provided no accessory object and no
+// existing-property word comes before the FIRST such phrase (per field). POSIX negative lookahead scans the prefix.
+const dwLead = col => `${col} ~ ${q('^(?:(?! (' + alt([...V.routine_object, ...V.dwelling_with_veto]) + ') ).)* (' + alt(V.dwelling_with) + ') ')}`;
+const dwellingWith = `(${dwLead('tr')} or (not ${isLabel} and ${dwLead('nm')}))`;
 const scale = has(both, V.scale_noun);
 const devHead = `(${head('tr', V.dev_head)} or (not ${isLabel} and ${head('nm', V.dev_head)}))`;
 const devPhrase = actHas(V.dev_phrase_anywhere);
@@ -71,7 +75,7 @@ const sql = `case
   when ${head('nm', V.routine_anywhere)} then 'ROUTINE'
   when ${famRoutine} then 'ROUTINE'
   when ${famDev} then 'DEVELOPMENT'
-  when (${devPhrase} or ${devHead} or ${weak}) and ${accessory} and not ${scale} then 'ROUTINE'
+  when (${devPhrase} or ${devHead} or ${weak}) and ${accessory} and not ${scale} and not ${dwellingWith} then 'ROUTINE'
   when ${devPhrase} or ${devHead} or ${weak} then 'DEVELOPMENT'
   when ${routineRest} then 'ROUTINE'
   when ${has(both, V.dev_anywhere)} then 'DEVELOPMENT'
