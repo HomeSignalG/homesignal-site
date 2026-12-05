@@ -1,0 +1,16 @@
+{
+ "registry_id": "sioux-falls-building-permits",
+ "measured_at": "2026-12-04",
+ "measured_by": "homesignal-ingest scripts/size_coverage.mjs (runner, read-only count queries at the publisher)",
+ "method": "usable = non-null and greater than zero; 0 and null are not stated. Counted over the connector's recency window where the entry sets one; the connector's status buckets are NOT reproduced. This is the publisher's dataset, not HomeSignal's stored subset.",
+ "window_days": 730,
+ "total": 26356,
+ "any_of": 1667,
+ "share": 0.0632,
+ "columns": {
+  "DwellingUnits": 1667
+ },
+ "column_types": {
+  "DwellingUnits": "esriFieldTypeInteger"
+ }
+}
