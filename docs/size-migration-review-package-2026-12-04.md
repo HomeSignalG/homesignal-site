@@ -45,14 +45,24 @@ Until then it hides a real content change from the fingerprint.
 - `app_authoritative_projects_for_zip(text)`
 - `geo.n5_zip_projects_markers_at(text,text,text)`
 Views checked (`app_coverage_states`, `dc_resident_lineage_ledger`, `v_app_project_companies`, `v_app_project_identity`): no `p.*`, no positional use; their output does not change.
-A text scan of every public function body for `to_jsonb(p)`, `row_to_json`, `%rowtype`, `p.*` and `insert into app_projects select` found only the two functions above. A text scan can miss unusual forms.
+A text scan of every public function body for `to_jsonb(p)`, `row_to_json`, `%rowtype`, `p.*` and `insert into app_projects select` found only `app_zip_fingerprint` and `app_project_representative` themselves. A text scan can miss unusual forms.
 
 ## 5. Known side effect (not changed by this migration)
 `app_authoritative_projects_for_zip` and `app_development_projects_for_zips` build each project object as `to_jsonb(a.*) || jsonb_build_object(...)`, where `a` is the
 representative row. After the migration **each project's JSON gains the key `"stated_size": null`** (and the stored object once backfilled).
 Readers using named keys are unaffected. Anything that compares or hashes whole project objects (for example byte-identity checks of published payloads) would see the
 new key; I found no such comparison among the callers listed, but did not test downstream consumers in homesignal-ingest (the SEO plane producer reads this reader's output).
-`geo.n5_zip_projects_markers_at` also selects through the representative function; its output shape was not inspected beyond the call site.
+**CORRECTION (2026-12-05): `geo.n5_zip_projects_markers_at` does NOT gain the key.** Read from the live body: each project it returns is a fixed `jsonb_build_object` of 12 named
+fields (`project_ref, name, type, type_raw, status, submitted_at, date_kind, source_ref, registry_id, impact_score, impact_dimensions`), taken from a lateral subselect that
+lists those columns, and each marker is five named fields (`project_ref, marker_seq, lat, lng, marker_rule`). It never uses `to_jsonb(a.*)`. Its only live caller is
+`public.app_zip_projects_markers(text,text,boolean)` (Map 1). **Only `app_authoritative_projects_for_zip` and `app_development_projects_for_zips` gain `"stated_size": null`.**
+(The comment in the SQL file that wrongly named a third function is corrected in the same push; the guard and the exclusion check read the live function's body, not comment text.)
+
+Consumers checked 2026-12-05, all unaffected by the new key:
+- `lib/data.js:969` `projectsByIds` (`select('*')` from `app_projects`): rows go through `normProject` (a copy plus `lens`/`sowhat`/`impact_dimensions`) and three callers
+  (`development.html:276`, `dashboard.html:518` via `followingCards`, `properties.html:112`) that read named fields only. No hash, cache key, storage write or whole-row serialization.
+- The SEO plane producer (`bluesky/lib/development-seo-plane.mjs`, `scripts/refresh_development_seo_plane.mjs`) reads named fields (`rawEntity`; `factsOf` uses a fixed `PAGE_FACTS` list).
+- Site page code reading `app_projects_for_zip` (`lib/data.js:211`, `lib/zip-authoritative.js`) hashes and caches nothing over whole project objects; `gen_zip_pages.py` and `page_semantics.py` do not read these functions.
 
 ## 6. Verification to run after apply (read-only)
 ```sql
@@ -87,8 +97,9 @@ Apply only in a quiet window, not while a full verifier walk or the n5 build is 
 --   TODO(size-backfill): REMOVE THE EXCLUSION DELIBERATELY when stated_size is first backfilled/written, in its own reviewed migration.
 --   Until then it hides a real content change from the fingerprint. Tracked by the guard below: the exclusion is the ONLY edit to the function.
 --
--- ALSO KNOWN (not changed here): app_authoritative_projects_for_zip, app_development_projects_for_zips and geo.n5_zip_projects_markers_at emit
--- `to_jsonb(a.*) || ...` of the representative row, so their per-project JSON objects gain a `"stated_size": null` key. Named-key readers are unaffected.
+-- ALSO KNOWN (not changed here): app_authoritative_projects_for_zip and app_development_projects_for_zips emit `to_jsonb(a.*) || ...` of the
+-- representative row, so their per-project JSON objects gain a `"stated_size": null` key. Named-key readers are unaffected.
+-- geo.n5_zip_projects_markers_at (Map 1's reader, via app_zip_projects_markers) does NOT gain it: it builds a fixed set of 12 named fields.
 --
 -- ROLLBACK: alter table public.app_projects drop column stated_size;   (safe while nothing reads it)
 --           and re-create app_zip_fingerprint from the pre-change body md5 5a127ebadeeb96920728dd8c311ed963 (kept in the guard below).

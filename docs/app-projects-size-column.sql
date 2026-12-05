@@ -20,8 +20,9 @@
 --   TODO(size-backfill): REMOVE THE EXCLUSION DELIBERATELY when stated_size is first backfilled/written, in its own reviewed migration.
 --   Until then it hides a real content change from the fingerprint. Tracked by the guard below: the exclusion is the ONLY edit to the function.
 --
--- ALSO KNOWN (not changed here): app_authoritative_projects_for_zip, app_development_projects_for_zips and geo.n5_zip_projects_markers_at emit
--- `to_jsonb(a.*) || ...` of the representative row, so their per-project JSON objects gain a `"stated_size": null` key. Named-key readers are unaffected.
+-- ALSO KNOWN (not changed here): app_authoritative_projects_for_zip and app_development_projects_for_zips emit `to_jsonb(a.*) || ...` of the
+-- representative row, so their per-project JSON objects gain a `"stated_size": null` key. Named-key readers are unaffected.
+-- geo.n5_zip_projects_markers_at (Map 1's reader, via app_zip_projects_markers) does NOT gain it: it builds a fixed set of 12 named fields.
 --
 -- ROLLBACK: alter table public.app_projects drop column stated_size;   (safe while nothing reads it)
 --           and re-create app_zip_fingerprint from the pre-change body md5 5a127ebadeeb96920728dd8c311ed963 (kept in the guard below).
