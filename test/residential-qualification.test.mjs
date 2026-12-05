@@ -225,6 +225,32 @@ ok(verdict({ registry_id: 'denton-county-dev-permits', type_raw: 'ADDITION TO HO
 ok(verdict({ registry_id: 'denton-county-dev-permits', type_raw: 'HOUSE', name: 'HOUSE LENNAR HOMES OF TEXAS INC' }) === 'DEVELOPMENT',
   'A5: Denton PermitType=HOUSE is a new dwelling permit and qualifies');
 
+// ── SPOKANE COUNTY WA manufactured-home placement (registry spokane-county-permits-xls) ──────────
+// Strings are VERBATIM Project Description / Permit Type values from the county's permit list pulled 2026-12-04.
+{
+  const act = (type_raw, name) => HS.residentialActivity({ registry_id: 'spokane-county-permits-xls', type_raw, name: type_raw + ' ' + name });
+  for (const [t, n] of [
+    ['Residential Manufactured Home Placement', 'MANUFACTURED HOME PLACEMENT/2026 (GSL 39#)'],
+    ['Residential Manufactured Home Placement', 'PLACEMENT OF A DOUBLEWIDE MANUFACTURED HOME (GSL 55#)'],
+    ['Manufactured Home Placement', 'MANUFACTURED HOME PLACEMENT (GSL-39#)'],
+    ['Manufactured Home Placement', 'PLACEMENT OF A DOUBLEWIDE MANUFACTURED HOME (GSL 43#)']
+  ]) {
+    const a = act(t, n);
+    ok(a.verdict === 'DEVELOPMENT' && a.rule === 'FAMILY_TYPE_RAW', 'S1 Spokane manufactured-home placement qualifies by its permit type: ' + n.slice(0, 50) + ' (' + a.rule + ')');
+  }
+  // Replacement wording is the national rule's, not this entry's: the evidence names REPLACEMENT_DWELLING, never FAMILY_TYPE_RAW.
+  const r = act('Residential Manufactured Home Placement', 'MANUFACTURED HOME PLACEMENT-REPLACING EXISTING MANUFACTURED HOME (GSL 39#)');
+  ok(r.verdict === 'DEVELOPMENT' && r.rule === 'REPLACEMENT_DWELLING', 'S2 replacement wording is handled once, by the national rule (' + r.rule + ')');
+  // The family rule runs after every routine check, so a routine-worded placement permit is not lifted by it. (Measured
+  // 2026-12-04: 8 of 126 placement rows are routine-worded, e.g. "...ATTACHED PORCH AS ADU"; several of them are real
+  // new or rebuilt homes, recorded in the PR as residual, not changed here.)
+  const t = act('Residential Manufactured Home Placement', 'MFH PLACEMENT W/ ATTACHED PORCH AS ADU - GSL 50#');
+  ok(t.verdict === 'ROUTINE' && t.rule === 'ROUTINE_ANYWHERE', 'S3 the family rule never outranks a routine check (' + t.verdict + '/' + t.rule + ')');
+  // The type is exact: a park permit is not a home placement, and the same words under another registry id get no family rule.
+  ok(act('Manufactured Home Park/Replacement', 'PARK').verdict !== 'DEVELOPMENT', 'S4 "Manufactured Home Park/Replacement" is not listed');
+  ok(HS.residentialActivity({ registry_id: 'some-other-county', type_raw: 'Manufactured Home Placement', name: 'Manufactured Home Placement PLACEMENT OF MANUFACTURED HOME (GSL 39#)' }).verdict !== 'DEVELOPMENT', 'S5 the entry is scoped to its own registry id');
+}
+
 // ── REPLACEMENT DWELLING — national (founder 2026-12-03; own PR 2026-12-04) ───────────────
 // A dwelling built to replace a dwelling is new residential development, in every county feed. Strings are
 // VERBATIM production app_projects names (read 2026-12-04) or the county's own wording (Spokane WA). The roof,
