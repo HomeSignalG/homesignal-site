@@ -26,6 +26,11 @@
 -- per-feed record count; a meetings feed does (meetings.feed_id). The pre-existing keys (sources, failures_without_records, government ...) are unchanged.
 -- Health LABELS are decided once, in lib/acq-subscriber-zip-health.js (HS.feedStatus), from these facts.
 --
+-- 2026-12-04 EXPECTED SCHEDULE (founder option A): each development row in feeds_covering also carries `zip_report_refreshed_at` (the ZIP report's refreshed_at, the
+-- only per-ZIP read evidence: app_projects.last_seen_at is when a row's content last CHANGED, not when it was read) and `expected_interval_h` / `stale_after_h`
+-- from public.source_expected_schedule (docs/source-expected-schedule.sql, one class rule: 53 h / 72 h). Government feeds carry neither. Healthy / Stale are decided in
+-- the renderer (HS.feedStatus). Healthy means "the ZIP report refreshed on time and no failure in 48 h", NOT "the source's data is complete".
+--
 -- VERDICT: decided ONCE, in lib/acq-subscriber-zip-health.js (HS.subscriberZipVerdict), from the facts this reader returns.
 -- The worst applicable wins, and nothing is healthy by default:
 --   FAILED_INGESTION            a source failed in the last 48h, or the ZIP's report is older than 72h
@@ -84,11 +89,13 @@ begin
                   and (d.county = '' or lower(regexp_replace(d.county, ' (county|parish)$', '', 'i')) = lower(regexp_replace(zc.county, ' (county|parish)$', '', 'i')))
                 group by d.registry_id),
       dev_ids as (select registry_id from src union select registry_id from fail union select registry_id from decl),
+      sched as (select expected_interval_h, stale_after_h from public.source_expected_schedule where scope = 'development_source'),
       chaincom as (select cm.id, cm.level, cm.name from public.communities cm where cm.id in (select id from chain)),
       feeds_list as (
         select jsonb_build_object('kind', 'development_source', 'name', i.registry_id,
                  'coverage_level', case when d.registry_id is null then 'not declared' when d.statewide then 'state' else 'county' end,
                  'declared', d.registry_id is not null, 'records', coalesce(s.n, 0), 'newest_filed', s.newest_filed, 'last_read', s.last_seen,
+                 'zip_report_refreshed_at', (select refreshed_at from rep), 'expected_interval_h', (select expected_interval_h from sched), 'stale_after_h', (select stale_after_h from sched),
                  'cadence', sr.refresh_cadence, 'connection', sr.connection_status,
                  'failures_48h', coalesce(f.n, 0), 'last_failed', f.last_failed, 'last_error', f.reason) r
           from dev_ids i left join src s on s.registry_id = i.registry_id left join fail f on f.registry_id = i.registry_id
