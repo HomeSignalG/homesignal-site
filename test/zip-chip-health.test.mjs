@@ -139,7 +139,7 @@ const page = readFileSync(join(root, 'acquisition.html'), 'utf8');
 const idx = (re) => page.search(re);
 ok(idx(/lib\/project-type\.js/) < idx(/lib\/map\.js/) && idx(/lib\/map\.js/) < idx(/lib\/residential-qualify\.js/) && idx(/lib\/residential-qualify\.js/) < idx(/lib\/n5-radius\.js/) &&
   idx(/lib\/n5-radius\.js/) < idx(/lib\/zip-authoritative\.js/) && idx(/lib\/zip-authoritative\.js/) < idx(/lib\/acq-zip-chip-health\.js/) && idx(/lib\/data\.js/) < idx(/lib\/acq-zip-chip-health\.js/), '9a: Map 1’s modules load before the panel, in Map 1’s order');
-ok(idx(/acqZipFeedHealth\.mount/) < idx(/acqZipChipHealth\.mount/), '9b: the panel mounts after the others so it sits first on the tab');
+ok(idx(/acqSubscriberZipHealth\.mount/) < idx(/acqZipChipHealth\.mount/) && idx(/acqZipChipHealth\.mount/) < idx(/acqZipFeedHealth\.mount/) && idx(/name:'hs_subscriber_zip_health'/) < idx(/acqZipChipHealth\.mount/), '9b: the panel mounts in the first step of the ordered Tab 2 load, with Subscriber ZIP Health, so both share that one read (its position on the tab is fixed by the page markup)');
 ok(!/hs_subscriber_zip_health\b[\s\S]{0,40}\.(insert|update|delete|upsert)\(/.test(code) && !/\.(insert|update|delete|upsert)\(/.test(code), '9c: the panel issues no write');
 const rpcs = [...code.matchAll(/rpc\(([^,)]+)/g)].map((m) => m[1].trim()).sort().join();
 ok(rpcs === "'app_zip_projects_markers','app_zip_projects_markers','hs_subscriber_zip_health','hs_zip_chip_causes','zip_mode_report_sites',HS.MAP1_DC_RPC", '9d: the only reads are Map 1’s three, the existing subscriber reader, and the optional parked reader (' + rpcs + ')');

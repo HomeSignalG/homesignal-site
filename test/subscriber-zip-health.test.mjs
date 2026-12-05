@@ -66,7 +66,7 @@ ok(/Healthy means the ZIP report was refreshed on time and no failure was logged
 // 5 · wiring and SQL shape
 const page = rd('../acquisition.html'), sql = rd('../docs/subscriber-zip-health.sql'), lib = rd('../lib/acq-subscriber-zip-health.js');
 ok(/lib\/acq-subscriber-zip-health\.js\?v=[0-9a-f]{8}/.test(page), 'the page loads the module with a content key');
-ok(/wireFeedInventory\(\);\s*\n\s*\/\/ Tab 2[^\n]*\n\s*if\(window\.HS && window\.HS\.acqSubscriberZipHealth\)[^\n]*mount\(window\.hsClient, \$\('tab-feed'\)\)/.test(page), 'it mounts on Tab 2 after the feed inventory, so it sits first');
+ok(/name:'hs_subscriber_zip_health', start:function\(\)\{[\s\S]{0,260}acqSubscriberZipHealth\.mount\(tab2Client, \$\('tab-feed'\)\)/.test(page) && page.indexOf("name:'hs_subscriber_zip_health'") < page.indexOf("name:'hs_feed_inventory_summary'"), 'it mounts on Tab 2 as the FIRST step of the ordered load (its read starts before the feed inventory and ZIP behavior reads; the card position is fixed by the page markup)');
 ok(/hs_subscriber_zip_health/.test(lib) && !/\.from\(/.test(lib), 'the page reads one gated RPC and no table');
 ok(/dashboard_admins/.test(sql) && /grant execute on function public\.hs_subscriber_zip_health\(\) to authenticated/.test(sql) && /revoke all on function public\.hs_subscriber_zip_health\(\) from public, anon/.test(sql), 'the reader is admin-gated and closed to anon');
 ok(/revoke all on function public\._hs_subscriber_zip_health_core\(\) from public, anon, authenticated/.test(sql), 'the core function is not callable by any visitor role');
