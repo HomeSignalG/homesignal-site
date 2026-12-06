@@ -28,8 +28,8 @@
 --
 -- 2026-12-04 EXPECTED SCHEDULE (founder option A): each development row in feeds_covering also carries `zip_report_refreshed_at` (the ZIP report's refreshed_at, the
 -- only per-ZIP read evidence: app_projects.last_seen_at is when a row's content last CHANGED, not when it was read) and `expected_interval_h` / `stale_after_h`
--- from public.source_expected_schedule (docs/source-expected-schedule.sql, one class rule: 53 h / 72 h). Government feeds carry neither. Healthy / Stale are decided in
--- the renderer (HS.feedStatus). Healthy means "the ZIP report refreshed on time and no failure in 48 h", NOT "the source's data is complete".
+-- from public.source_expected_schedule (docs/source-expected-schedule.sql, one class rule: 53 h / 72 h). Government feeds carry neither. Every health label is decided in
+-- the renderer (HS.feedStatus / HS.zipTileStatus) under docs/zip-page-health-definition.md; this reader only returns the facts.
 --
 -- VERDICT: decided ONCE, in lib/acq-subscriber-zip-health.js (HS.subscriberZipVerdict), from the facts this reader returns.
 -- The worst applicable wins, and nothing is healthy by default:
