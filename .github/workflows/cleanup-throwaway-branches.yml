@@ -1,0 +1,46 @@
+# Delete probe/recon branches named claude/*throwaway*. DRY RUN unless apply=true.
+# Why a second workflow: cleanup-branches.yml HOLDS any branch whose commits are not on main
+# or a closed PR, and a throwaway probe branch never has either. These are deliberate scratch
+# branches, so the rule here is the NAME, minus a skip list.
+# MIRRORED in homesignal-ingest (same file). Edit both.
+# Skip list: add a name to PROTECTED only with the reason and who reports it.
+name: Cleanup throwaway branches
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'true to delete; anything else only reports'
+        default: 'false'
+  schedule:
+    - cron: '17 9 * * 1'   # weekly dry run (report only; the schedule never deletes)
+permissions:
+  contents: write
+concurrency:
+  group: cleanup-throwaway-branches
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report or delete
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.apply || 'false' }}
+          DEFAULT_REF: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          # Branches kept on purpose. claude/drift-source-probe-throwaway: Session 40 (MDOT) has not reported.
+          PROTECTED='claude/drift-source-probe-throwaway'
+          mapfile -t names < <(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --paginate -q '.[].name' | grep -E '^claude/[A-Za-z0-9._/-]*throwaway[A-Za-z0-9._/-]*$' || true)
+          echo "## Throwaway branches (apply=$APPLY)" >> "$GITHUB_STEP_SUMMARY"
+          for b in "${names[@]}"; do
+            [ "$b" = "$DEFAULT_REF" ] && continue
+            if printf '%s\n' $PROTECTED | grep -qx "$b"; then echo "- KEPT (protected) \`$b\`" | tee -a "$GITHUB_STEP_SUMMARY"; continue; fi
+            open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY%%/*}:$b" -q 'length')
+            if [ "$open" != "0" ]; then echo "- HELD (open PR) \`$b\`" | tee -a "$GITHUB_STEP_SUMMARY"; continue; fi
+            if [ "$APPLY" = "true" ]; then
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$b"
+              echo "- DELETED \`$b\`" | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- WOULD DELETE \`$b\`" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          done

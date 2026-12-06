@@ -16,7 +16,7 @@
       "publisher_freshness": "Files are posted about the 3rd of the following month (November 2026 file uploaded 12/3/2026). Measured 2026-12-04 from the live folder.",
       "personal_data": "OWNERNAME, CONTRACTOR and PLANSBY are never read, stored or written by the converter (tests/test_hawaii_permits_convert.py fails if one is added).",
       "rights": "UNVERIFIED",
-      "rights_note": "No terms of use for this file were found on the WebLink repository or the County pages (searched 2026-12-04). A written terms request to the County records office is pending; the founder is sending it. Until a written answer is on file, rights stay UNVERIFIED. National source policy (2026-11-01) wires a source unless its own written terms forbid commercial use, and none was found.",
+      "rights_note": "No terms of use for this file were found on the WebLink repository or the County pages (searched 2026-12-04). No terms found, not excluded (founder, 2026-12-06: no letter is sent and nothing waits on the County). National source policy (2026-11-01) wires a source unless its own written terms forbid commercial use, and none was found.",
       "outstanding_defects": [
         "OccupancyCode, ProjectClassCode and Private/Govt are carried in the CSV but not used to assign Commercial or Civic (founder Commercial rule; sources/csv.ts has no work-evidence gate).",
         "record_url is the WebLink folder (dataset precision): the files carry no per-permit link."
