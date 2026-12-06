@@ -88,13 +88,36 @@ jobs:
       group: verify-communities-full
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Quiet window (scheduled runs only): a run that starts outside 09:00-10:30 UTC skips the walk and ends successfully.
+      # 09:00 is after the 02:00-08:55 change-observation window; 10:30 leaves room to finish a ~64 min walk by about 11:35.
+      # Manual full=true is exempt. A skipped night leaves that quarter and the canary unwalked (see the PR description).
+      - name: Quiet-window check
+        id: window
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          NOW=$(date -u +%H:%M); MIN=$((10#$(date -u +%H) * 60 + 10#$(date -u +%M)))
+          QUARTER=$(( 10#$(date -u +%j) % 4 ))
+          if [ "$EVENT" = "schedule" ] && { [ "$MIN" -lt 540 ] || [ "$MIN" -gt 630 ]; }; then
+            echo "skipped: outside quiet window (started ${NOW}Z, window 09:00-10:30Z, quarter ${QUARTER} of 4 not walked)"
+            echo "::warning title=verify-communities skipped::Started ${NOW}Z, outside 09:00-10:30Z. Quarter ${QUARTER} (day-of-year mod 4) and the canary were NOT walked."
+            echo "### verify-communities nightly SKIPPED: outside quiet window" >> "$GITHUB_STEP_SUMMARY"
+            echo "Started ${NOW}Z (window 09:00-10:30Z). Quarter ${QUARTER} and the canary set were not walked." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.window.outputs.skip != 'true'
+        uses: actions/checkout@v4
+      - if: steps.window.outputs.skip != 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Install Playwright (chromium)
+        if: steps.window.outputs.skip != 'true'
         run: npm init -y >/dev/null 2>&1 && npm i -D playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium
       - name: Verify community pages
+        if: steps.window.outputs.skip != 'true'
         env:
           # The Jody origin (docs/brand/brand-contract.v1.json, current_identity jody). homesignal.net now
           # 301s here; the walk follows redirects, but it then measured a redirect hop and a foreign host
