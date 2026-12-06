@@ -63,5 +63,16 @@ const D = read('docs/n5-generation-publish-part-d.sql');
 ok(/count\(distinct \(e\.lat, e\.lng\)\) filter/.test(D) && /'MULTI_COORD_UNRESOLVED'/.test(D) && /a\.treatment = 'PROVEN'/.test(D),
    '4: the proven-point rule still applies only to PROVEN sources and rejects a key with more than one coordinate');
 
+// 5. a key PROVEN in an earlier generation must still be fetched when its source becomes RECOVERY.
+// geo.n5_geom holds one provenance=proven_stored_point row (pt:1) for every such key. Publish and the key
+// verdicts read only recovered_authoritative rows, so the recovery cache probe must count only those too.
+// Measured 2026-12-06: 601 mdot keys, each with exactly one proven row and no recovered row, were filed
+// RECOVERY_NOT_RETURNED because the probe treated the proven row as a cache hit.
+const probe = SHARD.slice(SHARD.indexOf('"cache probe"') - 900, SHARD.indexOf('"cache probe"'));
+ok(/from geo\.n5_geom g/.test(probe) && /g\.provenance = 'recovered_authoritative'/.test(probe),
+   '5a: the recovery cache probe counts only recovered_authoritative geometry');
+ok(/h\.has_geom/.test(SHARD) && /gg?\.provenance = 'recovered_authoritative'\) as has_geom/.test(SHARD),
+   '5b: the key verdict also reads only recovered_authoritative geometry (the two now agree)');
+
 console.log('\n' + (n - bad) + ' passed, ' + bad + ' failed of ' + n);
 process.exit(bad ? 1 : 0);
