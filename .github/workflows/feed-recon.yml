@@ -12,6 +12,7 @@ on:
         default: 'hawaii-county'
 permissions:
   contents: write
+  pull-requests: read   # guard_bot_push.sh asks whether the branch has an open PR
 concurrency:
   group: feed-recon
 jobs:
@@ -32,6 +33,7 @@ jobs:
       - name: Push ranked list to bot branch (never main)
         env:
           LABEL: ${{ github.event.inputs.label }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "feed-recon"; git config user.email "feed-recon@users.noreply.github.com"
@@ -39,4 +41,5 @@ jobs:
           git checkout -B bot/feed-recon "$(git rev-parse --verify -q origin/bot/feed-recon || echo HEAD)"
           mkdir -p docs/feed-recon && cp "out/$LABEL.json" "docs/feed-recon/$LABEL.json"
           git add docs/feed-recon && git commit -m "feed recon: $LABEL" || exit 0
+          GH_TOKEN="${{ github.token }}" bash "$GITHUB_WORKSPACE/scripts/guard_bot_push.sh" bot/feed-recon || { [ $? -eq 4 ] && exit 0; exit 1; }
           git push origin bot/feed-recon
