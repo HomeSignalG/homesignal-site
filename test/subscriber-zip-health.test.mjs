@@ -61,7 +61,7 @@ ok(/unverified state, not an all-clear/.test(H.renderZips({ zips: [] }, NOW)), '
 const xss = z85083(); xss.sources[0].registry_id = '<img src=x onerror=alert(1)>';
 ok(!/<img src=x/.test(H.renderZips({ zips: [xss] }, NOW)), 'source names are escaped');
 ok(!/>Healthy</.test(html) && !/class="szh-st szh-st-ok"/.test(html), 'no Healthy badge is printed for a ZIP with no schedule evidence (the word appears only in the caveat)');
-ok(/Healthy means the ZIP report was refreshed on time and no failure was logged in the last 48 h, not that the source data is complete/.test(html), 'the card says what Healthy means');
+ok(/No source is shown as Healthy yet/.test(html), 'the card says no source is Healthy yet');
 
 // 5 · wiring and SQL shape
 const page = rd('../acquisition.html'), sql = rd('../docs/subscriber-zip-health.sql'), lib = rd('../lib/acq-subscriber-zip-health.js');
@@ -88,27 +88,27 @@ ok(FS(dev({ failures_48h: 1, zip_report_refreshed_at: hoursAgo(1) }), NOW2).key 
 ok(FS(dev({ records: 0, zip_report_refreshed_at: null }), NOW2).key === 'DECLARED_EMPTY', 'declared, 0 records, no failure -> Declared but empty (not Failed)');
 ok(FS(dev({ records: 0, failures_48h: 2 }), NOW2).key === 'FAILED', 'declared, 0 records WITH a failure -> Failed, not Declared but empty');
 ok(FS(dev({ zip_report_refreshed_at: null }), NOW2).key === 'NEVER_READ', 'records but no ZIP report refresh recorded -> Never read');
-ok(FS(dev({}), NOW2).key === 'HEALTHY', 'ZIP report refreshed within 72 h and no failure -> Healthy');
+ok(FS(dev({}), NOW2).key === 'UNVERIFIED', 'ZIP report refreshed within 72 h and no failure -> Unverified (Healthy is not assigned)');
 ok(FS(dev({ expected_interval_h: null, stale_after_h: null }), NOW2).key === 'UNVERIFIED', 'no schedule recorded -> Unverified, never Healthy');
 ok(FS(dev({ expected_interval_h: undefined, stale_after_h: undefined }), NOW2).key === 'UNVERIFIED', 'a reader that returns no schedule fields -> Unverified');
 const { zip_report_refreshed_at: _drop, ...noRepFeed } = dev({});
 ok(FS(noRepFeed, NOW2).key === 'UNVERIFIED', 'a reader that does not return the ZIP report time -> Unverified, never judged on last_seen_at');
 // boundaries on the 53 h expected interval and the 72 h stale limit
-ok(FS(dev({ zip_report_refreshed_at: hoursAgo(52.9) }), NOW2).key === 'HEALTHY', 'just inside 53 h -> Healthy');
-ok(FS(dev({ zip_report_refreshed_at: hoursAgo(53) }), NOW2).key === 'HEALTHY', 'exactly 53 h (the expected interval) -> Healthy');
-ok(FS(dev({ zip_report_refreshed_at: hoursAgo(53.1) }), NOW2).key === 'HEALTHY', 'past 53 h but inside the 72 h grace -> Healthy');
-ok(FS(dev({ zip_report_refreshed_at: hoursAgo(71.9) }), NOW2).key === 'HEALTHY', 'just inside 72 h -> Healthy');
-ok(FS(dev({ zip_report_refreshed_at: hoursAgo(72) }), NOW2).key === 'HEALTHY', 'exactly 72 h -> Healthy (stale means OLDER than 72 h)');
+ok(FS(dev({ zip_report_refreshed_at: hoursAgo(52.9) }), NOW2).key === 'UNVERIFIED', 'just inside 53 h -> Unverified (Healthy is not assigned)');
+ok(FS(dev({ zip_report_refreshed_at: hoursAgo(53) }), NOW2).key === 'UNVERIFIED', 'exactly 53 h (the expected interval) -> Unverified (Healthy is not assigned)');
+ok(FS(dev({ zip_report_refreshed_at: hoursAgo(53.1) }), NOW2).key === 'UNVERIFIED', 'past 53 h but inside the 72 h grace -> Unverified (Healthy is not assigned)');
+ok(FS(dev({ zip_report_refreshed_at: hoursAgo(71.9) }), NOW2).key === 'UNVERIFIED', 'just inside 72 h -> Unverified (Healthy is not assigned)');
+ok(FS(dev({ zip_report_refreshed_at: hoursAgo(72) }), NOW2).key === 'UNVERIFIED', 'exactly 72 h -> Unverified (Healthy is not assigned) (stale means OLDER than 72 h)');
 ok(FS(dev({ zip_report_refreshed_at: hoursAgo(72.1) }), NOW2).key === 'STALE', 'just past 72 h -> Stale');
 ok(FS(dev({ zip_report_refreshed_at: hoursAgo(200) }), NOW2).key === 'STALE', 'far past 72 h -> Stale');
-ok(FS(dev({ last_read: hoursAgo(500), zip_report_refreshed_at: hoursAgo(2) }), NOW2).key === 'HEALTHY', 'an old app_projects write time does not make a freshly read source Stale');
-ok(FS(dev({ stale_after_h: 100, zip_report_refreshed_at: hoursAgo(90) }), NOW2).key === 'HEALTHY', 'the stale limit comes from the stored rule, not a constant');
+ok(FS(dev({ last_read: hoursAgo(500), zip_report_refreshed_at: hoursAgo(2) }), NOW2).key === 'UNVERIFIED', 'an old app_projects write time does not make a freshly read source Stale');
+ok(FS(dev({ stale_after_h: 100, zip_report_refreshed_at: hoursAgo(90) }), NOW2).key === 'UNVERIFIED', 'the stale limit comes from the stored rule, not a constant');
 ok(FS(gov({ active: false }), NOW2).key === 'INACTIVE', 'an inactive government feed is Inactive (not a failure)');
 ok(FS(gov({}), NOW2).key === 'DECLARED_EMPTY', 'an active government meetings feed with 0 rows -> Declared but empty');
 ok(FS(gov({ records: null, target_table: 'alerts' }), NOW2).key === 'UNVERIFIED', 'an alerts feed has no per-feed record count or read time -> Unverified');
 ok(FS(gov({ records: 45, newest_item: '2026-12-29T07:00:00Z' }), NOW2).key === 'UNVERIFIED', 'a government feed with stored rows but no recorded read time -> Unverified');
 const mixed = [dev({ name: 'ok-src' }), gov({ active: false, name: 'off-feed' }), dev({ records: 0, name: 'empty-src' }), dev({ failures_48h: 1, name: 'bad-src', last_error: 'x' })];
-ok(sortFeeds(mixed, NOW2).map((e) => e.f.name).join() === 'bad-src,empty-src,off-feed,ok-src', 'rows sort worst status first (Failed, Declared but empty, Inactive, Healthy)');
+ok(sortFeeds(mixed, NOW2).map((e) => e.f.name).join() === 'bad-src,empty-src,ok-src,off-feed', 'rows sort worst status first (Failed, Declared but empty, Unverified, Inactive)');
 const withFeeds = () => { const z = z85083(); z.feeds_covering = [dev({ name: 'nj-stip-projects', failures_48h: 1, last_error: 'Token Required' }), dev({ name: 'declared-only', records: 0, last_read: null, coverage_level: 'county' }), gov({}), gov({ name: 'gov-x', target_table: 'alerts', records: null })]; return z; };
 const fh = H.renderZips({ zips: [withFeeds()] }, NOW2);
 ok(/Feeds covering this ZIP/.test(fh) && /declared-only/.test(fh) && /mtg-middlesex-county-nj-elections-voting/.test(fh) && /gov-x/.test(fh), 'the card lists development sources and every government feed, including the empty ones');
@@ -129,7 +129,7 @@ const live46124 = () => { const z = z85083(); z.zip = '46124'; z.report.refreshe
   z.feeds_covering = [dev({ name: 'indot-spms-active-projects', records: 4, zip_report_refreshed_at: hoursAgo(8) }), gov({ name: 'mtg-johnson-county-in-commissioners', active: false, community: 'Johnson County' })]; return z; };
 const html46 = H.renderZips({ zips: [live46124()] }, NOW2);
 ok(/53 h \(rolling refresh\)/.test(html46), 'a development source shows "53 h (rolling refresh)" in the Expected schedule column');
-ok(/szh-st-ok[^>]*>Healthy/.test(html46), 'a development source read on schedule shows a Healthy badge');
+ok(!/class="szh-st szh-st-ok"/.test(html46) && /Health is not assigned yet/.test(html46), 'a development source read on schedule shows Unverified, never a Healthy badge');
 ok(/<td>8 h ago<\/td>/.test(html46) && !/11 days ago/.test(html46), 'the Last read column shows the ZIP report refresh (8 h ago), not the old app_projects write time');
 const govOnly = H.renderZips({ zips: [live46124()] }, NOW2);
 ok((govOnly.match(/not recorded/g) || []).length >= 3, 'government feeds keep "not recorded" for schedule, read time and failures');
