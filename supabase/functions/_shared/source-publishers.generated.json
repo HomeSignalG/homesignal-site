@@ -1007,6 +1007,10 @@
    "agency": "Spokane County, Washington",
    "dataset": "services3.arcgis.com, service Spokane_County_Building_and_Planning_Permits"
   },
+  "spokane-county-permits-xls": {
+   "agency": "Spokane County, Washington (Building and Planning Permits spreadsheet, CC BY)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
   "stamford-major-developments": {
    "agency": "City of Stamford",
    "dataset": "services3.arcgis.com, service Stamford_Developments"

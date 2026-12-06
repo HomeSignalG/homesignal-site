@@ -40,6 +40,13 @@ per-ZIP/per-source state. Do not mirror queue items into the workbook; two queue
 
 ## RESUME POINT — read this first (updated 2026-08-13)
 
+### 2026-12-05 — BACKLOG (RECORDED, NOT ACTED ON): replacement wordings on manufactured homes, and new dwellings dropped for an attached extra
+
+Found wiring the Spokane County permit list (#3204). Founder ruling 2026-12-05: do not widen the national replacement phrase list in #3204.
+- **Replacement wordings on manufactured-home placements (VERIFIED, real gate on the county's 2026-12-04 list):** 8 of 126 placement rows in the 12-month window are ROUTINE_ANYWHERE, and 5 are replacement or rebuild homes the national list does not match: "...REPLACING (E) MH/2027", "WILDFIRE MANUFACTURED HOME PLACEMENT REPLACING FIRE DAMAGED STRUCTURE", "WILDFIRE REPLACEMENT OF A DOUBLEWIDE MANUFACTURED HOME", "NEW MFH PLACEMENT FOR ADU, REPLACING PREVIOUS TUDR", "WILDFIRE REBUILD - NEW MFH PLACEMENT W ATTACHED PORCH". Cause: the list has no "(E)" form and "wildfire", "porch" or "demo" outrank. Needs its own measurement across feeds before any phrase is added.
+- **"Residential New Dwelling" rows dropped by `ACCESSORY_OBJECT_OUTRANKS_DEV_HEAD` (VERIFIED, same list):** 32 of 419 window rows. All 32 read are real new homes: "SINGLE-FAMILY DWELLING W/GARAGE AND ROOF MOUNTED SOLAR, ELECTRIC" (24 with solar), "...W/ATTACHED CARPORT", "NEW SFR W/ ATTACHED GARAGE WITH ATTACHED SHOP AND CARPORT", "...COVERED PATIO, GARAGE", "CONSTRUCT NEW DETACHED ADU W/ ATTACHED GARAGE AND COVERED PORCH". The accessory-object rule treats solar, carport, patio and porch as the thing being built when they are features of the new home. That is 7.6% of Spokane's new dwellings; whether other feeds lose homes the same way is not measured.
+- **Not started.** No gate change is planned until the founder rules.
+
 ### 2026-12-04 — BACKLOG (RECORDED, NOT ACTED ON): audit land-use vs building-permit double counting in feeds that draw both
 
 Founder ruling 2026-12-04, after #3193's first build newly drew 234 Jackson County OR land-use rows. VERIFIED (db-read, read-only, 2026-12-04): 130 of the 234 sit at the same point as a Jackson building-permit row Map 1 already draws, 135 within about 100 m; likely double counts, not confirmed pair by pair.
