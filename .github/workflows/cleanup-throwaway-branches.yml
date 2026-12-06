@@ -15,6 +15,7 @@ on:
     - cron: '17 9 * * 1'   # weekly dry run (report only; the schedule never deletes)
 permissions:
   contents: write
+  pull-requests: read
 concurrency:
   group: cleanup-throwaway-branches
 jobs:
@@ -36,7 +37,8 @@ jobs:
             [ "$b" = "$DEFAULT_REF" ] && continue
             if printf '%s\n' $PROTECTED | grep -qx "$b"; then echo "- KEPT (protected) \`$b\`" | tee -a "$GITHUB_STEP_SUMMARY"; continue; fi
             open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY%%/*}:$b" -q 'length')
-            if [ "$open" != "0" ]; then echo "- HELD (open PR) \`$b\`" | tee -a "$GITHUB_STEP_SUMMARY"; continue; fi
+            openbase=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$b&per_page=1" -q 'length')
+            if [ "$open" != "0" ] || [ "$openbase" != "0" ]; then echo "- HELD (open PR head or base) \`$b\`" | tee -a "$GITHUB_STEP_SUMMARY"; continue; fi
             if [ "$APPLY" = "true" ]; then
               gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$b"
               echo "- DELETED \`$b\`" | tee -a "$GITHUB_STEP_SUMMARY"
