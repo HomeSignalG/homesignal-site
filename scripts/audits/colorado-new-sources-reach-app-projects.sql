@@ -14,10 +14,19 @@
 --
 -- Evidence shape: cached sites carry `source_registry_id` (the EPA floor carries none); app_projects rows
 -- carry `registry_id`. Both are read here so a break between the two is visible.
+--
+-- TWO SWEEPS (measured 2026-12-06): `development_reports` is refreshed by the rolling refresh (~53 h pass); the
+-- `app_projects` rows are written LATER by app_refresh_zip (app_community_meta.updated_at, a separate pass).
+-- A source can therefore read FAIL for a few hours after its report refresh: re-read once after meta.updated_at
+-- passes the report's refreshed_at before calling it a failure.
+--
+-- Jefferson's list excludes 80020 (Broomfield County root, outside the source's {CO, Jefferson} coverage; 0 is
+-- correct), 80021 (no development_reports row until the four-ZIP seed runs) and 80033 / 80465 (not in
+-- canonical_zip_registry, so no page).
 with src(id, zips) as (values
   ('centennial-active-development-permits',   array['80111','80112','80121','80122']),
   ('centennial-active-development-plans',     array['80111','80112','80121','80122']),
-  ('jefferson-county-co-planning-zoning-permits', array['80002','80004','80005','80007','80020','80021','80033','80401','80403','80465','80127']),
+  ('jefferson-county-co-planning-zoning-permits', array['80002','80004','80005','80007','80401','80403','80127']),
   ('timnath-development-applications',        array['80547'])
 ),
 cache as (
