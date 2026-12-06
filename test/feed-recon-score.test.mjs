@@ -17,3 +17,8 @@ test('an old newest date earns less than a recent one, and license text never ch
   assert.ok(recent > scoreLayer(l, now).score);
   assert.equal(scoreLayer({ ...l, license: { copyrightText: 'no commercial use' } }, now).score, scoreLayer(l, now).score);
 });
+
+test('survey and damage-assessment layers score zero', () => {
+  const r = scoreLayer({ ...base, name: 'survey', service: 'Residential - HCCDA Initial Damage Assessment', dateFields: ['d'], statusFields: ['Status'], newestMs: now - DAY, recent45: 25 }, now);
+  assert.equal(r.score, 0);
+});

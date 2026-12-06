@@ -11,10 +11,12 @@ import { writeFileSync } from 'node:fs';
 export const DAY = 86400000;
 const NAME_RE = /permit|plan|zoning|subdivision|land.?use|development|construction|building|inspection|application|case/i;
 const STATUS_RE = /status|stage|state|disposition|result|outcome/i;
+export const SURVEY_RE = /survey|form_|_form|feedback|site visit|damage assessment|results$/i;
 const DATE_TYPES = new Set(['esriFieldTypeDate', 'esriFieldTypeDateOnly']);
 
 export function scoreLayer(l, now = Date.now()) {
   let s = 0; const why = [];
+  if (SURVEY_RE.test(l.name) || SURVEY_RE.test(l.service || '')) return { score: 0, why: ['survey/form layer, not a feed'] };
   if (['esriGeometryPoint', 'esriGeometryPolygon'].includes(l.geometryType)) { s += 2; why.push('geometry'); }
   if (l.dateFields.length) { s += 2; why.push('date field'); }
   if (l.statusFields.length) { s += 2; why.push('status field'); }
@@ -65,10 +67,11 @@ async function probeLayer(svcUrl, svc, meta) {
   l.license = { copyrightText: d.copyrightText || null, itemLicenseInfo: svc.licenseInfo || null, accessInformation: svc.accessInformation || null };
   if (l.dateFields.length) {
     const f = l.dateFields[0];
-    const stat = await j(`${l.url}/query?where=1%3D1&outStatistics=${encodeURIComponent(JSON.stringify([{ statisticType: 'max', onStatisticField: f, outStatisticFieldName: 'mx' }]))}&f=json`);
+    const today = new Date().toISOString().slice(0, 10);
+    const stat = await j(`${l.url}/query?where=${encodeURIComponent(`${f} <= DATE '${today}'`)}&outStatistics=${encodeURIComponent(JSON.stringify([{ statisticType: 'max', onStatisticField: f, outStatisticFieldName: 'mx' }]))}&f=json`);
     l.newestMs = stat.features?.[0]?.attributes?.mx ?? null;
     const since = new Date(Date.now() - 45 * DAY).toISOString().slice(0, 10);
-    const cnt = await j(`${l.url}/query?where=${encodeURIComponent(`${f} >= DATE '${since}'`)}&returnCountOnly=true&f=json`);
+    const cnt = await j(`${l.url}/query?where=${encodeURIComponent(`${f} >= DATE '${since}' AND ${f} <= DATE '${today}'`)}&returnCountOnly=true&f=json`);
     l.recent45 = typeof cnt.count === 'number' ? cnt.count : null;
     l.dateFieldUsed = f;
   }
