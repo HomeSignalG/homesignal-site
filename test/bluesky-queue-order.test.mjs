@@ -123,5 +123,43 @@ ok(/revoke all on function public\.hs_bsky_subscriber_zips\(\) from public, anon
   && /grant execute on function public\.hs_bsky_subscriber_zips\(\) to authenticated;/.test(SQL), 'anon cannot call it');
 ok(!/\b(insert|update|delete)\b/i.test(SQL), 'it writes nothing');
 
+// ── SUBSCRIBER-FIRST BY SOURCE GROUP (founder, 2026-12-05) ──────────────────────────
+// A low-QOL subscriber post must sort above a 100-QOL national post.
+const mixedSG = [
+  { id: 'nat100', content_family: 'MAPS', zip: '10001', status: 'draft', source_group: 'national', created_at: '2026-12-05T00:00:00Z', evidence: { qol_score: { score: 100 } } },
+  { id: 'nat90', content_family: 'MAPS', zip: '10002', status: 'draft', source_group: 'national', created_at: '2026-12-04T00:00:00Z', evidence: { qol_score: { score: 90 } } },
+  { id: 'sub30', content_family: 'MAPS', zip: '20001', status: 'draft', source_group: 'subscriber', created_at: '2026-12-01T00:00:00Z', evidence: { qol_score: { score: 30 } } },
+  { id: 'fz50', content_family: 'MAPS', zip: '20002', status: 'draft', source_group: 'founder_zip', created_at: '2026-12-01T00:00:00Z', evidence: { qol_score: { score: 50 } } },
+  { id: 'subNone', content_family: 'MAPS', zip: '20003', status: 'draft', source_group: 'subscriber', created_at: '2026-12-02T00:00:00Z' },
+  { id: 'natApproved', content_family: 'MAPS', zip: '10003', status: 'approved', source_group: 'national', scheduled_slot: '2026-12-06T16:30:00Z', created_at: '2026-12-01T00:00:00Z' },
+];
+const gSG = HS.bskyQueueGroups(mixedSG, []);
+ok(ids(gSG.subscriber) === 'fz50,sub30,subNone', 'tagged subscriber and founder-ZIP posts form the top group, QOL highest first, unscored last');
+ok(ids(gSG.review) === 'nat100,nat90', 'national posts come after, in their own QOL order');
+ok(gSG.review.indexOf(mixedSG[0]) > -1 && gSG.subscriber.indexOf(mixedSG[2]) > -1
+  && [...gSG.subscriber, ...gSG.review].indexOf(mixedSG[2]) < [...gSG.subscriber, ...gSG.review].indexOf(mixedSG[0]),
+  'REGRESSION: a QOL-30 subscriber post sorts above a QOL-100 national post');
+ok(ids(gSG.approved) === 'natApproved', 'an approved national post stays in the approved group');
+// An untagged post keeps today's behavior (ZIP-subscriber fallback); a national-tagged post in a real-subscriber ZIP is still a subscriber post.
+const gz = HS.bskyQueueGroups([
+  { id: 'u', content_family: 'MAPS', zip: '64166', status: 'draft', source_group: null, created_at: '2026-12-01T00:00:00Z' },
+  { id: 'nz', content_family: 'MAPS', zip: '64166', status: 'draft', source_group: 'national', created_at: '2026-12-02T00:00:00Z' },
+], ['64166']);
+ok(ids(gz.subscriber) === 'nz,u', 'untagged and national-tagged posts in a real-subscriber ZIP are never demoted');
+// CAP: the queue view applies no cap. Subscriber posts must survive any number of national posts.
+const big = [];
+for (let i = 0; i < 1500; i++) big.push({ id: 'n' + i, content_family: 'MAPS', zip: '1' + String(i).padStart(4, '0'), status: 'draft', source_group: 'national', created_at: '2026-12-05T00:00:00Z', evidence: { qol_score: { score: 100 } } });
+big.push({ id: 'subLow', content_family: 'MAPS', zip: '20001', status: 'draft', source_group: 'subscriber', created_at: '2026-11-01T00:00:00Z', evidence: { qol_score: { score: 1 } } });
+const gb = HS.bskyQueueGroups(big, []);
+ok(gb.subscriber.length + gb.review.length + gb.approved.length === big.length, 'CAP: no post is dropped, however long the queue');
+const flat = [...gb.subscriber, ...gb.review];
+ok(flat.slice(0, 1)[0].id === 'subLow' && flat.slice(0, 300).some((p) => p.id === 'subLow'), 'CAP: a subscriber post stays inside the first 300 of 1,501 (cap is applied after grouping)');
+// The read itself must carry no row cap that would cut subscriber posts before grouping.
+const ACQ = rd('../acquisition.html');
+const rb = ACQ.indexOf('refreshBluesky');
+ok(rb > -1, 'acquisition.html has refreshBluesky');
+const rbBody = ACQ.slice(rb, rb + 4000);
+ok(!/\.limit\(|\.range\(/.test(rbBody.slice(0, rbBody.indexOf('bskyQueueGroups') > 0 ? rbBody.indexOf('bskyQueueGroups') : 4000)), 'the queue read has no .limit()/.range() ahead of the grouping');
+
 console.log('\n' + (n - bad) + '/' + n + ' passed');
 process.exit(bad ? 1 : 0);
