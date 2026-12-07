@@ -449,6 +449,16 @@
         "state": "CO"
       }
     ],
+    "colorado-ecmc-approved-permits": [
+      {
+        "state": "CO"
+      }
+    ],
+    "colorado-ecmc-pending-permits": [
+      {
+        "state": "CO"
+      }
+    ],
     "colorado-springs-planning-applications": [
       {
         "state": "CO",

@@ -6,13 +6,17 @@
     "nyc-dobnow-approved-permits": "New York City Department of Buildings, via NYC Open Data (dataset rbx6-tga4). HomeSignal selected and renamed fields.",
     "seattle-building-permits": "City of Seattle, Seattle Department of Construction & Inspections (data.seattle.gov, dataset 76t5-zqzr).",
     "boulder-county-accela-applications": "Boulder County, Colorado (unincorporated areas only), via Boulder County Open Data (PLANNING/OP_Accela_Point). HomeSignal selected and renamed fields.",
-    "spokane-county-permits-xls": "Spokane County, Washington, Building and Planning Permits (https://www.arcgis.com/home/item.html?id=3fcb39ac614d41af9fd22b87af8ff245), CC-BY. Coordinates added by the U.S. Census Bureau geocoder. HomeSignal selected and renamed fields."
+    "spokane-county-permits-xls": "Spokane County, Washington, Building and Planning Permits (https://www.arcgis.com/home/item.html?id=3fcb39ac614d41af9fd22b87af8ff245), CC-BY. Coordinates added by the U.S. Census Bureau geocoder. HomeSignal selected and renamed fields.",
+    "colorado-ecmc-approved-permits": "Colorado Energy & Carbon Management Commission (ECMC), Department of Natural Resources, oil and gas well permits (PERMITS_SHP and PERMITS_PENDING_SHP). The agency provides this data as is, without warranty. HomeSignal selected and renamed fields.",
+    "colorado-ecmc-pending-permits": "Colorado Energy & Carbon Management Commission (ECMC), Department of Natural Resources, oil and gas well permits (PERMITS_SHP and PERMITS_PENDING_SHP). The agency provides this data as is, without warranty. HomeSignal selected and renamed fields."
   },
   "_evidence": {
     "nyc-dob-permit-issuance": { "file": "docs/corporate-output-nyc-dob-permits-2026-09-27.md", "dataset": "ipu4-2q9a" },
     "nyc-dobnow-approved-permits": { "file": "docs/corporate-output-nyc-dob-permits-2026-09-27.md", "dataset": "rbx6-tga4" },
     "seattle-building-permits": { "file": "docs/corporate-output-seattle-building-permits-2026-09-27.md", "dataset": "76t5-zqzr" },
     "boulder-county-accela-applications": { "file": "docs/corporate-output-boulder-county-accela-2026-11-19.md", "dataset": "OP_Accela_Point" },
-    "spokane-county-permits-xls": { "file": "docs/corporate-output-spokane-county-permits-2026-12-06.md", "dataset": "3fcb39ac614d41af9fd22b87af8ff245" }
+    "spokane-county-permits-xls": { "file": "docs/corporate-output-spokane-county-permits-2026-12-06.md", "dataset": "3fcb39ac614d41af9fd22b87af8ff245" },
+    "colorado-ecmc-approved-permits": { "file": "docs/corporate-output-ecmc-oil-gas-permits-2026-12-07.md", "dataset": "PERMITS_SHP" },
+    "colorado-ecmc-pending-permits": { "file": "docs/corporate-output-ecmc-oil-gas-permits-2026-12-07.md", "dataset": "PERMITS_PENDING_SHP" }
   }
 }
