@@ -13634,3 +13634,8 @@ value "Demolition" on all 2,163 rows, so it leads the title ("Demolition <TYPE> 
   Founder ruling 2026-12-04: leave them dropped; a demolished apartment building is residential and no other chip would say so.
   No FAMILY_RULES entry was added for this source.
 - Terms and record links: same Portland Maps `PORTLAND_MAPS_URL` per-record link as the construction entry.
+
+### Portland commercial permits: Clackamas coverage added (2026-12-07, founder)
+Both `portland-commercial-construction-permits` and `portland-commercial-demolition-permits` now declare OR/Clackamas besides Multnomah and Washington.
+Why: the City of Portland layers place permits inside ZIP 97222 (Clackamas County), measured 2026-12-07 by testing the layers' own points against the Census ZCTA polygon (1 permit location; 3 construction and 2 demolition records share it). ZIP 97267 holds none (the layers return 0 inside its whole bounding box), so it gains nothing.
+Founder rule: any part of a ZIP with Portland permits needs them. The coverage gate now runs these entries for all 24 Clackamas ZIP pages; Map 1 still places a record only by ZCTA polygon membership.
