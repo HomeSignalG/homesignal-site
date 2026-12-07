@@ -1,0 +1,3232 @@
+{
+ "orgId": "ixihoGz4QXyz0Lzr",
+ "generated": "2026-12-07T15:24:12.263Z",
+ "services": 47,
+ "layers": 151,
+ "failed": 0,
+ "ranked": [
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/2",
+   "name": "Wetlands_2022_Clip11",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "regions",
+   "itemId": "0eb8504a717142478b8b6a718884d60b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/regions/FeatureServer/0",
+   "name": "rural",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DATE"
+   ],
+   "statusFields": [],
+   "newestMs": 1672531200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DATE",
+   "newest": "2023-01-01",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "regions",
+   "itemId": "0eb8504a717142478b8b6a718884d60b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/regions/FeatureServer/1",
+   "name": "geonb_Local_GovernmentsGouve",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DATE"
+   ],
+   "statusFields": [],
+   "newestMs": 1672531200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DATE",
+   "newest": "2023-01-01",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "region",
+   "itemId": "092c6c4806204ee9aed95635b01cd56e",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/region/FeatureServer/0",
+   "name": "geonb_Rural_DistrictsDistric",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DATE"
+   ],
+   "statusFields": [],
+   "newestMs": 1672531200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DATE",
+   "newest": "2023-01-01",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "region",
+   "itemId": "092c6c4806204ee9aed95635b01cd56e",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/region/FeatureServer/1",
+   "name": "geonb_Local_GovernmentsGouve",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DATE"
+   ],
+   "statusFields": [],
+   "newestMs": 1672531200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DATE",
+   "newest": "2023-01-01",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "rural",
+   "itemId": "038c9a76abd34b278fc2af20990822db",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/rural/FeatureServer/0",
+   "name": "rural_area",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DATE"
+   ],
+   "statusFields": [],
+   "newestMs": 1672531200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DATE",
+   "newest": "2023-01-01",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/9",
+   "name": "Wetlands_2022_Clip2_Clip1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_ARCGIS",
+   "itemId": "e5000a4d01094bc7bb1a055bf9b9993f",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_ARCGIS/FeatureServer/4",
+   "name": "Agriculture_FLIP",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING",
+   "itemId": "46a39d78294d4710aa256d2917c9d4d2",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING/FeatureServer/2",
+   "name": "REXTON_ZONING",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/5",
+   "name": "zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "harcourt_zoning_2023",
+   "itemId": "4abf651bbd704c6bad9cebbe7ef2b0e9",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/harcourt_zoning_2023/FeatureServer/1",
+   "name": "harcourt_zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "St_paul_zoning",
+   "itemId": "38bd0f97d2d6405a8516042152dab758",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_paul_zoning/FeatureServer/2",
+   "name": "St_Paul zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Grande_Digue_zoning_25",
+   "itemId": "48b5c1be11cc49a9b4c606768b7785dc",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Grande_Digue_zoning_25/FeatureServer/2",
+   "name": "GRANDE_DIGUE_ZONING",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "ZONAGE_BEAUBASSIN",
+   "itemId": "e039cdddf8664797971bcc84e09dc0af",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ZONAGE_BEAUBASSIN/FeatureServer/0",
+   "name": "BW_Zoning_NBSE",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "Southeast Regional Service Commission (SERSC).",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "25_COCAGNE_ZONING",
+   "itemId": "32788565b0de4168989d31f74d3c92a1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_COCAGNE_ZONING/FeatureServer/3",
+   "name": "COCAGNEZONING",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/8",
+   "name": "BOUCTOUCHE_ZONING_NEW",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "ALDOUANE_ZONING_25",
+   "itemId": "fc831cc1529441cfb3e356c79bbea8ee",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ALDOUANE_ZONING_25/FeatureServer/1",
+   "name": "ZONING",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING_2025",
+   "itemId": "26f84626098e4e7993afd3619169616b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING_2025/FeatureServer/7",
+   "name": "REXTON_ZONING",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "ALDOUANE_ZONING_23",
+   "itemId": "4b98aa81ae0b48dfa4c6b3c4d987709e",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ALDOUANE_ZONING_23/FeatureServer/0",
+   "name": "ZONING",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "2025_RICHIBUCTO_ZONING",
+   "itemId": "0c62e5ac49714c3fbdd193edcb818bdb",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/2025_RICHIBUCTO_ZONING/FeatureServer/2",
+   "name": "RICHZONING",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "COCAGNE_ZONING_25",
+   "itemId": "a0b23a401a7e4c4b9465798867e198c7",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/COCAGNE_ZONING_25/FeatureServer/3",
+   "name": "COCAGNEZONING",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_ARCGIS",
+   "itemId": "e5000a4d01094bc7bb1a055bf9b9993f",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_ARCGIS/FeatureServer/2",
+   "name": "BOUCTOUCHE_ZONING_NEW",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_EXISTING_ZONING",
+   "itemId": "d3e09d3af32d43b99cb20044353cd0cf",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_EXISTING_ZONING/FeatureServer/1",
+   "name": "Bouctouche_zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_20232",
+   "itemId": "7e87348a28124701835b48453687ca7b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_20232/FeatureServer/1",
+   "name": "zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Grand_Bouctouche Map_WFL1",
+   "itemId": "16a886caea2142449ad7ab279577b518",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Grand_Bouctouche_Map_WFL1/FeatureServer/1",
+   "name": "BOUCTOUCHE_ZONING_NEW",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "St_paul_zoning_25",
+   "itemId": "63b23e4e68ed43d9b2ba49f199b01cf5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_paul_zoning_25/FeatureServer/1",
+   "name": "St_Paul zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "St_Antoine zoning2",
+   "itemId": "98efbe1fd37f43beac0a158433fbe952",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_Antoine_zoning2/FeatureServer/0",
+   "name": "St-Antoine zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING",
+   "itemId": "46a39d78294d4710aa256d2917c9d4d2",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING/FeatureServer/0",
+   "name": "KENTDSL_Clip9",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING",
+   "itemId": "46a39d78294d4710aa256d2917c9d4d2",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING/FeatureServer/1",
+   "name": "KENTDSL_Clip8",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/3",
+   "name": "NBHN_0000_01_Wc_Clip2_Buffer1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/4",
+   "name": "geonb_dpm_ccn_Clip48",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/6",
+   "name": "PROPERTY",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/7",
+   "name": "POLYGON_Merge",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/8",
+   "name": "dsl_kent_Clip",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/10",
+   "name": "geonb_lsd-dsl",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "harcourt_zoning_2023",
+   "itemId": "4abf651bbd704c6bad9cebbe7ef2b0e9",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/harcourt_zoning_2023/FeatureServer/0",
+   "name": "Terres de la couronne / Crown land",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "St_paul_zoning",
+   "itemId": "38bd0f97d2d6405a8516042152dab758",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_paul_zoning/FeatureServer/0",
+   "name": "RIVER_CLIP_BUFFER",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "St_paul_zoning",
+   "itemId": "38bd0f97d2d6405a8516042152dab758",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_paul_zoning/FeatureServer/1",
+   "name": "STREAM_CLIP_BUFFER",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_St_paul_zoning",
+   "itemId": "0690cc8d111948399bbecdf75f006f38",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_St_paul_zoning/FeatureServer/1",
+   "name": "geonb_dpm_ccn_Clip55",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_St_paul_zoning",
+   "itemId": "0690cc8d111948399bbecdf75f006f38",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_St_paul_zoning/FeatureServer/2",
+   "name": "steam_buffer_st_paul_Clip",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_St_paul_zoning",
+   "itemId": "0690cc8d111948399bbecdf75f006f38",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_St_paul_zoning/FeatureServer/3",
+   "name": "Zonage_st_paul_Clip",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_St_paul_zoning",
+   "itemId": "0690cc8d111948399bbecdf75f006f38",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_St_paul_zoning/FeatureServer/4",
+   "name": "Zonage_st_paul_Merge1_Clip",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_St_paul_zoning",
+   "itemId": "0690cc8d111948399bbecdf75f006f38",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_St_paul_zoning/FeatureServer/5",
+   "name": "geonb_crownlands-terresdelacouronne",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ST_ANTOINE_ZONING",
+   "itemId": "3fdb5504f493415aa8c0ee477aa31817",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ST_ANTOINE_ZONING/FeatureServer/0",
+   "name": "NBHN_0000_01_Wc_Clip12_Buffe1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ST_ANTOINE_ZONING",
+   "itemId": "3fdb5504f493415aa8c0ee477aa31817",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ST_ANTOINE_ZONING/FeatureServer/1",
+   "name": "POLYGON",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/0",
+   "name": "geonb_nbrnrrnb_roadroute_Cli1",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/1",
+   "name": "geonb_nbrnrrnb_roadroute_Cli9",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/2",
+   "name": "geonb_nbrnrrnb_roadroute_Cli6",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/3",
+   "name": "geonb_nbrnrrnb_roadroute_Cli6",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/4",
+   "name": "geonb_nbrnrrnb_roadroute_Cli",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/5",
+   "name": "geonb_nbrnrrnb_roadroute_Cli",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/6",
+   "name": "geonb_nbrnrrnb_roadroute_Cli",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/7",
+   "name": "geonb_nbrnrrnb_roadroute_Cli",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/8",
+   "name": "geonb_nbrnrrnb_roadroute_Cli",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/9",
+   "name": "geonb_nbrnrrnb_roadroute_Cli5",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/10",
+   "name": "geonb_nbrnrrnb_roadroute_Cli8",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/11",
+   "name": "geonb_nbrnrrnb_roadroute_Cli",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/12",
+   "name": "geonb_nbrnrrnb_roadroute_Cli",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "road_network2",
+   "itemId": "2f6ba4629f97450cbdb848fa00110a99",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network2/FeatureServer/13",
+   "name": "geonb_nbrnrrnb_roadroute_Cli",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/0",
+   "name": "geonb_dpm_ccn_kent_Clip3",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/1",
+   "name": "Export_Output",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/2",
+   "name": "POLYGON_Clip19",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/3",
+   "name": "RIVER_CLIP2_Buffer_Clip",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/5",
+   "name": "flood_Clip",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/6",
+   "name": "BUFFER30",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/7",
+   "name": "WETLAND_CLIP",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/9",
+   "name": "POLYGON",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "COCAGNE_ZONING_23",
+   "itemId": "63a24d35e93d4cc4ace2f6d257dabb5d",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/COCAGNE_ZONING_23/FeatureServer/0",
+   "name": "Cocagne",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Grande_Digue_zoning_25",
+   "itemId": "48b5c1be11cc49a9b4c606768b7785dc",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Grande_Digue_zoning_25/FeatureServer/1",
+   "name": "POLYGON_Clip18",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Grande_Digue_zoning_25",
+   "itemId": "48b5c1be11cc49a9b4c606768b7785dc",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Grande_Digue_zoning_25/FeatureServer/3",
+   "name": "prop",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Grande_Digue_zoning_25",
+   "itemId": "48b5c1be11cc49a9b4c606768b7785dc",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Grande_Digue_zoning_25/FeatureServer/5",
+   "name": "geonb_lsd-dsl",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_COCAGNE_ZONING",
+   "itemId": "32788565b0de4168989d31f74d3c92a1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_COCAGNE_ZONING/FeatureServer/1",
+   "name": "geonb_dpm_ccn_Clip42",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_COCAGNE_ZONING",
+   "itemId": "32788565b0de4168989d31f74d3c92a1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_COCAGNE_ZONING/FeatureServer/2",
+   "name": "COCAGNE_PROPERTY_CLIP",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_COCAGNE_ZONING",
+   "itemId": "32788565b0de4168989d31f74d3c92a1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_COCAGNE_ZONING/FeatureServer/4",
+   "name": "KENT_Clip11",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_COCAGNE_ZONING",
+   "itemId": "32788565b0de4168989d31f74d3c92a1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_COCAGNE_ZONING/FeatureServer/5",
+   "name": "KENT",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "25_COCAGNE_ZONING",
+   "itemId": "32788565b0de4168989d31f74d3c92a1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_COCAGNE_ZONING/FeatureServer/6",
+   "name": "DSL KENT",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/0",
+   "name": "NBDOT Numbered",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/1",
+   "name": "Route local Bouctouche",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/2",
+   "name": "geonb_nbrnrrnb_roadroute_Cli23",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/3",
+   "name": "collector_Clip2",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/4",
+   "name": "geonb_dpm_ccn_kent_Clip1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/6",
+   "name": "NBHN_0000_02_Wb_Clip13",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/7",
+   "name": "node",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/10",
+   "name": "Env buffer 30m stream",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ST_ANTOINE_ZONE",
+   "itemId": "9196cc0f84fb4b2ba3245e51a8c4594e",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ST_ANTOINE_ZONE/FeatureServer/0",
+   "name": "geonb_dpm_ccn_Clip34",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ST_ANTOINE_ZONE",
+   "itemId": "9196cc0f84fb4b2ba3245e51a8c4594e",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ST_ANTOINE_ZONE/FeatureServer/1",
+   "name": "NBHN_0000_01_Wc_Clip12_Buffe1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ST_ANTOINE_ZONE",
+   "itemId": "9196cc0f84fb4b2ba3245e51a8c4594e",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ST_ANTOINE_ZONE/FeatureServer/2",
+   "name": "POLYGON",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "csrk_territory",
+   "itemId": "eabb403e25e24bea82268a8b37f5da81",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/csrk_territory/FeatureServer/0",
+   "name": "csrk_territory",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING_2025",
+   "itemId": "26f84626098e4e7993afd3619169616b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING_2025/FeatureServer/0",
+   "name": "KENTDSL_Clip9",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING_2025",
+   "itemId": "26f84626098e4e7993afd3619169616b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING_2025/FeatureServer/1",
+   "name": "KENTDSL_Clip8",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING_2025",
+   "itemId": "26f84626098e4e7993afd3619169616b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING_2025/FeatureServer/4",
+   "name": "KENT DSL",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING_2025",
+   "itemId": "26f84626098e4e7993afd3619169616b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING_2025/FeatureServer/5",
+   "name": "REXTON_BUFFER",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "This data is maintained by the New Brunswick Department of Natural Resources in cooperation with Service New Brunswick. It draws on data from a number of reference datasets.",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "REXTON_ZONING_2025",
+   "itemId": "26f84626098e4e7993afd3619169616b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING_2025/FeatureServer/6",
+   "name": "REXTON_PROPERTIES",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ST_ANTOINE_ZONAGE",
+   "itemId": "e6fdc52c691a40fe9a2a4447a9b46c67",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ST_ANTOINE_ZONAGE/FeatureServer/0",
+   "name": "geonb_dpm_ccn",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ST_ANTOINE_ZONAGE",
+   "itemId": "e6fdc52c691a40fe9a2a4447a9b46c67",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ST_ANTOINE_ZONAGE/FeatureServer/1",
+   "name": "NBHN_0000_01_Wc_Clip12_Buffe1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ST_ANTOINE_ZONAGE",
+   "itemId": "e6fdc52c691a40fe9a2a4447a9b46c67",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ST_ANTOINE_ZONAGE/FeatureServer/2",
+   "name": "POLYGON",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "2025_RICHIBUCTO_ZONING",
+   "itemId": "0c62e5ac49714c3fbdd193edcb818bdb",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/2025_RICHIBUCTO_ZONING/FeatureServer/0",
+   "name": "geonb_dpm_ccn_Clip45",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "2025_RICHIBUCTO_ZONING",
+   "itemId": "0c62e5ac49714c3fbdd193edcb818bdb",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/2025_RICHIBUCTO_ZONING/FeatureServer/3",
+   "name": "geonb_lsd-dsl",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ZONING_BEAURIVAGE_ARCGIS_ONLINE",
+   "itemId": "630231132b1242f6948397f5e3ed5fd4",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ZONING_BEAURIVAGE_ARCGIS_ONLINE/FeatureServer/1",
+   "name": "properties",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ZONING_BEAURIVAGE_ARCGIS_ONLINE",
+   "itemId": "630231132b1242f6948397f5e3ed5fd4",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ZONING_BEAURIVAGE_ARCGIS_ONLINE/FeatureServer/2",
+   "name": "box",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ZONING_BEAURIVAGE_ARCGIS_ONLINE",
+   "itemId": "630231132b1242f6948397f5e3ed5fd4",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ZONING_BEAURIVAGE_ARCGIS_ONLINE/FeatureServer/3",
+   "name": "place_name2_Clip2",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ZONING_BEAURIVAGE_ARCGIS_ONLINE",
+   "itemId": "630231132b1242f6948397f5e3ed5fd4",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ZONING_BEAURIVAGE_ARCGIS_ONLINE/FeatureServer/4",
+   "name": "Community node",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "ZONING_BEAURIVAGE_ARCGIS_ONLINE",
+   "itemId": "630231132b1242f6948397f5e3ed5fd4",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ZONING_BEAURIVAGE_ARCGIS_ONLINE/FeatureServer/5",
+   "name": "ZONAGE",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "COCAGNE_ZONING_25",
+   "itemId": "a0b23a401a7e4c4b9465798867e198c7",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/COCAGNE_ZONING_25/FeatureServer/1",
+   "name": "geonb_dpm_ccn_Clip42",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "COCAGNE_ZONING_25",
+   "itemId": "a0b23a401a7e4c4b9465798867e198c7",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/COCAGNE_ZONING_25/FeatureServer/2",
+   "name": "COCAGNE_PROPERTY_CLIP",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "COCAGNE_ZONING_25",
+   "itemId": "a0b23a401a7e4c4b9465798867e198c7",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/COCAGNE_ZONING_25/FeatureServer/4",
+   "name": "KENT_Clip11",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "COCAGNE_ZONING_25",
+   "itemId": "a0b23a401a7e4c4b9465798867e198c7",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/COCAGNE_ZONING_25/FeatureServer/5",
+   "name": "KENT",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "COCAGNE_ZONING_25",
+   "itemId": "a0b23a401a7e4c4b9465798867e198c7",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/COCAGNE_ZONING_25/FeatureServer/6",
+   "name": "DSL KENT",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "road_network_rexton",
+   "itemId": "9fafdbf948704d28ac5560724a2d2a76",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/road_network_rexton/FeatureServer/0",
+   "name": "geonb_nbrnrrnb_roadroute_Cli10",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "route_local",
+   "itemId": "06d140d38ba94b37a5b4ddbd87524dfd",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/route_local/FeatureServer/0",
+   "name": "route_locale",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "The NBRN draws on data from a number of reference datasets with cooperation from Ambulance New Brunswick, Department of Transportation and Infrastructure, Department of Natural Resources, Department of Justice and Public Safety, various municipalities, and Service New Brunswick.",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "ZONAGE",
+   "itemId": "072c4f32734a4726a1771d5c717670d4",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ZONAGE/FeatureServer/12",
+   "name": "ZONAGE",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_ARCGIS",
+   "itemId": "e5000a4d01094bc7bb1a055bf9b9993f",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_ARCGIS/FeatureServer/0",
+   "name": "geonb_dpm_ccn_kent_Clip1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_ARCGIS",
+   "itemId": "e5000a4d01094bc7bb1a055bf9b9993f",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_ARCGIS/FeatureServer/3",
+   "name": "Agriculture",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_ARCGIS",
+   "itemId": "e5000a4d01094bc7bb1a055bf9b9993f",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_ARCGIS/FeatureServer/5",
+   "name": "campground",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_ARCGIS",
+   "itemId": "e5000a4d01094bc7bb1a055bf9b9993f",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_ARCGIS/FeatureServer/6",
+   "name": "commercial1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_ARCGIS",
+   "itemId": "e5000a4d01094bc7bb1a055bf9b9993f",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_ARCGIS/FeatureServer/7",
+   "name": "Crown_Lands_Clip1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Wellfield_protection",
+   "itemId": "ba9de9bcaf7f466aa24810cc1b476b24",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Wellfield_protection/FeatureServer/8",
+   "name": "geonb_pw-ccp",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "private_road",
+   "itemId": "a2c3f89028c24423915ace5afbd64716",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/private_road/FeatureServer/0",
+   "name": "private_road2",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "collector",
+   "itemId": "d43ca6baa07942b8a04c0026f475e72b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/collector/FeatureServer/0",
+   "name": "collector",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "BOUCTOUCHE_EXISTING_ZONING",
+   "itemId": "d3e09d3af32d43b99cb20044353cd0cf",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_EXISTING_ZONING/FeatureServer/0",
+   "name": "Bouctouche_properties",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Bouctouche_watermains_2020",
+   "itemId": "c8c1cb46820b46d9805264ea2f3fe83c",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Bouctouche_watermains_2020/FeatureServer/0",
+   "name": "watermains_2020",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "Status"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_20232",
+   "itemId": "7e87348a28124701835b48453687ca7b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_20232/FeatureServer/0",
+   "name": "Wetlands_2019_Clip2_Buffer1_2",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "geonb_dpm_ccn_Clip2",
+   "itemId": "2987575ffb674f6aad6adb21ae5cf7dc",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/geonb_dpm_ccn_Clip2/FeatureServer/11",
+   "name": "geonb_dpm_ccn_Clip2",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "St_paul_zoning_25",
+   "itemId": "63b23e4e68ed43d9b2ba49f199b01cf5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_paul_zoning_25/FeatureServer/0",
+   "name": "geonb_dpm_ccn_Clip55",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "St_paul_zoning_25",
+   "itemId": "63b23e4e68ed43d9b2ba49f199b01cf5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_paul_zoning_25/FeatureServer/4",
+   "name": "geonb_crownlands-terresdelacouronne",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "geonb_dpm_ccn_Clip",
+   "itemId": "d4a7e0db3f504ec7bd1d0b4cc7820d5b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/geonb_dpm_ccn_Clip/FeatureServer/0",
+   "name": "geonb_dpm_ccn_Clip",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "collector2",
+   "itemId": "e01a11c76295414ab8ba8c8977cbc36a",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/collector2/FeatureServer/0",
+   "name": "collector2",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "collector3",
+   "itemId": "1a23a7e5fb3a44b086a177f370864484",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/collector3/FeatureServer/0",
+   "name": "collector_Clip1",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "PAVSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/0",
+   "name": "NBHN_0000_01_Wc_Clip2",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/1",
+   "name": "RoadSegmentEntity_Clip3",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "ROGERSVILLE_ZONING_25",
+   "itemId": "8e3bd0caf2474062aa89885dc7708cf1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ROGERSVILLE_ZONING_25/FeatureServer/9",
+   "name": "RoadSegmentEntity",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "The NBRN draws on data from a number of reference datasets with cooperation from Ambulance New Brunswick, Department of Transportation and Infrastructure, Department of Natural Resources, Department of Justice and Public Safety, various municipalities, and Service New Brunswick.",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "25_St_paul_zoning",
+   "itemId": "0690cc8d111948399bbecdf75f006f38",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_St_paul_zoning/FeatureServer/0",
+   "name": "NBHN_0000_01_Wc_Clip33",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/4",
+   "name": "RIVER_CLIP2",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "zoning_bouctouche_20253",
+   "itemId": "b9738e17ea3348b3916d423f279d0ae5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/zoning_bouctouche_20253/FeatureServer/8",
+   "name": "RoadSegmentEntity_Clip1",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Grande_Digue_zoning_25",
+   "itemId": "48b5c1be11cc49a9b4c606768b7785dc",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Grande_Digue_zoning_25/FeatureServer/0",
+   "name": "RoadSegmentEntity_Clip16",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Grande_Digue_zoning_25",
+   "itemId": "48b5c1be11cc49a9b4c606768b7785dc",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Grande_Digue_zoning_25/FeatureServer/4",
+   "name": "RoadSegmentEntity",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "The NBRN draws on data from a number of reference datasets with cooperation from Ambulance New Brunswick, Department of Transportation and Infrastructure, Department of Natural Resources, Department of Justice and Public Safety, various municipalities, and Service New Brunswick.",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "25_COCAGNE_ZONING",
+   "itemId": "32788565b0de4168989d31f74d3c92a1",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/25_COCAGNE_ZONING/FeatureServer/0",
+   "name": "RoadSegmentEntity_Clip15",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_NO_FEATURES",
+   "itemId": "ac7b198724ff420d99657d43d8dddbf6",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_NO_FEATURES/FeatureServer/5",
+   "name": "streams",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "REXTON_ZONING_2025",
+   "itemId": "26f84626098e4e7993afd3619169616b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING_2025/FeatureServer/2",
+   "name": "REXTON_ROADS_CLIPED",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "The NBRN draws on data from a number of reference datasets with cooperation from Ambulance New Brunswick, Department of Transportation and Infrastructure, Department of Natural Resources, Department of Justice and Public Safety, various municipalities, and Service New Brunswick.",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "REXTON_ZONING_2025",
+   "itemId": "26f84626098e4e7993afd3619169616b",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/REXTON_ZONING_2025/FeatureServer/3",
+   "name": "REXTON_RIVER_CLIPED",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "This data is maintained by the New Brunswick Department of Natural Resources in cooperation with Service New Brunswick. It draws on data from a number of reference datasets.",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "2025_RICHIBUCTO_ZONING",
+   "itemId": "0c62e5ac49714c3fbdd193edcb818bdb",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/2025_RICHIBUCTO_ZONING/FeatureServer/1",
+   "name": "RoadSegmentEntity",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "The NBRN draws on data from a number of reference datasets with cooperation from Ambulance New Brunswick, Department of Transportation and Infrastructure, Department of Natural Resources, Department of Justice and Public Safety, various municipalities, and Service New Brunswick.",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "ZONING_BEAURIVAGE_ARCGIS_ONLINE",
+   "itemId": "630231132b1242f6948397f5e3ed5fd4",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/ZONING_BEAURIVAGE_ARCGIS_ONLINE/FeatureServer/0",
+   "name": "rivers_Clip",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "COCAGNE_ZONING_25",
+   "itemId": "a0b23a401a7e4c4b9465798867e198c7",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/COCAGNE_ZONING_25/FeatureServer/0",
+   "name": "RoadSegmentEntity_Clip15",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "St_Antoine_Reseau_Sanitaire_Linéaire",
+   "itemId": "db4f9a402063436d90e4993cfd8119ec",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_Antoine_Reseau_Sanitaire_Linéaire/FeatureServer/0",
+   "name": "Reseau_Sanitaire_Linéaire",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "St_Louis_Reseau_Aqueduc_Lineaire",
+   "itemId": "9aff78e4e3be46feba0664f99d04f332",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_Louis_Reseau_Aqueduc_Lineaire/FeatureServer/16",
+   "name": "Reseau_Aqueduc_Lineaire",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "St_Louis_Reseau_Sanitaire_Lineaire",
+   "itemId": "864267299c4440d3a1de2f81ce8e5dfa",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_Louis_Reseau_Sanitaire_Lineaire/FeatureServer/17",
+   "name": "Reseau_Sanitaire_Lineaire",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "BOUCTOUCHE_ZONING_ARCGIS",
+   "itemId": "e5000a4d01094bc7bb1a055bf9b9993f",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/BOUCTOUCHE_ZONING_ARCGIS/FeatureServer/1",
+   "name": "bike_trail",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Rogersville_egouts",
+   "itemId": "39a94ae9cac74c128c48bda635b8bbed",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/Rogersville_egouts/FeatureServer/0",
+   "name": "Pipe",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "St_Antoine_Aquaduc",
+   "itemId": "10c0f0bc3bf44289a81f561b83406216",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_Antoine_Aquaduc/FeatureServer/0",
+   "name": "Aquaduc",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "St_paul_zoning_25",
+   "itemId": "63b23e4e68ed43d9b2ba49f199b01cf5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_paul_zoning_25/FeatureServer/2",
+   "name": "RoadSegmentEntity",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "St_paul_zoning_25",
+   "itemId": "63b23e4e68ed43d9b2ba49f199b01cf5",
+   "url": "https://services7.arcgis.com/ixihoGz4QXyz0Lzr/arcgis/rest/services/St_paul_zoning_25/FeatureServer/3",
+   "name": "ROADS_KENT",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  }
+ ]
+}
