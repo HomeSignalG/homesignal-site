@@ -1,1 +1,1 @@
-select (select coalesce(jsonb_agg(zcta5),'[]') from geo.zcta_boundary where zcta5 in ('80033','80465'))::text as r;
+select jsonb_build_object('anchor1',position($q$expected := '12751';$q$ in prosrc),'anchor2',position($q$canonical_zip_registry) = 12751);$q$ in prosrc),'md5',md5(prosrc),'ctx',(regexp_matches(prosrc,'.{40}12751.{25}','g'))[1]) ::text as r from pg_proc where oid='public.canonical_zip_guard_selftest()'::regprocedure;
