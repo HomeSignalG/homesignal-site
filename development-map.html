@@ -1066,7 +1066,7 @@
 <script src="lib/templates.js?v=142b24fd"></script>
 <script src="lib/dc-freshness.js?v=9f6266a3"></script>
 <script src="lib/project-type.js?v=b02b7417"></script>
-<script src="lib/map.js?v=71a5ec55"></script>
+<script src="lib/map.js?v=2f715e9d"></script>
 <script src="lib/residential-qualify.js?v=e929b792"></script>
 <script src="lib/n5-radius.js?v=4f9e7a28"></script>
 <script src="lib/zip-authoritative.js?v=20261029a"></script>
@@ -3442,7 +3442,7 @@ HS.onReady(function(){
     // "polygon" and failed the assertion below while rendering correctly the whole time.
     // An unlisted count still returns "polygon", which FAILS loudly — a new symbol has to
     // be classified here and given a fixture above, or this verifier goes red.
-    var POLY_POINTS_TO_SYMBOL = { 3: "triangle", 4: "diamond", 5: "pentagon", 6: "hexagon", 7: "bolt", 8: "octagon", 10: "star", 12: "cross", 14: "wave", 20: "drop" };
+    var POLY_POINTS_TO_SYMBOL = { 3: "triangle", 4: "diamond", 5: "pentagon", 6: "hexagon", 7: "bolt", 8: "octagon", 10: "star", 12: "cross", 9: "wave", 20: "drop" };
     function geomFromSvg(svg) {
       if (!svg) return null;
       // TWO symbols are rects: the facility SQUARE (1:1) and the Other-project CAPSULE
