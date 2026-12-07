@@ -75,6 +75,10 @@ const ROWS = [
   [{ name: 'Pennhurst', type: 'Commercial', type_raw: 'Commercial', status: 'Proposed' }, 'commercial'],
   [{ name: 'Spring City Road over Stony Run Bridge Replacement', type: 'Utility', type_raw: 'Bridge Replacement', status: 'Approved' }, 'infrastructure'],
   [{ name: 'Lot 4 plan', type: 'Development', status: 'Proposed' }, 'other'],
+  [{ name: 'Channel improvements', type: 'Water & drainage', status: 'Approved' }, 'water'],
+  [{ name: 'Substation upgrade', type: 'Energy & utilities', status: 'Approved' }, 'energy'],
+  [{ name: 'Fuels treatment', type: 'Forest management', status: 'Operating' }, 'forest'],
+  [{ name: 'Section 404 notice', type: 'Wetlands & waters', status: 'Proposed' }, 'wetlands'],
 ];
 for (const [row, key] of ROWS) {
   const html = card(row);

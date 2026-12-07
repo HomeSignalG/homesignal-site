@@ -141,6 +141,26 @@
    "categoryKey": "other",
    "label": "Other project",
    "shape": "capsule"
+  },
+  {
+   "categoryKey": "water",
+   "label": "Water & drainage",
+   "shape": "drop"
+  },
+  {
+   "categoryKey": "energy",
+   "label": "Energy & utilities",
+   "shape": "bolt"
+  },
+  {
+   "categoryKey": "forest",
+   "label": "Forest management / tree removal",
+   "shape": "star"
+  },
+  {
+   "categoryKey": "wetlands",
+   "label": "Wetlands & waters",
+   "shape": "wave"
   }
  ],
  "lifecycle_chips": [
@@ -1901,9 +1921,17 @@
    "label": "Data center",
    "symbol": "octagon"
   },
+  "energy": {
+   "label": "Energy & utilities",
+   "symbol": "bolt"
+  },
   "facility": {
    "label": "Regulated facility",
    "symbol": "square"
+  },
+  "forest": {
+   "label": "Forest management / tree removal",
+   "symbol": "star"
   },
   "industrial": {
    "label": "Industrial",
@@ -1920,6 +1948,14 @@
   "residential": {
    "label": "Residential",
    "symbol": "pentagon"
+  },
+  "water": {
+   "label": "Water & drainage",
+   "symbol": "drop"
+  },
+  "wetlands": {
+   "label": "Wetlands & waters",
+   "symbol": "wave"
   }
  },
  "zip": "78617"
