@@ -88,7 +88,9 @@ const tabs = dev.filter(r => r.source_registry_id === null);
 // ── 3. SEMANTIC REGISTRY — closed, symbol-unique, aligned ─────────────────────────────
 {
   const REQUIRED = { datacenter: 'octagon', industrial: 'triangle', residential: 'pentagon',
-    infrastructure: 'diamond', commercial: 'hexagon', civic: 'cross', other: 'capsule', facility: 'square' };
+    infrastructure: 'diamond', commercial: 'hexagon', civic: 'cross', other: 'capsule', facility: 'square',
+    // EXTRA Types (founder 2026-12-07)
+    water: 'drop', energy: 'bolt', forest: 'star', wetlands: 'trapezoid' };
   const reg = golden.semantic_registry;
   eq(Object.keys(reg).sort().join(','), Object.keys(REQUIRED).sort().join(','),
      '3: the category registry is exactly the closed accepted set');

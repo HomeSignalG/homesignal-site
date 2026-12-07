@@ -166,10 +166,10 @@ const noteShown = () => page.evaluate(() => {
 // ── 0. SEVEN CHIPS, ALL CHECKED, SHAPES PRESENT ─────────────────────────────────────
 await load();
 const C0 = await chips();
-ok(C0.length === 7, '0: the Type row is seven chips', C0.map(c => c.key).join(','));
-ok(C0.map(c => c.id).join(',') === 'data_center,industrial,residential,roads_infrastructure,commercial,civic_public,other_project',
+ok(C0.length === 11, '0: the Type row is the seven core chips plus four extra Types', C0.map(c => c.key).join(','));
+ok(C0.map(c => c.id).join(',') === 'data_center,industrial,residential,roads_infrastructure,commercial,civic_public,other_project,water_drainage,energy_utilities,forest_management,wetlands_waters',
   '0: stable Type IDS, in registry order', C0.map(c => c.id).join(','));
-ok(C0.map(c => c.label).join(' | ') === 'Data center | Industrial | Residential | Roads & infrastructure | Commercial | Civic & public | Other project',
+ok(C0.map(c => c.label).join(' | ') === 'Data center | Industrial | Residential | Roads & infrastructure | Commercial | Civic & public | Other project | Water & drainage | Energy & utilities | Forest management / tree removal | Wetlands & waters',
   '0: the seven project-type labels', C0.map(c => c.label).join(' | '));
 ok(C0.every(c => c.checked), '0: DEFAULT — all seven are checked');
 ok(C0.every(c => c.tag === 'INPUT:checkbox'), '0: each is a REAL <input type=checkbox>');
