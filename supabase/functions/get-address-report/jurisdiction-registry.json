@@ -1840,6 +1840,74 @@
       "recency_days": 365,
       "record_url_precision": "dataset",
       "_receipts": "2026-11-05 REPLACEMENT (founder lead). The ArcGIS extract this entry read (Building_Permits_2020__to_2025_Q3) ends 2025-06-30, so the 365-day window returned 0 records. The City of Kansas City, Missouri publishes 'City Issued Permits' (Socrata w8jz-wjgn, attribution 'City of Kansas City, Missouri', provenance official, public read). Measured through pg_net 2026-11-05 (requests 24526-24534): 42,661 permits with issue_date 2025-11-05..2026-11-05, newest 2026-11-02 (the dataset has bad future dates up to 3036, so freshness was read inside a bounded window, never as an unbounded max). Restricted (extra_where, a prefix match, so a NEW building or demolition subtype arrives as unclassified instead of being dropped at the query) to the permit_type values that match the old entry's scope (new construction, demolition, additions/alterations/repairs): CPPU - Building (Residential/Commercial) and CPPU - Demolition (Residential/Commercial) = 4,108 in that window, newest 2026-10-30; every one carries main_address_line1 and main_address_line2 (4,108/4,108), 1,064 carry a project name. Status vocabulary in that subset is 13 values summing to 4,108 (Issued 2587, Closed 1364, Open-Active 55, Cancelled 53, Hold 21, Suspended 9, Voided-City 9, Expired 4, Issued - Subject To Conditions 2, Revoked 1, Stop Work 1, In Review 1, Extended 1), all mapped; Pending/Denied/Renewed (seen in the whole dataset) are mapped too and every other value fails closed. NO COORDINATES: the view has no geometry column, so each permit is placed by geocoding its own street address (geocode_assemble; the engine's geocode fence checks the filed ZIP and distance). The ZIP is the 5-digit tail of main_address_line2 ('Kansas City, MO 64156'), queried with zip_text_suffix. 56 distinct line2 values in the window, all 'Kansas City, MO 64xxx' except 'City, MO 64126', 'Kansas city, MO 64155', 'Kansas City, KS 64126' (1 each). No per-record public link exists in the dataset, so record_url_precision is dataset (the dataset page). Coverage MO Jackson/Clay/Platte unchanged. || Previous entry (2026-07-25 .. 2026-11-05): ArcGIS 'All_Permits_2020_to_2025' / 'Building_Permits_2020__to_2025_Q3' on KCMO org 4o5uMWTHuOhUVJPd, a lagging periodic extract, retired here."
+    },
+    {
+      "registry_id": "colorado-dwr-well-permits",
+      "platform": "socrata",
+      "domain": "data.colorado.gov",
+      "dataset_id": "wumm-7awb",
+      "dataset_url": "https://data.colorado.gov/d/wumm-7awb",
+      "jurisdiction": "Colorado Division of Water Resources (well permits)",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "permit_category",
+          "address"
+        ],
+        "status_raw": "current_status",
+        "type_source": "permit_category",
+        "file_date": "permit_issued",
+        "address": "address",
+        "lat": "latitude",
+        "lng": "longitude",
+        "case_number": "receipt"
+      },
+      "file_date_kind": "issued",
+      "file_date_label": "Well permit issued",
+      "extra_where": "permit_category in ('Gravel Pit','Dewatering Well (Notice of Intent)','General Purpose') AND latitude IS NOT NULL",
+      "type_map": {
+        "Gravel Pit": "Industrial",
+        "Dewatering Well (Notice of Intent)": "Industrial",
+        "General Purpose": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Permit Issued",
+          "Permit Extended",
+          "Pump Installed, No Construction Info Received"
+        ],
+        "operating": [
+          "Well Constructed",
+          "Well Constructed - Replacement Permit Issued",
+          "Final Permit - Well Deepened",
+          "Post Construction Review Requested"
+        ],
+        "exclude": [
+          "NA",
+          "Application Received",
+          "Application Information Requested",
+          "Application Hold",
+          "Application Withdrawn",
+          "Application Denied",
+          "Well Abandoned",
+          "Well Replaced - Abandonment Required",
+          "Dry Hole Abandoned",
+          "Permit Expired",
+          "Permit Expired (Pump Installed)",
+          "Permit Canceled",
+          "See Associated Receipts"
+        ]
+      },
+      "spatial_zip_radius_mi": 3,
+      "spatial_point_col": "location",
+      "recency_days": 365,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. Colorado DWR Well Application Permit (Socrata wumm-7awb on data.colorado.gov, HTTP 200). Only the land-change categories are kept: Gravel Pit (aggregate site), Dewatering Well (Notice of Intent) and General Purpose; domestic/residential, monitoring and Geoexchange loop wells are filtered out at source (Geoexchange rows carry the status 'NA', which cannot be bucketed). 1,137 kept rows were issued in the last 365 days; latitude/longitude on all. contact_name is a person and is never read. Statuses mapped verbatim from the dataset's live distinct values; rows without permit_issued drop out under the recency window. Proxy label: this is a WELL PERMIT, not a building permit. TERMS: the dataset license field is empty; the State of Colorado data terms say 'Applications using data supplied by this site must include the following disclaimers on their sites: The data made available here has been modified for use from its original source, which is the State of Colorado.' No commercial bar. Not deployed; engine fetch NOT VERIFIED."
     }
   ],
   "arcgis": [
@@ -18309,6 +18377,245 @@
       "incremental_field": "AppDate",
       "record_url_precision": "dataset",
       "_receipts": "2026-12-03 Colorado chip-coverage pass round 2 (ZIP 80547 Timnath). The town's own ArcGIS Online org (services8.arcgis.com/3YIR96vhqaHuYDYU, owner GIS_Administration), layer 'Development Applications Status Public' behind the town's 'Development Applications Map' web map. esriGeometryPoint, 25 rows, public, no login (HTTP 200). AppDate populated on 25 of 25 (2026-02-05..2026-09-16). Fields NGBHMeeting, PCHearing, TCHearing, COIssued also exist (COIssued carries a 1900 sentinel and is not mapped). ApplicationType (Administrative Plat, Annexation, Change of Use, Comprehensive Plan Amendment, Concept Review, Conditional Use, Disconnection, Final Plat, Minor Subdivision, Modification to Prior Approval, Preliminary Plat, Site Plan, Waiver, Zoning Map Amendment) names the application, not a building class, so use_type_const 'Development'. Status has 3 values, verbatim: Approved, In Review, Under Construction; 'Under Construction' is approved (an entitlement that is being built, Longmont UC precedent), never operating. Per-record Link is populated on a minority of rows, so the link is the layer itself (dataset precision). Terms UNSTATED by the layer. Not deployed; engine fetch NOT VERIFIED. Source limit: TOWN OF TIMNATH ONLY. TERMS CHECK 2026-12-04: the layer's own metadata states no use limit. The town's Privacy Policy and Disclaimer page could NOT be read by an automated request: https://timnath.org/website-accessibility/ answered HTTP 406 (tried 2026-12-04, plain request, no browser spoofing or other workaround attempted). Its terms are therefore UNKNOWN, not 'none stated'. No commercial-use bar found on anything that could be read."
+    },
+    {
+      "registry_id": "mhfd-projects",
+      "platform": "arcgis",
+      "service_url": "https://gis.mhfd.org/server/rest/services/MHFD/Projects/FeatureServer/0",
+      "dataset_url": "https://gis-mhfd.hub.arcgis.com/",
+      "jurisdiction": "Mile High Flood District (special district, Denver metro)",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Adams"
+        },
+        {
+          "state": "CO",
+          "county": "Arapahoe"
+        },
+        {
+          "state": "CO",
+          "county": "Boulder"
+        },
+        {
+          "state": "CO",
+          "county": "Broomfield"
+        },
+        {
+          "state": "CO",
+          "county": "Denver"
+        },
+        {
+          "state": "CO",
+          "county": "Douglas"
+        },
+        {
+          "state": "CO",
+          "county": "Jefferson"
+        }
+      ],
+      "column_map": {
+        "title": "project_name",
+        "status_raw": "phase_name",
+        "type_source": "project_type_name",
+        "file_date": "project_start_date",
+        "source_updated": "modified_date",
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "project_id"
+      },
+      "file_date_label": "Project start date",
+      "use_type_const": "Utility",
+      "status_to_bucket": {
+        "proposed": [
+          "Startup",
+          "Design"
+        ],
+        "approved": [
+          "Construction",
+          "In Progress"
+        ],
+        "operating": [],
+        "exclude": [
+          "Post Construction",
+          "Closed",
+          "Cancelled",
+          "Inactive"
+        ]
+      },
+      "extra_where": "status_name = 'Active' AND project_type_name IN ('Capital Improvement','Restoration','Development Improvement')",
+      "spatial_zip_radius_mi": 3,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. Mile High Flood District projects layer (FeatureServer/0, esriGeometryPolyline, 1,021 rows; listed in the district's own ArcGIS Hub DCAT feed gis-mhfd.hub.arcgis.com/api/feed/dcat-us/1.1.json, HTTP 200 2026-12-07). Re-probed by the session: 188 rows match extra_where (Active + Capital Improvement/Restoration/Development Improvement), phase_name Startup 98 / Design 54 / Construction 36, project_start_date populated on all 188 (1999-12-29..2026-12-01, 21 in the last 365 days), counties Arapahoe 42 / Jefferson 31 / Douglas 29 / Adams 25 / Boulder 24 / Denver 23 / Broomfield 4 / blank 12. Drainage and flood-control work, so use_type Utility (Roads & infrastructure chip); proposed new type label 'Water & drainage'. Closed, Cancelled, Inactive and Post Construction rows are excluded (Study, Acquisition and General Maintenance types are filtered out at source: they are not construction). The layer has no per-record link, so the link is the layer itself. TERMS (quoted from the catalog): all materials are provided 'as is' without warranties of any kind; users assume all risks associated with its use. No commercial, internal-use or approval restriction is stated; commercial reuse not barred. Not deployed; engine fetch NOT VERIFIED."
+    },
+    {
+      "registry_id": "denver-capital-projects",
+      "platform": "arcgis",
+      "service_url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Denver_Capital_Funding_Projects/FeatureServer/414",
+      "dataset_url": "https://opendata-geospatialdenver.hub.arcgis.com/datasets/d26339f9e0634d3e81980cc60a432fc6_414",
+      "jurisdiction": "City and County of Denver (capital projects)",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Denver"
+        }
+      ],
+      "column_map": {
+        "title": "PROJECT_NAME",
+        "status_raw": "PROJECT_PHASE",
+        "type_source": "PROJECT_SCOPE_PRIM",
+        "file_date": "PROJECT_START_DATE",
+        "record_url": "INFORMATION_LINK",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "file_date_label": "Project start date",
+      "type_map": {
+        "Mobility and Safety": "Utility",
+        "Transit": "Utility",
+        "Bridges": "Utility",
+        "Storm": "Utility",
+        "Sanitary": "Utility",
+        "Parks": "Civic/Public",
+        "Arts & Venues": "Civic/Public",
+        "Public Safety": "Civic/Public",
+        "Denver Public Library": "Civic/Public",
+        "DOTI Facilities": "Civic/Public",
+        "Other": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [
+          "Not Started",
+          "On Hold"
+        ],
+        "approved": [
+          "In Progress"
+        ],
+        "operating": [],
+        "exclude": [
+          "Complete"
+        ]
+      },
+      "spatial_zip_radius_mi": 2,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. Denver's capital funding projects layer (FeatureServer/414 'DEV_CAPITALPROJECTS_A', esriGeometryPolygon, 501 rows, on the city's open-data hub opendata-geospatialdenver.hub.arcgis.com, HTTP 200 2026-12-07). Re-probed: PROJECT_START_DATE populated on 501 of 501; PROJECT_PHASE In Progress 329 / Complete 139 / Not Started 12 / On Hold 9 (350 not complete); INFORMATION_LINK on 124 of those 350, else the layer itself. Complete rows are excluded (139 finished projects with no current effect). PROJECT_SCOPE_PRIM values mapped verbatim; rows whose scope is blank or one of the program names (Asset Management, CASR, Green Infrastructure, Host, New, None, Planning, Special Initiatives, Stand Alone) are unclassified by design, never guessed. TERMS UNKNOWN: the hub item carries no license text (the DCAT license field is the placeholder '{{description}}') and the city's Terms of Use page (https://www.denvergov.org/Terms-of-Use, HTTP 200) states only a disclaimer: 'Be advised that the information available on this website may not reflect official positions of the city.' No commercial-use bar was found on anything that could be read (same standing as timnath-development-applications). Not deployed; engine fetch NOT VERIFIED."
+    },
+    {
+      "registry_id": "usfs-timber-harvest-co",
+      "platform": "arcgis",
+      "service_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TimberHarvest_01/MapServer/11",
+      "dataset_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TimberHarvest_01/MapServer/11",
+      "jurisdiction": "USDA Forest Service (FACTS) timber harvest, Colorado",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "sale_name",
+          "activity_name"
+        ],
+        "status_raw": "stage_desc",
+        "file_date": "date_completed",
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "facts_id"
+      },
+      "file_date_kind": "completed",
+      "file_date_label": "Treatment completed",
+      "use_type_const": "Industrial",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [],
+        "operating": [
+          "Accomplished"
+        ],
+        "exclude": []
+      },
+      "extra_where": "state_abbr = 'CO'",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. USFS EDW Timber Harvest 2021-Current layer 11 (MapServer, polygon, HTTP 200). Colorado: 2,333 rows, all with planned, awarded and completed dates and stage_desc 'Accomplished' (the only value); date_completed newest 2026-11-12, 156 completed in the last 365 days. Every record is a finished harvest, so the stage is Operating (completed), never a plan. Proposed new type label: 'Forest management / tree removal'; mapped to Industrial (commercial timber sale) until a label is approved. Service copyrightText is empty (timber, silviculture) or the attribution 'United States Forest Service Natural Resource Manager (NRM) Forest Activity Tracking System (FACTS)' (fuels); no use restriction is stated on the service. The agency itself says activities are self-reported and the layer does not contain all treatments, so an empty ZIP is NOT proof of no activity. Federal data: commercial reuse not barred."
+    },
+    {
+      "registry_id": "usfs-silviculture-tsi-co",
+      "platform": "arcgis",
+      "service_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_SilvicultureTimberstandImprovement_01/MapServer/9",
+      "dataset_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_SilvicultureTimberstandImprovement_01/MapServer/9",
+      "jurisdiction": "USDA Forest Service (FACTS) silviculture timber stand improvement, Colorado",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "sale_name",
+          "activity_name"
+        ],
+        "status_raw": "stage_desc",
+        "file_date": "date_completed",
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "facts_id"
+      },
+      "file_date_kind": "completed",
+      "file_date_label": "Treatment completed",
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [],
+        "operating": [
+          "Accomplished"
+        ],
+        "exclude": []
+      },
+      "extra_where": "state_abbr = 'CO'",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. USFS EDW Silviculture Timberstand Improvement 2021-Current layer 9 (MapServer, polygon, HTTP 200). Colorado: 787 rows, stage_desc 'Accomplished', newest date_completed 2026-11-15, 139 completed in the last 365 days. Thinning and stand improvement are vegetation treatments, not buildings, so use_type Development (Other project) until a 'Forest management / tree removal' label is approved. Service copyrightText is empty (timber, silviculture) or the attribution 'United States Forest Service Natural Resource Manager (NRM) Forest Activity Tracking System (FACTS)' (fuels); no use restriction is stated on the service. The agency itself says activities are self-reported and the layer does not contain all treatments, so an empty ZIP is NOT proof of no activity. Federal data: commercial reuse not barred."
+    },
+    {
+      "registry_id": "usfs-hazardous-fuels-co",
+      "platform": "arcgis",
+      "service_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_HazardousFuelsTreatments_01/MapServer/15",
+      "dataset_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_HazardousFuelsTreatments_01/MapServer/15",
+      "jurisdiction": "USDA Forest Service (FACTS) hazardous fuel treatments, Colorado",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "treatment_name",
+          "activity"
+        ],
+        "status_raw": "stage_value",
+        "file_date": "date_completed",
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "facts_id"
+      },
+      "file_date_kind": "completed",
+      "file_date_label": "Treatment completed",
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [],
+        "operating": [
+          "Accomplished"
+        ],
+        "exclude": []
+      },
+      "extra_where": "state_abbr = 'CO'",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. USFS EDW Hazardous Fuel Treatment Reduction polygon layer 15 (MapServer, HTTP 200). Colorado: 29,350 rows; only stage_value 'Accomplished' rows are kept as Operating (completed work), planned and awarded rows are never shown as projects because their dates run as far as 2046. Newest date_completed 2026-11-15, 966 completed in the last 365 days. Service copyrightText is empty (timber, silviculture) or the attribution 'United States Forest Service Natural Resource Manager (NRM) Forest Activity Tracking System (FACTS)' (fuels); no use restriction is stated on the service. The agency itself says activities are self-reported and the layer does not contain all treatments, so an empty ZIP is NOT proof of no activity. Federal data: commercial reuse not barred."
     }
   ],
   "ckan": [
