@@ -4162,7 +4162,8 @@
       "jurisdiction": "City of Portland",
       "coverage": [
         { "state": "OR", "county": "Multnomah" },
-        { "state": "OR", "county": "Washington" }
+        { "state": "OR", "county": "Washington" },
+        { "state": "OR", "county": "Clackamas" }
       ],
       "column_map": {
         "title": ["TYPE", "DESCRIPTION"],
@@ -4210,7 +4211,7 @@
       "service_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Demo/MapServer/15",
       "dataset_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Demo/MapServer/15",
       "jurisdiction": "City of Portland",
-      "coverage": [{ "state": "OR", "county": "Multnomah" }, { "state": "OR", "county": "Washington" }],
+      "coverage": [{ "state": "OR", "county": "Multnomah" }, { "state": "OR", "county": "Washington" }, { "state": "OR", "county": "Clackamas" }],
       "column_map": {
         "title": ["WORK_DESCRIPTION", "TYPE", "DESCRIPTION"],
         "status_raw": "STATUS",

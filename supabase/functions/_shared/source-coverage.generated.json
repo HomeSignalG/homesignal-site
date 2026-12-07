@@ -1390,6 +1390,10 @@
       {
         "state": "OR",
         "county": "Washington"
+      },
+      {
+        "state": "OR",
+        "county": "Clackamas"
       }
     ],
     "portland-commercial-demolition-permits": [
@@ -1400,6 +1404,10 @@
       {
         "state": "OR",
         "county": "Washington"
+      },
+      {
+        "state": "OR",
+        "county": "Clackamas"
       }
     ],
     "portland-neighborhood-contact-applications": [
