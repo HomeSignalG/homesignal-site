@@ -1843,6 +1843,7 @@
     },
     {
       "registry_id": "colorado-dwr-well-permits",
+      "evidence_label": "Proxy: a state well permit, not a building or land-use filing",
       "platform": "socrata",
       "domain": "data.colorado.gov",
       "dataset_id": "wumm-7awb",
@@ -18456,7 +18457,7 @@
         "lng": "__lng",
         "case_number": "project_id"
       },
-      "use_type_const": "Utility",
+      "use_type_const": "Water & drainage",
       "status_to_bucket": {
         "proposed": [
           "Startup",
@@ -18504,8 +18505,8 @@
         "Mobility and Safety": "Utility",
         "Transit": "Utility",
         "Bridges": "Utility",
-        "Storm": "Utility",
-        "Sanitary": "Utility",
+        "Storm": "Water & drainage",
+        "Sanitary": "Water & drainage",
         "Parks": "Civic/Public",
         "Arts & Venues": "Civic/Public",
         "Public Safety": "Civic/Public",
@@ -18553,7 +18554,7 @@
         "case_number": "facts_id"
       },
       "file_date_kind": "completed",
-      "use_type_const": "Industrial",
+      "use_type_const": "Forest management",
       "status_to_bucket": {
         "proposed": [],
         "approved": [],
@@ -18591,7 +18592,7 @@
         "case_number": "facts_id"
       },
       "file_date_kind": "completed",
-      "use_type_const": "Development",
+      "use_type_const": "Forest management",
       "status_to_bucket": {
         "proposed": [],
         "approved": [],
@@ -18629,7 +18630,7 @@
         "case_number": "facts_id"
       },
       "file_date_kind": "completed",
-      "use_type_const": "Development",
+      "use_type_const": "Forest management",
       "status_to_bucket": {
         "proposed": [],
         "approved": [],

@@ -86,7 +86,7 @@ try {
 }
 
 console.log('\n-- every canonical symbol rasterizes into a real MapLibre image --');
-check('one raster per canonical category', results.length === 8, String(results.length));
+check('one raster per canonical category', results.length === 12, String(results.length));
 for (const r of results) {
   check(`${r.symbol}: SVG decodes in the browser`, !r.decodeFailed);
   check(`${r.symbol}: getImageData does not taint (data: URI is same-origin)`, !r.tainted, r.tainted);

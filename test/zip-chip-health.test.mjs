@@ -18,7 +18,9 @@ const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, ''); 
 
 console.log('§1 chips come from Map 1’s own registries');
 const keys = HS.zipChipKeys();
-ok(keys.filter((k) => k.group === 'type').map((k) => k.key).join() === HS.typeFilterKeys.join(), '1a: Type chips = HS.typeFilterKeys (' + HS.typeFilterKeys.join(',') + ')');
+ok(keys.filter((k) => k.group === 'type').map((k) => k.key).join() === HS.CORE_TYPE_KEYS.join(), '1a: Type chips in the standard = the CORE Type keys (' + HS.CORE_TYPE_KEYS.join(',') + ')');
+ok(HS.CORE_TYPE_KEYS.length === 7 && keys.filter((k) => k.group === 'type').length === 7, '1a2: exactly 7 core Type chips are in the pass/fail standard (the founder\'s 10 = these 7 + Operating, Approved, Proposed)', keys.length);
+ok(HS.typeFilterKeys.filter((k) => !HS.CORE_TYPE_KEYS.includes(k)).join() === 'water,energy,forest,wetlands', '1a3: the four extra Types are Map 1 chips outside the standard');
 ok(keys.filter((k) => k.group === 'stage').map((k) => k.key).join() === 'proposed,approved,operating,unknown', '1b: Stage chips = HS.STATUS_LEGEND_ROWS minus the facility row');
 ok(keys.length === 11, '1c: eleven chips');
 ok(/HS\.typeFilterKeys/.test(code) && /HS\.STATUS_LEGEND_ROWS/.test(code), '1d: the panel reads both registries at run time');
