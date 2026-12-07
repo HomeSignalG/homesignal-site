@@ -1,0 +1,6431 @@
+{
+ "orgId": "aOss8CrQf3pARS5q",
+ "generated": "2026-12-07T15:26:48.621Z",
+ "services": 208,
+ "layers": 275,
+ "failed": 1,
+ "ranked": [
+  {
+   "service": "Construction Status 11_18_26",
+   "itemId": "b243f3563bce402faa2882bd0ae4c0d6",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Construction_Status_11_18_26/FeatureServer/60",
+   "name": "Construction Status 11-18-26",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "last_updated",
+    "last_scan_date"
+   ],
+   "statusFields": [
+    "compliance_status"
+   ],
+   "newestMs": 1793955948000,
+   "recent45": 333,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "last_updated",
+   "newest": "2026-11-06",
+   "score": 12,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "permit-like name",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Address Points",
+   "itemId": "ce862f3976804e07b4879e3c4ad801d1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Address_Points/FeatureServer/0",
+   "name": "Address Points (Situs)",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [
+    "State"
+   ],
+   "newestMs": 1796141193415,
+   "recent45": 1,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-12-01",
+   "score": 11,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Sidewalk",
+   "itemId": "5e43d1e05803428c9138f0bc1abb00a5",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sidewalk/FeatureServer/53",
+   "name": "Sidewalk",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "last_updated",
+    "last_scan_date"
+   ],
+   "statusFields": [
+    "compliance_status"
+   ],
+   "newestMs": 1793384384000,
+   "recent45": 9622,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "last_updated",
+   "newest": "2026-10-30",
+   "score": 11,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Planned Sewer Manhole",
+   "itemId": "c58bd3724197404a975e3293b13ec563",
+   "url": "https://utility.arcgis.com/usrsvcs/servers/c58bd3724197404a975e3293b13ec563/rest/services/SewerLayers/Planned_Sewer_Manhole/FeatureServer/0",
+   "name": "Planned Sewer Manhole",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1795026679000,
+   "recent45": 4,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-11-18",
+   "score": 10,
+   "why": [
+    "geometry",
+    "date field",
+    "permit-like name",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "AdoptAStreetProgramRelatedV4 SegmentsApplications view",
+   "itemId": "5ec25056f4f94bc481b94d948e6b4cf4",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/AdoptAStreetProgramRelatedV4_SegmentsApplications_view/FeatureServer/0",
+   "name": "AdoptAStreetProgramRelatedV4_SegmentsApplications_view",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date",
+    "application_date",
+    "created_date_1795118543080",
+    "last_edited_date_1795118543080"
+   ],
+   "statusFields": [
+    "application_status"
+   ],
+   "newestMs": 1795116982231,
+   "recent45": 380,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-11-19",
+   "score": 10,
+   "why": [
+    "date field",
+    "status field",
+    "permit-like name",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Parks_Trailheads view",
+   "itemId": "6d39b136d8f04401b4e06601438692c0",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_Trailheads_view/FeatureServer/0",
+   "name": "Trailheads",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1794917709435,
+   "recent45": 5,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-11-17",
+   "score": 9,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Parks_TrailCrosssings view",
+   "itemId": "c5158eda12f446a388389a462bc26bdb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_TrailCrosssings_view/FeatureServer/0",
+   "name": "TrailCrossings",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [
+    "STATUS"
+   ],
+   "newestMs": 1794837395912,
+   "recent45": 1,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-11-16",
+   "score": 9,
+   "why": [
+    "date field",
+    "status field",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Parks_PointInfrastucture view",
+   "itemId": "131a01dfeb0e427082b447153cd04e19",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_PointInfrastucture_view/FeatureServer/1",
+   "name": "Infrastructure",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1796156241888,
+   "recent45": 95,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri Parks Department.",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-12-01",
+   "score": 9,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Parks_AreaOfConcern view",
+   "itemId": "251ae945406e4fd18e97770ca965a9eb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_AreaOfConcern_view/FeatureServer/0",
+   "name": "Areas of Concern",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1796311651323,
+   "recent45": 1,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-12-03",
+   "score": 9,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Parks_AreaRisk view",
+   "itemId": "2f29bcd12ea748939064b5ae0b7314c4",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_AreaRisk_view/FeatureServer/0",
+   "name": "Area Risk",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1793470266704,
+   "recent45": 1,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-10-31",
+   "score": 9,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "Planned Sewer Line",
+   "itemId": "abbab2c9d6124979b26fa0472bfa23ca",
+   "url": "https://utility.arcgis.com/usrsvcs/servers/abbab2c9d6124979b26fa0472bfa23ca/rest/services/SewerLayers/Planned_Sewer_Line/FeatureServer/0",
+   "name": "Planned Sewer Line",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1795026724000,
+   "recent45": 5,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-11-18",
+   "score": 8,
+   "why": [
+    "date field",
+    "permit-like name",
+    "newest <=45d",
+    "records in last 45d"
+   ]
+  },
+  {
+   "service": "City Owned Vacant Properties",
+   "itemId": "0fa5e90d608447cb9d40fd1d12c7b3db",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Owned_Vacant_Properties/FeatureServer/1",
+   "name": "County Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1776384000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2026-04-17",
+   "score": 7,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "SidewalkDataReCollection",
+   "itemId": "40700843dd414168978205d792ffb04e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SidewalkDataReCollection/FeatureServer/0",
+   "name": "Sidewalk Permits by Address",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "EDITDATE",
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [
+    "STATE",
+    "STATUS"
+   ],
+   "newestMs": 1760418000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "EDITDATE",
+   "newest": "2025-10-14",
+   "score": 7,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "SidewalkDataReCollection",
+   "itemId": "40700843dd414168978205d792ffb04e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SidewalkDataReCollection/FeatureServer/2",
+   "name": "Driveway Permits by Address",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "EDITDATE",
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [
+    "STATE",
+    "STATUS"
+   ],
+   "newestMs": 1761886800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "EDITDATE",
+   "newest": "2025-10-31",
+   "score": 7,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "SidewalkDataReCollection",
+   "itemId": "40700843dd414168978205d792ffb04e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SidewalkDataReCollection/FeatureServer/3",
+   "name": "Sidewalk Work Orders by Address",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "EDITDATE",
+    "created_date",
+    "last_edited_date",
+    "COMPDTTM"
+   ],
+   "statusFields": [
+    "STATE",
+    "STATUS"
+   ],
+   "newestMs": 1778821200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "EDITDATE",
+   "newest": "2026-05-15",
+   "score": 7,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Brick_Sidewalks",
+   "itemId": "e1ae864797bc463fb1d49b7cfe39f66e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Brick_Sidewalks/FeatureServer/18",
+   "name": "Brick_Sidewalks",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "last_updated",
+    "last_scan_date"
+   ],
+   "statusFields": [
+    "compliance_status"
+   ],
+   "newestMs": 1765587871000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "last_updated",
+   "newest": "2025-12-13",
+   "score": 7,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Serice_Request",
+   "itemId": "03317522dfd7436a9b5585fc3e92b9ec",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Serice_Request/FeatureServer/6",
+   "name": "Serice_Request",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "Request_Da"
+   ],
+   "statusFields": [
+    "Status",
+    "State",
+    "StateAbbr"
+   ],
+   "newestMs": 1784851200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "Request_Da",
+   "newest": "2026-07-24",
+   "score": 7,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Slope5",
+   "itemId": "e7d1be7c76504e5fb0e6fb515947e97e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Slope5/FeatureServer/3",
+   "name": "Slope5",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "last_updated",
+    "last_scan_date"
+   ],
+   "statusFields": [
+    "compliance_status"
+   ],
+   "newestMs": 1765667105000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "last_updated",
+   "newest": "2025-12-13",
+   "score": 7,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Vista_Parcels",
+   "itemId": "9c7fb925810447ccbe97f1f101c055a8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Vista_Parcels/FeatureServer/0",
+   "name": "Vista_Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1766016000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2025-12-18",
+   "score": 7,
+   "why": [
+    "geometry",
+    "date field",
+    "status field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "ARPA100200",
+   "itemId": "98dab5293a484a3cbee92bea0e38af69",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/ARPA100200/FeatureServer/0",
+   "name": "100 - 199 Acre Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1647820800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2022-03-21",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "ARPA100200",
+   "itemId": "98dab5293a484a3cbee92bea0e38af69",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/ARPA100200/FeatureServer/1",
+   "name": "200+ Acre Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1638316800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2021-12-01",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Springfield Subdivisions",
+   "itemId": "3aadbadc63ec4f0e8abbff1d025e13cc",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Springfield_Subdivisions/FeatureServer/17",
+   "name": "Springfield Subdivisions",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "PLATDATE"
+   ],
+   "statusFields": [],
+   "newestMs": 1791784800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "dateFieldUsed": "PLATDATE",
+   "newest": "2026-10-12",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "permit-like name",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Ungap the Map Westside RAISE GRANT",
+   "itemId": "4b512626ebbd49b586b7e64af6b55222",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Ungap_the_Map_Westside_RAISE_GRANT/FeatureServer/116",
+   "name": "West Meadows & Route 66 Park",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1584403200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2020-03-17",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "City of Springfield Parcels _ Existing",
+   "itemId": "649080d285ef45b7aa954b98324a4503",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_of_Springfield_Parcels___Existing/FeatureServer/0",
+   "name": "City of Springfield Parcels - Existing",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1557878400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2019-05-15",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Sinkhole 100 Year Flood Elevation",
+   "itemId": "8c840ac073504642a57b8943148a7c6f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sinkhole_100_Year_Flood_Elevation/FeatureServer/43",
+   "name": "Sinkhole 100 Year Flood Elevation",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DATE_"
+   ],
+   "statusFields": [
+    "WS__STATUS"
+   ],
+   "newestMs": 1455170400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DATE_",
+   "newest": "2016-02-11",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "2024 Tax Delinquent Properties",
+   "itemId": "8c90cdfe8694479396428b363c6d9034",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/2024_Tax_Delinquent_Properties/FeatureServer/6",
+   "name": "2024 Tax Delinquent Properties",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "AUCTION_ST",
+    "AUCTION_EN"
+   ],
+   "statusFields": [
+    "Status",
+    "State",
+    "StateAbbr"
+   ],
+   "newestMs": 1724630400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "AUCTION_ST",
+   "newest": "2024-08-26",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Fourth Mile Buffers",
+   "itemId": "22c71a552603418aa72ae74dc4888b57",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Fourth_Mile_Buffers/FeatureServer/0",
+   "name": "1/4 Mile Buffers",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "EDITDATE"
+   ],
+   "statusFields": [
+    "STATE"
+   ],
+   "newestMs": 1326931200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "EDITDATE",
+   "newest": "2012-01-19",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "COS Properties",
+   "itemId": "75c8515393a242838b1ba22326740580",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/COS_Properties/FeatureServer/0",
+   "name": "COS_OwnedProperties",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1720483200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2024-07-09",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Missing_Sidewalk_Polygon",
+   "itemId": "3df870946fe54e328c954359649be2ff",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Missing_Sidewalk_Polygon/FeatureServer/5",
+   "name": "Missing_Sidewalk_Polygon",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "last_scan_date"
+   ],
+   "statusFields": [
+    "compliance_status"
+   ],
+   "newestMs": 1762214400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "last_scan_date",
+   "newest": "2025-11-04",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Vacant Properties",
+   "itemId": "f7bb45c2ef4f4878adbcfdb9ded4efd7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Vacant_Properties/FeatureServer/6",
+   "name": "2024 Tax Delinquent Properties",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "AUCTION_ST",
+    "AUCTION_EN"
+   ],
+   "statusFields": [
+    "Status",
+    "State",
+    "StateAbbr"
+   ],
+   "newestMs": 1724630400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "AUCTION_ST",
+   "newest": "2024-08-26",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Vacant Properties",
+   "itemId": "f7bb45c2ef4f4878adbcfdb9ded4efd7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Vacant_Properties/FeatureServer/1",
+   "name": "City of Springfield Vacant Lots",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1720483200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2024-07-09",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Vacant Properties",
+   "itemId": "f7bb45c2ef4f4878adbcfdb9ded4efd7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Vacant_Properties/FeatureServer/0",
+   "name": "Tier 1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "EDITDATE"
+   ],
+   "statusFields": [
+    "STATE"
+   ],
+   "newestMs": null,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "EDITDATE",
+   "newest": null,
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Landmarks Board",
+   "itemId": "915de7b84ff24806bd57b9d3a9ebaf7e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Landmarks_Board/FeatureServer/0",
+   "name": "Remodel",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1750377600000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2025-06-20",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Landmarks Board",
+   "itemId": "915de7b84ff24806bd57b9d3a9ebaf7e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Landmarks_Board/FeatureServer/1",
+   "name": "Residential",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1757203200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2025-09-07",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Landmarks Board",
+   "itemId": "915de7b84ff24806bd57b9d3a9ebaf7e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Landmarks_Board/FeatureServer/2",
+   "name": "Commercial",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1750377600000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2025-06-20",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "RAISE PARCELS ADJACENT TO TRAIL",
+   "itemId": "c1ca907433594340a497a9a74191b0a8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/RAISE_PARCELS_ADJACENT_TO_TRAIL/FeatureServer/173",
+   "name": "RAISE PARCELS ADJACENT TO TRAIL",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1717718400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2024-06-07",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Downtown_Parcels",
+   "itemId": "c4211199f39f484997795edcfbd3f829",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Downtown_Parcels/FeatureServer/7",
+   "name": "Downtown_Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1682553600000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2023-04-27",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Sports_Town_Parcels",
+   "itemId": "1027cf30f12e4d61ace7a7dbe320ea8c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sports_Town_Parcels/FeatureServer/0",
+   "name": "Sports_Town_Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1730160000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2024-10-29",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Project_Parcels",
+   "itemId": "e236e046c3b244d7a17345b9f97e9ee2",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Project_Parcels/FeatureServer/0",
+   "name": "Project_Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1735603200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2024-12-31",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "COS_OwnedProperties_Cropped",
+   "itemId": "12c12bab221548d4b253af796accda55",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/COS_OwnedProperties_Cropped/FeatureServer/0",
+   "name": "COS_OwnedProperties_Cropped",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1720483200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2024-07-09",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "HuntBranch",
+   "itemId": "8aec7b56ee9646159acafe0739cb4248",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HuntBranch/FeatureServer/0",
+   "name": "HuntBranch",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1689811200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2023-07-20",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Structure Removed 1_1_2024 to 7_30_2025",
+   "itemId": "bc5d352b773a4932a1d232ccc7b83556",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Structure_Removed_1_1_2024_to_7_30_2025/FeatureServer/0",
+   "name": "abatement_structureremoved_20240101_20250730",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1747008000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2025-05-12",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "COS_OwnedProperties",
+   "itemId": "cb8ff1f6fda947ca9f1f3c99fbfe2219",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/COS_OwnedProperties/FeatureServer/0",
+   "name": "COS_OwnedProperties",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1720483200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2024-07-09",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "PHASE 8 Parcels",
+   "itemId": "c7083d851a334a4e935859036cd90e90",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/PHASE_8_Parcels/FeatureServer/0",
+   "name": "Merged_parcels_v2",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": 1649894400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2022-04-14",
+   "score": 6,
+   "why": [
+    "geometry",
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "FEMA Flood Line",
+   "itemId": "2cf74b8e80074474860c96d408558059",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/FEMA_Flood_Line/FeatureServer/8",
+   "name": "FEMA Floodline",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1785179776552,
+   "recent45": 0,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-07-27",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Conditional Overlay Districts",
+   "itemId": "0684b08a8d7c4151a3ba7a32d827cd81",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Conditional_Overlay_Districts/FeatureServer/6",
+   "name": "Conditional Overlay Districts",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DATE_"
+   ],
+   "statusFields": [],
+   "newestMs": 1773036000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "dateFieldUsed": "DATE_",
+   "newest": "2026-03-09",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "City Limits",
+   "itemId": "580a48edd96c40a4bb2f287d6fec4ece",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Limits/FeatureServer/2",
+   "name": "City Limits",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1772344800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-03-01",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Sewer Abandoned Manholes",
+   "itemId": "0b73b966ed9c4ae581cc7692cc603628",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Abandoned_Manholes/FeatureServer/22",
+   "name": "Sewer Abandoned Manholes",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1784755641000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-07-22",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Neighborhoods",
+   "itemId": "e7e44cffb4f840c281b6d7c3dcf6d8be",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Neighborhoods/FeatureServer/0",
+   "name": "Neighborhoods",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1788294533000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-09-01",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Sewer Basins",
+   "itemId": "105ea6e408ce41f0969a8c1879eb1834",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Basins/FeatureServer/24",
+   "name": "Sewer Basins",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1771740000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-02-22",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Sewer Manholes",
+   "itemId": "7d45226522014750bf7f239968447713",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Manholes/FeatureServer/32",
+   "name": "Sewer Manholes",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1784579592000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-07-20",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Sewer Districts",
+   "itemId": "9c0266c83f7745b0a6ed91378d1d4bca",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Districts/FeatureServer/23",
+   "name": "Sewer Districts",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1783042909000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri GIS",
+    "itemLicenseInfo": null,
+    "accessInformation": "City of Springfield, Missouri GIS"
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-07-03",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Parks_Trails view",
+   "itemId": "2f40705b580344b988386e1051a978ef",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_Trails_view/FeatureServer/2",
+   "name": "Trails",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [
+    "STATUS"
+   ],
+   "newestMs": 1791572233857,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-10-09",
+   "score": 5,
+   "why": [
+    "date field",
+    "status field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Parks_LandscapeArea view",
+   "itemId": "26b27b82e9a745a7906b594afd6bc785",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_LandscapeArea_view/FeatureServer/0",
+   "name": "LandascapeArea",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1779478882799,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-05-22",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "New HDF Zones 2026_WFL1",
+   "itemId": "4f3f7e7379a04c599befed82600703b1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/New_HDF_Zones_2026_WFL1/FeatureServer/1",
+   "name": "Permits",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "STATE",
+    "LICSTATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 5,
+   "why": [
+    "geometry",
+    "status field",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Route66KickoffOverallWeb_WFL1",
+   "itemId": "c74a3f3f3eb2421daedd80b309599b00",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Route66KickoffOverallWeb_WFL1/FeatureServer/0",
+   "name": "Public Events",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "StartTime",
+    "EndTime",
+    "OpStart",
+    "OpEnd"
+   ],
+   "statusFields": [],
+   "newestMs": 1777851000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "StartTime",
+   "newest": "2026-05-03",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Route66KickoffOverallWeb_WFL1",
+   "itemId": "c74a3f3f3eb2421daedd80b309599b00",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Route66KickoffOverallWeb_WFL1/FeatureServer/1",
+   "name": "Locations",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "StartTime",
+    "EndTime"
+   ],
+   "statusFields": [],
+   "newestMs": 1777766400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "StartTime",
+   "newest": "2026-05-03",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Route66KickoffOverallWeb_WFL1",
+   "itemId": "c74a3f3f3eb2421daedd80b309599b00",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Route66KickoffOverallWeb_WFL1/FeatureServer/2",
+   "name": "EventAreas",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "StartTime",
+    "EndTime"
+   ],
+   "statusFields": [],
+   "newestMs": 1777820400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "StartTime",
+   "newest": "2026-05-03",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Parks_LandscapePoints view",
+   "itemId": "dccfaa8ead6b4091adad86012308b698",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_LandscapePoints_view/FeatureServer/0",
+   "name": "LandscapePoint",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "PlantDate",
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": "2024-01-01",
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "PlantDate",
+   "newest": "2024-01-01",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Parks_PointRisk view",
+   "itemId": "81993cddfc5c46828ab189fd7ad15e07",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_PointRisk_view/FeatureServer/2",
+   "name": "Point Risk",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1778004680001,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-05-05",
+   "score": 5,
+   "why": [
+    "geometry",
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Fire and Police Stations",
+   "itemId": "5897097074314c86bb5f45e20843b606",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Fire_and_Police_Stations/FeatureServer/11",
+   "name": "Fire - Police Stations",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "State"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "ManagedAshTrees",
+   "itemId": "19bb3c9a535741cd8516d0cef15d85c5",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/ManagedAshTrees/FeatureServer/0",
+   "name": "Managed Ash Trees",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "DATE"
+   ],
+   "statusFields": [],
+   "newestMs": 1518107326000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DATE",
+   "newest": "2018-02-08",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "MonarchPoint",
+   "itemId": "4ad01c70aac74b94b26131040836cfcf",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MonarchPoint/FeatureServer/0",
+   "name": "MonarchPoints",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "Date",
+    "CreationDate",
+    "EditDate"
+   ],
+   "statusFields": [],
+   "newestMs": 1754942004989,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "Date",
+   "newest": "2025-08-11",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "Current Projects",
+   "itemId": "5a93884b60534450b5452c52c2707546",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/CurrentProjects/FeatureServer/0",
+   "name": "Current Projects",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "Public_Project_Status_Update",
+    "Project_Funding_Commitment_Status",
+    "Status"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Ungap the Map Westside RAISE GRANT",
+   "itemId": "4b512626ebbd49b586b7e64af6b55222",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Ungap_the_Map_Westside_RAISE_GRANT/FeatureServer/1",
+   "name": "Grant Avenue Parkway",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "EDITDATE"
+   ],
+   "statusFields": [
+    "STATE"
+   ],
+   "newestMs": 1326931200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "EDITDATE",
+   "newest": "2012-01-19",
+   "score": 4,
+   "why": [
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Neighborhood Service Areas",
+   "itemId": "f73bea34eceb4863b774b8b4c6b29eda",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Neighborhood_Service_Areas/FeatureServer/40",
+   "name": "Neighborhood Service Areas",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "OldCleaningJuly2023",
+   "itemId": "c40e9eb20fc34cbc9f2d88e048e592f1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/OldCleaningJuly2023/FeatureServer/0",
+   "name": "OldCleaning062923v2",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "InstalledDate",
+    "ExpiredDate",
+    "JETCOMPD",
+    "ROOTCOMPD",
+    "CHAINCOMPD",
+    "LINEDCOMPD",
+    "PACPD",
+    "RATD",
+    "LASTACTIONDATE"
+   ],
+   "statusFields": [
+    "Status_"
+   ],
+   "newestMs": 1661212800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "InstalledDate",
+   "newest": "2022-08-23",
+   "score": 4,
+   "why": [
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "StormwaterControlMeasures",
+   "itemId": "362ee2c5e2b84e988926072e642102a7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/StormwaterControlMeasures/FeatureServer/0",
+   "name": "Stormwater Control Measure",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "Date_Constructed"
+   ],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "Date_Constructed",
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "Smoke Tested Sewerlines",
+   "itemId": "e51c7da1bed14bf2bfc53eec591ab66e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Smoke_Tested_Sewerlines/FeatureServer/0",
+   "name": "allinesv2",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "test_completion_date"
+   ],
+   "statusFields": [
+    "Status"
+   ],
+   "newestMs": 1659052800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "test_completion_date",
+   "newest": "2022-07-29",
+   "score": 4,
+   "why": [
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "Opportunity Zones",
+   "itemId": "f8b747084d5a48bc83ca9b9a63bd27dd",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Opportunity_Zones/FeatureServer/0",
+   "name": "Approved_Zones",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATEFP10"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "SidewalkDataReCollection",
+   "itemId": "40700843dd414168978205d792ffb04e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SidewalkDataReCollection/FeatureServer/10",
+   "name": "Sidewalk Infrastructure Projects",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "ADD_DATE"
+   ],
+   "statusFields": [],
+   "newestMs": 1754407357000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "ADD_DATE",
+   "newest": "2025-08-05",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "All Demographics",
+   "itemId": "9273a71adf3446bc917851fc8c4ab49f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/All_Demographics/FeatureServer/28",
+   "name": "All Demographics",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "State_Name",
+    "STATE",
+    "STATENS",
+    "ESTATE",
+    "ESTATECC",
+    "ESTATENS",
+    "SLDU18",
+    "SLDL18",
+    "FUNCSTAT"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "STRLocations",
+   "itemId": "1b930c75c83d47348dde96a363be1c03",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/STRLocations/FeatureServer/0",
+   "name": "STR060724",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "LIC_STATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Centroids_for_2021_Incorporated_All",
+   "itemId": "f08b3e7f41124374bcb90d056c619c7b",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Centroids_for_2021_Incorporated_All/FeatureServer/0",
+   "name": "FindCentroidsOutput",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "STATEFP"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Buffer_of_Centroids_for_2021_Incorporated_All",
+   "itemId": "a6796bc80dcd4d37881045a48bd0e983",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Buffer_of_Centroids_for_2021_Incorporated_All/FeatureServer/0",
+   "name": "BufferedFeatures",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATEFP"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Intersect_of_2021_Incorporated_and_Buffer_of_Centroids_for_2021_Incorporated_All",
+   "itemId": "046590676a3f4af693fba897f5121d83",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Intersect_of_2021_Incorporated_and_Buffer_of_Centroids_for_2021_Incorporated_All/FeatureServer/0",
+   "name": "OverlayedFeatures",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATEFP",
+    "STATEFP_1"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "N_Glenstone_Parcels",
+   "itemId": "62312babb5364b078a6aa0613adf452c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/N_Glenstone_Parcels/FeatureServer/0",
+   "name": "N_Glenstone_Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "CST_NHD",
+   "itemId": "024a368926c345bfb1cfadbfd3dc3315",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/CST_NHD/FeatureServer/1",
+   "name": "CST_NHD",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "Status"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Trash Census Map_WFL1",
+   "itemId": "49ade78f6f4948269862e85a255064f8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Trash_Census_Map_WFL1/FeatureServer/27",
+   "name": "Low Income Census Tracts",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "State",
+    "B17020_001E",
+    "B17020_001M",
+    "B17020_calc_numTotChildE",
+    "B17020_calc_numTotChildM",
+    "State_Family_Income",
+    "State_Family_Income_MOE"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Trash Census Map_WFL1",
+   "itemId": "49ade78f6f4948269862e85a255064f8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Trash_Census_Map_WFL1/FeatureServer/28",
+   "name": "All Groups",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "State_Name",
+    "STATE",
+    "STATENS",
+    "ESTATE",
+    "ESTATECC",
+    "ESTATENS",
+    "SLDU18",
+    "SLDL18",
+    "FUNCSTAT"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Catalytic Converter Thefts",
+   "itemId": "d082998004bb43759e09f684eeb3bfca",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/CatalyticConverterThefts/FeatureServer/0",
+   "name": "CatalyticConverterThefts",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [
+    "From_date",
+    "To_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1580342400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "From_date",
+   "newest": "2020-01-30",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "CenterCitySalesTax",
+   "itemId": "ea5b5dbbee5c49b4bd21f9300a739090",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/CenterCitySalesTax/FeatureServer/3",
+   "name": "CenterCitySalesTax",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "springfield_salestax_v2_SALEDT"
+   ],
+   "statusFields": [],
+   "newestMs": 1680480000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "springfield_salestax_v2_SALEDT",
+   "newest": "2023-04-03",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "VPACenterCityClip",
+   "itemId": "baafe0dc306c4be88f739e84ffa98a33",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/VPACenterCityClip/FeatureServer/2",
+   "name": "VPACenterCityClip",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "SALEDT"
+   ],
+   "statusFields": [],
+   "newestMs": 1682294400000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "SALEDT",
+   "newest": "2023-04-24",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "PWWorksProjectLimitsNEW",
+   "itemId": "c1a3556dd44046a19535983214bdb77e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/PWWorksProjectLimitsNEW/FeatureServer/0",
+   "name": "PWWorksProjectLimits",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Springfield2020Tracts",
+   "itemId": "efd5b566f1ff4f818831ab61216cc51e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Springfield2020Tracts/FeatureServer/44",
+   "name": "Springfield2020Tracts",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "State_Name",
+    "STATE",
+    "STATENS",
+    "ESTATE",
+    "ESTATECC",
+    "ESTATENS",
+    "SLDU18",
+    "SLDL18",
+    "FUNCSTAT"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Destinations Team",
+   "itemId": "9dccf66f50934c4f9da667d9204d5bb0",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Destinations_Team/FeatureServer/1",
+   "name": "Destinations Team",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "State",
+    "StateAbbr",
+    "Status"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Springfield2020BlockGroups",
+   "itemId": "8edc18e20db74cb8bc5c06896e93ecb3",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Springfield2020BlockGroups/FeatureServer/41",
+   "name": "Springfield2020BlockGroups",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "State_Name",
+    "STATE",
+    "STATENS",
+    "ESTATE",
+    "ESTATECC",
+    "ESTATENS",
+    "SLDU18",
+    "SLDL18",
+    "FUNCSTAT"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Neighborhoods Team",
+   "itemId": "04ad3b9af2af426bb6b5e594998b5da6",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Neighborhoods_Team/FeatureServer/1",
+   "name": "Neighborhoods Team",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "State",
+    "StateAbbr",
+    "Status"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Corridors Team",
+   "itemId": "0be831ca99da48b586086bb9605c2843",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Corridors_Team/FeatureServer/1",
+   "name": "Corridors Team",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "State",
+    "StateAbbr",
+    "Status"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Employment Team",
+   "itemId": "99d5da8deeaa49748b8681e89ea5b745",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Employment_Team/FeatureServer/1",
+   "name": "Employment Team",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "State",
+    "StateAbbr",
+    "Status"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Route 66 2026_WFL1",
+   "itemId": "e806feec57934273b0891e15a115c104",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Route_66_2026_WFL1/FeatureServer/3",
+   "name": "Closures Thursday 4 AM ",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DateandTime"
+   ],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DateandTime",
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "Route 66 2026_WFL1",
+   "itemId": "e806feec57934273b0891e15a115c104",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Route_66_2026_WFL1/FeatureServer/2",
+   "name": "Closures Friday 4 AM",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "DateandTime"
+   ],
+   "statusFields": [],
+   "newestMs": 1754715600000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "DateandTime",
+   "newest": "2025-08-09",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "Atrium",
+   "itemId": "5f32ebd833ea4e5999f36a2d4c8fad6f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Atrium/FeatureServer/0",
+   "name": "Atrium",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATECODE"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "2021_Incorporated",
+   "itemId": "2a02b2af5ef74119b3a397c299f43af7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/2021_Incorporated/FeatureServer/0",
+   "name": "2021_Incorporated",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATEFP"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "US_2021_TIGER_Counties",
+   "itemId": "ce23f360165447eeb0d3bd0ff10c8994",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/US_2021_TIGER_Counties/FeatureServer/0",
+   "name": "US_2021_TIGER_Counties",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATEFP"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "1990Boundaries",
+   "itemId": "0ee443cac4d441ba93a728fb0e93acac",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/1990Boundaries/FeatureServer/0",
+   "name": "1990Boundaries",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [
+    "EFF_DATE"
+   ],
+   "statusFields": [],
+   "newestMs": -4161283200000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "EFF_DATE",
+   "newest": "1838-02-19",
+   "score": 4,
+   "why": [
+    "geometry",
+    "date field"
+   ]
+  },
+  {
+   "service": "tl_2022_29_place",
+   "itemId": "d56150fb017f4a3c8f096d4a87188a04",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/tl_2022_29_place/FeatureServer/0",
+   "name": "tl_2022_29_place",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [
+    "STATEFP"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "CCTV_test",
+   "itemId": "00f9ca87b1b84a99ac3dc521fbc0ddcb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/CCTV_test/FeatureServer/0",
+   "name": "PACP",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "INSTALLEDD",
+    "EXPIREDDAT",
+    "COMPDTTM"
+   ],
+   "statusFields": [
+    "STATUS_"
+   ],
+   "newestMs": 974160000000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "INSTALLEDD",
+   "newest": "2000-11-14",
+   "score": 4,
+   "why": [
+    "date field",
+    "status field"
+   ]
+  },
+  {
+   "service": "HistoricSmokeTest090722",
+   "itemId": "fffe76be6b9b4ee2aef00e674570e78a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HistoricSmokeTest090722/FeatureServer/0",
+   "name": "AllDefects",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [
+    "status"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 4,
+   "why": [
+    "geometry",
+    "status field"
+   ]
+  },
+  {
+   "service": "Sewer Abandoned Lines",
+   "itemId": "0c4fdc8866f0457c9f4c9700be2bee18",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Abandoned_Lines/FeatureServer/21",
+   "name": "Sewer Abandoned Lines",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1784755729000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-07-22",
+   "score": 3,
+   "why": [
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Springfield Zoning",
+   "itemId": "a96a0b573a1b4ed892a5eab45b513e83",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Springfield_Zoning/FeatureServer/18",
+   "name": "Springfield Zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Springfield Overlay Zoning",
+   "itemId": "9db0cdb9880348e4ab84292f8484dff8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Springfield_Overlay_Zoning/FeatureServer/19",
+   "name": "Springfield Overlay Zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Remapping",
+   "itemId": "1bcc3eea7870414aa47ae1cca5651b10",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Remapping/FeatureServer/0",
+   "name": "New Zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Remapping",
+   "itemId": "1bcc3eea7870414aa47ae1cca5651b10",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Remapping/FeatureServer/1",
+   "name": "Old Zoning",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Street Centerline",
+   "itemId": "1dbe0e9966c843368880c99581325a2c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Street_Centerline/FeatureServer/1",
+   "name": "Street Centerline",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1784153275000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-07-15",
+   "score": 3,
+   "why": [
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Sewer Pipes",
+   "itemId": "4aba12e7fe7e4f838986f35655cdd066",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Pipes/FeatureServer/33",
+   "name": "Sewer Pipes",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1784579702000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-07-20",
+   "score": 3,
+   "why": [
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Sewer Laterals",
+   "itemId": "aabd6e7529c849ee8e17bf760b736f4d",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Laterals/FeatureServer/26",
+   "name": "Sewer Laterals",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1784944126000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-07-25",
+   "score": 3,
+   "why": [
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Treatment Plants",
+   "itemId": "9241db7194e9480ba13d3358d337c0d1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Treatment_Plants/FeatureServer/0",
+   "name": "Treatment Plants",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "SidewalkDataReCollection",
+   "itemId": "40700843dd414168978205d792ffb04e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SidewalkDataReCollection/FeatureServer/4",
+   "name": "Sidewalk Work Orders by Asset",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "EDITDATE",
+    "COMPDTTM"
+   ],
+   "statusFields": [],
+   "newestMs": 1766728800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "EDITDATE",
+   "newest": "2025-12-26",
+   "score": 3,
+   "why": [
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Downtown Plan",
+   "itemId": "bffc7cdcca6a4b6298ac6dad11ea8dbb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Downtown_Plan/FeatureServer/6",
+   "name": "Downtown Plan",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 3,
+   "why": [
+    "geometry",
+    "permit-like name"
+   ]
+  },
+  {
+   "service": "Parks_LineInfrastucture view",
+   "itemId": "4f3feeae83a54c74b92dfdb034453692",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_LineInfrastucture_view/FeatureServer/0",
+   "name": "LineInfrastructure",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "created_date",
+    "last_edited_date"
+   ],
+   "statusFields": [],
+   "newestMs": 1778594488427,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "created_date",
+   "newest": "2026-05-12",
+   "score": 3,
+   "why": [
+    "date field",
+    "newest <=365d"
+   ]
+  },
+  {
+   "service": "Fire Districts",
+   "itemId": "cb35166e0d0444f8b0d880fb1fc3433c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Fire_Districts/FeatureServer/10",
+   "name": "Fire Districts",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "FEMA Floodplain",
+   "itemId": "78e4ffa0be7d40a99ff71c136da3cf7c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/FEMA_Floodplain/FeatureServer/48",
+   "name": "FEMA Effective Floodplain",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Neighborhood Organizations",
+   "itemId": "dd039f28b30447dba9f42ef3a42a7b50",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Neighborhood_Organizations/FeatureServer/14",
+   "name": "Neighborhood Organizations",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Parks",
+   "itemId": "52914aa2cb7a4cf392cfa4c986a354a8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Greene_County_Parks/FeatureServer/15",
+   "name": "Parks",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Greene County Section Grid",
+   "itemId": "2d42e82f7ef3462ca8608f4a0d29d526",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Greene_County_Section_Grid/FeatureServer/20",
+   "name": "Greene County Section Grid",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "PetWasteBagDispensers",
+   "itemId": "b891874248c548f79564ac26da777964",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/PetWasteBagDispensers/FeatureServer/0",
+   "name": "PetWasteBagDispensers",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Elevation Benchmarks",
+   "itemId": "5d93051005514124bd56fc15a999a2f5",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Elevation_Benchmarks/FeatureServer/4",
+   "name": "Elevation Benchmarks",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Law Enforcement Zones",
+   "itemId": "8e5862a8bd7141289a8823dd0c662254",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Law_Enforcement_Zones/FeatureServer/13",
+   "name": "Law Enforcement Zones",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "City Council Zones",
+   "itemId": "37fdd26be00c45c0b05077f3f1509b80",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3",
+   "name": "City Council Zones",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Springfield R12 Schools",
+   "itemId": "e2b5fb724215449d811782767ad1776a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Springfield_R12_Schools/FeatureServer/16",
+   "name": "Springfield (R-12) Schools",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Watershed Sub_Basins",
+   "itemId": "e0d8116661694ef9a00823e9ef81ce9c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Watershed_Sub_Basins/FeatureServer/42",
+   "name": "Watershed Sub-Basins",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri GIS Department",
+    "itemLicenseInfo": null,
+    "accessInformation": "City of Springfield, Missouri GIS Department"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "City of Springfield Boundary",
+   "itemId": "41d7e0e89b0640d6a795ef5aa75e6766",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_of_Springfield_Boundary/FeatureServer/5",
+   "name": "City of Springfield Boundary",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "City_of_Springfield_Parcels",
+   "itemId": "d41d842d14ea4505acfa045a29a7350f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_of_Springfield_Parcels/FeatureServer/6",
+   "name": "City_of_Springfield_Parcels",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Sinkhole Boundaries",
+   "itemId": "d6ede5466442407fb988e50e45574cf3",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sinkhole_Boundaries/FeatureServer/27",
+   "name": "Sinkhole Boundaries",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "City-Wide Garage Sale 2025",
+   "itemId": "8df40be249f9473ea3aa6fbf36091625",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/CGS_2025/FeatureServer/0",
+   "name": "City-Wide Garage Sale 2025",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "SWTP Service Area",
+   "itemId": "2d0a97ed8bc24582949166181a7c76a5",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SWTP_Service_Area/FeatureServer/0",
+   "name": "SWTP_Basins_Dissolve",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "NWTP Service Area",
+   "itemId": "763c34b68d23437cb386abaa49b1c084",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/NWTP_Service_Area/FeatureServer/0",
+   "name": "NWTP_Basins_Dissolve",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "TCGPPlotholders_cjk",
+   "itemId": "792cf9d38e504c1aac2b105190c54f96",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/TCGPPlotholders_cjk/FeatureServer/0",
+   "name": "GardenPlots",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Future Placetypes",
+   "itemId": "a3f33d421acc4b348bca2638a74e96da",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Future_Placetypes/FeatureServer/0",
+   "name": "Future Placetypes",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Rain Gauges",
+   "itemId": "7c49c3b5e4344663a9a13e21c993cb9d",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Rain_Gauges/FeatureServer/0",
+   "name": "raingauges",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealth",
+   "itemId": "6e1a0793fa02456390f7459b25ec9344",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealth/FeatureServer/0",
+   "name": "Geocoding Result: MH041723",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Greenway Trails",
+   "itemId": "ba9dac5b68524a948359e64c9015dbad",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Greenway_Trails/FeatureServer/2",
+   "name": "Trails",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "STATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "Ungap the Map Westside RAISE GRANT",
+   "itemId": "4b512626ebbd49b586b7e64af6b55222",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Ungap_the_Map_Westside_RAISE_GRANT/FeatureServer/166",
+   "name": "City Utilities Transit Station",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Ungap the Map Westside RAISE GRANT",
+   "itemId": "4b512626ebbd49b586b7e64af6b55222",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Ungap_the_Map_Westside_RAISE_GRANT/FeatureServer/163",
+   "name": "Bridges",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Thiessen Polygon",
+   "itemId": "6f413e2a79514c73bdfaaa8a75f6de66",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Thiessen_Polygon/FeatureServer/1",
+   "name": "TheissenPolygon_03232022",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "WilsonsCreek_OEWRI_ModelData",
+   "itemId": "074d44804245456fb7050c4f8413da46",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/WilsonsCreek_OEWRI_ModelData/FeatureServer/0",
+   "name": "Wilsons Creek Model - Sediment",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "WilsonsCreek_OEWRI_ModelData",
+   "itemId": "074d44804245456fb7050c4f8413da46",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/WilsonsCreek_OEWRI_ModelData/FeatureServer/1",
+   "name": "Wilsons Creek Model - Phosphorus",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "WilsonsCreek_OEWRI_ModelData",
+   "itemId": "074d44804245456fb7050c4f8413da46",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/WilsonsCreek_OEWRI_ModelData/FeatureServer/2",
+   "name": "Wilsons Creek Model - Nitrogen",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Tree Inventory",
+   "itemId": "705ae4c71b014910a0617ba5c7b25b98",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Tree_Inventory/FeatureServer/34",
+   "name": "Tree Inventory",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Food Support",
+   "itemId": "7c36c9bad0de416e95d7e21a587c7a92",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Food_Support/FeatureServer/0",
+   "name": "Support Sites 062019",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Stormwater Inlets",
+   "itemId": "605cea00e6a94e30a972edec0bcee63c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Stormwater_Inlets/FeatureServer/29",
+   "name": "Stormwater Inlets",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/0",
+   "name": "Coronary Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/1",
+   "name": "Cholesterol Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/2",
+   "name": "Blood Pressure Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/3",
+   "name": "Stroke Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/4",
+   "name": "Obesity Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/5",
+   "name": "Poverty Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/6",
+   "name": "No Highschool Diploma Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/7",
+   "name": "No Park Access Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/8",
+   "name": "Uninsured Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/9",
+   "name": "Fruit & Vegetable Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/10",
+   "name": "No Leisure Time Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/11",
+   "name": "Inadequate Sleep Habits Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/12",
+   "name": "Tobacco Use Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HeartHealthTemplate",
+   "itemId": "72482bfb2f294ccea3de1cc1fae1c0e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HeartHealthTemplate/FeatureServer/13",
+   "name": "Total Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Sewer Flow Meters",
+   "itemId": "d29400352de9458295580647f2646538",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Flow_Meters/FeatureServer/25",
+   "name": "Sewer Flow Meters",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "STItesting",
+   "itemId": "5fec72dd6b4e41deba75cecd0071b1e1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/STItesting/FeatureServer/0",
+   "name": "STI Testing",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": "City of Springfield GIS Department"
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Stormwater Detention Basins",
+   "itemId": "a52aee913e5440cfa127cc570cdc7699",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Stormwater_Detention_Basins/FeatureServer/31",
+   "name": "Stormwater Detention Basins",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "RMX_1",
+   "itemId": "e690fd069ecb4103af8b20ce01954f67",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/RMX_1/FeatureServer/0",
+   "name": "Neighborhood Workshop RMX-1 Selections Along Major Roads",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "RMX_1",
+   "itemId": "e690fd069ecb4103af8b20ce01954f67",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/RMX_1/FeatureServer/1",
+   "name": "Neighborhood Workshop RMX-1 Selections",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Food Support by Type",
+   "itemId": "69cd344c5b834a6f8ea04591a88d387f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Food_Support_by_Type/FeatureServer/0",
+   "name": "Senior Program",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Food Support by Type",
+   "itemId": "69cd344c5b834a6f8ea04591a88d387f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Food_Support_by_Type/FeatureServer/1",
+   "name": "School-Based Program",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Food Support by Type",
+   "itemId": "69cd344c5b834a6f8ea04591a88d387f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Food_Support_by_Type/FeatureServer/2",
+   "name": "Community Program",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "CCTVDefects",
+   "itemId": "48f4945df1ab4d59b95da743d5133669",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/CCTVDefects/FeatureServer/0",
+   "name": "jc09observationsv1",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "City Owned Vacant Properties",
+   "itemId": "0fa5e90d608447cb9d40fd1d12c7b3db",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Owned_Vacant_Properties/FeatureServer/0",
+   "name": "Special Tax Bill Properties: Abatement Fees",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "City Owned Vacant Properties",
+   "itemId": "0fa5e90d608447cb9d40fd1d12c7b3db",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Owned_Vacant_Properties/FeatureServer/2",
+   "name": "Special Tax Bill Properties",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "City Owned Vacant Properties",
+   "itemId": "0fa5e90d608447cb9d40fd1d12c7b3db",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Owned_Vacant_Properties/FeatureServer/4",
+   "name": "Vacant Residential Lots",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "City Owned Vacant Properties",
+   "itemId": "0fa5e90d608447cb9d40fd1d12c7b3db",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Owned_Vacant_Properties/FeatureServer/3",
+   "name": "City Owned Vacant Residential Lots",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Park_InParkTrails view",
+   "itemId": "1f974275330e4faead322aeea8f128bb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Park_InParkTrails_view/FeatureServer/0",
+   "name": "InParkTrails",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "STATUS"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "HydModel141_Junctions",
+   "itemId": "991e3f99a6d5422ca8ccc70b5d13a774",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HydModel141_Junctions/FeatureServer/0",
+   "name": "ModelRun141Junctions",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Summarize_Neighborhoods_Team_within_City_Council_Zones",
+   "itemId": "feebf7c7537742fd9bf103e48d06422c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Summarize_Neighborhoods_Team_within_City_Council_Zones/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "cityfacilities",
+   "itemId": "db55a518d17249878a8d74a9c17698e0",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/cityfacilities/FeatureServer/0",
+   "name": "City_Facilities",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Summarize_Corridors_Team_within_City_Council_Zones",
+   "itemId": "c9d21097fda74e9d8185336a6735972f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Summarize_Corridors_Team_within_City_Council_Zones/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Summarize_Destinations_Team_within_City_Council_Zones",
+   "itemId": "a29ef4f10f9b4884adab83d0bc8a35a0",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Summarize_Destinations_Team_within_City_Council_Zones/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Springfield_Universities_Buffer",
+   "itemId": "8d0e16e841a84db2a621c82067892efe",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Springfield_Universities_Buffer/FeatureServer/0",
+   "name": "HL_Universities_Buffer_1",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Summarize_Employment_Team_within_City_Council_Zones",
+   "itemId": "20ec7be5fbb94c97a0d3d735e8539eeb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Summarize_Employment_Team_within_City_Council_Zones/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "GreeneCountyStreams",
+   "itemId": "9513fe46435246a6a72f86729a5a1927",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/GreeneCountyStreams/FeatureServer/0",
+   "name": "GreeneCountyNHD_Streams",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [
+    "FDate"
+   ],
+   "statusFields": [],
+   "newestMs": 1408924800000,
+   "recent45": 0,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "dateFieldUsed": "FDate",
+   "newest": "2014-08-25",
+   "score": 2,
+   "why": [
+    "date field"
+   ]
+  },
+  {
+   "service": "2022SmokeTesting",
+   "itemId": "6a8942d781e7436aa8b9d323021a9fda",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/2022SmokeTesting/FeatureServer/0",
+   "name": "Basins",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "SWATSubBasins",
+   "itemId": "3a16e2d67fff41539459dc9ce65203d9",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SWATSubBasins/FeatureServer/0",
+   "name": "OEWRI_SubBasin_Boundary",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/0",
+   "name": "Mental Health",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/1",
+   "name": "Poverty",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/2",
+   "name": "No High School Diploma",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/3",
+   "name": "Unemployed",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/4",
+   "name": "Living Alone",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/5",
+   "name": "Uninsured",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/6",
+   "name": "Alcohol Expenditure",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/7",
+   "name": "No Leisure Time",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/8",
+   "name": "Inadequate Sleep Habits",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/9",
+   "name": "Tobacco Use",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "MentalHealthTemplate",
+   "itemId": "adf0c23fc9ec46ffaa624067b173a794",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MentalHealthTemplate/FeatureServer/10",
+   "name": "Total Score",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Hispanic or Latino",
+   "itemId": "253f5157769041c6bcb2772cb818e9ff",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Hispanic_or_Latino/FeatureServer/39",
+   "name": "Hispanic or Latino",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Two or More Races",
+   "itemId": "15e256c7570e4bc0940b709693c103c0",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Two_or_More_Races/FeatureServer/38",
+   "name": "Two or More Races",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "SidewalkDataReCollection",
+   "itemId": "40700843dd414168978205d792ffb04e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SidewalkDataReCollection/FeatureServer/14",
+   "name": "3+ Lane Streets",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "STATE"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "Native Hawaiian and Other Pacific Islander Alone",
+   "itemId": "0afdace427c44117946947d0328825cf",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Native_Hawaiian_and_Other_Pacific_Islander_Alone/FeatureServer/36",
+   "name": "Native Hawaiian and Other Pacific Islander Alone",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "White Alone",
+   "itemId": "12747d8443fc41ed9afcc6c99448daf2",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/White_Alone/FeatureServer/32",
+   "name": "White Alone",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Asian Alone",
+   "itemId": "b3902b77de954542890307a54b58849f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Asian_Alone/FeatureServer/35",
+   "name": "Asian Alone",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Black or African American Alone",
+   "itemId": "b43074c7413b4353bc2f2fd6894129cb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Black_or_African_American_Alone/FeatureServer/33",
+   "name": "Black or African American Alone",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "DowntownStreetScapes",
+   "itemId": "1a659ef0b59146adaa0b82c272556500",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/DowntownStreetScapes/FeatureServer/0",
+   "name": "DowntownStreetScapes",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [
+    "STATE"
+   ],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "status field"
+   ]
+  },
+  {
+   "service": "American Indian or Alaska Native Alone",
+   "itemId": "3e77bbe3b2ee4cffbf29dea584721cd8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/American_Indian_or_Alaska_Native_Alone/FeatureServer/34",
+   "name": "American Indian or Alaska Native Alone",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Some Other Race Alone",
+   "itemId": "a3a4d26e9eb24dafa7ee9f4cd482a53d",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Some_Other_Race_Alone/FeatureServer/37",
+   "name": "Some Other Race Alone",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Parks_Parks",
+   "itemId": "ae9016a9199a4e8a87015da87b0c0724",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Parks_Parks/FeatureServer/1",
+   "name": "Parks_Parks",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "WIC Clinics",
+   "itemId": "a2e5ee309e614f7fa970a260df45224e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/WIC_Clinics/FeatureServer/0",
+   "name": "WICclinics",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Playspace",
+   "itemId": "ccabd6ef5f604468ad059a4caa49f742",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Playspace/FeatureServer/0",
+   "name": "PlayspacePoints",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Missing_Curb_Ramp",
+   "itemId": "ebadb73621f4418fa479a78fe610a17e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Missing_Curb_Ramp/FeatureServer/20",
+   "name": "Missing_Curb_Ramp",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "FoodSupportSites",
+   "itemId": "69c337496dc243f2bef67939b9509d5a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/FoodSupportSites/FeatureServer/0",
+   "name": "Support Sites 062019",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Curb_Ramp",
+   "itemId": "058a2a11b2854ff98686352637752af5",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Curb_Ramp/FeatureServer/19",
+   "name": "Curb_Ramp",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Non_Compliant",
+   "itemId": "d1b4a27084b841fe87a4138796065f41",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Non_Compliant/FeatureServer/0",
+   "name": "Non_Compliant",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Vacant Properties",
+   "itemId": "f7bb45c2ef4f4878adbcfdb9ded4efd7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Vacant_Properties/FeatureServer/5",
+   "name": "Special Tax Bill Properties: Abatement Fees",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Vacant Properties",
+   "itemId": "f7bb45c2ef4f4878adbcfdb9ded4efd7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Vacant_Properties/FeatureServer/2",
+   "name": "Special Tax Bill Properties",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Vacant Properties",
+   "itemId": "f7bb45c2ef4f4878adbcfdb9ded4efd7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Vacant_Properties/FeatureServer/4",
+   "name": "Vacant Residential Lots",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Vacant Properties",
+   "itemId": "f7bb45c2ef4f4878adbcfdb9ded4efd7",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Vacant_Properties/FeatureServer/7",
+   "name": "Vacant Commercial Lots",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Sewer Cleaning Areas",
+   "itemId": "efd704edb5b34d67baef9df012ece99e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sewer_Cleaning_Areas/FeatureServer/15",
+   "name": "CleaningAreas",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Springfield_Colleges_Universities",
+   "itemId": "30230bc1953546029214063178ed71e6",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Springfield_Colleges_Universities/FeatureServer/0",
+   "name": "Springfield Colleges Universities",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "FEMA Effective Floodplain",
+   "itemId": "7eb17da8041e4b8aa907040d095dbfe3",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/FEMA_Effective_Floodplain/FeatureServer/0",
+   "name": "FEMA Effective Floodplain",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Trash Census Map_WFL1",
+   "itemId": "49ade78f6f4948269862e85a255064f8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Trash_Census_Map_WFL1/FeatureServer/24",
+   "name": "SpringfieldCityLimits",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Trash Census Map_WFL1",
+   "itemId": "49ade78f6f4948269862e85a255064f8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Trash_Census_Map_WFL1/FeatureServer/0",
+   "name": "CouncilZones",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Trash Census Map_WFL1",
+   "itemId": "49ade78f6f4948269862e85a255064f8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Trash_Census_Map_WFL1/FeatureServer/25",
+   "name": "Outline",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Trash Census Map_WFL1",
+   "itemId": "49ade78f6f4948269862e85a255064f8",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Trash_Census_Map_WFL1/FeatureServer/26",
+   "name": "Color",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "New HDF Zones 2026_WFL1",
+   "itemId": "4f3f7e7379a04c599befed82600703b1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/New_HDF_Zones_2026_WFL1/FeatureServer/0",
+   "name": "Anchor Points",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "New HDF Zones 2026_WFL1",
+   "itemId": "4f3f7e7379a04c599befed82600703b1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/New_HDF_Zones_2026_WFL1/FeatureServer/2",
+   "name": "New Zones Scenario C",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "New HDF Zones 2026_WFL1",
+   "itemId": "4f3f7e7379a04c599befed82600703b1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/New_HDF_Zones_2026_WFL1/FeatureServer/3",
+   "name": "City Limits",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Neighborhoods_Team_Update",
+   "itemId": "a8e9f9a8a2e34a1d8717afab72e211e3",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Neighborhoods_Team_Update/FeatureServer/0",
+   "name": "Neighborhoods_Team",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Destinations_Team_Update",
+   "itemId": "7223704d7c3d4e9d8b3de03e7e95ee9f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Destinations_Team_Update/FeatureServer/0",
+   "name": "Destinations_Team",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Employment_Team_Update",
+   "itemId": "dd2fb58460974b58b2d2ccf47f944395",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Employment_Team_Update/FeatureServer/0",
+   "name": "Employment_Team",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Renew Jordan Creek",
+   "itemId": "6563be63419c484e9e7147e219c584cb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Renew_Jordan_Creek/FeatureServer/0",
+   "name": "Renew Jordan Creek",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Corridors_Team_Update",
+   "itemId": "a7ab2d5c88de4308abf82b516ff6be24",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Corridors_Team_Update/FeatureServer/0",
+   "name": "Corridors_Team",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Landmarks Board Labels",
+   "itemId": "f94ee10252f74ab88289d8f7b9e10a71",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Landmarks_Board_Labels/FeatureServer/0",
+   "name": "For_Labeling",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Landfill Cells",
+   "itemId": "ce03005d26124e62845938053ffd21c1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Landfill_Cells/FeatureServer/5",
+   "name": "Landfill Cells",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "CC Placetype Outline",
+   "itemId": "381dea7e722748dda8a7e9cd76d81b7f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/CC_Placetype_Outline/FeatureServer/0",
+   "name": "Center City Placetype",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Lone_Pine_NID__Assessments",
+   "itemId": "39f920c61f4e47c8a787b1578164d679",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Lone_Pine_NID__Assessments/FeatureServer/0",
+   "name": "Lone_Pine_NID__Assessments",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Project Area",
+   "itemId": "489f07c3b2044f3c9ca7094635e51093",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Project_Area/FeatureServer/0",
+   "name": "Project Area",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Route 66 2026_WFL1",
+   "itemId": "e806feec57934273b0891e15a115c104",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Route_66_2026_WFL1/FeatureServer/1",
+   "name": "Event Locations",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "SGF_Sports_CID",
+   "itemId": "21fb9e86a17047488f6c724988393337",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SGF_Sports_CID/FeatureServer/0",
+   "name": "SGF_Sports_CID_Final",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Commercial Street National Historic District Boundaries",
+   "itemId": "4a94d569b5f649359725b66a6351b46f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Commercial_Street_National_Historic_District_Boundaries/FeatureServer/5",
+   "name": "Historic District Boundaries",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "North Glenstone CID Boundary",
+   "itemId": "82451b7a95cd47bbadd373625bf90c16",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/North_Glenstone_CID_Boundary/FeatureServer/0",
+   "name": "North_Glenstone_CID_Boundary",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "HLA_FunctionalSubareas",
+   "itemId": "f7c3ad02163746919c6b495c7830216b",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HLA_FunctionalSubareas/FeatureServer/88",
+   "name": "HLA_FunctionalSubareas",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "NeighServArea",
+   "itemId": "8f7506bec11445df9c0be3a2f68d5fbb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/NeighServArea/FeatureServer/0",
+   "name": "NeighServArea",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "SGF_Sports_CID_Final",
+   "itemId": "3e7b3bc1793441ada054182bdd9c1567",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/SGF_Sports_CID_Final/FeatureServer/0",
+   "name": "SGF_Sports_CID_Final",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "UrbanStudyArea",
+   "itemId": "e53cc02e8107402cb1925928e42a3c19",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/UrbanStudyArea/FeatureServer/5",
+   "name": "UrbanStudyArea",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Greenways Points of Concern view",
+   "itemId": "662945ce81e74633bc0038ecb375dcdd",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Greenways_Points_of_Concern_view/FeatureServer/0",
+   "name": "Points of Concern",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Victory Mission",
+   "itemId": "23225bb937c840ba9eedd1838fb1fedf",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Victory_Mission/FeatureServer/0",
+   "name": "Victory Mission",
+   "geometryType": "esriGeometryPoint",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Corridors Team Summary",
+   "itemId": "9e14553c5aa24cdf9ab6ebf2a5dd88d1",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Corridors Team Summary/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Destinations Team Summary",
+   "itemId": "f198aabea364437f9e9d09057a250f17",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Destinations Team Summary/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Neighborhoods Team Summary",
+   "itemId": "5b753a5057c64970b5c402d9e59e813c",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Neighborhoods Team Summary/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Corridors Summary",
+   "itemId": "961393167c8e41189139559293c39dc5",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Corridors Summary/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Neighborhoods Summary",
+   "itemId": "54a9f7ee7e224e78a46230df6a78e0be",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Neighborhoods Summary/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Destinations Summary",
+   "itemId": "738da25073914cf9974d1cad69b8b7ae",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Destinations Summary/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Employment Team Summary",
+   "itemId": "b29b81b2caae4b8688f052811379d10e",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Employment Team Summary/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "Employment Summary",
+   "itemId": "a104152fcb7647fc9b3c4930104d0fc5",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Employment Summary/FeatureServer/0",
+   "name": "resultLayer",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "pl29_d90_shp",
+   "itemId": "9b6f354c24044d1e9af01a06503f7806",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/pl29_d90_shp/FeatureServer/0",
+   "name": "pl29_d90_shp",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "JC0104Boundary",
+   "itemId": "16b3f6956a014d719aa8242881f81c7f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/JC0104Boundary/FeatureServer/0",
+   "name": "Jordan Creek 01-04 Boundary",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "PHASE 8 Smoke Testing Boundary",
+   "itemId": "5869b517b0ca437ca81da37a6ef1203a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Map/FeatureServer/0",
+   "name": "ProjectBoundaryFinal",
+   "geometryType": "esriGeometryPolygon",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 2,
+   "why": [
+    "geometry"
+   ]
+  },
+  {
+   "service": "FEMA Base Flood Elevations",
+   "itemId": "a971526c96ca4fcfbf1eaa05f6383ed6",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/FEMA_Base_Flood_Elevations/FeatureServer/7",
+   "name": "FEMA Base Flood Elevations",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield GIS",
+    "itemLicenseInfo": "<a href='https://www.springfieldmo.gov/disclaimer' target='_blank' rel='nofollow ugc noopener noreferrer'>Disclaimer</a>",
+    "accessInformation": "City of Springfield GIS"
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "HistoricStreetCarRoutes",
+   "itemId": "5c6458b18c7b42ad8bd5cde8d3057823",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/HistoricStreetCarRoutes/FeatureServer/4",
+   "name": "HistoricStreetCarRoutes",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Streams",
+   "itemId": "fbc6383e06644f71bbb4c9a9cff386ba",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Streams/FeatureServer/44",
+   "name": "Streams",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "The Link",
+   "itemId": "2258960902dc46a4a24b7094803091de",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/The_Link/FeatureServer/37",
+   "name": "The Link",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Ungap the Map Westside RAISE GRANT",
+   "itemId": "4b512626ebbd49b586b7e64af6b55222",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Ungap_the_Map_Westside_RAISE_GRANT/FeatureServer/151",
+   "name": "Raise GAPS ",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Ungap the Map Westside RAISE GRANT",
+   "itemId": "4b512626ebbd49b586b7e64af6b55222",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Ungap_the_Map_Westside_RAISE_GRANT/FeatureServer/78",
+   "name": "Future Trail in Progress",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Ungap the Map Westside RAISE GRANT",
+   "itemId": "4b512626ebbd49b586b7e64af6b55222",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Ungap_the_Map_Westside_RAISE_GRANT/FeatureServer/98",
+   "name": "Completed Trail RAISE Connection",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Stormwater Lines",
+   "itemId": "a247785f9b8444a4bc6ad7802c59f606",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Stormwater_Lines/FeatureServer/30",
+   "name": "Stormwater Lines",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Legal Tracts of Record",
+   "itemId": "4a6ea6b7b0164af6ba8e173736c4cbf0",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Legal_Tracts_of_Record/FeatureServer/41",
+   "name": "Legal Tracts of Record",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Sidewalks",
+   "itemId": "dafccb4816ee4a23b7637c17cba1a0a5",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Sidewalks/FeatureServer/45",
+   "name": "Sidewalks",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "On Street Bike Routes",
+   "itemId": "3aee028b77b34de4995aec36014feb5f",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/On_Street_Bike_Routes/FeatureServer/36",
+   "name": "Bike Routes",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "StreambankErosion",
+   "itemId": "5ee2656523c24e8080adb6aae7fd17eb",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/StreambankErosion/FeatureServer/0",
+   "name": "GC2017_Streambank_Erosion",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Rehab_Group5Batch3",
+   "itemId": "0faaf512dfb64d83bb335541cefe1f04",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Rehab_Group5Batch3/FeatureServer/0",
+   "name": "Batch3v1",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Rehab_Group5Batch3",
+   "itemId": "0faaf512dfb64d83bb335541cefe1f04",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Rehab_Group5Batch3/FeatureServer/1",
+   "name": "Batch3v2",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Contours 2020",
+   "itemId": "3f1440ca8bf34f328ac6948ceff80e2a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Contours_2020/FeatureServer/0",
+   "name": "Contours 50ft 2020",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Contours 2020",
+   "itemId": "3f1440ca8bf34f328ac6948ceff80e2a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Contours_2020/FeatureServer/1",
+   "name": "Contours 25ft 2020",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Contours 2020",
+   "itemId": "3f1440ca8bf34f328ac6948ceff80e2a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Contours_2020/FeatureServer/2",
+   "name": "Contours 10ft 2020",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Contours 2020",
+   "itemId": "3f1440ca8bf34f328ac6948ceff80e2a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Contours_2020/FeatureServer/3",
+   "name": "Contours 5ft 2020",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Contours 2020",
+   "itemId": "3f1440ca8bf34f328ac6948ceff80e2a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Contours_2020/FeatureServer/4",
+   "name": "Contours 2ft 2020",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Contours 2020",
+   "itemId": "3f1440ca8bf34f328ac6948ceff80e2a",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/Contours_2020/FeatureServer/5",
+   "name": "Contours 1ft 2020",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": "City of Springfield, Missouri",
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "MO_2021_TIGER_Primary_Secondary_Roads",
+   "itemId": "8fa69c03ae4340e387ce6ed70c9b8526",
+   "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/MO_2021_TIGER_Primary_Secondary_Roads/FeatureServer/0",
+   "name": "MO_2021_TIGER_Primary_Secondary_Roads",
+   "geometryType": "esriGeometryPolyline",
+   "dateFields": [],
+   "statusFields": [],
+   "newestMs": null,
+   "recent45": null,
+   "license": {
+    "copyrightText": null,
+    "itemLicenseInfo": null,
+    "accessInformation": null
+   },
+   "newest": null,
+   "score": 0,
+   "why": []
+  },
+  {
+   "service": "Urban Service Area",
+   "url": "https://maps.springfieldmo.gov/hosted/rest/services/Hosted/Open_Data/FeatureServer/38",
+   "error": "Token Required",
+   "score": -1,
+   "why": []
+  }
+ ]
+}
