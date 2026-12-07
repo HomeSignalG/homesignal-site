@@ -18424,7 +18424,6 @@
         "lng": "__lng",
         "case_number": "project_id"
       },
-      "file_date_label": "Project start date",
       "use_type_const": "Utility",
       "status_to_bucket": {
         "proposed": [
@@ -18469,7 +18468,6 @@
         "lat": "__lat",
         "lng": "__lng"
       },
-      "file_date_label": "Project start date",
       "type_map": {
         "Mobility and Safety": "Utility",
         "Transit": "Utility",
@@ -18523,7 +18521,6 @@
         "case_number": "facts_id"
       },
       "file_date_kind": "completed",
-      "file_date_label": "Treatment completed",
       "use_type_const": "Industrial",
       "status_to_bucket": {
         "proposed": [],
@@ -18562,7 +18559,6 @@
         "case_number": "facts_id"
       },
       "file_date_kind": "completed",
-      "file_date_label": "Treatment completed",
       "use_type_const": "Development",
       "status_to_bucket": {
         "proposed": [],
@@ -18601,7 +18597,6 @@
         "case_number": "facts_id"
       },
       "file_date_kind": "completed",
-      "file_date_label": "Treatment completed",
       "use_type_const": "Development",
       "status_to_bucket": {
         "proposed": [],
