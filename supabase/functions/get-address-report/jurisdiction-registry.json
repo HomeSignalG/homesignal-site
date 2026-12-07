@@ -1887,13 +1887,17 @@
           "Final Permit - Well Deepened",
           "Post Construction Review Requested"
         ],
+        "denied": [
+          "Application Denied"
+        ],
+        "withdrawn": [
+          "Application Withdrawn"
+        ],
         "exclude": [
           "NA",
           "Application Received",
           "Application Information Requested",
           "Application Hold",
-          "Application Withdrawn",
-          "Application Denied",
           "Well Abandoned",
           "Well Replaced - Abandonment Required",
           "Dry Hole Abandoned",
@@ -18483,15 +18487,15 @@
       },
       "status_to_bucket": {
         "proposed": [
-          "Not Started",
-          "On Hold"
+          "Not Started"
         ],
         "approved": [
           "In Progress"
         ],
         "operating": [],
         "exclude": [
-          "Complete"
+          "Complete",
+          "On Hold"
         ]
       },
       "spatial_zip_radius_mi": 2,
