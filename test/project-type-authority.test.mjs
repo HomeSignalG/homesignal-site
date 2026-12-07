@@ -91,7 +91,7 @@ for (const re of FORBIDDEN) ok(!re.test(PT_CODE), `3a lib/project-type.js code c
   vm.runInContext(PT_SRC, ctx);
   const HS = ctx.HS;
   ok(HS && typeof HS.canonicalProjectType === 'function', '3b loads in a context with no window and no document');
-  ok(JSON.stringify(Object.keys(HS).sort()) === JSON.stringify(['CATEGORY_REGISTRY', 'canonicalProjectType',
+  ok(JSON.stringify(Object.keys(HS).sort()) === JSON.stringify(['CATEGORY_REGISTRY', 'CORE_TYPE_KEYS', 'canonicalProjectType',
     'canonicalFacilityType', 'canonicalLifecycle', 'categoryFor', 'classifyFacilityOverlayType', 'classifyProjectType', 'projectType',
     // The national record stage and activity vocabulary (2026-11-01, docs/lifecycle-classification-audit-2026-11-01.md):
     // the same lifecycle vocabulary, one level down. Pinned by test/record-lifecycle-vocabulary.test.mjs.
@@ -130,6 +130,11 @@ const CASES = [
   [{ type: 'Development', name: '595 Pikeland Avenue' }, 'other', 'generic bucket, name states no class → honest fallback'],
   [{ type: 'unclassified', name: 'Del Valle High School' }, 'civic', 'name phase'],
   [{ type: '', name: '' }, 'other', 'nothing stated → other'],
+  // EXTRA types (founder 2026-12-07): stated by the source's own use_type, never from a name.
+  [{ type: 'Water & drainage', name: 'Cherry Creek channel improvements' }, 'water', 'stated extra type'],
+  [{ type: 'Energy & utilities', name: 'Substation upgrade' }, 'energy', 'stated extra type'],
+  [{ type: 'Forest management', name: 'Hazardous fuels treatment' }, 'forest', 'stated extra type'],
+  [{ type: 'Wetlands & waters', name: 'Section 404 notice' }, 'wetlands', 'stated extra type'],
 ];
 for (const [row, want, why] of CASES) {
   const c = HS.canonicalProjectType(row);
