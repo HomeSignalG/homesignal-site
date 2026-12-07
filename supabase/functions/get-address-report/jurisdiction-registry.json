@@ -3105,8 +3105,8 @@
       "registry_id": "clark-county-active-dev-permits",
       "geocode_assemble": true,
       "platform": "arcgis",
-      "service_url": "https://gis.clark.wa.gov/arcgisfed/rest/services/DevelopmentPermits/ActiveDevelopmentPermits/FeatureServer/0",
-      "dataset_url": "https://gis.clark.wa.gov/gishome/",
+      "service_url": "https://gis.clark.wa.gov/arcgisfed/rest/services/DevelopmentPermits/ProposedDevelopments_PublicView/FeatureServer/0",
+      "dataset_url": "https://clark.wa.gov/community-development/permit-status",
       "jurisdiction": "Clark County",
       "coverage": [
         {
@@ -3133,27 +3133,54 @@
         "proposed": [
           "In Review",
           "Applicant Revisions",
-          "Findings"
+          "Findings",
+          "Pre-Review",
+          "In Applicant Review",
+          "Hearing/Meeting",
+          "Submitted"
         ],
         "approved": [
-          "Decision - Approved"
+          "Decision - Approved",
+          "Closed - Approved"
         ],
         "operating": [],
         "exclude": [
-          "On Hold"
+          "On Hold",
+          "Cancelled",
+          "Void",
+          "Draft",
+          "Payment Pending",
+          "Application Incomplete"
         ],
         "denied": [
-          "Decision - Denied"
+          "Decision - Denied",
+          "Closed - Denied"
+        ],
+        "withdrawn": [
+          "Withdrawn"
         ]
       },
       "type_map": {
+        "Final Land Use Review": "Development",
         "Other Land Use Review": "Development",
         "Preliminary Land Division": "Development",
         "Preliminary Site Plan": "Development",
         "Special Land Use Review": "Development"
       },
+      "include_types": [
+        "Final Land Use Review",
+        "Other Land Use Review",
+        "Preliminary Land Division",
+        "Preliminary Site Plan",
+        "Special Land Use Review"
+      ],
+      "observed_types_unreviewed": [
+        "Pre-Application Conference",
+        "Post Decision"
+      ],
       "spatial_zip_radius_mi": 3,
-      "_receipts": "2026-07-15: max Received 2026-05-22 (ACTIVE-cases layer, small + self-pruning -> no recency window); 6 statuses + 4 SpecificType values VERBATIM via returnDistinctValues; per-record PublicNoticeURL (DecisionURL/StaffReportURL also present); no ZIP column -> spatial_zip_radius_mi 3 with own XY points. REAL server path is gis.clark.wa.gov/arcgisfed/ - the /arcgis/ and /gisserver/ roots 404 (the recon 'dead' was a wrong-URL guess); found via org-scoped AGO search (orgid:ylxwjFBdCPBzP16d). | 2026-07-27 icon-completeness pass: live groupBy over the whole layer returned 5 StatusDescription values (On Hold 58 / In Review 32 / Decision - Approved 19 / Findings 12 / Decision - Denied 1), all mapped \u2014 an ACTIVE development-permit layer carries no completed state, so operating:[]. *** GEOMETRY FIX 2026-08-05 (national \u00a70n sweep): same defect. Layer is a Feature Layer with esriGeometryPoint ('ActiveDevelopmentPermits') on the county's own server; 74 of 296 records unpinned (75.0%), the rest geocoded rather than source-pinned. *** 2026-08-18 FLEET RULING (hold/stalled -> exclude): 'On Hold' moved proposed->exclude \u2014 pausing is not proposing; a held project supports neither resident claim."
+      "recency_days": 730,
+      "_receipts": "2026-07-15: max Received 2026-05-22 (ACTIVE-cases layer, small + self-pruning -> no recency window); 6 statuses + 4 SpecificType values VERBATIM via returnDistinctValues; per-record PublicNoticeURL (DecisionURL/StaffReportURL also present); no ZIP column -> spatial_zip_radius_mi 3 with own XY points. REAL server path is gis.clark.wa.gov/arcgisfed/ - the /arcgis/ and /gisserver/ roots 404 (the recon 'dead' was a wrong-URL guess); found via org-scoped AGO search (orgid:ylxwjFBdCPBzP16d). | 2026-07-27 icon-completeness pass: live groupBy over the whole layer returned 5 StatusDescription values (On Hold 58 / In Review 32 / Decision - Approved 19 / Findings 12 / Decision - Denied 1), all mapped \u2014 an ACTIVE development-permit layer carries no completed state, so operating:[]. *** GEOMETRY FIX 2026-08-05 (national \u00a70n sweep): same defect. Layer is a Feature Layer with esriGeometryPoint ('ActiveDevelopmentPermits') on the county's own server; 74 of 296 records unpinned (75.0%), the rest geocoded rather than source-pinned. *** 2026-08-18 FLEET RULING (hold/stalled -> exclude): 'On Hold' moved proposed->exclude \u2014 pausing is not proposing; a held project supports neither resident claim. | 2026-12-07 SUBSCRIBER ZIP 98684 (Vancouver, Clark WA): repointed from ActiveDevelopmentPermits (115 rows, 79 distinct permits, newest Received 2026-11-12, all 79 also in the Proposed layer) to ProposedDevelopments_PublicView on the same server (8,927 rows, Received to 2026-12-04, 937 near 98684, 13 in the last 45 days). Same columns. Pre-Application Conference (2,701) and Post Decision (213) are not applications and are left out by include_types; 17 StatusDescription values and 7 SpecificType values enumerated by groupBy. Link columns are empty on closed and new rows, so those rows carry the county's own permit status page (dataset precision, connector fallback); rows with PublicNoticeURL keep their record link. 730-day window on Received."
     },
     {
       "registry_id": "minneapolis-ccs-permits",

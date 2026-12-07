@@ -255,7 +255,7 @@
   },
   "clark-county-active-dev-permits": {
    "agency": "Clark County",
-   "dataset": "gis.clark.wa.gov, service DevelopmentPermits/ActiveDevelopmentPermits"
+   "dataset": "gis.clark.wa.gov, service DevelopmentPermits/ProposedDevelopments_PublicView"
   },
   "clark-county-active-projects": {
    "agency": "Clark County, Nevada — Public Works",
