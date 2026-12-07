@@ -160,7 +160,7 @@
   {
    "categoryKey": "wetlands",
    "label": "Wetlands & waters",
-   "shape": "trapezoid"
+   "shape": "wave"
   }
  ],
  "lifecycle_chips": [
@@ -1955,7 +1955,7 @@
   },
   "wetlands": {
    "label": "Wetlands & waters",
-   "symbol": "trapezoid"
+   "symbol": "wave"
   }
  },
  "zip": "78617"

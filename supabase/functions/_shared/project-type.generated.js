@@ -72,7 +72,7 @@
     water:          { key: 'water',          label: 'Water & drainage',       symbol: 'drop',      legend: true, extra: true },
     energy:         { key: 'energy',         label: 'Energy & utilities',     symbol: 'bolt',      legend: true, extra: true },
     forest:         { key: 'forest',         label: 'Forest management / tree removal', symbol: 'star', legend: true, extra: true },
-    wetlands:       { key: 'wetlands',       label: 'Wetlands & waters',      symbol: 'trapezoid', legend: true, extra: true },
+    wetlands:       { key: 'wetlands',       label: 'Wetlands & waters',      symbol: 'wave', legend: true, extra: true },
     facility:       { key: 'facility',       label: 'Regulated facility',     symbol: 'square',   legend: true, isFacility: true }
   };
   HS.CATEGORY_REGISTRY = CATEGORY_REGISTRY;

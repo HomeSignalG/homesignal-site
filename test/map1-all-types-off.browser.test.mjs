@@ -176,7 +176,7 @@ const verify = () => page.evaluate(() => window.__HS_VERIFY);
 
 await load('20171');
 const KEYS = await allKeys();
-ok(KEYS.length === 7, 'setup: 7 Type chips carry data-cat — Regulated facility is NOT one', KEYS.join(','));
+ok(KEYS.length === 11, 'setup: 11 Type chips (7 core + 4 extra) carry data-cat — Regulated facility is NOT one', KEYS.join(','));
 ok(KEYS.indexOf('facility') === -1, 'setup: the Type row does not offer "Regulated facility"');
 ok(await regOn(), 'setup: the Regulatory records switch is ON by default (fail-open)');
 ok((await pins()) === 3, 'setup: the three production records render', await pins());
