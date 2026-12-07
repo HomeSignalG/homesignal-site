@@ -238,8 +238,8 @@ ok(hdStyle.every(h => h.size > chipStyle.key),
   '1c4: ...and the map key is subordinate to all three', JSON.stringify(chipStyle));
 const typeLabels = await page.evaluate(() =>
   Array.from(document.querySelectorAll('#mapkeyShapes .typechip .t')).map(t => t.textContent.trim()));
-ok(typeLabels.length === 7 && !typeLabels.some(l => /regulated facility/i.test(l)),
-  '1d: the Type row is the seven project types and offers no "Regulated facility"', typeLabels.join(' / '));
+ok(typeLabels.length === 11 && !typeLabels.some(l => /regulated facility/i.test(l)),
+  '1d: the Type row is the seven core project types plus four extra Types and offers no "Regulated facility"', typeLabels.join(' / '));
 // Reads `.stagechip .t` because the Stage chip is a <label> wrapping a real checkbox, not a
 // <span> toggle — the row became a multi-select checkbox group (test/map1-stage-filter-chips
 // .browser.test.mjs). The CLAIM below is unchanged; only the element it hangs on moved.
