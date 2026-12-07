@@ -282,6 +282,10 @@
    "agency": "Coconino County, Arizona",
    "dataset": "services1.arcgis.com, service County_Permits"
   },
+  "colorado-cor4-construction-stormwater": {
+   "agency": "U.S. EPA ECHO, ICIS-NPDES: Colorado construction stormwater certificates (permit COR400000)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
   "colorado-dwr-well-permits": {
    "agency": "Colorado Division of Water Resources (well permits)",
    "dataset": "data.colorado.gov, dataset wumm-7awb",
@@ -780,7 +784,7 @@
   },
   "nj-stip-projects": {
    "agency": "New Jersey Department of Transportation",
-   "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations",
+   "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations__FY_24_33__",
    "status_const": "Programmed"
   },
   "nvdot-project-boundaries": {
