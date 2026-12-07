@@ -1,4 +1,8 @@
--- hs_subscriber_zip_health: count each government meetings feed's meetings ONCE per ZIP, not once per feed (PROPOSAL, NOT APPLIED).
+-- hs_subscriber_zip_health: count each government meetings feed's meetings ONCE per ZIP, not once per feed.
+-- APPLIED 2026-12-07 on the founder's approval, as migration subscriber_zip_health_meetings_once_20261207 (the DO block below, unchanged).
+--   Verified after the apply: live body md5 13d15c83... -> 68669b3a86801162f7de66588ea8cb46; owner, ACL, security definer, stable and
+--   search_path unchanged; a hash of every top-level result field is identical before and after for all 9 subscriber ZIPs
+--   (the three unordered lists compared as sorted sets); execution 3,228 ms -> 869 ms, measured one after the other.
 --
 -- WHY (measured read-only on production, 2026-12-05): _hs_subscriber_zip_health_core() counts meetings per feed with a LATERAL subquery
 --   (select count(*), max(meeting_date), max(created_at) from public.meetings m where m.feed_id = fd.feed_id)
