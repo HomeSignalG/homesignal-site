@@ -1,4 +1,4 @@
--- PUBLIC STORAGE BUCKET `county-permits` (founder, 2026-12-04, Spokane County permit list step 2/5). NOT APPLIED.
+-- PUBLIC STORAGE BUCKET `county-permits` (founder, 2026-12-04, Spokane County permit list step 2/5). ALREADY APPLIED: the bucket was created 2026-12-05 22:41Z and read back 2026-12-07 as exactly this file describes (public, 25 MB, three types, no storage.objects policy, 4 objects). Do NOT run this file again: its first guard raises when the bucket exists, by design.
 --
 -- Holds derived CSVs of county permit lists that a county publishes only as a spreadsheet or in another form no registry
 -- connector reads. Each object is built by a runner from the county's own file and is read by the registry's `csv` connector
