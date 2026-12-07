@@ -291,6 +291,14 @@
    "dataset": "data.colorado.gov, dataset wumm-7awb",
    "date_label": "Well permit issued"
   },
+  "colorado-ecmc-approved-permits": {
+   "agency": "Colorado Energy & Carbon Management Commission (ECMC), approved oil and gas well permits (daily shapefile download converted to CSV)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
+  "colorado-ecmc-pending-permits": {
+   "agency": "Colorado Energy & Carbon Management Commission (ECMC), oil and gas well permit applications not yet approved (daily shapefile download converted to CSV)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
   "colorado-springs-planning-applications": {
    "agency": "City of Colorado Springs",
    "dataset": "gis.coloradosprings.gov, service Planning/PlanDevTracker_PRO"

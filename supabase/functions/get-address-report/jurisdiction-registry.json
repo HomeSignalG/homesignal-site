@@ -19232,6 +19232,88 @@
       "recency_days": 365,
       "record_url_precision": "dataset",
       "_receipts": "2026-12-07 EPA ICIS-NPDES COR4 construction stormwater certificates. Colorado's construction stormwater general permit is COR400000 and each site that files for coverage holds a certificate COR4nnnnnn. EPA ECHO publishes them in the ICIS-NPDES bulk download https://echo.epa.gov/files/echodownloads/npdes_downloads.zip (HTTP 200, 356,074,856 bytes on 2026-12-07, refreshed weekly by ECHO's data refresh; no login or key). ICIS_PERMITS.csv carries EFFECTIVE_DATE (the date the permit became effective) and ICIS_FACILITIES.csv the site name, address, ZIP and the geocode ICIS-NPDES itself maintains. The edge function cannot read a 340 MB zip, so a homesignal-ingest runner (scripts/colorado_cor4_convert.py, weekly) filters it to certificates effective in the last 365 days and publishes county-permits/colorado-cor4/permits.csv beside manifest.json and LICENSE.txt. Measured 2026-12-07: 20,972 COR4 rows in the file, 1,506 effective in the window (newest 2026-12-02), all 1,506 with a ZIP, 1,488 with the file's own point (98.8%); no third-party geocoder is used. STATUS over the window: Effective 1,449 and Administratively Continued (in the file, 568 in all years) are approved (an effective certificate authorizes land disturbance; it does not say work began or ended, CLAUDE.md 7.12a); Terminated 56 and Expired 1 are excluded because EPA's status does not say whether the site was finished or abandoned. TYPE: one constant type, mapped to Development (use_type), which draws as Other project: this is land disturbance (clearing, grading, stockpiling at a site of one acre or more under a Colorado construction stormwater certificate), not a building permit. The site name is FACILITY_NAME; the permittee (PERMIT_NAME, a company or a person) is never carried, and a name containing RESIDENCE/CABIN/SFR/SFD is replaced by 'Residential construction site' and bracketed text is dropped (41 of 1,506). record_url is the ECHO data-downloads page (dataset precision): a per-site ECHO Detailed Facility Report link was not used because that page is rendered by script and a bogus id returns the same HTTP 200 shell, so it could not be verified without a browser. TERMS (quoted, https://www.epa.gov/web-policies-and-procedures/epa-disclaimers, read 2026-12-07): 'Unless otherwise specified, geospatial data produced by the EPA is by default in the public domain and is not subject to domestic copyright protection under 17 U.S.C. 105.' and 'These documents may be freely distributed and used for non-commercial, scientific and educational purposes. Commercial use of the documents available from the EPA websites may be protected under the U.S. and Foreign Copyright Laws. Individual documents on the EPA website may have different copyright conditions, and that will be noted in those documents.' The ECHO data-downloads page and the ICIS-NPDES download summary state no separate license. Commercial reuse: not barred (permit and facility records are EPA's own federal data); the generic EPA copyright note is conditional ('may be protected') and names no restriction on this file."
+    },
+    {
+      "registry_id": "colorado-ecmc-approved-permits",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/county-permits/colorado-ecmc/permits.csv",
+      "dataset_url": "https://ecmc.colorado.gov/data-maps-reports/downloadable-data-documents",
+      "jurisdiction": "Colorado Energy & Carbon Management Commission (ECMC), approved oil and gas well permits (daily shapefile download converted to CSV)",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": "description",
+        "status_raw": "status",
+        "type_source": "permit_type",
+        "file_date": "approved_date",
+        "case_number": "permit_number",
+        "lat": "lat",
+        "lng": "lng"
+      },
+      "file_date_kind": "issued",
+      "type_map": {
+        "Drill": "Energy & utilities",
+        "Recomplete": "Energy & utilities",
+        "Deepen": "Energy & utilities",
+        "Reenter": "Energy & utilities"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Approved"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "record_url_template": "https://ecmc.state.co.us/cogisdb/Facility/FacilityDetail?api={api}",
+      "record_url_precision": "record",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 3,
+      "_receipts": "2026-12-07 Colorado ECMC oil and gas permits. First-party state source: the Colorado Energy & Carbon Management Commission's own Downloadable Data & Documents page (HTTP 200 2026-12-07) links daily zipped shapefiles PERMITS_SHP.ZIP and PERMITS_PENDING_SHP.ZIP on ecmc.state.co.us (HTTP 200, Last-Modified Sun, 06 Dec 2026 13:57:40 GMT; no login, token, key or fee). The agency's ArcGIS REST copy needs a token and is not used. The edge function does not read zipped shapefiles, so homesignal-ingest scripts/ecmc_permits_convert.py (daily 15:23 UTC, .github/workflows/ecmc-permits-convert.yml) converts both files into small public CSVs in the county-permits bucket under colorado-ecmc/ (allowlisted columns only: the operator and every other agency column are never read). TERMS (quoted from the agency's metadata): Colorado ECMC (Department of Natural Resources) metadata for PERMITS_SHP and PERMITS_PENDING_SHP, Access_Constraints: None; Use_Constraints: \"There are no restrictions on the use of this data provided that the user accepts the following disclaimer: The Colorado Department of Natural Resources (DNR) is not responsible and shall not be liable to the user for damages of any kind arising out of the use of data or information provided by the DNR, including the installation of the data or information, its use, or the results obtained from its use. Any data or information provided by the DNR is provided \\\"as is\\\" without warranty of any kind, either express or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose. Data or information provided by the DNR shall be used and relied upon only at the user's sole risk, and the user agrees to indemnify and hold harmless the DNR, its officials, officers, and employees from any liability arising out of the use of the data/information provided.\" Commercial reuse is not barred; the disclaimer is carried in LICENSE.txt beside the published CSV and the credit line is in _shared/source-attribution.json. Type: an oil and gas well permit is energy development; use_type is 'Energy & utilities', one of the extra Type names added in claude/colorado-new-type-chips (it is not in the closed six-value vocabulary, so the page falls back to its Type resolver until that change lands). APPROVED PERMITS: 665 rows on 2026-12-07 (Perm_Appr 2023-12-15 .. 2026-12-03, 344 in the last 365 days, all 665 with coordinates inside Colorado); Perm_Type DR 663 / RC 2; Facil_Stat AP on all 665 (Status_Codes.pdf, HTTP 200: AP = approved permit to drill wellbore, not yet reported as spud). Perm_Appr is the permit approval date, so file_date_kind is 'issued' (an approved permit is the issued permit) and the status word the converter writes is 'Approved'. Per-record link: the agency's COGIS Facility Detail page by 8-digit API (api column); three rows checked 2026-12-07, each page found and its Wellbore status date equals Perm_Appr (e.g. 05-001-10690 'AP - 12/3/2026'); a made-up API answers 'Could Not be found'. ZIP scoping: no ZIP column, so spatial_zip_radius_mi 3 on each row's own coordinates. Well permits are one row per wellbore, so a pad with many wells draws many markers at one point. Engine fetch NOT VERIFIED (not deployed)."
+    },
+    {
+      "registry_id": "colorado-ecmc-pending-permits",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/county-permits/colorado-ecmc/pending.csv",
+      "dataset_url": "https://ecmc.colorado.gov/data-maps-reports/downloadable-data-documents",
+      "jurisdiction": "Colorado Energy & Carbon Management Commission (ECMC), oil and gas well permit applications not yet approved (daily shapefile download converted to CSV)",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": "description",
+        "status_raw": "status",
+        "type_source": "permit_type",
+        "file_date": "received_date",
+        "case_number": "doc_number",
+        "lat": "lat",
+        "lng": "lng"
+      },
+      "file_date_kind": "filed",
+      "type_map": {
+        "Drill": "Energy & utilities",
+        "Recomplete": "Energy & utilities",
+        "Deepen": "Energy & utilities",
+        "Reenter": "Energy & utilities"
+      },
+      "status_to_bucket": {
+        "proposed": [
+          "Pending"
+        ],
+        "approved": [],
+        "operating": [],
+        "exclude": []
+      },
+      "record_url_template": "https://ecmc.state.co.us/cogisdb/Resources/Docs?DocNum={doc_number}",
+      "record_url_precision": "record",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 3,
+      "_receipts": "2026-12-07 Colorado ECMC oil and gas permits. First-party state source: the Colorado Energy & Carbon Management Commission's own Downloadable Data & Documents page (HTTP 200 2026-12-07) links daily zipped shapefiles PERMITS_SHP.ZIP and PERMITS_PENDING_SHP.ZIP on ecmc.state.co.us (HTTP 200, Last-Modified Sun, 06 Dec 2026 13:57:40 GMT; no login, token, key or fee). The agency's ArcGIS REST copy needs a token and is not used. The edge function does not read zipped shapefiles, so homesignal-ingest scripts/ecmc_permits_convert.py (daily 15:23 UTC, .github/workflows/ecmc-permits-convert.yml) converts both files into small public CSVs in the county-permits bucket under colorado-ecmc/ (allowlisted columns only: the operator and every other agency column are never read). TERMS (quoted from the agency's metadata): Colorado ECMC (Department of Natural Resources) metadata for PERMITS_SHP and PERMITS_PENDING_SHP, Access_Constraints: None; Use_Constraints: \"There are no restrictions on the use of this data provided that the user accepts the following disclaimer: The Colorado Department of Natural Resources (DNR) is not responsible and shall not be liable to the user for damages of any kind arising out of the use of data or information provided by the DNR, including the installation of the data or information, its use, or the results obtained from its use. Any data or information provided by the DNR is provided \\\"as is\\\" without warranty of any kind, either express or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose. Data or information provided by the DNR shall be used and relied upon only at the user's sole risk, and the user agrees to indemnify and hold harmless the DNR, its officials, officers, and employees from any liability arising out of the use of the data/information provided.\" Commercial reuse is not barred; the disclaimer is carried in LICENSE.txt beside the published CSV and the credit line is in _shared/source-attribution.json. Type: an oil and gas well permit is energy development; use_type is 'Energy & utilities', one of the extra Type names added in claude/colorado-new-type-chips (it is not in the closed six-value vocabulary, so the page falls back to its Type resolver until that change lands). PENDING PERMITS: 206 rows on 2026-12-07 (Recv_Date 2023-01-12 .. 2026-12-04, 182 in the last 365 days, all 206 with coordinates inside Colorado); Perm_Type DR 203 / RC 2 / RE 1. Recv_Date is the date ECMC received the Form 2, so file_date_kind is 'filed' and the status word the converter writes is 'Pending' (Proposed). Per-record link: the agency's COGIS document list for the Form 2 document number (Doc_Num); four rows checked 2026-12-07, each page lists 'FORM 2 SUBMITTED' with the same document number and a date equal to Recv_Date (e.g. 403270803 on 1/12/2023). The page does not discriminate a made-up number (it answers with an unrelated document), so the link is only as good as the Doc_Num; the converter writes it only from the agency's own column. ZIP scoping: spatial_zip_radius_mi 3 on each row's own coordinates. Rows older than recency_days 365 (24 of 206) are not shown. Engine fetch NOT VERIFIED (not deployed)."
     }
   ],
   "carto": [
