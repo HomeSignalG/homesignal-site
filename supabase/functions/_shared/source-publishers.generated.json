@@ -282,6 +282,11 @@
    "agency": "Coconino County, Arizona",
    "dataset": "services1.arcgis.com, service County_Permits"
   },
+  "colorado-dwr-well-permits": {
+   "agency": "Colorado Division of Water Resources (well permits)",
+   "dataset": "data.colorado.gov, dataset wumm-7awb",
+   "date_label": "Well permit issued"
+  },
   "colorado-springs-planning-applications": {
    "agency": "City of Colorado Springs",
    "dataset": "gis.coloradosprings.gov, service Planning/PlanDevTracker_PRO"
@@ -351,6 +356,10 @@
   "denton-county-dev-permits": {
    "agency": "Denton County",
    "dataset": "gis.dentoncounty.gov, service DEV_Permits"
+  },
+  "denver-capital-projects": {
+   "agency": "City and County of Denver (capital projects)",
+   "dataset": "services1.arcgis.com, service Denver_Capital_Funding_Projects"
   },
   "denver-commercial-construction-permits": {
    "agency": "City and County of Denver",
@@ -659,6 +668,10 @@
   "mesa-building-permits": {
    "agency": "City of Mesa",
    "dataset": "data.mesaaz.gov, dataset dzpk-hxfb"
+  },
+  "mhfd-projects": {
+   "agency": "Mile High Flood District (special district, Denver metro)",
+   "dataset": "gis.mhfd.org, service MHFD/Projects"
   },
   "miami-building-permits": {
    "agency": "City of Miami",
@@ -1087,6 +1100,18 @@
    "agency": "Utah Department of Transportation",
    "dataset": "services.arcgis.com, service All_Projects",
    "date_basis": "record_created"
+  },
+  "usfs-hazardous-fuels-co": {
+   "agency": "USDA Forest Service (FACTS) hazardous fuel treatments, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_HazardousFuelsTreatments_01"
+  },
+  "usfs-silviculture-tsi-co": {
+   "agency": "USDA Forest Service (FACTS) silviculture timber stand improvement, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_SilvicultureTimberstandImprovement_01"
+  },
+  "usfs-timber-harvest-co": {
+   "agency": "USDA Forest Service (FACTS) timber harvest, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_TimberHarvest_01"
   },
   "vdot-syip-approved-projects": {
    "agency": "Virginia Department of Transportation (VDOT) — Six-Year Improvement Program (SYIP), approved projects",

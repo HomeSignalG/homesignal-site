@@ -264,6 +264,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'clarksville-montgomery-preliminary-subdivisions': 1,
     'colorado-springs-planning-applications': 1,
     'cook-county-il-highway-construction-program': 1,
+    'denver-capital-projects': 1,
     'eugene-or-current-capital-projects': 1,
     'fairfax-active-site-construction': 1,
     'fort-worth-zoning-cases': 1,
@@ -281,6 +282,7 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'kdot-wincpms-project-locations': 1,
     'lee-county-fl-development-orders': 1,
     'mdot-sha-project-portal': 1,
+    'mhfd-projects': 1,
     'mt-mdt-stip-lines': 1,
     'nddot-special-road-fund-projects': 1,
     'ndot-program-book-points': 1,
@@ -299,6 +301,9 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'stamford-major-developments': 1,
     'summit-county-oh-planning-commission-items': 1,
     'timnath-development-applications': 1,
+    'usfs-hazardous-fuels-co': 1,
+    'usfs-silviculture-tsi-co': 1,
+    'usfs-timber-harvest-co': 1,
     'weld-county-site-plan-review': 1,
     'york-county-pa-planning-subdivisions': 1
   };

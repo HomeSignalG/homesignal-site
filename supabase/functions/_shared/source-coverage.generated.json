@@ -444,6 +444,11 @@
         "county": "Yavapai"
       }
     ],
+    "colorado-dwr-well-permits": [
+      {
+        "state": "CO"
+      }
+    ],
     "colorado-springs-planning-applications": [
       {
         "state": "CO",
@@ -559,6 +564,12 @@
       {
         "state": "TX",
         "county": "Denton"
+      }
+    ],
+    "denver-capital-projects": [
+      {
+        "state": "CO",
+        "county": "Denver"
       }
     ],
     "denver-commercial-construction-permits": [
@@ -1049,6 +1060,36 @@
       {
         "state": "AZ",
         "county": "Maricopa"
+      }
+    ],
+    "mhfd-projects": [
+      {
+        "state": "CO",
+        "county": "Adams"
+      },
+      {
+        "state": "CO",
+        "county": "Arapahoe"
+      },
+      {
+        "state": "CO",
+        "county": "Boulder"
+      },
+      {
+        "state": "CO",
+        "county": "Broomfield"
+      },
+      {
+        "state": "CO",
+        "county": "Denver"
+      },
+      {
+        "state": "CO",
+        "county": "Douglas"
+      },
+      {
+        "state": "CO",
+        "county": "Jefferson"
       }
     ],
     "miami-building-permits": [
@@ -1711,6 +1752,21 @@
     "udot-active-projects-lines": [
       {
         "state": "UT"
+      }
+    ],
+    "usfs-hazardous-fuels-co": [
+      {
+        "state": "CO"
+      }
+    ],
+    "usfs-silviculture-tsi-co": [
+      {
+        "state": "CO"
+      }
+    ],
+    "usfs-timber-harvest-co": [
+      {
+        "state": "CO"
       }
     ],
     "vdot-syip-approved-projects": [
