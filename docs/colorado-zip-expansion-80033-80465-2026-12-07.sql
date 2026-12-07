@@ -1,6 +1,7 @@
 -- ============================================================================
 -- ZIP EXPANSION, 2026-12-07: 80033 Wheat Ridge and 80465 Morrison, Jefferson County, Colorado.
--- The ZIP page universe goes from 12,751 to 12,753. NOT APPLIED by the session that wrote it.
+-- The ZIP page universe goes from 12,751 to 12,753.
+-- APPLIED 2026-12-07 19:26Z (founder-authorised, after ingest #1214 merged): registry +2 (80033, 80465 at Gold Master 2.4, workbook sha cf9c2f22), 2 new pages, Jefferson root zip_codes 11 -> 13, guard self-test 12751 -> 12753 (5 of 5 cases pass). Reports built and app_refresh_zip run: 80033 development 355, 80465 development 139, both quality pass.
 --
 -- Source of truth: homesignal-ingest Gold Master workbook, rows added by
 -- scripts/add_gold_master_zips.py from data/local_news_gold_master/
