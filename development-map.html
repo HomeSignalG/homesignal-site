@@ -1062,10 +1062,11 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script src="lib/data.js?v=a09f47cd"></script>
 <script src="lib/topic-prefs.js?v=d6564e56"></script>
-<script src="lib/templates.js?v=e89c95f0"></script>
+<script src="lib/generated/source-notes.js?v=dc288d2b"></script>
+<script src="lib/templates.js?v=142b24fd"></script>
 <script src="lib/dc-freshness.js?v=9f6266a3"></script>
-<script src="lib/project-type.js?v=90867297"></script>
-<script src="lib/map.js?v=75f7739e"></script>
+<script src="lib/project-type.js?v=d8bb4221"></script>
+<script src="lib/map.js?v=eec5cd61"></script>
 <script src="lib/residential-qualify.js?v=e929b792"></script>
 <script src="lib/n5-radius.js?v=4f9e7a28"></script>
 <script src="lib/zip-authoritative.js?v=20261029a"></script>
@@ -3946,12 +3947,13 @@ HS.onReady(function(){
     var statusHtml = (bucketOf(s.type, s) === "proposed") ? currentStatusHTML(s, "popunv") : "";
     // The source line leads with the source; with none to name, the links lose their leading dot.
     var sl = srcLabel(s);
+    var srcNote = HS.tpl && HS.tpl.sourceNoteLine ? HS.tpl.sourceNoteLine(s) : "";
     // The project panel (lib/map1-project-panel.js): name, location, status, dates, documents and open questions.
     var ppKey = (HS.map1SiteMapKey && ZIP_MODE) ? HS.map1SiteMapKey(s) : null;
     var ppBtn = ppKey ? "<div><button type='button' class='pp-open' data-pp-key='"+esc(ppKey)+"'>Details &amp; documents</button></div>" : "";
     return "<div class='pt'>"+esc(s.label)+"</div><div class='pk'>"+kind+distStr+"</div>"+
       decHtml+statusHtml+
-      "<div style='margin-top:4px'>"+esc(sl)+(sl ? a : a.replace(/^ · /, ""))+"</div>"+envHtml+approxNote+fanNote+ppBtn;
+      "<div style='margin-top:4px'>"+esc(sl)+(sl ? a : a.replace(/^ · /, ""))+"</div>"+srcNote+envHtml+approxNote+fanNote+ppBtn;
   }
 
   // ── MAP 1 PROJECT LINK + PANEL (lib/map1-project-panel.js, docs/map1-project-link.sql) ─────────
