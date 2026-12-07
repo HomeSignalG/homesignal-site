@@ -780,7 +780,7 @@
   },
   "nj-stip-projects": {
    "agency": "New Jersey Department of Transportation",
-   "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations",
+   "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations__FY_24_33__",
    "status_const": "Programmed"
   },
   "nvdot-project-boundaries": {
