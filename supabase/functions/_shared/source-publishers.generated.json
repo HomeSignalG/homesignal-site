@@ -284,8 +284,7 @@
   },
   "colorado-cor4-construction-stormwater": {
    "agency": "U.S. EPA ECHO, ICIS-NPDES: Colorado construction stormwater certificates (permit COR400000)",
-   "dataset": "qwnnmljucajnexpxdgxr.supabase.co",
-   "date_label": "Stormwater certificate effective"
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
   },
   "colorado-dwr-well-permits": {
    "agency": "Colorado Division of Water Resources (well permits)",
