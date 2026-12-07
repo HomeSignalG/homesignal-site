@@ -1806,6 +1806,18 @@
         "commercial": true
       },
       {
+        "id": "portland-commercial-construction-permits",
+        "label": "City of Portland",
+        "scope": "city",
+        "commercial": true
+      },
+      {
+        "id": "portland-commercial-demolition-permits",
+        "label": "City of Portland",
+        "scope": "city",
+        "commercial": true
+      },
+      {
         "id": "portland-neighborhood-contact-applications",
         "label": "City of Portland",
         "scope": "city",

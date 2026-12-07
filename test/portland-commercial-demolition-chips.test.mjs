@@ -26,4 +26,9 @@ ok(apts.length === 20, 'fixture holds all 20 in-window Apartments/Condos demolit
 const verdicts = apts.map((a) => HS.residentialActivity({ name: titleOf(a), type_raw: a.TYPE, source_registry_id: e.registry_id }).verdict);
 ok(verdicts.every((v) => v === 'ROUTINE'), 'all 20 are dropped by the shared gate (ROUTINE) — pinned, not forced through', [...new Set(verdicts)]);
 ok(!Object.keys(HS.RESIDENTIAL_FAMILY_RULES || {}).includes(e.registry_id) && !readFileSync(join(ROOT, 'lib/residential-qualify.js'), 'utf8').includes('portland-commercial-demolition-permits'), 'no family rule exists for the demolition source');
+const cons = reg.arcgis.find((x) => x.registry_id === 'portland-commercial-construction-permits');
+for (const [nm, en] of [['construction', cons], ['demolition', e]]) {
+  const cs = (en.coverage || []).map((c) => c.state + '/' + c.county);
+  ok(['OR/Multnomah', 'OR/Washington', 'OR/Clackamas'].every((c) => cs.includes(c)), `${nm} coverage names Multnomah, Washington and Clackamas (97222 holds Portland permits; founder 2026-12-07)`, cs);
+}
 console.log(`${n - bad} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
