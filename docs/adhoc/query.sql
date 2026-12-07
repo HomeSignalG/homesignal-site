@@ -1,6 +1,6 @@
-select r.zip, r.refreshed_at, m.updated_at as meta_updated,
- (select count(*) from jsonb_array_elements(r.sites) x where x->>'source_registry_id'='timnath-development-applications') t_cached,
- (select count(*) from jsonb_array_elements(r.sites) x where x->>'source_registry_id'='jefferson-county-co-planning-zoning-permits') j_cached,
- (select count(*) from public.app_projects p where p.zip=r.zip and p.registry_id in ('timnath-development-applications','jefferson-county-co-planning-zoning-permits')) proj
-from public.development_reports r left join public.app_community_meta m on m.zip=r.zip
-where r.zip in ('80547','80524','80007','80403','80021','80026','80027','80310') order by 1;
+select registry_id, string_agg(zip, ',' order by zip) zips, count(*) n_zips
+from (select registry_id, zip from public.app_projects
+      where record_kind='development' and zip like '80%' or zip like '81%'
+      group by 1,2) t
+where registry_id in ('denver-commercial-construction-permits','denver-residential-construction-permits','adams-county-building-permits','aurora-building-permits','douglas-county-co-permits','boulder-construction-permits','boulder-county-accela-applications','longmont-active-development','weld-county-site-plan-review','fort-collins-building-permits','colorado-springs-planning-applications','centennial-active-development-permits','centennial-active-development-plans','jefferson-county-co-planning-zoning-permits','timnath-development-applications')
+group by 1 order by 1;
