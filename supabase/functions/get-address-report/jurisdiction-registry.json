@@ -19183,6 +19183,54 @@
       "recency_days": 365,
       "record_url_precision": "dataset",
       "_receipts": "2026-12-05 SPOKANE COUNTY PERMIT SPREADSHEET (replaces the stale Avista-hosted layer spokane-county-building-planning-permits, retired in retired-sources.json). Spokane County's own org (ozNll27nt9ZtPWOn, owner GISspokane) publishes ArcGIS item 3fcb39ac614d41af9fd22b87af8ff245 'BuildingAndPlanningPermits' as a legacy binary .xls (md5 dbebdd53a11f38118a25e76bcd247496 on 2026-12-04; 49,724 rows; columns Permit Year, Permit Month, Issued Date, Final Date, Permit Number, Status, Status Description, Project Description, Parcel Number, Site Address, Site Zip, Permit Type, Jurisdiction; no applicant or owner columns), refreshed daily, license CC BY (item licenseInfo). The edge function has no .xls connector and must not get one, so a homesignal-ingest runner converts it into county-permits/spokane/permits.csv (every row issued in the last 12 months, 6,601 on 2026-12-04; Census batch geocoder fills lat/lng, rows it cannot match keep blank coordinates and are listed, not dropped) beside manifest.json and LICENSE.txt. TYPE: permit_type is the type column; 108 spellings seen in the window file (docs/spokane-county-permit-types-2026-12-04.md). include_types keeps 59 (1,803 window rows on the 2026-12-04 count) and drops 49 at parse (trades, fire, safety, signs, fence, re-roof/window/siding, septic, plan revisions, title elimination, fireworks, pre-application, rooftop solar, and by founder ruling 2026-12-05 Demolition 108, Grading 27, Blasting 7 and Solar/Photovoltaic Install 32 window rows, then every other grading or land-clearing spelling: Grading - Residential 13, Grading - Commercial 10, Commercial Grading, Residential Grading and Timber Harvest 0). Kept Residential spellings go through the Residential gate (FAMILY_RULES covers manufactured home placement). The CSV carries all window rows, so any type can be re-added by editing this list. STATUS (founder, 2026-12-05) over the 17 spellings in the file: ISSUED and READY TO ISSUE approved; IN PROCESS proposed; CLOSED and FINALED operating; DENIED denied (CLAUDE.md 7.05 decision-history contract: a denied application is kept, sourced and uncounted); excluded: EXPIRED, EXPIRED WITH INSPECTIONS PENDING, APPLICANT CANCELLED, CANCELLED, FEES REFUNDED, DELETED, OTHER REQ'S NEED TO BE ADDRESSED, MEETING CONCLUDED, NOT SUBMITTED, REISSUED, APPROVED NOT ISSUED. The runner fails on any other status and writes the exclusion counts to manifest.json. file_date_kind issued (Issued Date; CLOSED is a final inspection, an issued permit is approved per CLAUDE.md 7.12a). record_url is the item page (dataset precision): the spreadsheet carries no per-permit link. The county's Jurisdiction column is carried (48,860 of 49,724 rows read Spokane County; Millwood, Rockford, Fairfield, Spangle and Spokane Valley also appear, so those towns' permits are in the file; no rows were found for the City of Spokane's own ZIPs 99201-99204 on 2026-12-04)."
+    },
+    {
+      "registry_id": "colorado-cor4-construction-stormwater",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/county-permits/colorado-cor4/permits.csv",
+      "dataset_url": "https://echo.epa.gov/tools/data-downloads",
+      "jurisdiction": "U.S. EPA ECHO, ICIS-NPDES: Colorado construction stormwater certificates (permit COR400000)",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "facility_name",
+          "permit_type"
+        ],
+        "status_raw": "status",
+        "type_source": "permit_type",
+        "file_date": "effective_date",
+        "address": "address",
+        "case_number": "permit_id",
+        "zip": "zip",
+        "lat": "lat",
+        "lng": "lng"
+      },
+      "file_date_kind": "issued",
+      "file_date_label": "Stormwater certificate effective",
+      "type_map": {
+        "Construction stormwater certification (COR4)": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Effective",
+          "Administratively Continued"
+        ],
+        "operating": [],
+        "exclude": [
+          "Terminated",
+          "Expired"
+        ],
+        "denied": [],
+        "withdrawn": []
+      },
+      "recency_days": 365,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 EPA ICIS-NPDES COR4 construction stormwater certificates. Colorado's construction stormwater general permit is COR400000 and each site that files for coverage holds a certificate COR4nnnnnn. EPA ECHO publishes them in the ICIS-NPDES bulk download https://echo.epa.gov/files/echodownloads/npdes_downloads.zip (HTTP 200, 356,074,856 bytes on 2026-12-07, refreshed weekly by ECHO's data refresh; no login or key). ICIS_PERMITS.csv carries EFFECTIVE_DATE (the date the permit became effective) and ICIS_FACILITIES.csv the site name, address, ZIP and the geocode ICIS-NPDES itself maintains. The edge function cannot read a 340 MB zip, so a homesignal-ingest runner (scripts/colorado_cor4_convert.py, weekly) filters it to certificates effective in the last 365 days and publishes county-permits/colorado-cor4/permits.csv beside manifest.json and LICENSE.txt. Measured 2026-12-07: 20,972 COR4 rows in the file, 1,506 effective in the window (newest 2026-12-02), all 1,506 with a ZIP, 1,488 with the file's own point (98.8%); no third-party geocoder is used. STATUS over the window: Effective 1,449 and Administratively Continued (in the file, 568 in all years) are approved (an effective certificate authorizes land disturbance; it does not say work began or ended, CLAUDE.md 7.12a); Terminated 56 and Expired 1 are excluded because EPA's status does not say whether the site was finished or abandoned. TYPE: one constant type, mapped to Development (use_type), which draws as Other project: this is land disturbance (clearing, grading, stockpiling at a site of one acre or more under a Colorado construction stormwater certificate), not a building permit. The site name is FACILITY_NAME; the permittee (PERMIT_NAME, a company or a person) is never carried, and a name containing RESIDENCE/CABIN/SFR/SFD is replaced by 'Residential construction site' and bracketed text is dropped (41 of 1,506). record_url is the ECHO data-downloads page (dataset precision): a per-site ECHO Detailed Facility Report link was not used because that page is rendered by script and a bogus id returns the same HTTP 200 shell, so it could not be verified without a browser. TERMS (quoted, https://www.epa.gov/web-policies-and-procedures/epa-disclaimers, read 2026-12-07): 'Unless otherwise specified, geospatial data produced by the EPA is by default in the public domain and is not subject to domestic copyright protection under 17 U.S.C. 105.' and 'These documents may be freely distributed and used for non-commercial, scientific and educational purposes. Commercial use of the documents available from the EPA websites may be protected under the U.S. and Foreign Copyright Laws. Individual documents on the EPA website may have different copyright conditions, and that will be noted in those documents.' The ECHO data-downloads page and the ICIS-NPDES download summary state no separate license. Commercial reuse: not barred (permit and facility records are EPA's own federal data); the generic EPA copyright note is conditional ('may be protected') and names no restriction on this file."
     }
   ],
   "carto": [

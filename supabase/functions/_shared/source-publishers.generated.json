@@ -282,6 +282,11 @@
    "agency": "Coconino County, Arizona",
    "dataset": "services1.arcgis.com, service County_Permits"
   },
+  "colorado-cor4-construction-stormwater": {
+   "agency": "U.S. EPA ECHO, ICIS-NPDES: Colorado construction stormwater certificates (permit COR400000)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co",
+   "date_label": "Stormwater certificate effective"
+  },
   "colorado-dwr-well-permits": {
    "agency": "Colorado Division of Water Resources (well permits)",
    "dataset": "data.colorado.gov, dataset wumm-7awb",
