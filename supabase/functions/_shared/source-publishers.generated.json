@@ -839,12 +839,12 @@
   "oregon-dot-stip-projects": {
    "agency": "Oregon Department of Transportation (ODOT)",
    "dataset": "gis.odot.state.or.us, service facs_stip/data_catalog",
-   "status_const": "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)"
+   "status_const": "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)"
   },
   "oregon-dot-stip-projects-lines": {
    "agency": "Oregon Department of Transportation (ODOT)",
    "dataset": "gis.odot.state.or.us, service facs_stip/data_catalog",
-   "status_const": "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)"
+   "status_const": "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)"
   },
   "overland-park-building-permits": {
    "agency": "City of Overland Park, Kansas",
