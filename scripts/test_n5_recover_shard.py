@@ -45,7 +45,21 @@ def run_as_pg(args, **kw):
     return subprocess.run(args, capture_output=True, text=True, **kw)
 
 
-def psql(q, rows=False):
+DSN = {}
+if os.environ.get("N5_TEST_DSN"):  # CI: the job's Postgres service; the test works in its own scratch database
+    DSN = dict(kv.split("=", 1) for kv in os.environ["N5_TEST_DSN"].split())
+SCRATCH = "n5_recover_shard_test"
+
+
+def psql(q, rows=False, db=None):
+    if DSN:
+        env = dict(os.environ, PGPASSWORD=DSN.get("password", ""))
+        r = subprocess.run(["psql", "-h", DSN["host"], "-p", DSN["port"], "-U", DSN["user"],
+                            "-d", db or SCRATCH, "-v", "ON_ERROR_STOP=1", "-At", "-c", q],
+                           capture_output=True, text=True, env=env)
+        if r.returncode:
+            raise RuntimeError(r.stderr.strip() or "psql failed")
+        return r.stdout
     r = run_as_pg([BIN + "/psql", "-h", "/tmp/n5rs_sock", "-p", PORT, "-d", "t", "-v", "ON_ERROR_STOP=1",
                    "-At", "-c", q])
     if r.returncode:
@@ -115,6 +129,13 @@ def fake_http(url, params=None, method="GET", timeout=None):
 
 
 def main():
+    if DSN:
+        psql(f"drop database if exists {SCRATCH}", db="postgres")
+        psql(f"create database {SCRATCH}", db="postgres")
+        try:
+            return body()
+        finally:
+            psql(f"drop database if exists {SCRATCH}", db="postgres")
     if not BIN:
         print("SKIP no postgres binaries")
         return 1 if os.environ.get("REQUIRE_PG") else 0  # CI sets REQUIRE_PG: a skip is not a pass
@@ -132,56 +153,62 @@ def main():
         assert r.returncode == 0, r.stderr + open(tmp + "/log").read()
         r = run_as_pg([BIN + "/createdb", "-h", sock, "-p", PORT, "t"])
         assert r.returncode == 0, r.stderr
-        psql(SCHEMA)
-        psql(SEED)
-
-        s.sql, s.http = fake_sql, fake_http
-        s.say = lambda *a, **k: None
-        entry = {"registry_id": RID, "service_url": "https://stub.invalid/FeatureServer/2",
-                 "column_map": {"case_number": "JOBNET_ID"}}
-        rep = s.recover_shard(Z3, {RID: ("arcgis", entry)})
-        st = rep[0]
-        rows = {r["source_key"]: r for r in json.loads(psql(
-            "select coalesce(json_agg(x),'[]') from (select source_key, count(*) filter (where provenance="
-            "'recovered_authoritative') rec, count(*) filter (where provenance='proven_stored_point') pt "
-            "from geo.n5_geom group by 1) x").strip())}
-        rec_ids = psql(f"select feature_id from geo.n5_geom where source_key='{K(226633)}' "
-                       "and provenance='recovered_authoritative' order by 1").split()
-        print(json.dumps(st))
-
-        check("1 point-only key (227401) was fetched", "227401" in REQUESTED)
-        check("1b ... and now has a recovered_authoritative row", rows.get(K(227401), {}).get("rec") == 1)
-        check("1c ... its proven point row is untouched", rows.get(K(227401), {}).get("pt") == 1)
-        check("2 already-recovered key (226633) was NOT refetched", "226633" not in REQUESTED)
-        check("2b ... its 4 rows are unchanged", rec_ids == ["226633#0", "226633#1", "226633#2", "226633#3"])
-        check("3 report: 3 projects, 1 cache hit", st.get("projects") == 3 and st.get("cache_hits") == 1)
-        check("4 key the publisher omits (999999) was asked for", "999999" in REQUESTED)
-        check("4b ... and got NO recovered row (publish will file it as not returned)",
-              K(999999) not in rows or rows[K(999999)]["rec"] == 0)
-        check("5 attempt marked complete", psql("select complete from geo.n5_recovery_attempt").strip() == "t")
-
-        # 3: a multi-feature job keeps one row per feature (second run, new key with 4 features at 2 points)
-        psql(f"insert into geo.n5_frozen (z3,source_key,zip,registry_id,treatment) values "
-             f"('{Z3}','{K(555)}','48854','{RID}','RECOVERY')")
-        REQUESTED.clear()
-
-        def multi(url, params=None, method="GET", timeout=None):
-            if url.endswith("/query"):
-                REQUESTED.extend(re.findall(r"'([^']*)'", params["where"]))
-                pts = [(-84.4, 42.5), (-84.4, 42.5), (-84.41, 42.51), (-84.41, 42.51)]
-                return {"features": [{"attributes": {"JOBNET_ID": "555"}, "geometry": {"x": x, "y": y}}
-                                     for x, y in pts]}, None
-            return fake_http(url, params, method, timeout)
-        s.http = multi
-        s.recover_shard(Z3, {RID: ("arcgis", entry)})
-        n = psql(f"select count(*) from geo.n5_geom where source_key='{K(555)}' "
-                 "and provenance='recovered_authoritative'").strip()
-        check("6 four features at two points -> four rows (multiplicity kept)", n == "4")
-        check("6b only the new key was fetched on the rerun", "555" in REQUESTED and "227401" not in REQUESTED
-              and "226633" not in REQUESTED)
+        return body()
     finally:
         run_as_pg([BIN + "/pg_ctl", "-D", data, "-m", "immediate", "stop"])
         shutil.rmtree(tmp, ignore_errors=True)
+    print("FAILED: " + ", ".join(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
+def body():
+    psql(SCHEMA)
+    psql(SEED)
+
+    s.sql, s.http = fake_sql, fake_http
+    s.say = lambda *a, **k: None
+    entry = {"registry_id": RID, "service_url": "https://stub.invalid/FeatureServer/2",
+             "column_map": {"case_number": "JOBNET_ID"}}
+    rep = s.recover_shard(Z3, {RID: ("arcgis", entry)})
+    st = rep[0]
+    rows = {r["source_key"]: r for r in json.loads(psql(
+        "select coalesce(json_agg(x),'[]') from (select source_key, count(*) filter (where provenance="
+        "'recovered_authoritative') rec, count(*) filter (where provenance='proven_stored_point') pt "
+        "from geo.n5_geom group by 1) x").strip())}
+    rec_ids = psql(f"select feature_id from geo.n5_geom where source_key='{K(226633)}' "
+                   "and provenance='recovered_authoritative' order by 1").split()
+    print(json.dumps(st))
+
+    check("1 point-only key (227401) was fetched", "227401" in REQUESTED)
+    check("1b ... and now has a recovered_authoritative row", rows.get(K(227401), {}).get("rec") == 1)
+    check("1c ... its proven point row is untouched", rows.get(K(227401), {}).get("pt") == 1)
+    check("2 already-recovered key (226633) was NOT refetched", "226633" not in REQUESTED)
+    check("2b ... its 4 rows are unchanged", rec_ids == ["226633#0", "226633#1", "226633#2", "226633#3"])
+    check("3 report: 3 projects, 1 cache hit", st.get("projects") == 3 and st.get("cache_hits") == 1)
+    check("4 key the publisher omits (999999) was asked for", "999999" in REQUESTED)
+    check("4b ... and got NO recovered row (publish will file it as not returned)",
+          K(999999) not in rows or rows[K(999999)]["rec"] == 0)
+    check("5 attempt marked complete", psql("select complete from geo.n5_recovery_attempt").strip() == "t")
+
+    # 3: a multi-feature job keeps one row per feature (second run, new key with 4 features at 2 points)
+    psql(f"insert into geo.n5_frozen (z3,source_key,zip,registry_id,treatment) values "
+         f"('{Z3}','{K(555)}','48854','{RID}','RECOVERY')")
+    REQUESTED.clear()
+
+    def multi(url, params=None, method="GET", timeout=None):
+        if url.endswith("/query"):
+            REQUESTED.extend(re.findall(r"'([^']*)'", params["where"]))
+            pts = [(-84.4, 42.5), (-84.4, 42.5), (-84.41, 42.51), (-84.41, 42.51)]
+            return {"features": [{"attributes": {"JOBNET_ID": "555"}, "geometry": {"x": x, "y": y}}
+                                 for x, y in pts]}, None
+        return fake_http(url, params, method, timeout)
+    s.http = multi
+    s.recover_shard(Z3, {RID: ("arcgis", entry)})
+    n = psql(f"select count(*) from geo.n5_geom where source_key='{K(555)}' "
+             "and provenance='recovered_authoritative'").strip()
+    check("6 four features at two points -> four rows (multiplicity kept)", n == "4")
+    check("6b only the new key was fetched on the rerun", "555" in REQUESTED and "227401" not in REQUESTED
+          and "226633" not in REQUESTED)
     print("FAILED: " + ", ".join(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
