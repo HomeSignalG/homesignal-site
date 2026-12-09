@@ -33,7 +33,8 @@ select 'rows=' || jsonb_array_length((select j->'by_zip' from o)) || ' events=' 
  || ' old_minus_new=' || (select count(*) from (select e from o, jsonb_array_elements(j->'by_zip') e except select e from n, jsonb_array_elements(j->'by_zip') e) x)
  || ' new_minus_old=' || (select count(*) from (select e from n, jsonb_array_elements(j->'by_zip') e except select e from o, jsonb_array_elements(j->'by_zip') e) x);
 select 'original ' || round(pg_temp.t('public._test_orig_zip_behavior()'), 2) || ' s | new compute ' || round(pg_temp.t('public._hs_zip_behavior_compute()'), 2) || ' s';
-select 'refresh ' || round(pg_temp.t('public.hs_zip_behavior_snapshot_refresh()'), 2) || ' s | stored read ' || round(pg_temp.t('public.hs_zip_behavior()'), 3) || ' s | payload ' || pg_size_pretty(length((select payload::text from public.hs_dashboard_snapshot where key = 'zip_behavior'))::bigint);
+select 'refresh ' || round(pg_temp.t('public.hs_zip_behavior_snapshot_refresh()'), 2) || ' s';
+select 'stored read ' || round(pg_temp.t('public.hs_zip_behavior()'), 3) || ' s | payload ' || pg_size_pretty(length((select payload::text from public.hs_dashboard_snapshot where key = 'zip_behavior'))::bigint);
 SQL
   echo "######## ${Z} ZIPs"; $P -d s -At -f "$D/m.sql"
 done
