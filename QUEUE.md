@@ -11260,3 +11260,13 @@ Verdicts for the six DOT-only ZIPs plus 98684. "Wired" = in the registry and mer
 - **Still present in n5-national-2026-12-09 (23 keys, VERIFIED query):** timnath 11, txdot 7, vtrans 2, weld 2, charlotte 1. raleigh, kenton and nj-stip cleared by 12-09.
 - **16 keys, cause VERIFIED against the live publishers:** the publisher stores the identity with stray whitespace (`' 5081163'`, `' STP BP24(14)'`, `'AP-2026-0001\r\n'`, `'LDPSM-2024-00001\r\n'`) and recovery asked `IN ('<stripped>')`, an exact match. Fixed by a bounded LIKE fallback that accepts a feature only when its stripped identity equals the key.
 - **7 txdot keys, NOT fixed:** the keys (38008, 43345, 43969, 46744, 47729, 67912, 70750) have `source_key_basis = source_id:row_id` in `app_projects`, i.e. not the layer's CONTROL_SECT_JOB (9 digits, e.g. `038008030`). 38008 is a prefix of real CSJs (`038008030`...); the other six match nothing in the layer. Open question: where the row-id key comes from and whether those rows should exist. UNVERIFIED.
+
+## 2026-12-09 · Session 40, closing the autonomous plan
+
+- **Task 1 DONE:** #3294 merged (`d8efe08`): whitespace-identity recovery fallback, 16 of the 23 persisting `RECOVERY_NOT_RETURNED` keys. **Task 5 check is pending the next generation** (expect weld 2, charlotte 1, vtrans 2, timnath 11 gone; the 7 txdot `source_id:row_id` keys stay). Read `geo.n5_generation_unresolved` for the generation after `n5-national-2026-12-09`.
+- **Throwaway-branch cleanup:** the three Hawaii throwaway branches and `claude/drift-source-probe-throwaway` no longer exist on origin (checked 2026-12-09 with `git branch -r`). Nothing to apply; the workflow stays.
+- **Feed discovery recon:** BUILT, first run recorded above. No new work this session.
+- **Drift guard: NOT STARTED, OPEN.** It changes the production build (`retire_superseded`, a post-ACTIVATE check) and the founder's rule is dry run and report first. Needs its own session.
+- **Chip audits (subscriber ZIP; OR, WA, CO coverage; Tab 2 chip health): NOT RUN.** Each needs the live database through `db-read.yml`; not started.
+- **96740 Type x Stage matrix: BLOCKED.** `app_projects.type` holds the source class, not the canonical Type; the matrix needs `lib/project-type.js` run over the rows, which needs a runner job with database read access. Not built.
+- **7-control-ZIP hash: BLOCKED.** No definition (which ZIPs, which fields, which hash) exists in the repo.
