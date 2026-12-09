@@ -3005,3 +3005,20 @@ School-named rows (same guards): other project 192, Development 70, Commercial 1
 generation: Civic/Public 395, other project 23,964. Takes effect after the edge function is deployed and each ZIP refreshes.
 
 Test: `test/phoenix-civic-subject.test.mjs`.
+
+
+## §0ac — HAWAII COUNTY SPECIAL PERMITS: BED-AND-BREAKFAST IS COMMERCIAL, A BATCH PLANT IS INDUSTRIAL, A CHURCH STAYS OTHER ⚖️ FOUNDER RULING (2026-12-09)
+
+`hawaii-county-special-permits` has no `type_map` (704 free-text `TYPE` values, almost all one-offs), so its records are `unclassified` and the page types them from the record's title, which is the `TYPE` text, through the name rules in `lib/project-type.js` (`NAME_RULES`).
+- **Bed-and-breakfast: Commercial.** The agency calls its Use Permit "to establish a non-residential use on your Residential property", and the stay is paid lodging. The rule sits ahead of the residential and civic name rules, so "3 bdr Bed & Bfast w/i 3 bdr farm dwelling" and "2 bdr Bed & Bfast w/ farm education" read Commercial, not Residential or Civic. It matches "bed and breakfast", "bed & breakfast", "bed & bfast" and "B&B". It applies to every source's title, not only Hawaii's.
+- **Concrete and asphalt batch plant: Industrial.** The repo has an Industrial Type (`CATEGORY_REGISTRY.industrial`), so no fallback to Commercial was needed. `\bbatch\s+plant\b` joins the existing industrial name rule.
+- **Church or religious assembly: left in Other.** Civic is not defined for private institutions (see §0ab). No church rule was added.
+- **Bare numeric strings stay Other.** A parcel number states no use.
+- Not changed: the connector, the registry entry, status buckets, and what is drawn. Only the Type of records already emitted.
+- **Measured 2026-12-09 (live layer, polygon of ZCTA 96740 from TIGERweb).**
+  - Rows in 96740, all years (135): before other 109, infrastructure 8, civic 7, commercial 4, industrial 4, residential 3. After other 89, commercial 24, with the rest unchanged. 20 rows change, all other to commercial.
+  - Rows 96740 emits (year folders 2025-2029): 4, before all other, after 3 commercial and 1 other.
+  - Whole island, emitted window: 21 rows, before other 21, after commercial 11, industrial 2, other 8.
+  - The 8 that still fit no rule: "Kahua Kahe Maile Integrated Care Hub" (2 rows), "To Construct and Operate a Church, etc", "3 Year Time Extension to Condition 4", "Orthopedic office as home occupation", "331001051", "Est. of food vendors, ag class, sales", "Construct & use access driveway by HMBC".
+
+Takes effect after the edge function is deployed and each ZIP refreshes. Test: `test/hawaii-permit-types.test.mjs`.
