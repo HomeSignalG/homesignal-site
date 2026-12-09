@@ -5,9 +5,10 @@
 // statewide.OR was EMPTY and Lane 37, Jackson 18, Yamhill 12, Benton 9 and Hood River 3 had
 // no covering source at all. ODOT's own STIP had never been probed.
 //
-//   layer 361  STIP 2024-2027 Points - Current   esriGeometryPoint     595 rows
-//   layer 362  STIP 2024-2027 Lines - Current    esriGeometryPolyline  684 rows
-//   layers 198/199, 316-319, 200-203, 202, 203   SUPERSEDED vintages   <-- NOT wired
+//   layer 416  STIP 2027-2030 Points - Current   esriGeometryPoint     397 rows
+//   layer 417  STIP 2027-2030 Lines - Current    esriGeometryPolyline  210 rows
+//   (re-pointed 2026-12-08 from 361/362, which are now the superseded 2024-2027 vintage)
+//   layers 361/362, 198/199, 316-319, 200-203, 202, 203   SUPERSEDED vintages   <-- NOT wired
 //
 // THREE TRAPS THIS FILE PINS, each of which would have shipped silently:
 //
@@ -46,13 +47,13 @@ if (!PTS || !LIN) { console.log('\n1 check(s) FAILED'); process.exit(1); }
 const BOTH = [['points', PTS], ['lines', LIN]];
 
 // ── 1. First-party agency server, versioned root, ONLY the "- Current" pair ──────
-ok(PTS.service_url === `${BASE}/361`, 'points entry reads layer 361');
-ok(LIN.service_url === `${BASE}/362`, 'lines entry reads layer 362');
+ok(PTS.service_url === `${BASE}/416`, 'points entry reads layer 416');
+ok(LIN.service_url === `${BASE}/417`, 'lines entry reads layer 417');
 {
   const wired = REG.arcgis.filter((e) => typeof e.service_url === 'string' && e.service_url.startsWith(BASE));
   ok(wired.length === 2, 'exactly TWO layers of this service are wired', `found ${wired.length}`);
   // The superseded STIP vintages live in the same MapServer and would multi-count history.
-  for (const stale of ['198', '199', '316', '317', '318', '319', '200', '201', '202', '203']) {
+  for (const stale of ['361', '362', '357', '358', '198', '199', '316', '317', '318', '319', '200', '201', '202', '203']) {
     ok(!wired.some((e) => e.service_url === `${BASE}/${stale}`),
       `superseded STIP vintage layer ${stale} is NOT wired — only the "- Current" pair is`);
   }
@@ -79,26 +80,26 @@ for (const [n, e] of BOTH) {
 
 // ── 3. THE DUPLICATE GUARD — overlap is MEASURED, not assumed ───────────────────
 ok(PTS.yields_to === 'oregon-dot-stip-projects-lines',
-  'POINTS yields_to LINES — 22 PROJ_KEY_NO appear on both halves of the wired forward subset');
+  'POINTS yields_to LINES — 14 PROJ_KEY_NO appear on both halves of the wired forward subset');
 ok(!Object.hasOwn(LIN, 'yields_to'), 'LINES yields to nothing — one-directional');
 ok(PTS.column_map.case_number === 'PROJ_KEY_NO' && LIN.column_map.case_number === 'PROJ_KEY_NO',
   'both key case_number on PROJ_KEY_NO, which is what the yield matches on');
 {
-  // Live arithmetic on the WIRED FORWARD SUBSET (PROJ_PHASE_CURRENT_STIP_YR_NO >= 2026).
-  const ptsRows = 310, linRows = 249, ptsKeys = 137, linKeys = 60, shared = 22;
-  ok(ptsKeys + linKeys - shared === 175, 'union of the wired subset is 175 distinct projects');
+  // Live arithmetic on the WIRED FORWARD SUBSET (PROJ_PHASE_CURRENT_STIP_YR_NO >= 2027), measured 2026-12-08.
+  const ptsRows = 241, linRows = 106, ptsKeys = 110, linKeys = 37, shared = 14;
+  ok(ptsKeys + linKeys - shared === 133, 'union of the wired subset is 133 distinct projects');
   ok(shared > 0, 'the overlap is REAL, so the yield is load-bearing — not a fail-safe declaration');
   ok(ptsRows > ptsKeys && linRows > linKeys,
     'rows exceed distinct keys on both layers — one project legitimately carries several locations');
 }
 
 // ── 4. THE FORWARD WINDOW — past-year rows excluded, not guessed ────────────────
-// PROJ_PHASE_CURRENT_STIP_YR_NO carries 2013-2027. 285 of 595 point rows and 435 of 684 line
-// rows sit at or before 2025; a 2013 phase-year project may already be built and the service
+// PROJ_PHASE_CURRENT_STIP_YR_NO carries 2013-2030 on layers 416/417 (2027-2030 STIP): 156 of 397
+// point rows and 104 of 210 line rows sit before 2027; a 2013 phase-year project may already be built and the service
 // carries no evidence either way. Calling those proposed asserts not-yet-built without
 // evidence; calling them operating fabricates completion. Same call as WYDOT's drft_year.
 for (const [n, e] of BOTH) {
-  ok(e.extra_where === 'PROJ_PHASE_CURRENT_STIP_YR_NO >= 2026',
+  ok(e.extra_where === 'PROJ_PHASE_CURRENT_STIP_YR_NO >= 2027',
     `${n}: forward-only window on the phase year`, e.extra_where);
   ok(!/<|<=/.test(e.extra_where), `${n}: the window keeps FORWARD years, not past ones`);
 }
@@ -106,7 +107,7 @@ ok(PTS.extra_where === LIN.extra_where, 'both entries carry the identical window
 
 // ── 5. No status column → one self-describing status_const, bucketed proposed ────
 for (const [n, e] of BOTH) {
-  ok(e.status_const === 'Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)',
+  ok(e.status_const === 'Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)',
     `${n}: status_const is the self-describing programme string (neither layer has a status field)`);
   ok(!e.column_map.status_raw, `${n}: no status_raw — there is no status column to read`);
   ok(JSON.stringify(e.status_to_bucket.proposed) === JSON.stringify([e.status_const]),

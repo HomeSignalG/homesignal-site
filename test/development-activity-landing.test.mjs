@@ -76,8 +76,8 @@ ok(!/(^|\n)\s*(html|body|\.page|\.block|\.mbtn|\.wchip|\.field|\.btn)\s*[{,]/.te
 console.log('--- 2. the 100726 revision copy and the existing price ---');
 const COPY = [
   'HomeSignal Development Activity',
-  'See what’s being proposed, approved, and built around a property — before it surprises your client.',
-  'HomeSignal gives real-estate professionals a sourced view of Development Activity around a property, organized by Type and Stage.',
+  'See what’s being proposed, approved, and built around a property.',
+  'HomeSignal gives you a sourced view of Development Activity around a property, organized by Type and Stage.',
   'You know what’s there. HomeSignal shows you what’s changing.',
   'View a sample report →',
   'Click Type or Stage',

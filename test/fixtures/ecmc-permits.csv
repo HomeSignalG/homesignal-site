@@ -1,0 +1,7 @@
+permit_number,api,permit_type,status,approved_date,description,lat,lng
+05-001-10690,00110690,Drill,Approved,2026-12-03,Oil and gas well permit (drill): FRASER FED 3-64 33-32 3BH,39.740490,-104.534170
+05-071-09932,07109932,Drill,Approved,2023-12-15,Oil and gas well permit (drill): Bolling 09 NWNW 2960,37.540509,-104.130592
+05-071-09934,07109934,Drill,Approved,2023-12-15,Oil and gas well permit (drill): Bolling 04 NWSE 2960,37.547498,-104.120770
+05-039-06732,03906732,Drill,Approved,2025-01-24,Oil and gas well permit (drill): Taylor 6-65 23-26 10HN,39.509590,-104.625592
+05-123-53444,12353444,Drill,Approved,2026-05-29,Oil and gas well permit (drill): Quandary 14N,40.354696,-104.799093
+05-001-10689,00110689,Drill,Approved,2026-12-03,Oil and gas well permit (drill): FRASER FED 3-64 33-32 1BH,39.740545,-104.534169

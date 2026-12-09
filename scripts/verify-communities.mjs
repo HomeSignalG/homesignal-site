@@ -32,9 +32,11 @@
 // UA-invariant, and /community/00000/ never indexable. It is not duplicated here.
 //
 // Config via env: SITE_BASE (default https://jodytracks.com), SAMPLE (cap walked ZIPs for
-// a quick smoke run), CONCURRENCY (default 8).
+// a quick smoke run), CONCURRENCY (default 8), DELAY_MS (pause after each page per worker, default 0),
+// ROTATE=quarter (one quarter of the ZIPs by day-of-year mod 4 + the fixed canary set; QUARTER=0..3 overrides the day).
 
 import { readFileSync } from 'node:fs';
+import { selectWalk } from './lib/walk-select.mjs';
 import { chromium } from 'playwright';
 import { assertCommunityRow, indexable } from './lib/verify-communities-assert.mjs';
 import { surfaceBanner } from './lib/surface-banner.mjs';
@@ -59,6 +61,10 @@ const SUPABASE_ANON_KEY = grab('SUPABASE_ANON_KEY');
 const SITE_BASE = (process.env.SITE_BASE || 'https://jodytracks.com').replace(/\/$/, '');
 const SAMPLE = process.env.SAMPLE ? parseInt(process.env.SAMPLE, 10) : 0;
 const CONCURRENCY = Math.max(1, process.env.CONCURRENCY ? parseInt(process.env.CONCURRENCY, 10) : 8);
+// Pause after each page, per worker (ms). 0 = none (the old behaviour). Added 2026-12-04 to keep the walk from flooding production.
+const DELAY_MS = Math.max(0, process.env.DELAY_MS ? parseInt(process.env.DELAY_MS, 10) : 0);
+// ROTATE=quarter: walk one quarter of the ZIPs (day-of-year mod 4, or QUARTER=0..3) plus the fixed canary set. Empty = every ZIP.
+const ROTATE = process.env.ROTATE || '';
 
 async function rest(path) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -195,7 +201,17 @@ async function main() {
     if (page.length < 1000) break;
     last = page[page.length - 1].zip;
   }
-  if (SAMPLE > 0) walked = walked.slice(0, SAMPLE);
+  {
+    const canary = ROTATE === 'quarter'
+      ? JSON.parse(readFileSync(new URL('./lib/verify-communities-canary.json', import.meta.url), 'utf8')).zips.map((z) => z.zip)
+      : [];
+    const sel = selectWalk(walked, { rotate: ROTATE, quarter: process.env.QUARTER === undefined || process.env.QUARTER === '' ? null : process.env.QUARTER, canary, sample: SAMPLE });
+    walked = sel.walked;
+    if (ROTATE === 'quarter') {
+      console.log(`Rotating walk: quarter ${sel.quarter} of 4 + ${sel.canary_in_run} canary ZIP(s) → ${walked.length} page(s)` +
+        (sel.canary_missing.length ? `; CANARY ZIPs NOT IN THE REGISTRY (reported, not walked): ${sel.canary_missing.join(', ')}` : ''));
+    }
+  }
   // A sample of modeled-but-never-materialized ZIPs (no app_* row): must render the
   // honest not-covered state and stay noindexed. DERIVED DYNAMICALLY (not hardcoded)
   // so it never needs a manual swap when a state opens — a hardcoded list silently
@@ -254,6 +270,9 @@ async function main() {
         fails.push(...res.fails);
       } catch (e) {
         fails.push(`${row.state} ${row.zip} (${row.name}): ${e.message.split('\n')[0]}`);
+      } finally {
+        // finally, not a trailing statement: the coverage-panel branch above `continue`s, and that must be paced too.
+        if (DELAY_MS) await new Promise((r) => setTimeout(r, DELAY_MS));
       }
     }
     await page.close();

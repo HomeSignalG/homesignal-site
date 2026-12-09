@@ -1,0 +1,45 @@
+# Feed discovery recon. Dispatch-only. Reads a public ArcGIS Online org, scores every layer as a
+# permit/development feed, and pushes the ranked list to the bot branch bot/feed-recon (NEVER main).
+name: Feed recon
+on:
+  workflow_dispatch:
+    inputs:
+      org_id:
+        description: 'ArcGIS Online org id'
+        default: 'C2LPusZs5OXNGFDn'   # Hawaii County
+      label:
+        description: 'file label, e.g. hawaii-county'
+        default: 'hawaii-county'
+permissions:
+  contents: write
+  pull-requests: read   # guard_bot_push.sh asks whether the branch has an open PR
+concurrency:
+  group: feed-recon
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recon
+        env:
+          ORG_ID: ${{ github.event.inputs.org_id }}
+          LABEL: ${{ github.event.inputs.label }}
+        run: |
+          set -euo pipefail
+          case "$ORG_ID" in (*[!A-Za-z0-9]*|"") echo bad org id; exit 1;; esac
+          case "$LABEL" in (*[!a-z0-9-]*|"") echo bad label; exit 1;; esac
+          mkdir -p out
+          node scripts/feed_recon/arcgis_org.mjs "$ORG_ID" "out/$LABEL.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Push ranked list to bot branch (never main)
+        env:
+          LABEL: ${{ github.event.inputs.label }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "feed-recon"; git config user.email "feed-recon@users.noreply.github.com"
+          git fetch origin bot/feed-recon || true
+          git checkout -B bot/feed-recon "$(git rev-parse --verify -q origin/bot/feed-recon || echo HEAD)"
+          mkdir -p docs/feed-recon && cp "out/$LABEL.json" "docs/feed-recon/$LABEL.json"
+          git add docs/feed-recon && git commit -m "feed recon: $LABEL" || exit 0
+          GH_TOKEN="${{ github.token }}" bash "$GITHUB_WORKSPACE/scripts/guard_bot_push.sh" bot/feed-recon || { [ $? -eq 4 ] && exit 0; exit 1; }
+          git push origin bot/feed-recon
