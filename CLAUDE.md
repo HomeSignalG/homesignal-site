@@ -1480,6 +1480,45 @@ just ship it. "Should I deploy?", "is it done?", "a feed isn't wired", "CI went 
     `SUPABASE_ACCESS_TOKEN`, check that Settings → Environments → `prod-db-write` lists its own
     `SUPABASE_ACCESS_TOKEN`, or the migration runner loses its token. Keep `SUPABASE_DB_URL`.
 
+## 5b. WASHINGTON ZIPs WITH NO CENSUS ZCTA: HOMESIGNAL-DERIVED BOUNDARIES ⚖️ FOUNDER RULING (2026-12-09) — RULING RECORDED, NOTHING BUILT YET
+
+**Ruling (founder, 2026-12-09):** for Washington ZIPs with no Census ZCTA, HomeSignal builds its own boundary from street and
+address research: street centerlines, address points, and USPS delivery data where available. This supersedes the "Do not give any
+of them a polygon" line of the Fix 4 record in section 7.13 **for the ZIPs named below only**, and the "no polygon is `not_measured`,
+with no invented shape" language proposed in PR #3150 for those ZIPs only.
+
+- **Scope, closed list:** 98013 Burton, 98397 Longmire, 98511 Tumwater, 98904 Yakima, 98920 Brownstown. All five are PO-box ZIPs in
+  zipcodes 3.0.0 (a third-party dataset; `docs/maps-coverage/fix4/no-boundary-zip-classification.csv`).
+  - **98929 Naches is OUT** until USPS evidence of its status is on file. Its decommissioned flag is third-party, so it stays
+    `verification_pending` and `not_measured`.
+  - The other 701 no-boundary ZIPs are unchanged: no polygon, `not_measured`. Adding a ZIP to this list takes a new founder ruling.
+- **ALLOWED, and only this:** a polygon built from evidence that the ZIP itself states.
+  - Street centerlines and address points whose own ZIP field is this ZIP.
+  - USPS delivery data where one exists. USPS publishes no free ZIP polygons, so any licensed product used is named in the method record.
+  - A person reviews each shape before it is stored.
+- **STAYS BANNED, for these ZIPs too:**
+  - **Neighbour copy:** copying, clipping, buffering or nudging a neighbouring ZCTA.
+  - **Centroid, radius, buffer or envelope** shapes, including the `zipcodes` point.
+  - **Any shape the evidence does not support:** the 2010 ZCTA delineation, a guess, or a fill-in so a page is not empty.
+  - **Promotion by a job.** A shape exists only after a recorded human review.
+  - A ZIP where the evidence is too thin stays `not_measured`. That is a correct outcome, not a failure.
+- **Where it lives:** its own table, never `geo.zcta_boundary`. That table is md5-identical to Census TIGERweb's 2020 set and the
+  generation checks (Part D, D11) compare against the TIGER archive, so a derived row inside it would read as drift.
+  - Columns: `zip`, `geom`, `boundary_source = 'homesignal_derived'` (Census rows keep their own source value), `method`,
+    `method_version`, `derived_on`, `evidence` (sources and counts), `reviewed_by`, `reviewed_on`.
+  - Rows are append-only. A rebuild is a new row; the old one stays.
+- **Marked and disclosed on the page:** every surface that draws or counts from a derived boundary says so.
+  - Wording: "HomeSignal-derived boundary, built from <method> on <date>. It is not a Census ZIP area."
+  - For a PO-box ZIP it also says the shape is the area HomeSignal associates with that post office, not a mail-delivery area.
+  - Map 1 draws it in a style a Census outline does not use. The coverage panel keeps its approved wording and adds this line.
+  - Any count taken inside it reads "within HomeSignal's derived boundary".
+- **This section builds and wires nothing.**
+  - No boundary exists until the founder approves the method for that ZIP.
+  - No reader (`app_zcta_boundary`, `zip_scope_members`, the EPA ZIP-boundary read, N5) changes in this PR. Each is a separate PR.
+  - Until then these five ZIPs remain `not_measured`.
+
+---
+
 ## 6. Related repos & services
 - **`homesignal-ingest`** — the alert engine (feeds, scraping, grading, topic
   canon). Separate repo; grant it to the session when working on content flow.
@@ -2814,6 +2853,8 @@ still `legacy-phase1-2026-09-01` (ACTIVE_LEGACY).
   - `geo.zcta_boundary`'s 33,791 codes are md5-identical (`7e927a8e…`) to Census TIGERweb's 2020
     ZCTA set. 0 of the 706 are in it. The Census code sets are committed, so this re-checks offline.
   - ⛔ **Do not give any of them a polygon** (neighbour, centroid, radius or the 2010 delineation).
+    ⚖️ **SUPERSEDED 2026-12-09, FOR FIVE WASHINGTON ZIPs ONLY, by the founder ruling in "WASHINGTON ZIPs WITH NO CENSUS ZCTA"
+    (section 5b below): 98013, 98397, 98511, 98904 and 98920. For every other no-boundary ZIP this line stands.**
   - ✅ **THE 47 ARE BACK ON THE SITE, AS COVERAGE-LIMITED PAGES (founder, 2026-10-03). This replaces the
     2026-10-01 withhold ("take them off live site until i can investigate further"), which is gone.**
     The decommissioned flag came from a THIRD-PARTY dataset, not USPS; a missing Census ZCTA proves
