@@ -18,6 +18,19 @@ fresh t; $P -d t -v migration="$ROOT/docs/dashboard-snapshot-tab2.sql" -f "$HERE
 # 2 · a replay is refused by the migration's own guard (the readers were changed), and changes nothing
 if $P -d t -f "$ROOT/docs/dashboard-snapshot-tab2.sql" >/dev/null 2>&1; then echo "replay was not refused"; exit 1; fi
 
+# 2b · a held lock makes the migration give up within ~5 s and leave NOTHING behind (lock timeout is real, in one transaction)
+fresh l
+$P -d l -c "begin; lock table public.zip_feed_health_cron in access exclusive mode; select pg_sleep(14); rollback;" >/dev/null 2>&1 &
+HOLDER=$!; sleep 2
+START=$(date +%s)
+if $P -d l -1 -f "$ROOT/docs/dashboard-snapshot-tab2.sql" >"$D/lock.out" 2>&1; then echo "migration ran despite a held lock"; exit 1; fi
+ELAPSED=$(( $(date +%s) - START ))
+grep -q "lock timeout" "$D/lock.out" || { echo "refusal was not a lock timeout:"; cat "$D/lock.out"; exit 1; }
+[ "$ELAPSED" -le 9 ] || { echo "gave up too slowly: ${ELAPSED}s"; exit 1; }
+wait $HOLDER || true
+test "$($P -d l -Atc "select to_regclass('public.hs_dashboard_snapshot') is null and to_regproc('public._hs_feed_inventory_live_compute') is null and md5((select prosrc from pg_proc where proname='hs_feed_inventory_summary'))='38510997f744864807ff5ec6bce6bbf6'")" = t
+echo "lock timeout: gave up in ${ELAPSED}s, nothing left behind"
+
 # 3 · the rollback restores both readers byte for byte (md5s read from production) and removes everything it added
 $P -d t -f "$ROOT/docs/dashboard-snapshot-tab2.rollback.sql"
 test "$($P -d t -Atc "select md5(prosrc) from pg_proc where proname='hs_feed_inventory_summary'")" = 38510997f744864807ff5ec6bce6bbf6

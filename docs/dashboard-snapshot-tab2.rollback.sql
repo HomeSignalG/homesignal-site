@@ -1,6 +1,9 @@
 -- Rollback for docs/dashboard-snapshot-tab2.sql. ONE transaction. Restores the two readers to their live-compute bodies
 -- (summary: the exact pre-change body, md5 38510997f744864807ff5ec6bce6bbf6; live: md5 fec3a498001ae0857289cbdaa9b82bbb),
 -- unschedules the job, removes the monitor row and drops the stored answers.
+set local lock_timeout = '5s';
+set local statement_timeout = '60s';
+
 do $do$
 declare def text; newdef text; marker text := 'from public._hs_feed_inventory_v2_cached()'; md text;
 begin

@@ -25,6 +25,11 @@
 -- hs_zip_behavior() and hs_acquisition_live() are deliberately NOT included: measured alone they take ~0.6 s and ~0.3 s;
 -- they time out only while these two scans are running. Re-measure them after this applies.
 
+-- Fail fast instead of queueing behind a lock: the whole migration gives up after 5 s of waiting for any lock, and after
+-- 60 s of running, rolling everything back. (SET LOCAL lasts only for this transaction.)
+set local lock_timeout = '5s';
+set local statement_timeout = '60s';
+
 -- 1 ── one-pass compute --------------------------------------------------------------------------------------------
 create or replace function public._hs_feed_inventory_live_compute()
 returns setof public.feed_inventory_live
