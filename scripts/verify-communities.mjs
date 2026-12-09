@@ -37,6 +37,7 @@
 
 import { readFileSync } from 'node:fs';
 import { selectWalk } from './lib/walk-select.mjs';
+import { canaryLine } from './lib/canary-line.mjs';
 import { chromium } from 'playwright';
 import { assertCommunityRow, indexable } from './lib/verify-communities-assert.mjs';
 import { surfaceBanner } from './lib/surface-banner.mjs';
@@ -201,12 +202,14 @@ async function main() {
     if (page.length < 1000) break;
     last = page[page.length - 1].zip;
   }
+  let canaryZips = new Set();   // the fixed canary set (quarter mode only); summarised in the closing report
   {
     const canary = ROTATE === 'quarter'
       ? JSON.parse(readFileSync(new URL('./lib/verify-communities-canary.json', import.meta.url), 'utf8')).zips.map((z) => z.zip)
       : [];
     const sel = selectWalk(walked, { rotate: ROTATE, quarter: process.env.QUARTER === undefined || process.env.QUARTER === '' ? null : process.env.QUARTER, canary, sample: SAMPLE });
     walked = sel.walked;
+    canaryZips = new Set(canary);
     if (ROTATE === 'quarter') {
       console.log(`Rotating walk: quarter ${sel.quarter} of 4 + ${sel.canary_in_run} canary ZIP(s) → ${walked.length} page(s)` +
         (sel.canary_missing.length ? `; CANARY ZIPs NOT IN THE REGISTRY (reported, not walked): ${sel.canary_missing.join(', ')}` : ''));
@@ -310,6 +313,7 @@ async function main() {
     `- ZIP coverage panels (lib/zip-coverage.json, as deployed): **${WH.modes.size}**, of which **${withheldOk}** were walked and showed the right panel on a noindex URL`,
     `- Unmaterialized pages checked: **${nonUt.length}** (must be noindexed)`,
     `- Cross-state ZIP model violations: **${modelFails.length}** (every ZIP page vs the authoritative USPS state)`,
+    ...(ROTATE === 'quarter' ? [canaryLine(walked, fails, canaryZips)] : []),
     `- Failed: **${fails.length}**`,
     ...(fails.length ? [``, `## Failures`, ...fails.map((f) => `- ${f}`)] : [``, `Every page renders the state its row stamps, links only to real public records, and stays noindex — the dynamic page never promotes itself. ✓`]),
   ].join('\n');
