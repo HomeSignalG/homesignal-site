@@ -553,13 +553,11 @@
   },
   "itd-itip-projects": {
    "agency": "Idaho Transportation Department (ITD) — Idaho Transportation Investment Program (ITIP), FY2027–2033",
-   "dataset": "services1.arcgis.com, service ITIP_2025",
-   "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027–2033)"
+   "dataset": "services1.arcgis.com, service ITIP_2025"
   },
   "itd-itip-projects-lines": {
    "agency": "Idaho Transportation Department (ITD) — Idaho Transportation Investment Program (ITIP), FY2027–2033",
-   "dataset": "services1.arcgis.com, service ITIP_2025",
-   "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027–2033)"
+   "dataset": "services1.arcgis.com, service ITIP_2025"
   },
   "jackson-county-or-building-permits": {
    "agency": "Jackson County, Oregon",

@@ -16308,6 +16308,7 @@
           "County"
         ],
         "case_number": "KeyNo",
+        "status_raw": "ProgramYear",
         "lat": "__lat",
         "lng": "__lng"
       },
@@ -16327,12 +16328,9 @@
         "Early Development": "Development",
         "Support": "Development"
       },
-      "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027\u20132033)",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed in the Idaho Transportation Investment Program (FY2027\u20132033)"
-        ],
-        "approved": [],
+        "proposed": ["2031", "2032", "2033", "Preliminary"],
+        "approved": ["2027", "2028", "2029", "2030"],
         "operating": [],
         "exclude": []
       },
@@ -16344,10 +16342,11 @@
         "PublicDescription",
         "Project_Type",
         "City",
-        "County"
+        "County",
+        "ProgramYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": {
+      "_receipts": {"2026-12-09_status": "[CHANGED 2026-12-09, founder ruling 2026-12-09 and governance 0ad: status is no longer one constant. ProgramYear 2027-2030 maps to Approved (the four committed, federally funded years; the Board approved the FY2027-2033 ITIP on 2026-09-17 and ITD's own comparison sheet says the STIP holds four federally funded years plus one planning year), ProgramYear 2031-2033 and Preliminary map to Proposed. Statewide rows measured 2026-12-09: points L3 704 approved / 348 proposed, lines L0 301 / 206. FHWA/FTA approval of the FY2027 STIP is not yet on record: ITD's STIP page still lists FY2026-2032 as the approved federal STIP.] ", 
         "probed_utc": "2026-08-24",
         "discovery": "ITD had never been probed \u2014 every prior 'ITD' hit in docs/source-registry.md is a substring of a column name (AppSubmitDate, permitdate), not the agency. The state DCAT catalogue (data-iplan.opendata.arcgis.com, 804,041 bytes) does NOT surface this service: searching it for project|stip|construction|improvement|program returns only HPMS road-inventory attribute layers. Idaho's programme acronym is ITIP, not STIP, and the item is titled ITIP_Hosted_Copy \u2014 found only by org-scoped AGO search (owner:ITDGISdata, 62 of 495 items). Search the acronym, not the word.",
         "layer_set": "L0 ITIP_Lines_Regional polyline 507 \u00b7 L1 ITIP_Lines_State polyline 237 \u00b7 L2 ITIP_Points_Regional point 785 \u00b7 L3 ITIP_Points_State point 1,055 = 2,584 rows.",
@@ -16391,6 +16390,7 @@
           "County"
         ],
         "case_number": "KeyNo",
+        "status_raw": "ProgramYear",
         "lat": "__lat",
         "lng": "__lng"
       },
@@ -16411,12 +16411,9 @@
         "Early Development": "Development",
         "Support": "Development"
       },
-      "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027\u20132033)",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed in the Idaho Transportation Investment Program (FY2027\u20132033)"
-        ],
-        "approved": [],
+        "proposed": ["2031", "2032", "2033", "Preliminary"],
+        "approved": ["2027", "2028", "2029", "2030"],
         "operating": [],
         "exclude": []
       },
@@ -16428,10 +16425,11 @@
         "PublicDescription",
         "Project_Type",
         "City",
-        "County"
+        "County",
+        "ProgramYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": {
+      "_receipts": {"2026-12-09_status": "[CHANGED 2026-12-09, founder ruling 2026-12-09 and governance 0ad: status is no longer one constant. ProgramYear 2027-2030 maps to Approved (the four committed, federally funded years; the Board approved the FY2027-2033 ITIP on 2026-09-17 and ITD's own comparison sheet says the STIP holds four federally funded years plus one planning year), ProgramYear 2031-2033 and Preliminary map to Proposed. Statewide rows measured 2026-12-09: points L3 704 approved / 348 proposed, lines L0 301 / 206. FHWA/FTA approval of the FY2027 STIP is not yet on record: ITD's STIP page still lists FY2026-2032 as the approved federal STIP.] ", 
         "probed_utc": "2026-08-24",
         "discovery": "ITD had never been probed \u2014 every prior 'ITD' hit in docs/source-registry.md is a substring of a column name (AppSubmitDate, permitdate), not the agency. The state DCAT catalogue (data-iplan.opendata.arcgis.com, 804,041 bytes) does NOT surface this service: searching it for project|stip|construction|improvement|program returns only HPMS road-inventory attribute layers. Idaho's programme acronym is ITIP, not STIP, and the item is titled ITIP_Hosted_Copy \u2014 found only by org-scoped AGO search (owner:ITDGISdata, 62 of 495 items). Search the acronym, not the word.",
         "layer_set": "L0 ITIP_Lines_Regional polyline 507 \u00b7 L1 ITIP_Lines_State polyline 237 \u00b7 L2 ITIP_Points_Regional point 785 \u00b7 L3 ITIP_Points_State point 1,055 = 2,584 rows.",

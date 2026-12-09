@@ -74,20 +74,17 @@ ok(LIN.column_map.case_number === 'KeyNo' && PTS.column_map.case_number === 'Key
     'wired output after the yield = 464 lines + 742 points = 1,206 records, one per distinct project');
 }
 
-// ── 3. No status column anywhere → status_const, bucketed proposed ──────────────
+// ── 3. No status column → the programme year decides the bucket (governance 0ad, 2026-12-09) ──
+// ProgramYear 2027-2030 are the four committed, federally funded years: Approved. 2031-2033 and
+// "Preliminary" are the out-years: Proposed. Vocabularies sum exactly to 507 / 1,055 rows.
 for (const [n, e] of [['lines', LIN], ['points', PTS]]) {
-  ok(e.status_const === 'Programmed in the Idaho Transportation Investment Program (FY2027–2033)',
-    `${n}: status_const is the self-describing programme string (no status column exists in the service)`);
-  ok(!e.column_map.status_raw, `${n}: no status_raw — there is no status column to read`);
+  ok(!Object.hasOwn(e, 'status_const'), `${n}: no status_const — one constant cannot separate committed years from out-years`);
+  ok(e.column_map.status_raw === 'ProgramYear', `${n}: status_raw reads ProgramYear`);
   const s2b = e.status_to_bucket;
-  ok(JSON.stringify(s2b.proposed) === JSON.stringify([e.status_const]),
-    `${n}: the one status value buckets to proposed`);
-  ok(s2b.approved.length === 0 && s2b.operating.length === 0 && s2b.exclude.length === 0,
-    `${n}: no other bucket is populated`);
-  // Every ProgramYear on both layers is 2027-2033 or "Preliminary" (vocabularies sum exactly
-  // to 507 and 1,055), so on any date before FY2027 nothing here is built or under way.
-  ok(!/built|complete|operating|construction started/i.test(e.status_const),
-    `${n}: status does not claim anything is built — every ProgramYear is a future FY or "Preliminary"`);
+  ok(JSON.stringify(s2b.approved) === JSON.stringify(['2027', '2028', '2029', '2030']), `${n}: 2027-2030 -> approved`);
+  ok(JSON.stringify(s2b.proposed) === JSON.stringify(['2031', '2032', '2033', 'Preliminary']), `${n}: 2031-2033 and Preliminary -> proposed`);
+  ok(s2b.operating.length === 0 && s2b.exclude.length === 0, `${n}: nothing is claimed built, nothing is dropped`);
+  ok(e.out_fields.includes('ProgramYear'), `${n}: ProgramYear is fetched`);
 }
 
 // ── 4. No date field exists — file_date/kind/recency must all be ABSENT ─────────
@@ -97,8 +94,8 @@ for (const [n, e] of [['lines', LIN], ['points', PTS]]) {
   ok(!e.column_map.file_date, `${n}: no file_date mapping — the service has no date field`);
   ok(!Object.hasOwn(e, 'file_date_kind'), `${n}: no file_date_kind without a file_date`);
   ok(!Object.hasOwn(e, 'recency_days'), `${n}: no recency_days — it would emit a DATE literal against a non-existent column`);
-  ok(!JSON.stringify(e.column_map).includes('ProgramYear'),
-    `${n}: ProgramYear is NOT mapped as a date — a bare year is not a day`);
+  ok(!['file_date', 'decision_date'].some((k) => JSON.stringify(e.column_map[k] || '').includes('ProgramYear')),
+    `${n}: ProgramYear is NOT mapped as a date — a bare year is not a day (it is the status key)`);
   for (const bad of ['P2027_CN', 'P2030_RW', 'Total_Est']) {
     ok(!JSON.stringify(e.column_map).includes(bad),
       `${n}: ${bad} is not mapped as a date — it is a dollar amount`);
