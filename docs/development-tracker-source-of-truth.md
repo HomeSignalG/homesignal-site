@@ -127,7 +127,7 @@ branch is **additive** — address mode (`{address, radius_mi}`) is byte-for-byt
 ZIP mode **filters to sourced sites only** (a site with no `url`/`record_url` is neither
 counted nor returned), so the cache is anti-fabrication-clean at the engine.
 
-> **SUPERSEDED 2026-11-27 (founder rule, repeated):** ZIP mode now uses ZCTA polygons. A ZIP with no polygon is `not_measured` and is never approximated. A stored ZIP point is only a viewport/page anchor, never a home or a data scope. See `lib/zip-authoritative.js` and `docs/app-zcta-boundary.sql`. The text above is kept as the 2026-07-04 record.
+> **SUPERSEDED 2026-11-27 (founder rule, repeated):** ZIP mode now uses ZCTA polygons. A ZIP with no polygon is `not_measured` and is never approximated. A stored ZIP point is only a viewport/page anchor, never a home or a data scope. See `lib/zip-authoritative.js` and `docs/app-zcta-boundary.sql`. The text above is kept as the 2026-07-04 record. Permit-connector fetching still uses the legacy centroid-radius scope while `ZIP_SCOPE_BOUNDS_MODE` is off (see `docs/zip-scope-bounds-runbook.md`).
 
 ---
 
@@ -143,7 +143,7 @@ Analog of alerts §3/§7. For each ZIP in scope:
    site carries a `record_url`. No facilities is expected for some ZIPs; that is done, not
    broken.
 
-> **SUPERSEDED 2026-11-27 (founder rule, repeated):** ZIP mode now uses ZCTA polygons. A ZIP with no polygon is `not_measured` and is never approximated. A stored ZIP point is only a viewport/page anchor, never a home or a data scope. See `lib/zip-authoritative.js` and `docs/app-zcta-boundary.sql`. The text above is kept as the 2026-07-04 record.
+> **SUPERSEDED 2026-11-27 (founder rule, repeated):** ZIP mode now uses ZCTA polygons. A ZIP with no polygon is `not_measured` and is never approximated. A stored ZIP point is only a viewport/page anchor, never a home or a data scope. See `lib/zip-authoritative.js` and `docs/app-zcta-boundary.sql`. The text above is kept as the 2026-07-04 record. Permit-connector fetching still uses the legacy centroid-radius scope while `ZIP_SCOPE_BOUNDS_MODE` is off (see `docs/zip-scope-bounds-runbook.md`).
 3. **Confirm the address box works on that page** — typing a covered address returns the
    live 1-mile view (address mode, unchanged).
 4. **Commit the cache seed** — `docs/<place>-development-reports-seed.sql` (idempotent,
@@ -194,7 +194,7 @@ These convert every foreseeable "should I ask?" into "no — do this." Add to th
   zeroed counts, the honest empty-state copy already in the page ("No EPA-registered facility
   within a mile"), and the address box. Empty is valid.
 
-> **SUPERSEDED 2026-11-27 (founder rule, repeated):** ZIP mode now uses ZCTA polygons. A ZIP with no polygon is `not_measured` and is never approximated. A stored ZIP point is only a viewport/page anchor, never a home or a data scope. See `lib/zip-authoritative.js` and `docs/app-zcta-boundary.sql`. The text above is kept as the 2026-07-04 record.
+> **SUPERSEDED 2026-11-27 (founder rule, repeated):** ZIP mode now uses ZCTA polygons. A ZIP with no polygon is `not_measured` and is never approximated. A stored ZIP point is only a viewport/page anchor, never a home or a data scope. See `lib/zip-authoritative.js` and `docs/app-zcta-boundary.sql`. The text above is kept as the 2026-07-04 record. Permit-connector fetching still uses the legacy centroid-radius scope while `ZIP_SCOPE_BOUNDS_MODE` is off (see `docs/zip-scope-bounds-runbook.md`).
 - **ZIP centroid vs a resident's home → the centroid is a page anchor, not a home pin.**
   No "this address" marker until the resident searches. Never treat the centroid as an
   address-mode result.
@@ -202,7 +202,7 @@ These convert every foreseeable "should I ask?" into "no — do this." Add to th
   the ZIP centroid; include all points that fall in it. Don't split it or pick one city.
   (Mirrors the alerts multi-city-ZIP rule.)
 
-> **SUPERSEDED 2026-11-27 (founder rule, repeated):** ZIP mode now uses ZCTA polygons. A ZIP with no polygon is `not_measured` and is never approximated. A stored ZIP point is only a viewport/page anchor, never a home or a data scope. See `lib/zip-authoritative.js` and `docs/app-zcta-boundary.sql`. The text above is kept as the 2026-07-04 record.
+> **SUPERSEDED 2026-11-27 (founder rule, repeated):** ZIP mode now uses ZCTA polygons. A ZIP with no polygon is `not_measured` and is never approximated. A stored ZIP point is only a viewport/page anchor, never a home or a data scope. See `lib/zip-authoritative.js` and `docs/app-zcta-boundary.sql`. The text above is kept as the 2026-07-04 record. Permit-connector fetching still uses the legacy centroid-radius scope while `ZIP_SCOPE_BOUNDS_MODE` is off (see `docs/zip-scope-bounds-runbook.md`).
 - **A facility that geocodes outside the ZIP boundary → exclude from ZIP mode, keep for
   address mode.** ZIP mode contains only points inside the ZIP; address mode is radius-based
   and legitimately crosses ZIP lines. Not a stop.
