@@ -25,7 +25,7 @@
 //   5. canonical_zip_guard_selftest() returns all-passed — including its own positive
 //      control, so a blanket-deny guard cannot score green here.
 //
-// Env: EXPECTED_ZIPS (default: 12,745 plus the ZIPs public.zip_request_builds built automatically; 12,722 until the founder's 2026-10-26 Alaska expansions, 12,726 after the first, 12,743 after the second, 12,744 with 99519 on 2026-10-27, 12,745 with 97149 on 2026-11-11), SUPABASE_URL / SUPABASE_ANON_KEY (default: read from
+// Env: EXPECTED_ZIPS (default: 12,752 (12,745 on 2026-11-11 plus the 7 hand-added since) plus the ZIPs public.zip_request_builds built automatically; 12,722 until the founder's 2026-10-26 Alaska expansions, 12,726 after the first, 12,743 after the second, 12,744 with 99519 on 2026-10-27, 12,745 with 97149 on 2026-11-11), SUPABASE_URL / SUPABASE_ANON_KEY (default: read from
 // config.js, the one place the app config lives).
 
 import { readFileSync } from 'node:fs';
@@ -45,7 +45,11 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || grab('SUPABASE_ANON_K
 // so the approved count is the 12,745 of 2026-11-11 (97149 included, recorded as code 'hand_built') PLUS every
 // ZIP that queue built itself. Its audit table is the only way the registry may grow, so a production-only ZIP
 // with no build record still fails.
-const BASELINE_ZIPS = 12745;
+// 2026-12-07: the baseline also counts every ZIP added BY HAND since 2026-11-11 (a Gold Master manifest and a
+// docs/*.sql seed, never the queue): 78521 (2026-11-12), 80026 / 80027 / 80310 / 80021 (2026-11-19, BOLO) and
+// 80033 / 80465 (2026-12-07). Without them this job read 12,746 against a registry of 12,751 and failed daily.
+// 12,745 + 7 = 12,752. The next hand-added ZIP moves this number in the same change as its seed.
+const BASELINE_ZIPS = 12752;
 let EXPECTED = process.env.EXPECTED_ZIPS ? parseInt(process.env.EXPECTED_ZIPS, 10) : null;
 
 const HEAD = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
@@ -144,7 +148,7 @@ async function main() {
     EXPECTED = BASELINE_ZIPS + autoBuilt.length;
   }
   console.log(`ZIP universe verification — expecting exactly ${EXPECTED} approved ZIPs\n`);
-  if (autoBuilt.length) console.log(`  (12,745 on 2026-11-11 + ${autoBuilt.length} built from Tab 14 requests: ${autoBuilt.join(', ')})\n`);
+  if (autoBuilt.length) console.log(`  (12,752 hand-added through 2026-12-07 + ${autoBuilt.length} built from Tab 14 requests: ${autoBuilt.join(', ')})\n`);
 
   // 1 — the registry itself.
   const regCount = await exactCount('canonical_zip_registry');

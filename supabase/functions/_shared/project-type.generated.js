@@ -65,6 +65,14 @@
     commercial:     { key: 'commercial',     label: 'Commercial',             symbol: 'hexagon',  legend: true },
     civic:          { key: 'civic',          label: 'Civic & public',         symbol: 'cross',    legend: true },
     other:          { key: 'other',          label: 'Other project',          symbol: 'capsule',  legend: true },
+    // ── EXTRA TYPES (founder, 2026-12-07) ──────────────────────────────────────────────────
+    // Shown as chips on Map 1 but EXCLUDED from the 10-chip pass/fail standard (7 core types +
+    // 3 stages): `extra: true` is the ONE flag, read by HS.CORE_TYPE_KEYS below. A record gets
+    // one only when its source STATES it (use_type), never from keywords or a name.
+    water:          { key: 'water',          label: 'Water & drainage',       symbol: 'drop',      legend: true, extra: true },
+    energy:         { key: 'energy',         label: 'Energy & utilities',     symbol: 'bolt',      legend: true, extra: true },
+    forest:         { key: 'forest',         label: 'Forest management / tree removal', symbol: 'star', legend: true, extra: true },
+    wetlands:       { key: 'wetlands',       label: 'Wetlands & waters',      symbol: 'wave', legend: true, extra: true },
     facility:       { key: 'facility',       label: 'Regulated facility',     symbol: 'square',   legend: true, isFacility: true }
   };
   HS.CATEGORY_REGISTRY = CATEGORY_REGISTRY;
@@ -108,6 +116,12 @@
     // ADDITIVE: no record in production carries this string today, so no existing record of
     // any Type changes classification (asserted in test/commercial-work-evidence.test.mjs).
     'other project':            cat('other'),
+    // EXTRA TYPES: stated by the source's own use_type, terminal like every other stated Type.
+    'water & drainage':         cat('water'),
+    'energy & utilities':       cat('energy'),
+    'forest management':        cat('forest'),
+    'forest management / tree removal': cat('forest'),
+    'wetlands & waters':        cat('wetlands'),
     'regulated facility':       cat('facility')
   };
   const LAYER_EXACT = {
@@ -496,6 +510,21 @@
                               : 'source states no project type and the record name states no building class'
     });
   }
+  // CIVIC SUBJECT (founder ruling 2026-12-04, ITEM 4): a permit is Civic by its SUBJECT, not its
+  // permit class. This is the ONE owner of the explicit subject keyword list. It is consulted only
+  // by a registry entry that opts in (`civic_subject: true`), after the source's own type_map has
+  // spoken, so a code-compliance class (Phoenix FP fire-prevention types) stays "other project"
+  // unless the record's own NAME shows it is at a school. KEYWORD LIST (explicit, closed): "school".
+  // Nothing is inferred: no fire station, library or city-building word is in the list; adding one
+  // needs the founder's approval. Guards: a street name ("Indian School Rd", "...INDIAN SCHOOL"
+  // at the end of an address), a private training business ("Swim School", "Trade School"), and
+  // an event ("Back to School Bash").
+  const CIVIC_SUBJECT_RE = /\bschools?\b/i;
+  const CIVIC_SUBJECT_NOT = /school\s+(?:rd|road|st|street|ave|avenue|ln|lane|dr|drive|blvd|boulevard|way|pkwy|parkway|ct|court)\b|\bindian\s+school\b|\bback[-\s]to[-\s]school\b|\bsunday\s+school\b|\btraining\s+school\b|\b(?:swim|martial\s+arts|driving|truck\s+driving|trade|business|beauty|barber|dance|music|flight|vocational|culinary|charm)\s+school\b/i;
+  function civicSubjectName(name) {
+    const t = String(name == null ? '' : name);
+    return CIVIC_SUBJECT_RE.test(t) && !CIVIC_SUBJECT_NOT.test(t);
+  }
   HS.classifyProjectType = classifyProjectType;
 
   // The Type keys — every registry category except the regulatory record kind. Map 1's PROJECT
@@ -536,6 +565,10 @@
     return info;
   }
   HS.classifyFacilityOverlayType = classifyFacilityOverlayType;
+  // The CORE Type keys: the 7 that count toward the 10-chip pass/fail standard. Extra types are
+  // chips too (TYPE_FILTER_KEYS) but are never part of that standard.
+  const CORE_TYPE_KEYS = TYPE_FILTER_KEYS.filter(function (k) { return !CATEGORY_REGISTRY[k].extra; });
+  HS.CORE_TYPE_KEYS = CORE_TYPE_KEYS;
 
   // ── THE FACILITY IDENTITY — one decision, read by Map 1 AND the ZIP page ──────────────────
   // Moved out of lib/map.js resolveMarker (2026-09-24) in the order that branch applied it:
@@ -850,10 +883,12 @@
     CATEGORY_REGISTRY: CATEGORY_REGISTRY,
     classifyProjectType: classifyProjectType,
     statedDataCenter: statedDataCenter,
+    civicSubjectName: civicSubjectName,
     canonicalProjectType: canonicalProjectType,
     heavyFacilityKind: heavyFacilityKind,
     HEAVY_FACILITY_KINDS: HEAVY_FACILITY_KINDS,
     TYPE_FILTER_KEYS: TYPE_FILTER_KEYS,
+    CORE_TYPE_KEYS: CORE_TYPE_KEYS,
     classifyFacilityOverlayType: classifyFacilityOverlayType,
     facilityIdentity: facilityIdentity,
     canonicalFacilityType: canonicalFacilityType

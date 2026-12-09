@@ -88,7 +88,7 @@ begin
     'health_unknown', count(*) filter (where active and health_state in ('NEVER_CHECKED', 'STALE_EVIDENCE')),
     'health_states', (select coalesce(jsonb_object_agg(health_state, n), '{}'::jsonb) from (select health_state, count(*) n from public._hs_feed_inventory_v2() where active group by 1) q),
     'stale_threshold_hours', 12,
-    'latest_outcome_at', max(last_attempt_at),
+    'latest_outcome_at', (select max(o.attempted_at) from public.feed_read_outcome o where o.scope = 'full'),
     'feeds_with_outcome', count(*) filter (where active and last_attempt_at is not null))
   into r from public._hs_feed_inventory_v2();
   return r || jsonb_build_object('parent_job', jsonb_build_object('workflow', 'ingest', 'last_completed', hb.at, 'proves', 'a scheduled ingest run completed (4-hourly); per-feed read health comes from the per-feed outcome rows, not from this'),

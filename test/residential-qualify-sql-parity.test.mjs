@@ -28,7 +28,7 @@ const V = HS.RESIDENTIAL_VOCABULARY;
 const LITERAL = /^[a-z0-9 ]+$/;
 const bad = [];
 for (const k of ['dev_anywhere', 'dev_phrase_anywhere', 'dev_head', 'dev_head_weak', 'dev_noun',
-                 'routine_anywhere', 'routine_object', 'scale_noun', 'place_ambiguous']) {
+                 'routine_anywhere', 'routine_object', 'scale_noun', 'place_ambiguous', 'dwelling_with', 'dwelling_with_veto']) {
   for (const p of V[k]) if (!LITERAL.test(p)) bad.push(k + ':' + JSON.stringify(p));
 }
 ok(bad.length === 0, '1: every vocabulary phrase is pure [a-z0-9 ] — ' + (bad.join(', ') || 'none'));
@@ -52,25 +52,34 @@ const RE = {
   accessory: rHas(V.routine_object), scale: rHas(V.scale_noun),
   routineNoPlace: rHas(V.routine_anywhere.filter((w) => V.place_ambiguous.indexOf(w) === -1))
 };
+// A dwelling noun + w/with/including leads the field (no accessory object or existing-property word before the first one).
+const DW_PATTERN = '^(?:(?! (' + alt([...V.routine_object, ...V.dwelling_with_veto]) + ') ).)* (' + alt(V.dwelling_with) + ') ';
+RE.dwLead = new RegExp(DW_PATTERN);
+ok(gen.includes(DW_PATTERN), '2b: the generated SQL carries the exact dwelling-with lookahead pattern this test evaluates');
 // The generated CASE ladder, re-expressed over those regexes. Same order as the SQL.
 function sqlVerdict(p) {
   const tr = HS.residentialNormalize(p.type_raw), nm = HS.residentialNormalize(p.name), both = tr + nm;
   const rid = String(p.registry_id || '');
   const isLabel = !!V.name_kind_label[rid];
   if (RE.routineAny.test(tr)) return 'ROUTINE';
+  if (!rHas(V.land_use_class).test(tr) && !rHas(V.replacement_veto).test(nm) && (rHas(V.replacement_dwelling).test(nm) || (rHas(V.replacement_dwelling_weak).test(nm) && !rHas(V.replacement_veto_weak).test(nm)))) return 'DEVELOPMENT';   // step 1a, national
   if (RE.routineHead.test(nm)) return 'ROUTINE';
+  const famN = V.family_rules[rid];   // step 1b, per-family NAME evidence
+  if (famN && famN.routine_name_extra && rHas(famN.routine_name_extra).test(nm)) return 'ROUTINE';
+  if (famN && famN.dev_name_phrases && rHas(famN.dev_name_phrases).test(nm)) return 'DEVELOPMENT';
   const devPhrase = RE.devPhrase.test(tr) || (!isLabel && RE.devPhrase.test(nm));
   const devHead = RE.devHead.test(tr) || (!isLabel && RE.devHead.test(nm));
   const weak = (RE.devWeak.test(tr) && RE.devNoun.test(tr))
             || (!isLabel && RE.devWeak.test(nm) && RE.devNoun.test(nm));
   if (devPhrase || devHead || weak) {
-    return (RE.accessory.test(both) && !RE.scale.test(both)) ? 'ROUTINE' : 'DEVELOPMENT';
+    const dw = RE.dwLead.test(tr) || (!isLabel && RE.dwLead.test(nm));
+    return (RE.accessory.test(both) && !RE.scale.test(both) && !dw) ? 'ROUTINE' : 'DEVELOPMENT';
   }
   if (RE.routineAny.test(tr) || (!isLabel && RE.routineAny.test(nm)) || RE.routineNoPlace.test(nm)) return 'ROUTINE';
   if (RE.devAny.test(both)) return 'DEVELOPMENT';
   if (V.dev_provenance[rid]) return 'DEVELOPMENT';
   const fam = V.family_rules[rid];
-  if (fam && fam.dev_type_raw.some((t) => tr === ' ' + t + ' ')) return 'DEVELOPMENT';
+  if (fam && fam.dev_type_raw && fam.dev_type_raw.some((t) => tr === ' ' + t + ' ')) return 'DEVELOPMENT';
   return 'UNRESOLVED';
 }
 
@@ -95,6 +104,20 @@ const CORPUS = [
   ['dekalb-county-building-permits', 'New Homes', 'New Single Family Home 3200 PEACHTREE'],
   ['denton-county-dev-permits', 'HOUSE', 'HOUSE LENNAR HOMES OF TEXAS INC'],
   ['denton-county-dev-permits', 'ADDITION TO HOUSE', 'ADDITION TO HOUSE SMITH'],
+  ['jackson-county-or-building-permits', 'Residential', 'Residential 3 BEDROOM 2 BATHROOM INITIAL DWELLING WITH ATTACHED GARAGE'],
+  ['jackson-county-or-building-permits', 'Residential', 'Residential 27 X 48 3 BEDROOM 2 BATHROOM REPLACEMENT MANUFACTURED DWELLING'],
+  ['jackson-county-or-building-permits', 'Residential', 'Residential New 200 amp service and 30 circuits for new shop.'],
+  ['jackson-county-or-building-permits', 'Residential', 'Residential FIRE SPRINKLER SYSTEM FOR INITIAL DWELLING'],
+  ['salem-structure-permits', 'Single Family', 'Single Family 976 CHURCH ST NE'],
+  ['salem-structure-permits', 'Accessory Dwelling Unit', 'Accessory Dwelling Unit 1485 BARNES AV SE UNIT A'],
+  ['salem-structure-permits', 'Triplex/Quadplex', 'Triplex/Quadplex 2751 WILMAR LN NW'],
+  ['salem-structure-permits', 'Manufactured Dwelling', 'Manufactured Dwelling 1652 WILTSEY RD SE SPC 12'],
+  ['salem-structure-permits', 'Single Family', 'Single Family 2335 ELECTRIC ST SE'],
+  ['portland-commercial-construction-permits', 'Apartments/Condos (3 or more units)', 'Apartments/Condos (3 or more units) PDOX PS - NEW 31 UNIT APARTMENT BUILDING'],
+  ['portland-commercial-construction-permits', 'Apartments/Condos (3 or more units)', 'Apartments/Condos (3 or more units) SINGLE PDF - NEW ORNAMENTAL METAL FENCE AND GATE.'],
+  ['portland-commercial-construction-permits', 'Apartments/Condos (3 or more units)', 'Apartments/Condos (3 or more units) PATH HOME APARTMENTS SOLAR and BESS SEPARATE PERMITS 4-story 38-unit'],
+  ['portland-commercial-construction-permits', 'Rowhouse (3 or more units)', 'Rowhouse (3 or more units) NEW ROWHOUSE UNIT 1 OF 4-PLEX'],
+  ['portland-commercial-construction-permits', 'Special Residential', 'Special Residential NEW GROUP HOME BUILDING'],
   ['overland-park-building-permits', 'Deck', 'Building (Residential) 11513 W 115TH ST'],
   ['henderson-residential-permits', 'BLDG - Dwelling', 'BLDG - Dwelling'],
   ['minneapolis-ccs-permits', 'Res', 'Res Replace 2 windows same size'],
@@ -128,7 +151,16 @@ const CORPUS = [
   ['naperville-building-permits', 'RESIDENTIAL', 'RESIDENTIAL Single Family New Construction - Lot 168'],
   ['overland-park-building-permits', 'Deck', 'Building (Residential) 5804 NEWTON ST'],
   ['montgomery-county-residential-permits', 'CONSTRUCT', 'CONSTRUCT Build deck using Typical Deck Details, New Deck'],
-  ['slo-county-planning-permits', 'Residential New Structure', 'Residential New Structure 1234 MAIN ST']
+  ['slo-county-planning-permits', 'Residential New Structure', 'Residential New Structure 1234 MAIN ST'],
+  // A home being built with an attached object, and the shapes that must stay routine (2026-12-05).
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling SINGLE-FAMILY DWELLING W/GARAGE AND ROOF MOUNTED SOLAR, ELECTRIC (GSL 12) 1 MAIN ST'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling NEW SINGLE FAMILY RESIDENCE WITH CRAWL SPACE, COVERED PATIO, GARAGE, GAS HEAT'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling CONSTRUCT A DETACHED ADU W/ AN ATTACHED GARAGE AND COVERED PATIO'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling SINGLE-FAMILY DWELLING W/ATTACHED CARPORT, ELECTRIC'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling NEW CARPORT FOR EXISTING HOME'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling CARPORT FOR NEW HOME WITH SOLAR'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling NEW DECK ON EXISTING HOME WITH STAIRS'],
+  ['spokane-county-permits-xls', 'Residential New Dwelling', 'Residential New Dwelling NEW DWELLING PATIO']
 ];
 let mismatches = 0;
 for (const [registry_id, type_raw, name] of CORPUS) {

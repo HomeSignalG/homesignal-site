@@ -1,0 +1,48 @@
+{
+  "_doc": "Sources registered AFTER the frozen 2026-11-19 audit (source-integration-ledger.json, which is generated and never edited). One row per source, additive. Nothing here is a finding about hydration or report eligibility: those stay UNVERIFIED until the source is audited. Rights are recorded as found.",
+  "sources": [
+    {
+      "registry_id": "hawaii-county-building-permits-extract",
+      "registered_on": "2026-12-04",
+      "registered": true,
+      "connector": "csv",
+      "publishing_agency": "County of Hawaiʻi Department of Public Works, Building Division",
+      "jurisdiction": "Hawaii County, HI",
+      "coverage": [{"state": "HI", "county": "Hawaii"}],
+      "origin": "Monthly 'Building Permits Extract' xlsx in the County's Laserfiche WebLink folder 'Permits Issued' (https://records.hawaiicounty.gov/weblink/Browse.aspx?dbid=1&startid=24977), converted by homesignal-ingest scripts/hawaii_permits_convert.py (workflow hawaii-permits-convert) into email-assets/permits/hawaii-county-building-permits.csv. No xlsx connector exists in get-address-report.",
+      "classification": "UNVERIFIED",
+      "hydration_verification": "UNVERIFIED",
+      "report_eligibility_verification": "UNVERIFIED",
+      "publisher_freshness": "Files are posted about the 3rd of the following month (November 2026 file uploaded 12/3/2026). Measured 2026-12-04 from the live folder.",
+      "personal_data": "OWNERNAME, CONTRACTOR and PLANSBY are never read, stored or written by the converter (tests/test_hawaii_permits_convert.py fails if one is added).",
+      "rights": "UNVERIFIED",
+      "rights_note": "No terms of use for this file were found on the WebLink repository or the County pages (searched 2026-12-04). No terms found, not excluded (founder, 2026-12-06: no letter is sent and nothing waits on the County). National source policy (2026-11-01) wires a source unless its own written terms forbid commercial use, and none was found.",
+      "outstanding_defects": [
+        "OccupancyCode, ProjectClassCode and Private/Govt are carried in the CSV but not used to assign Commercial or Civic (founder Commercial rule; sources/csv.ts has no work-evidence gate).",
+        "record_url is the WebLink folder (dataset precision): the files carry no per-permit link."
+      ]
+    },
+    {
+      "registry_id": "spokane-county-permits-xls",
+      "registered_on": "2026-12-05",
+      "registered": true,
+      "connector": "csv",
+      "publishing_agency": "Spokane County, Washington (GIS, org ozNll27nt9ZtPWOn)",
+      "jurisdiction": "Spokane County, WA",
+      "coverage": [{"state": "WA", "county": "Spokane"}],
+      "origin": "ArcGIS item 3fcb39ac614d41af9fd22b87af8ff245 'BuildingAndPlanningPermits' (legacy .xls, refreshed daily, CC BY), converted by a homesignal-ingest runner into county-permits/spokane/permits.csv beside manifest.json and LICENSE.txt. No .xls connector exists in get-address-report and none is added. Replaces the retired Avista-hosted layer spokane-county-building-planning-permits (retired-sources.json).",
+      "classification": "UNVERIFIED",
+      "hydration_verification": "UNVERIFIED",
+      "report_eligibility_verification": "UNVERIFIED",
+      "publisher_freshness": "UNVERIFIED until the first published run: the item's file md5 was dbebdd53a11f38118a25e76bcd247496 on 2026-12-04, newest Issued Date in the window file read at that time.",
+      "personal_data": "The spreadsheet has no applicant or owner columns. The runner writes an allowlist of columns only. Project Description is free text from the county and is carried as published.",
+      "rights": "CC BY (item licenseInfo); LICENSE.txt carries the item's own text and the credit line. Not yet published to the bucket.",
+      "outstanding_defects": [
+        "Status 'Proposed' (IN PROCESS) has 2 window rows; no Proposed chip is promised.",
+        "Rows the Census geocoder cannot match are published with blank coordinates (area-scope) and counted in manifest.json.",
+        "record_url is the item page (dataset precision): the spreadsheet carries no per-permit link.",
+        "The file carries permits under Spokane County and a few small towns (Millwood, Rockford, Fairfield, Spangle, Spokane Valley); no rows were found for the City of Spokane's own ZIPs 99201-99204 (the city issues its own permits). Counts by Jurisdiction on 2026-12-04: Spokane County 48,860, Millwood 301, Rockford 179, SPOKANE 153, Fairfield 95, Spangle 69, Spokane Valley 54."
+      ]
+    }
+  ]
+}

@@ -105,9 +105,13 @@ for (const fam of Object.keys(reg)) {
   if (!Array.isArray(reg[fam]) || fam.startsWith('_')) continue;
   for (const e of reg[fam]) if (e && e.identity_fields) withIdentity.push(e.registry_id);
 }
-ok(withIdentity.length === 2 && withIdentity.includes('brunswick-county-permits')
-   && withIdentity.includes('nyc-dobnow-approved-permits'),
-  `exactly the two audited entries declare identity_fields (found: ${withIdentity.join(', ')})`);
+// hawaii-county-special-permits joined on 2026-12-07: the county overwrote PERMIT_NO with the constant 1 on
+// 1,232 of 1,234 rows, so LINK2 (the permit's own PDF, one per permit; rows that repeat a LINK2 are one
+// permit drawn at several points: 87 repeated values over the layer, 1 over the 21 rows of 2025-2026)
+// is the record identity. Audited live that day.
+ok(withIdentity.length === 3 && withIdentity.includes('brunswick-county-permits')
+   && withIdentity.includes('nyc-dobnow-approved-permits') && withIdentity.includes('hawaii-county-special-permits'),
+  `exactly the three audited entries declare identity_fields (found: ${withIdentity.join(', ')})`);
 
 // ---------------------------------------------------------------- UNRESOLVED, ON PURPOSE
 // austin-zoning-cases keeps a title-derived identity because the AUTHORITATIVE field is

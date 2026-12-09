@@ -336,7 +336,7 @@ const nb = await page.evaluate(() => ({
   stageHasSvg: !!document.querySelector('#mapkey svg'),
   stageDots: document.querySelectorAll('#mapkey span.dot').length
 }));
-ok(nb.typeChips === 7 && nb.typeChecked === 7,
+ok(nb.typeChips === 11 && nb.typeChecked === 11,
   '9: the seven Type chips are checkbox chips, all checked by default', JSON.stringify(nb));
 ok(nb.reg === 'true', '9: the Regulatory chip is checked by default (fail-open)', nb.reg);
 ok(!nb.legacyDropdown && !nb.legacySwitch,

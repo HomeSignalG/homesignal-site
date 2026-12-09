@@ -48,9 +48,9 @@ const allOn = () => HS.categoryFilterKeys.forEach(k => HS.setCategoryFilter(k, t
 allOn();
 
 // ── 1. THE TYPE ROW IS SEVEN PROJECT TYPES, AND REGULATED FACILITY IS NOT ONE ──────
-ok(HS.typeFilterKeys.length === 7 && HS.typeFilterKeys.indexOf('facility') === -1,
-  '1: the Type dimension is the seven project types — no facility', HS.typeFilterKeys.join(','));
-ok(HS.SHAPE_LEGEND.length === 7 && !HS.SHAPE_LEGEND.some(r => r.categoryKey === 'facility'),
+ok(HS.CORE_TYPE_KEYS.length === 7 && HS.typeFilterKeys.length === 11 && HS.typeFilterKeys.indexOf('facility') === -1,
+  '1: the Type dimension is the seven core project types plus four extra Types — no facility', HS.typeFilterKeys.join(','));
+ok(HS.SHAPE_LEGEND.length === 11 && !HS.SHAPE_LEGEND.some(r => r.categoryKey === 'facility'),
   '1b: the generated shape legend carries no facility row');
 // …and it is absent from Status/Stage too. The Stage row is the four lifecycle chips.
 const stageKeys = HS.STATUS_LEGEND_ROWS.filter(r => !r.squareSwatch).map(r => r.key);

@@ -40,6 +40,21 @@ per-ZIP/per-source state. Do not mirror queue items into the workbook; two queue
 
 ## RESUME POINT — read this first (updated 2026-08-13)
 
+### 2026-12-05 — BACKLOG (RECORDED, NOT ACTED ON): replacement wordings on manufactured homes, and new dwellings dropped for an attached extra
+
+Found wiring the Spokane County permit list (#3204). Founder ruling 2026-12-05: do not widen the national replacement phrase list in #3204.
+- **Replacement wordings on manufactured-home placements (VERIFIED, real gate on the county's 2026-12-04 list):** 8 of 126 placement rows in the 12-month window are ROUTINE_ANYWHERE, and 5 are replacement or rebuild homes the national list does not match: "...REPLACING (E) MH/2027", "WILDFIRE MANUFACTURED HOME PLACEMENT REPLACING FIRE DAMAGED STRUCTURE", "WILDFIRE REPLACEMENT OF A DOUBLEWIDE MANUFACTURED HOME", "NEW MFH PLACEMENT FOR ADU, REPLACING PREVIOUS TUDR", "WILDFIRE REBUILD - NEW MFH PLACEMENT W ATTACHED PORCH". Cause: the list has no "(E)" form and "wildfire", "porch" or "demo" outrank. Needs its own measurement across feeds before any phrase is added.
+- **"Residential New Dwelling" rows dropped by `ACCESSORY_OBJECT_OUTRANKS_DEV_HEAD` (VERIFIED, same list):** 32 of 419 window rows. All 32 read are real new homes: "SINGLE-FAMILY DWELLING W/GARAGE AND ROOF MOUNTED SOLAR, ELECTRIC" (24 with solar), "...W/ATTACHED CARPORT", "NEW SFR W/ ATTACHED GARAGE WITH ATTACHED SHOP AND CARPORT", "...COVERED PATIO, GARAGE", "CONSTRUCT NEW DETACHED ADU W/ ATTACHED GARAGE AND COVERED PORCH". The accessory-object rule treats solar, carport, patio and porch as the thing being built when they are features of the new home. That is 7.6% of Spokane's new dwellings; whether other feeds lose homes the same way is not measured.
+- **Not started.** No gate change is planned until the founder rules.
+
+### 2026-12-04 — BACKLOG (RECORDED, NOT ACTED ON): audit land-use vs building-permit double counting in feeds that draw both
+
+Founder ruling 2026-12-04, after #3193's first build newly drew 234 Jackson County OR land-use rows. VERIFIED (db-read, read-only, 2026-12-04): 130 of the 234 sit at the same point as a Jackson building-permit row Map 1 already draws, 135 within about 100 m; likely double counts, not confirmed pair by pair.
+- **Scope:** every feed whose land-use, zoning, subdivision or site-plan rows are drawn by the Residential gate (main already draws them) while the same jurisdiction's building-permit feed is also drawn. Named by the founder: Austin (site plan 12,290 rows drawn, subdivision 4,898, zoning 1,985), Fairfax (4,210), Delaware County PA (4,867), and others (York PA 2,363, Chester PA 2,341, San Luis Obispo 1,753, Bend 1,663, Kansas City 1,344: counts are rows the gate draws, 2026-12-04).
+- **Method:** the Jackson Q1 join (same ZIP, same point, within about 30 m, within about 100 m), then a sample of matched pairs checked by name; "likely double count" until a sample is read.
+- **Jackson land-use itself** is a separate later decision (possibly deduplicate against building permits). #3193 excludes land-use class rows from the replacement-dwelling rule until then.
+- **Not started.** No code, registry or gate change is planned until the founder rules on the audit.
+
 ### 2026-11-27 — SUBSCRIBER-ZIP FINDINGS (11 ZIPs): recorded, none built here
 
 Source: the subscriber-ZIP health audit (homesignal-ingest `docs/subscriber-zip-health-2026-11-26.md`, PRs #1170 and #1172). Each item below is
@@ -11165,6 +11180,13 @@ GETs (`If-None-Match` / `If-Modified-Since`) and killing the per-endpoint `sess.
 of any new state expansion, per `homesignal-ingest/CLAUDE.md`'s own ordering. Every tranche of feeds
 raises the burn, so the fetch layer has to get cheaper before the footprint gets bigger.
 
+
+## Out of scope for the "Last updated" session (2026-11-27) — parked, not worked
+
+- JODY branding rename (plan only, draft PR #3148; held for the IndexNow rehearsal).
+- Kansas City connector: permits dropped when the geocode fails (audit in docs/last-updated-audit-2026-11-26.md).
+- JODY wordmark / casing decision.
+- Split the Rule D projects object (option A): parked 2026-12-01. Headroom measured 2026-12-01: published object 18,859,301 bytes against the 20,447,232-byte publish budget = 1,587,931 bytes (7.8%) after #1187 (the earlier "about 640 KB" was wrong). Revisit when headroom falls under 500,000 bytes, or on the first publish refusal "over the ... budget", whichever is first.
 ## SYSTEMIC FINDINGS FROM site#3062 / #3111 — measured 2026-11-27 (queue items, nothing built)
 
 Scope rule 16: these are new items. No code, SQL, Rule D, 45-day window, classifier or MAPS change.
@@ -11187,3 +11209,48 @@ Scope rule 16: these are new items. No code, SQL, Rule D, 45-day window, classif
 None has M=0. Coverage is not established for any (no source reconciliation).
 
 **Recon round 2 (subscriber meetings sources, `scripts/recon/subscriber-meetings-sources-2-2026-11-27.json`).** Only the target list was read; the probe outputs are runner logs and were NOT read, so armability is UNVERIFIED. Targets and the shipped adapter each would fit: Hawaii County Granicus view 1 (granicus), Woodbridge NJ AgendaCenter and rss (civicplus), Farmington MN calendar/iCalendar (civicplus / civicplus_ical), Mason MI agenda PDF page (dated_pdf_links). Nothing armed.
+- IndexNow mass change released 2026-12-01 (founder decision, for the Last updated date line): 35,197 URLs submitted (project 29,426 · zip 5,389 · city 382 · map 0), 4 batches all HTTP 200, run 46677165765. HTTP 200 is a receipt, not indexing. Next: the rename rehearsal.
+
+## 2026-12-06 · Session 40: MDOT recovery regression (fix in PR 3226) and items carried from Session 30
+
+- **MDOT regression, cause VERIFIED:** `recover_shard`'s cache probe counted any `geo.n5_geom` row as a hit. 601 `mdot-stip-projects` keys each had one `proven_stored_point` (`pt:1`) row and no `recovered_authoritative` row, so they were never fetched and were filed `RECOVERY_NOT_RETURNED` in `n5-national-2026-12-06`. Fix: probe counts `recovered_authoritative` only. Takes effect with the next generation. State: in review, not yet live.
+- **Not mdot, 17 other `RECOVERY_NOT_RETURNED` keys in 12-06** (txdot-projects-info-all 6, timnath 4, weld site plan 2, raleigh 2, vtrans lines 2, charlotte 1, kenton 1): no geometry row at all. Cause UNVERIFIED; separate item.
+- **Carried from Session 30, status UNVERIFIED, no PR numbers checked:** drift guard (30-day row snapshots, per-ZIP chip table, post-ACTIVATE `n5_chip_drift`; the `retire_superseded` change is gated); cleanup-throwaway-branches workflow in both repos; `scripts/feed_recon` starting with the Hawaii County ArcGIS org `C2LPusZs5OXNGFDn`; rewrite of `registered-since-audit.json` for `hawaii-county-building-permits-extract`; subscriber-ZIP, OR, WA and CO chip audits; Tab 2 chip-health verification.
+- **Founder policy question, not changed:** 64166 Brooke Hills 4th Plat dropped because "Review on Hold" is in kcmo-development-cases' exclude list.
+- **96740 (12-06):** 0 `mdot` rows (Michigan-only coverage); `app_projects` development rows: building-permits-extract 276, final-subdivisions 14, special-permits 4, hdot 8; membership 234. Empty chips per Session 30: Data center, Commercial, Operating now, Lifecycle unknown.
+
+## SUBSCRIBER ZIP PERMIT SOURCES, round 2 (measured 2026-12-06, runner egress; ingest recon-fetch runs on branch `claude/subscriber-permit-sources-r2`)
+
+Docs only. Per ZIP, newest stored development rows are from `app_projects` (db-read, `record_kind = development`).
+- **96740 (Hawaii): wired and emitting** (earlier PRs). 276 building permits (newest 2026-11-25, 19 within 45 days), 14 final subdivisions (1 in 45 d), 4 special permits (2 in 45 d), all with points. First candidates: PW.B2026-002965 (Alteration, 74-5072D Queen Kaahumanu Hwy), PW.B2025-004663 (New - Single-Family Dwelling, 73-4575 Kohanaiki Rd).
+- **98684 (Clark WA): layer found, record links missing.** `DevelopmentPermits/ProposedDevelopments_PublicView/FeatureServer/0` on gis.clark.wa.gov: 8,927 point rows, Received to 2026-12-04, 937 near 98684, 158 received in 365 d, 13 in 45 d. A superset of the wired `clark-county-active-dev-permits` (116 rows, 1 near 98684, newest 2025-09). Every link column (PublicNoticeURL, DecisionURL, StaffReportURL, SiteplanURL) is empty on closed and decided rows, so no `record_url` can be emitted and the anti-fabrication gate drops them. 7 of 7 SpecificType values include Pre-Application Conference (2,701) and Post Decision (213), which are not applications; rows repeat once per parcel. Needs a verified public per-case URL pattern (Clark permit lookup) before an entry. City of Vancouver's own permits are in a RelayView portal behind a Cloudflare challenge (HTTP 403 to a runner; not worked around).
+- **46124 (Johnson IN): candidates_exhausted.** `data-jc-gis.opendata.arcgis.com` lists 41 datasets, zoning and boundaries only. jcmaps.org and edinburgh.in.gov did not answer from the runner.
+- **07001 (Woodbridge NJ): candidates_exhausted.** The township site (CivicEngage) links no permit portal, only a Building Department email. NJ DCA dataset is municipal aggregates. Middlesex County planning page answered 404.
+- **55024 (Farmington MN) and 48854 (Mason MI): per-record portal exists, new connector family.** Both city sites link a BS&A Online building-department portal (bsaonline.com uid=3356 Farmington, uid=225 Mason: "Building Permit, Look up & Pay"). It is a search form, not an API or bulk layer, and its terms and anonymous access are unverified. Queued as a new connector family; Dakota and Ingham County hubs did not answer.
+
+## 2026-12-06 · Session 30 follow-up (founder decisions 2026-12-06)
+
+- **Rights automation: NOT BUILT, by decision.** No scan, no CI terms check, no FORBIDS_COMMERCIAL gate. `registered-since-audit.json` now reads "No terms found, not excluded" for `hawaii-county-building-permits-extract`; nothing waits on the County.
+- **Throwaway-branch cleanup: BUILT** (`.github/workflows/cleanup-throwaway-branches.yml`, dry-run default, weekly report-only schedule, skip list `claude/drift-source-probe-throwaway` until Session 40 reports MDOT). Mirror in homesignal-ingest. Existing `cleanup-branches.yml` holds branches with no PR, so it could not do this. One apply run deletes `claude/hawaii-dryrun-throwaway`, `claude/hawaii-feed-recon-throwaway` (site) and `claude/hawaii-converter-dryrun-throwaway` (ingest); status below when run.
+- **Feed discovery recon: OPEN.** Hawaii County ArcGIS org C2LPusZs5OXNGFDn first (229 services); bot branch and Storage only, never main; record license text if exposed, no gating; then subscriber-ZIP counties and OR, WA, CO.
+- **Drift guard: OPEN, waits for Session 40's MDOT report.** 30-day row snapshots, per-ZIP chip-count table, post-ACTIVATE chip-drop check. The `retire_superseded` change is NOT approved: dry run and report first.
+- **96740 Commercial chip: no feed yet** (no csv.ts gate, by decision); picked up by the feed discovery recon.
+- **Outage follow-up (Rule 2), 2026-12-06:** `ingest_heartbeat` ok; pages build 47531647658 success; Epoch AI and official records already succeeded after the outage; Compute Atlas has failed every scheduled run since about Nov 6-7 on an upstream HTTP 404 (`ek33450505/compute-atlas` `data/facilities.json`), not an outage artifact. Open: decide the Compute Atlas upstream.
+- **UNVERIFIED, left open, no usage spent:** the Tucson permit that left 85755; the five 85083 keys; which session triggered the 23:20:42 refresh; dashboard-browser timeouts; database connection timeouts.
+
+- **Feed recon BUILT (2026-12-06):** `scripts/feed_recon/arcgis_org.mjs` + `.github/workflows/feed-recon.yml` (dispatch-only; ranked list to bot branch `bot/feed-recon`, never main). License text is recorded, never gates. Storage copy NOT done (needs the production environment key); the bot branch is the only output. First run: Hawaii County org C2LPusZs5OXNGFDn. Next: subscriber-ZIP counties, then OR, WA, CO.
+
+- **Feed recon, Hawaii County org C2LPusZs5OXNGFDn, first run 2026-12-06 (run 47700441379, list on `bot/feed-recon` at `docs/feed-recon/hawaii-county.json`):** 229 services, 280 layers, 0 failed. Top scores are the HCCDA damage-assessment surveys (not development). Development candidates: **`DPW Building Permits` layer 14** (point, `APRVD_DATE`, 5 rows dated in the last 45 days; the newest-date statistic reads year 5004, so one row carries a bad date; NOT in the registry) and `dpw_b._permit` (a copy of the same layer). Already wired: Final Subdivisions layer 10, Special Permits layer 25. No date field, so unscorable for freshness: Use Permits (21), Ohana Permits (16), Planned Unit Developments (60). Layer copyright is "County of Hawaii, Planning Department"; no license text beyond that was exposed. Next: probe DPW Building Permits layer 14 (count, date spread, ZIP coverage incl. 96740, status values) before any wiring. Scorer weakness: it does not exclude survey/form layers; improve before the wider runs (subscriber-ZIP counties, then OR, WA, CO).
+
+- **DPW Building Permits (Hawaii County layer 14): REJECTED as a feed (probed 2026-12-06).** An archive of scanned permit images (`IMAGE` is a file-server path, `ISSUED_TO` is a person's name): 15,991 rows, newest valid `APRVD_DATE` 2022-07-14, counts by year 2019 288 · 2020 216 · 2021 129 · 2022 2 · 2023 to 2026 0. The "5 recent rows" and year-5004 newest date in the first recon were mistyped future dates (5004, 3021, 2991). It cannot back any 96740 chip. Scorer fixed in the same change (future dates ignored, survey layers score 0). Hawaii County's own org has no other live permit layer; the monthly Building Permits Extract (wired) is its live source. 96740 Commercial remains "no feed yet".
+
+## SUBSCRIBER ZIP PERMIT SOURCES, round 3 (2026-12-07; probed from the sandbox and on runners)
+
+Verdicts for the six DOT-only ZIPs plus 98684. "Wired" = in the registry and merged; every other line says why not, with the measurement.
+- **96740 Kailua-Kona HI: WIRED** (monthly Building Permits Extract, final subdivisions, special permits). Commercial: no feed. County org C2LPusZs5OXNGFDn recon: 280 layers, 0 live permit layers besides those; DPW Building Permits layer 14 is an archive (newest valid date 2022-07-14, 0 rows 2023-2026).
+- **98684 Vancouver WA (Clark County): WIRED in PR 3241.** `clark-county-active-dev-permits` repointed to ProposedDevelopments_PublicView (8,927 rows, newest Received 2026-12-04; the old layer's 79 distinct permits are all in it). Live check in the 3-mile circle: 65 rows, about 37 drawn (33 approved, 2 denied, 2 proposed) against 1 before. Rows without a per-record link carry https://clark.wa.gov/community-development/permit-status (dataset precision).
+- **55024 Farmington MN and 48854 Mason MI: NOT WIRABLE through BS&A Online.** BS&A's own written Terms of Use (https://bsaonline.com/TermsOfUse/BsaoTermsOfUse, read 2026-12-07): "Use of this service for commercial benefit, either monetary or informational, is prohibited ..." and "Prohibition Against the Use of Bots, Scraping, Automated Scripting". Known legal restriction applies (national source policy 2026-11-01). Dakota County MN layer 32 "Building Permits" (73,928 points) carries only permit year and use code: no date, status, number or link, so it cannot qualify. Ingham County MI: no reachable public GIS server from the sandbox (gis.ingham.org and gis.inghamcounty.org did not connect).
+- **46124 Edinburgh IN (Johnson County): candidates exhausted.** ArcGIS Online search for Johnson County IN permits returns nothing usable; jcmaps.org and the county GIS host did not connect.
+- **07001 Avenel NJ (Woodbridge Township, Middlesex County): candidates exhausted.** NJDEP's server (mapsdep.nj.gov, 51 services) has no permit layer; the DCA dataset is municipal aggregates.
+- **65742 Rogersville MO (Webster County): candidates exhausted.** The first recon org (ixihoGz4QXyz0Lzr) was Rogersville, New Brunswick, Canada, a name lookalike (zoning only); discarded. City of Springfield MO's org (aOss8CrQf3pARS5q, 208 services) has no building-permit layer (sidewalk and driveway permits, last edited 2025) and Springfield is about 12 miles from the ZIP. Greene County MO's GIS host did not connect from the sandbox.
+- **Method gap:** a county that publishes permits only in a portal (BS&A, Accela, Tyler) or on an unreachable host cannot be reached by the recon. Next options: dispatch the ingest runner recon (runner egress) against Greene County MO, Johnson County IN, Ingham County MI and Middlesex County NJ hosts.
