@@ -1,0 +1,39 @@
+# ZIP SCOPE: BOUNDARY ONLY (CLAUDE.md, hard rule, founder, 2026-12-09).
+# Fails if any development row is stored under a ZIP while its point is outside that ZIP's polygon.
+# Reads only the ZIPs listed (default 97222 and 97202), through the public anon key: app_projects (public select) and
+# public.app_zcta_boundary (anon EXECUTE). The self-test runs first and must pass, or nothing is read.
+# No schedule on purpose (cost control): run it by hand, or it runs when its own files change.
+name: verify-zip-polygon-membership
+
+on:
+  workflow_dispatch:
+    inputs:
+      zips:
+        description: "Comma-separated 5-digit ZIPs to check"
+        required: false
+        default: "97222,97202"
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "scripts/verify-zip-polygon-membership.mjs"
+      - "scripts/lib/zip-polygon-membership.mjs"
+      - ".github/workflows/verify-zip-polygon-membership.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Self-test (the check must prove it can detect a violation)
+        run: node scripts/verify-zip-polygon-membership.mjs --self-test
+      - name: Check the listed ZIPs against their polygons
+        env:
+          ZIPS: ${{ github.event.inputs.zips || '97222,97202' }}
+        run: node scripts/verify-zip-polygon-membership.mjs
