@@ -56,7 +56,7 @@ ok(!/healthy/i.test(html), 'the word "healthy" is never printed');
 // 4 · wiring and SQL shape
 const page = rd('../acquisition.html'), sql = rd('../docs/zip-feed-health-rollup.sql'), lib = rd('../lib/acq-zip-feed-health.js');
 ok(/lib\/acq-zip-feed-health\.js\?v=[0-9a-f]{8}/.test(page), 'the page loads the module with a content key');
-ok(/acqSubscriberZipHealth\.mount[^\n]*\n[^\n]*\n\s*if\(window\.HS && window\.HS\.acqZipFeedHealth\)[^\n]*mount\(window\.hsClient, \$\('tab-feed'\)\)/.test(page), 'it mounts right after the subscriber section');
+ok(page.indexOf("name:'hs_subscriber_zip_health'") < page.indexOf("name:'hs_feed_inventory_summary'") && /name:'hs_feed_inventory_summary', start:function\(\)\{ return H\.acqZipFeedHealth \? H\.acqZipFeedHealth\.mount\(tab2Client, \$\('tab-feed'\)\)/.test(page), 'it mounts as the step right after the subscriber section (its position on the tab is fixed by the page markup)');
 ok(/hs_zip_feed_health/.test(lib) && !/\.from\(/.test(lib), 'the page reads one gated RPC and no table');
 ok(/dashboard_admins/.test(sql) && /grant execute on function public\.hs_zip_feed_health\(\) to authenticated/.test(sql) && /revoke all on function public\.hs_zip_feed_health\(\) from public, anon/.test(sql), 'the reader is admin-gated and closed to anon');
 ok(/revoke all on function public\._hs_zip_feed_health_core\(\) from public, anon, authenticated/.test(sql), 'the core function is not callable by any visitor role');

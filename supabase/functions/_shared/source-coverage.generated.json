@@ -314,6 +314,18 @@
         "county": "Pinal"
       }
     ],
+    "centennial-active-development-permits": [
+      {
+        "state": "CO",
+        "county": "Arapahoe"
+      }
+    ],
+    "centennial-active-development-plans": [
+      {
+        "state": "CO",
+        "county": "Arapahoe"
+      }
+    ],
     "centre-county-pa-building-permits": [
       {
         "state": "PA",
@@ -432,6 +444,26 @@
         "county": "Yavapai"
       }
     ],
+    "colorado-cor4-construction-stormwater": [
+      {
+        "state": "CO"
+      }
+    ],
+    "colorado-dwr-well-permits": [
+      {
+        "state": "CO"
+      }
+    ],
+    "colorado-ecmc-approved-permits": [
+      {
+        "state": "CO"
+      }
+    ],
+    "colorado-ecmc-pending-permits": [
+      {
+        "state": "CO"
+      }
+    ],
     "colorado-springs-planning-applications": [
       {
         "state": "CO",
@@ -547,6 +579,12 @@
       {
         "state": "TX",
         "county": "Denton"
+      }
+    ],
+    "denver-capital-projects": [
+      {
+        "state": "CO",
+        "county": "Denver"
       }
     ],
     "denver-commercial-construction-permits": [
@@ -717,6 +755,24 @@
         "county": "Hartford"
       }
     ],
+    "hawaii-county-building-permits-extract": [
+      {
+        "state": "HI",
+        "county": "Hawaii"
+      }
+    ],
+    "hawaii-county-final-subdivisions": [
+      {
+        "state": "HI",
+        "county": "Hawaii"
+      }
+    ],
+    "hawaii-county-special-permits": [
+      {
+        "state": "HI",
+        "county": "Hawaii"
+      }
+    ],
     "hdot-active-design-projects": [
       {
         "state": "HI"
@@ -812,6 +868,12 @@
       {
         "state": "OR",
         "county": "Jackson"
+      }
+    ],
+    "jefferson-county-co-planning-zoning-permits": [
+      {
+        "state": "CO",
+        "county": "Jefferson"
       }
     ],
     "johns-creek-building-permits": [
@@ -1013,6 +1075,36 @@
       {
         "state": "AZ",
         "county": "Maricopa"
+      }
+    ],
+    "mhfd-projects": [
+      {
+        "state": "CO",
+        "county": "Adams"
+      },
+      {
+        "state": "CO",
+        "county": "Arapahoe"
+      },
+      {
+        "state": "CO",
+        "county": "Boulder"
+      },
+      {
+        "state": "CO",
+        "county": "Broomfield"
+      },
+      {
+        "state": "CO",
+        "county": "Denver"
+      },
+      {
+        "state": "CO",
+        "county": "Douglas"
+      },
+      {
+        "state": "CO",
+        "county": "Jefferson"
       }
     ],
     "miami-building-permits": [
@@ -1346,6 +1438,34 @@
         "county": "Clackamas"
       }
     ],
+    "portland-commercial-construction-permits": [
+      {
+        "state": "OR",
+        "county": "Multnomah"
+      },
+      {
+        "state": "OR",
+        "county": "Washington"
+      },
+      {
+        "state": "OR",
+        "county": "Clackamas"
+      }
+    ],
+    "portland-commercial-demolition-permits": [
+      {
+        "state": "OR",
+        "county": "Multnomah"
+      },
+      {
+        "state": "OR",
+        "county": "Washington"
+      },
+      {
+        "state": "OR",
+        "county": "Clackamas"
+      }
+    ],
     "portland-neighborhood-contact-applications": [
       {
         "state": "OR",
@@ -1547,6 +1667,12 @@
         "county": "Stevens"
       }
     ],
+    "spokane-county-permits-xls": [
+      {
+        "state": "WA",
+        "county": "Spokane"
+      }
+    ],
     "stamford-major-developments": [
       {
         "state": "CT",
@@ -1612,6 +1738,12 @@
         "county": "Tillamook"
       }
     ],
+    "timnath-development-applications": [
+      {
+        "state": "CO",
+        "county": "Larimer"
+      }
+    ],
     "topeka-building-permits": [
       {
         "state": "KS",
@@ -1643,6 +1775,21 @@
     "udot-active-projects-lines": [
       {
         "state": "UT"
+      }
+    ],
+    "usfs-hazardous-fuels-co": [
+      {
+        "state": "CO"
+      }
+    ],
+    "usfs-silviculture-tsi-co": [
+      {
+        "state": "CO"
+      }
+    ],
+    "usfs-timber-harvest-co": [
+      {
+        "state": "CO"
       }
     ],
     "vdot-syip-approved-projects": [

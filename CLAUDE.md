@@ -3766,6 +3766,12 @@ its source used ("Solid Waste Transfer Station [Utility]"). This also changes th
   (`QOL_BY_FACILITY`). Reports saved before have no kind and read as before.
 - Test: `test/heavy-facility-type.test.mjs` (real production names, both directions).
 
+## 7.12a-1 A REPLACEMENT DWELLING IS NEW RESIDENTIAL DEVELOPMENT, IN EVERY COUNTY FEED (founder, 2026-12-03, national 2026-12-04)
+
+A dwelling built to replace one that is gone, torn down or burned qualifies as Residential development nationally. The tight phrase list and its roof, siding, window, trade and repair veto live in `lib/residential-qualify.js` (`REPLACEMENT_DWELLING`, `REPLACEMENT_VETO`); never "replace + house" alone. **The rule applies to building-permit rows only (founder, 2026-12-04).** A record whose class field (`type_raw`) is a land-use or zoning class (`LAND_USE_CLASS`: zoning, rezone, subdivision, partition, land division, land use, site plan, design review, conditional use, variance, plat, replat, annexation, planning) is left to the existing rules. Why: the first build also newly drew 234 Jackson County OR land-use rows (125 Approved, 109 Proposed; `jackson-county-or-land-use-permits`, class "Zoning"), and 130 of them sit at the same point as a Jackson building-permit row Map 1 already draws (135 within about 100 m): likely double counts, not confirmed pair by pair. How Jackson land-use is drawn is a separate later decision (possibly deduplicating against building permits).
+- Measured 2026-12-04 over every `app_projects` development row naming "replac" (16 id-range chunks on the read-only runner): the variant changes 12 building-permit rows and nothing else (Centre PA 6, Boulder 1, Montgomery MD 1, NYC DOB 4). Of those, 7 are typed Residential and so reach the gate on Map 1 and in the Development Activity Report (Boulder 1, Centre 2, NYC 4); the other 5 are typed non-residential and are unchanged in both. The 234 Jackson land-use rows stay as they were.
+- Other land-use feeds are unaffected: 33 land-use/zoning/planning feeds checked, 0 newly drawn outside Jackson. Several of them already draw land-use approvals (Austin, Fairfax, Delaware PA, ...); whether those double count building permits is a backlog item in `QUEUE.md`..
+
 ## 7.12a AN ISSUED PERMIT IS "APPROVED", NOT "OPERATING NOW" ⚖️ FOUNDER RULING (2026-10-20)
 
 **A source whose only date is the permit's issue date (`file_date_kind: "issued"`) and that has no
@@ -4974,10 +4980,14 @@ proven load-bearing by mutation). **Units 1 and 3 are untouched; `data_quality`,
   Self-describing values were resolved against the layer's **own `PER_TYPE` department code**
   (a live `PER_TYPE × PER_TYPE_DESC × SCOPE_DESC` crosstab): `F####` is the Fire range, and
   **63 of its 136 values are not `FP `/`FIRE`-prefixed** (DEDICATED FUNCTION MONITORING F175,
-  PRE-ACTION SYSTEM F107, PRIVATE FIRE FLOW TEST F810 …) — Civic/Public on the code, never a
-  guess; where the fire permit's SUBJECT is industrial (INDUSTRIAL OVEN, WRECKING YARDS, HIGH
-  PILE COMBUSTIBLE STORAGE …) the subject wins, and solar PV (5,558 rows) is Utility, not a fire
-  inspection.
+  PRE-ACTION SYSTEM F107, PRIVATE FIRE FLOW TEST F810 …). 🛑 **CORRECTED 2026-12-04 (founder):
+  the fire range is NOT Civic/Public.** Fire-prevention (FP) types are a code-compliance class, not a
+  subject, and all 96 stay mapped to "other project". A permit is Civic by its SUBJECT: its own title
+  names a school (`HS.projectType.civicSubjectName`, opt-in `civic_subject` on this entry), or the source itself
+  states a Civic/Public class (AVIATION FACILITY). Nothing else is inferred; see
+  `docs/maps-go-live-governance.md` §0ab. Where the fire permit's SUBJECT is industrial (INDUSTRIAL
+  OVEN, WRECKING YARDS, HIGH PILE COMBUSTIBLE STORAGE …) the subject wins, and solar PV (5,558 rows)
+  is Utility, not a fire inspection.
   ⚠️ **CI status, so nobody re-investigates: `verify-development` FAILED (run 30319267075) but
   NO Phoenix page is in its failure list** — 390 lines over 165 ZIPs, the only Arizona-range
   entries being 85724 + 85745, **both Tucson/Pima**; **0 of the 136 Maricopa ZIPs failed**. It is
@@ -7130,3 +7140,14 @@ with some old and some new rows (live 80021 showed 4 of its 9 notices after run 
   connection in the Pages build would break the production-key boundary.
 - Test: `test/gen-zip-pages-consistent-read.test.mjs` (mock PostgREST playing a refresh between pages; 35 checks; removing
   the hook fails 18 of them).
+
+## ZIP PAGE HEALTH: WHAT "HEALTHY" MEANS ⚖️ FOUNDER-APPROVED (2026-12-06)
+
+**"Healthy" is a per-tile claim about the whole ZIP page, never about "the ZIP report was refreshed".** The full definition is `docs/zip-page-health-definition.md`; its one decision lives in `HS.feedStatus` / `HS.zipTileStatus` (`lib/acq-subscriber-zip-health.js`), and nothing else may assign a health label.
+- **Separate from the Live bar (Rule #0b, unchanged).** Live = the wiring works and an honest-empty page is fine. Health asks whether each ZIP page tile (development, local news, government meetings, government notices) has records AND a successful recent read. A ZIP can be Live and still Unknown.
+- **Labels are the Government Notices workbook's seven only:** Healthy, Stale, Error, Verified zero, Unknown, N/A, Paused. Inventing another label is not allowed.
+- **A label may never claim more than was measured.** Nothing is Healthy by default. A refresh on schedule is not Healthy by itself; the tile also needs records (or a read that verified zero) and no failure in 48 h.
+- **Each tile has its own status; there is no overall badge** until the founder asks for one.
+- **Worst feed wins:** Error, Stale, Unknown, then Healthy or Verified zero (both in one tile shows Healthy). Paused feeds never lower a tile; all paused = Paused; no applicable feed = N/A.
+- **Today:** government meetings and notices are Unknown until per-feed read times exist (homesignal-ingest#1199); local news is Unknown until per-ZIP read times exist. The 53 h / 72 h development rule and the "has records" windows are PROVISIONAL, listed in one place (`HS.zipHealthProvisional`, mirrored in the doc), until the freshness SLA is decided.
+- Test: `test/subscriber-zip-health.test.mjs` §8 (fails if a label outside the seven appears, a roll-up badge appears, or the provisional list and the doc disagree).

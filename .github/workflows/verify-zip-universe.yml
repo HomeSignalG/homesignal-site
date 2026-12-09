@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       expected_zips:
-        description: 'Approved ZIP count (default 12745)'
+        description: 'Approved ZIP count (default 12752 + ZIPs built by the Tab 14 queue)'
         required: false
         default: ''
   schedule:

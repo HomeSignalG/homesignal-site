@@ -317,6 +317,10 @@ def recover_shard(z3, registry):
             report.append({"registry_id": rid, "status": "NO_RECOVERABLE_KEYS",
                            "unstable": n_unstable})
             continue
+        # A HIT MUST BE RECOVERED GEOMETRY. A key that was PROVEN in an earlier generation has one
+        # provenance=proven_stored_point row (pt:1); publish and the key verdicts read only
+        # recovered_authoritative rows, so counting that row as a hit left every such key unfetched
+        # and filed it RECOVERY_NOT_RETURNED (mdot-stip-projects, 601 keys, 2026-12-06).
         # PRESENCE IS NOT COMPLETENESS. insert_batched writes a registry's features in
         # chunks, so a process killed mid-insert leaves SOME of a key's features behind -
         # and a probe that asks only "is this source_key present?" then reads those keys
@@ -339,6 +343,7 @@ def recover_shard(z3, registry):
                       from geo.n5_geom g
                       join geo.n5_frozen f on f.source_key = g.source_key
                      where f.z3={lit(z3)} and f.treatment='RECOVERY' and f.registry_id={lit(rid)}
+                       and g.provenance = 'recovered_authoritative'
                        and (f.source_key_basis is null or f.source_key_basis not in
                             ({','.join(lit(b) for b in UNRECOVERABLE_BASES)}));""",
                 "cache probe", read_only=True)}, False

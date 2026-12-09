@@ -1,0 +1,505 @@
+{
+ "_doc": "Fixed canary ZIPs walked in EVERY nightly rotating-quarter run of verify-communities (founder, 2026-12-04). Chosen once, read-only, from app_community_meta: one pass+indexable ZIP per state (the median by ZIP order), a second (the first-quartile one) for the 16 states with most such ZIPs, 12 pass-but-noindex and 12 coverage_coming ZIPs (spread over the states with most), and 10 ZIPs from lib/zip-coverage.json covering each coverage page mode. Not regenerated automatically: a ZIP that leaves the registry is reported by the walk, never silently dropped. Re-pick by hand when the ZIP universe changes.",
+ "zips": [
+  {
+   "zip": "99663",
+   "state": "AK",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "35741",
+   "state": "AL",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "72206",
+   "state": "AR",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "85354",
+   "state": "AZ",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "93446",
+   "state": "CA",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "80302",
+   "state": "CO",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "06401",
+   "state": "CT",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "19931",
+   "state": "DE",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "33441",
+   "state": "FL",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "30291",
+   "state": "GA",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "96764",
+   "state": "HI",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "51526",
+   "state": "IA",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "83656",
+   "state": "ID",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "60471",
+   "state": "IL",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "46324",
+   "state": "IN",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "66609",
+   "state": "KS",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "40475",
+   "state": "KY",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "70611",
+   "state": "LA",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "01915",
+   "state": "MA",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "21050",
+   "state": "MD",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "04364",
+   "state": "ME",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "48243",
+   "state": "MI",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "55364",
+   "state": "MN",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "64048",
+   "state": "MO",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "39154",
+   "state": "MS",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "59730",
+   "state": "MT",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "28104",
+   "state": "NC",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "58520",
+   "state": "ND",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "68349",
+   "state": "NE",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "03458",
+   "state": "NH",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "07723",
+   "state": "NJ",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "87402",
+   "state": "NM",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "89146",
+   "state": "NV",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "11550",
+   "state": "NY",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "44232",
+   "state": "OH",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "73503",
+   "state": "OK",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "97231",
+   "state": "OR",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "17602",
+   "state": "PA",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "02864",
+   "state": "RI",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "29438",
+   "state": "SC",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "57234",
+   "state": "SD",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "37363",
+   "state": "TN",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "76262",
+   "state": "TX",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "84401",
+   "state": "UT",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "22214",
+   "state": "VA",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "05454",
+   "state": "VT",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "98327",
+   "state": "WA",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "53228",
+   "state": "WI",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "25545",
+   "state": "WV",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "82636",
+   "state": "WY",
+   "kind": "pass-indexable-median"
+  },
+  {
+   "zip": "85204",
+   "state": "AZ",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "92173",
+   "state": "CA",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "06118",
+   "state": "CT",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "33135",
+   "state": "FL",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "60142",
+   "state": "IL",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "01501",
+   "state": "MA",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "20816",
+   "state": "MD",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "48136",
+   "state": "MI",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "63110",
+   "state": "MO",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "07201",
+   "state": "NJ",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "10577",
+   "state": "NY",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "43608",
+   "state": "OH",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "16854",
+   "state": "PA",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "75315",
+   "state": "TX",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "84084",
+   "state": "UT",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "98126",
+   "state": "WA",
+   "kind": "pass-indexable-quartile"
+  },
+  {
+   "zip": "99643",
+   "state": "AK",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "36036",
+   "state": "AL",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "85645",
+   "state": "AZ",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "33767",
+   "state": "FL",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "50261",
+   "state": "IA",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "20758",
+   "state": "MD",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "04564",
+   "state": "ME",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "59483",
+   "state": "MT",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "58439",
+   "state": "ND",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "87557",
+   "state": "NM",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "97412",
+   "state": "OR",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "82635",
+   "state": "WY",
+   "kind": "pass-noindex"
+  },
+  {
+   "zip": "99603",
+   "state": "AK",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "35469",
+   "state": "AL",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "86053",
+   "state": "AZ",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "51571",
+   "state": "IA",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "70629",
+   "state": "LA",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "39058",
+   "state": "MS",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "59648",
+   "state": "MT",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "58077",
+   "state": "ND",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "07970",
+   "state": "NJ",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "87455",
+   "state": "NM",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "57433",
+   "state": "SD",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "05353",
+   "state": "VT",
+   "kind": "coverage_coming"
+  },
+  {
+   "zip": "84684",
+   "state": "",
+   "kind": "coverage-panel:unverified"
+  },
+  {
+   "zip": "84685",
+   "state": "",
+   "kind": "coverage-panel:unverified"
+  },
+  {
+   "zip": "10015",
+   "state": "",
+   "kind": "coverage-panel:verification_pending"
+  },
+  {
+   "zip": "11240",
+   "state": "",
+   "kind": "coverage-panel:verification_pending"
+  },
+  {
+   "zip": "98054",
+   "state": "",
+   "kind": "coverage-panel:verification_pending"
+  },
+  {
+   "zip": "98929",
+   "state": "",
+   "kind": "coverage-panel:verification_pending"
+  },
+  {
+   "zip": "02340",
+   "state": "",
+   "kind": "coverage-panel:specialized_zip"
+  },
+  {
+   "zip": "75340",
+   "state": "",
+   "kind": "coverage-panel:specialized_zip"
+  },
+  {
+   "zip": "75396",
+   "state": "",
+   "kind": "coverage-panel:specialized_zip"
+  },
+  {
+   "zip": "88516",
+   "state": "",
+   "kind": "coverage-panel:specialized_zip"
+  }
+ ]
+}

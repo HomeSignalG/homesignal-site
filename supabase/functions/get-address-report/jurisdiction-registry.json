@@ -1801,10 +1801,10 @@
       "file_date_kind": "issued",
       "extra_where": "(starts_with(permit_type, 'CPPU - Building') OR starts_with(permit_type, 'CPPU - Demolition'))",
       "type_map": {
-        "CPPU - Building (Residential)": "Development",
-        "CPPU - Building (Commercial)": "Development",
-        "CPPU - Demolition (Residential)": "Development",
-        "CPPU - Demolition (Commercial)": "Development"
+        "CPPU - Building (Residential)": "Residential",
+        "CPPU - Building (Commercial)": "Commercial",
+        "CPPU - Demolition (Residential)": "Residential",
+        "CPPU - Demolition (Commercial)": "Commercial"
       },
       "status_to_bucket": {
         "proposed": [
@@ -1840,6 +1840,79 @@
       "recency_days": 365,
       "record_url_precision": "dataset",
       "_receipts": "2026-11-05 REPLACEMENT (founder lead). The ArcGIS extract this entry read (Building_Permits_2020__to_2025_Q3) ends 2025-06-30, so the 365-day window returned 0 records. The City of Kansas City, Missouri publishes 'City Issued Permits' (Socrata w8jz-wjgn, attribution 'City of Kansas City, Missouri', provenance official, public read). Measured through pg_net 2026-11-05 (requests 24526-24534): 42,661 permits with issue_date 2025-11-05..2026-11-05, newest 2026-11-02 (the dataset has bad future dates up to 3036, so freshness was read inside a bounded window, never as an unbounded max). Restricted (extra_where, a prefix match, so a NEW building or demolition subtype arrives as unclassified instead of being dropped at the query) to the permit_type values that match the old entry's scope (new construction, demolition, additions/alterations/repairs): CPPU - Building (Residential/Commercial) and CPPU - Demolition (Residential/Commercial) = 4,108 in that window, newest 2026-10-30; every one carries main_address_line1 and main_address_line2 (4,108/4,108), 1,064 carry a project name. Status vocabulary in that subset is 13 values summing to 4,108 (Issued 2587, Closed 1364, Open-Active 55, Cancelled 53, Hold 21, Suspended 9, Voided-City 9, Expired 4, Issued - Subject To Conditions 2, Revoked 1, Stop Work 1, In Review 1, Extended 1), all mapped; Pending/Denied/Renewed (seen in the whole dataset) are mapped too and every other value fails closed. NO COORDINATES: the view has no geometry column, so each permit is placed by geocoding its own street address (geocode_assemble; the engine's geocode fence checks the filed ZIP and distance). The ZIP is the 5-digit tail of main_address_line2 ('Kansas City, MO 64156'), queried with zip_text_suffix. 56 distinct line2 values in the window, all 'Kansas City, MO 64xxx' except 'City, MO 64126', 'Kansas city, MO 64155', 'Kansas City, KS 64126' (1 each). No per-record public link exists in the dataset, so record_url_precision is dataset (the dataset page). Coverage MO Jackson/Clay/Platte unchanged. || Previous entry (2026-07-25 .. 2026-11-05): ArcGIS 'All_Permits_2020_to_2025' / 'Building_Permits_2020__to_2025_Q3' on KCMO org 4o5uMWTHuOhUVJPd, a lagging periodic extract, retired here."
+    },
+    {
+      "registry_id": "colorado-dwr-well-permits",
+      "evidence_label": "Proxy: a state well permit, not a building or land-use filing",
+      "platform": "socrata",
+      "domain": "data.colorado.gov",
+      "dataset_id": "wumm-7awb",
+      "dataset_url": "https://data.colorado.gov/d/wumm-7awb",
+      "jurisdiction": "Colorado Division of Water Resources (well permits)",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "permit_category",
+          "address"
+        ],
+        "status_raw": "current_status",
+        "type_source": "permit_category",
+        "file_date": "permit_issued",
+        "address": "address",
+        "lat": "latitude",
+        "lng": "longitude",
+        "case_number": "receipt"
+      },
+      "file_date_kind": "issued",
+      "file_date_label": "Well permit issued",
+      "extra_where": "permit_category in ('Gravel Pit','Dewatering Well (Notice of Intent)','General Purpose') AND latitude IS NOT NULL",
+      "type_map": {
+        "Gravel Pit": "Industrial",
+        "Dewatering Well (Notice of Intent)": "Industrial",
+        "General Purpose": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Permit Issued",
+          "Permit Extended",
+          "Pump Installed, No Construction Info Received"
+        ],
+        "operating": [
+          "Well Constructed",
+          "Well Constructed - Replacement Permit Issued",
+          "Final Permit - Well Deepened",
+          "Post Construction Review Requested"
+        ],
+        "denied": [
+          "Application Denied"
+        ],
+        "withdrawn": [
+          "Application Withdrawn"
+        ],
+        "exclude": [
+          "NA",
+          "Application Received",
+          "Application Information Requested",
+          "Application Hold",
+          "Well Abandoned",
+          "Well Replaced - Abandonment Required",
+          "Dry Hole Abandoned",
+          "Permit Expired",
+          "Permit Expired (Pump Installed)",
+          "Permit Canceled",
+          "See Associated Receipts"
+        ]
+      },
+      "spatial_zip_radius_mi": 3,
+      "spatial_point_col": "location",
+      "recency_days": 365,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. Colorado DWR Well Application Permit (Socrata wumm-7awb on data.colorado.gov, HTTP 200). Only the land-change categories are kept: Gravel Pit (aggregate site), Dewatering Well (Notice of Intent) and General Purpose; domestic/residential, monitoring and Geoexchange loop wells are filtered out at source (Geoexchange rows carry the status 'NA', which cannot be bucketed). 1,137 kept rows were issued in the last 365 days; latitude/longitude on all. contact_name is a person and is never read. Statuses mapped verbatim from the dataset's live distinct values; rows without permit_issued drop out under the recency window. Proxy label: this is a WELL PERMIT, not a building permit. TERMS: the dataset license field is empty; the State of Colorado data terms say 'Applications using data supplied by this site must include the following disclaimers on their sites: The data made available here has been modified for use from its original source, which is the State of Colorado.' No commercial bar. Not deployed; engine fetch NOT VERIFIED."
     }
   ],
   "arcgis": [
@@ -3105,8 +3178,8 @@
       "registry_id": "clark-county-active-dev-permits",
       "geocode_assemble": true,
       "platform": "arcgis",
-      "service_url": "https://gis.clark.wa.gov/arcgisfed/rest/services/DevelopmentPermits/ActiveDevelopmentPermits/FeatureServer/0",
-      "dataset_url": "https://gis.clark.wa.gov/gishome/",
+      "service_url": "https://gis.clark.wa.gov/arcgisfed/rest/services/DevelopmentPermits/ProposedDevelopments_PublicView/FeatureServer/0",
+      "dataset_url": "https://clark.wa.gov/community-development/permit-status",
       "jurisdiction": "Clark County",
       "coverage": [
         {
@@ -3133,27 +3206,54 @@
         "proposed": [
           "In Review",
           "Applicant Revisions",
-          "Findings"
+          "Findings",
+          "Pre-Review",
+          "In Applicant Review",
+          "Hearing/Meeting",
+          "Submitted"
         ],
         "approved": [
-          "Decision - Approved"
+          "Decision - Approved",
+          "Closed - Approved"
         ],
         "operating": [],
         "exclude": [
-          "On Hold"
+          "On Hold",
+          "Cancelled",
+          "Void",
+          "Draft",
+          "Payment Pending",
+          "Application Incomplete"
         ],
         "denied": [
-          "Decision - Denied"
+          "Decision - Denied",
+          "Closed - Denied"
+        ],
+        "withdrawn": [
+          "Withdrawn"
         ]
       },
       "type_map": {
+        "Final Land Use Review": "Development",
         "Other Land Use Review": "Development",
         "Preliminary Land Division": "Development",
         "Preliminary Site Plan": "Development",
         "Special Land Use Review": "Development"
       },
+      "include_types": [
+        "Final Land Use Review",
+        "Other Land Use Review",
+        "Preliminary Land Division",
+        "Preliminary Site Plan",
+        "Special Land Use Review"
+      ],
+      "observed_types_unreviewed": [
+        "Pre-Application Conference",
+        "Post Decision"
+      ],
       "spatial_zip_radius_mi": 3,
-      "_receipts": "2026-07-15: max Received 2026-05-22 (ACTIVE-cases layer, small + self-pruning -> no recency window); 6 statuses + 4 SpecificType values VERBATIM via returnDistinctValues; per-record PublicNoticeURL (DecisionURL/StaffReportURL also present); no ZIP column -> spatial_zip_radius_mi 3 with own XY points. REAL server path is gis.clark.wa.gov/arcgisfed/ - the /arcgis/ and /gisserver/ roots 404 (the recon 'dead' was a wrong-URL guess); found via org-scoped AGO search (orgid:ylxwjFBdCPBzP16d). | 2026-07-27 icon-completeness pass: live groupBy over the whole layer returned 5 StatusDescription values (On Hold 58 / In Review 32 / Decision - Approved 19 / Findings 12 / Decision - Denied 1), all mapped \u2014 an ACTIVE development-permit layer carries no completed state, so operating:[]. *** GEOMETRY FIX 2026-08-05 (national \u00a70n sweep): same defect. Layer is a Feature Layer with esriGeometryPoint ('ActiveDevelopmentPermits') on the county's own server; 74 of 296 records unpinned (75.0%), the rest geocoded rather than source-pinned. *** 2026-08-18 FLEET RULING (hold/stalled -> exclude): 'On Hold' moved proposed->exclude \u2014 pausing is not proposing; a held project supports neither resident claim."
+      "recency_days": 730,
+      "_receipts": "2026-07-15: max Received 2026-05-22 (ACTIVE-cases layer, small + self-pruning -> no recency window); 6 statuses + 4 SpecificType values VERBATIM via returnDistinctValues; per-record PublicNoticeURL (DecisionURL/StaffReportURL also present); no ZIP column -> spatial_zip_radius_mi 3 with own XY points. REAL server path is gis.clark.wa.gov/arcgisfed/ - the /arcgis/ and /gisserver/ roots 404 (the recon 'dead' was a wrong-URL guess); found via org-scoped AGO search (orgid:ylxwjFBdCPBzP16d). | 2026-07-27 icon-completeness pass: live groupBy over the whole layer returned 5 StatusDescription values (On Hold 58 / In Review 32 / Decision - Approved 19 / Findings 12 / Decision - Denied 1), all mapped \u2014 an ACTIVE development-permit layer carries no completed state, so operating:[]. *** GEOMETRY FIX 2026-08-05 (national \u00a70n sweep): same defect. Layer is a Feature Layer with esriGeometryPoint ('ActiveDevelopmentPermits') on the county's own server; 74 of 296 records unpinned (75.0%), the rest geocoded rather than source-pinned. *** 2026-08-18 FLEET RULING (hold/stalled -> exclude): 'On Hold' moved proposed->exclude \u2014 pausing is not proposing; a held project supports neither resident claim. | 2026-12-07 SUBSCRIBER ZIP 98684 (Vancouver, Clark WA): repointed from ActiveDevelopmentPermits (115 rows, 79 distinct permits, newest Received 2026-11-12, all 79 also in the Proposed layer) to ProposedDevelopments_PublicView on the same server (8,927 rows, Received to 2026-12-04, 937 near 98684, 13 in the last 45 days). Same columns. Pre-Application Conference (2,701) and Post Decision (213) are not applications and are left out by include_types; 17 StatusDescription values and 7 SpecificType values enumerated by groupBy. Link columns are empty on closed and new rows, so those rows carry the county's own permit status page (dataset precision, connector fallback); rows with PublicNoticeURL keep their record link. 730-day window on Received."
     },
     {
       "registry_id": "minneapolis-ccs-permits",
@@ -4126,6 +4226,104 @@
         "widened_before_enforcement_2026_08_03",
         "file_date_kind 'issued' \u2014 SWEPT AND CONFIRMED 2026-08-09 against the live source, not inferred from the column name. The mapped column `ISSUEDATE` was verified to exist and to be the issue-dated one, and production confirms it PARSES (the entry emits dates). Method + per-entry verdict: docs/accuracy-audit-2026-08.md \u00a7Y6/\u00a7Y7/\u00a7Y8."
       ]
+    },
+    {
+      "registry_id": "portland-commercial-construction-permits",
+      "platform": "arcgis",
+      "service_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Construction/MapServer/15",
+      "dataset_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Construction/MapServer/15",
+      "jurisdiction": "City of Portland",
+      "coverage": [
+        { "state": "OR", "county": "Multnomah" },
+        { "state": "OR", "county": "Washington" },
+        { "state": "OR", "county": "Clackamas" }
+      ],
+      "column_map": {
+        "title": ["TYPE", "DESCRIPTION"],
+        "status_raw": "STATUS",
+        "type_source": "TYPE",
+        "file_date": "ISSUED",
+        "address": ["HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE"],
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "FOLDERKEY",
+        "record_url": "PORTLAND_MAPS_URL"
+      },
+      "file_date_kind": "issued",
+      "file_date_fallback": "INTAKECOMPLETEDATE",
+      "extra_where": "TYPE <> 'Utility'",
+      "recency_days": 730,
+      "recency_expr": "(ISSUED >= DATE '{cutoff}' OR (ISSUED IS NULL AND INTAKECOMPLETEDATE >= DATE '{cutoff}'))",
+      "type_map": {
+        "Apartments/Condos (3 or more units)": "Residential",
+        "Rowhouse (3 or more units)": "Residential",
+        "Special Residential": "Residential",
+        "Business": "Commercial",
+        "Mercantile": "Commercial",
+        "Hotel/Motel": "Commercial",
+        "Factory/Industrial": "Industrial",
+        "Storage": "Industrial",
+        "Hazardous": "Industrial",
+        "Institutional": "Civic/Public",
+        "Educational": "Civic/Public",
+        "Assembly": "Development"
+      },
+      "status_to_bucket": {
+        "approved": ["Issued", "Approved to Issue", "Under Inspection"],
+        "operating": ["Final"],
+        "proposed": ["Application", "Under Review"],
+        "exclude": ["Expired", "Abandoned", "Admin Hold"]
+      },
+      "record_url_precision": "record",
+      "spatial_zip_radius_mi": 3,
+      "out_fields": ["FOLDERKEY", "APPLICATION", "STATUS", "TYPE", "DESCRIPTION", "ISSUED", "INTAKECOMPLETEDATE", "HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE", "PORTLAND_MAPS_URL", "NUMNEWUNITS", "TOTALSQFT"]
+    },
+    {
+      "registry_id": "portland-commercial-demolition-permits",
+      "platform": "arcgis",
+      "service_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Demo/MapServer/15",
+      "dataset_url": "https://www.portlandmaps.com/arcgis/rest/services/Public/BDS_Permit_Commercial_Demo/MapServer/15",
+      "jurisdiction": "City of Portland",
+      "coverage": [{ "state": "OR", "county": "Multnomah" }, { "state": "OR", "county": "Washington" }, { "state": "OR", "county": "Clackamas" }],
+      "column_map": {
+        "title": ["WORK_DESCRIPTION", "TYPE", "DESCRIPTION"],
+        "status_raw": "STATUS",
+        "type_source": "TYPE",
+        "file_date": "ISSUED",
+        "address": ["HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE"],
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "FOLDERKEY",
+        "record_url": "PORTLAND_MAPS_URL"
+      },
+      "file_date_kind": "issued",
+      "file_date_fallback": "INTAKECOMPLETEDATE",
+      "extra_where": "TYPE <> 'Utility'",
+      "recency_days": 730,
+      "recency_expr": "(ISSUED >= DATE '{cutoff}' OR (ISSUED IS NULL AND INTAKECOMPLETEDATE >= DATE '{cutoff}'))",
+      "type_map": {
+        "Apartments/Condos (3 or more units)": "Residential",
+        "Rowhouse (3 or more units)": "Residential",
+        "Special Residential": "Residential",
+        "Business": "Commercial",
+        "Mercantile": "Commercial",
+        "Hotel/Motel": "Commercial",
+        "Factory/Industrial": "Industrial",
+        "Storage": "Industrial",
+        "Hazardous": "Industrial",
+        "Institutional": "Civic/Public",
+        "Educational": "Civic/Public",
+        "Assembly": "Development"
+      },
+      "status_to_bucket": {
+        "approved": ["Issued", "Approved to Issue", "Under Inspection"],
+        "operating": ["Final"],
+        "proposed": ["Application", "Under Review"],
+        "exclude": ["Expired"]
+      },
+      "record_url_precision": "record",
+      "spatial_zip_radius_mi": 3,
+      "out_fields": ["FOLDERKEY", "APPLICATION", "STATUS", "TYPE", "DESCRIPTION", "ISSUED", "INTAKECOMPLETEDATE", "HOUSE", "DIRECTION", "PROPSTREET", "STREETTYPE", "PORTLAND_MAPS_URL", "WORK_DESCRIPTION"]
     },
     {
       "registry_id": "madison-planning-projects",
@@ -7260,6 +7458,7 @@
     {
       "registry_id": "phoenix-building-permits",
       "geocode_assemble": true,
+      "civic_subject": true,
       "platform": "arcgis",
       "service_url": "https://maps.phoenix.gov/pub/rest/services/Public/Planning_Permit/MapServer/1",
       "dataset_url": "https://apps-secure.phoenix.gov/pdd/search/permits",
@@ -12681,7 +12880,10 @@
           "RPT_RTE_NAME",
           "RPT_LOC_DESC"
         ],
-        "status_raw": "PHASE_STATUS",
+        "status_raw": [
+          "PHASE_STATUS",
+          "STIP_STAT_DESC"
+        ],
         "file_date": "PHASE_SCHD_OBLG_DATE",
         "address": "RPT_LOC_DESC",
         "lat": "__lat",
@@ -12692,17 +12894,19 @@
       "use_type_const": "Utility",
       "status_to_bucket": {
         "proposed": [
-          "Programmed"
+          "Programmed Pending"
         ],
         "approved": [
-          "Active"
+          "Programmed Approved",
+          "Active Approved"
         ],
         "operating": [
-          "Completed"
+          "Completed Approved"
         ],
         "exclude": [
-          "Abandoned",
-          "Suspended"
+          "Abandoned Approved",
+          "Abandoned Pending",
+          "Suspended Approved"
         ]
       },
       "extra_where": "PHASE_STATUS NOT IN ('Abandoned','Suspended')",
@@ -12714,8 +12918,8 @@
     {
       "registry_id": "nj-stip-projects",
       "platform": "arcgis",
-      "service_url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/Statewide_Transportation_Improvement_Program_STIP_Project_Locations/FeatureServer/0",
-      "dataset_url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/Statewide_Transportation_Improvement_Program_STIP_Project_Locations/FeatureServer/0",
+      "service_url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/Statewide_Transportation_Improvement_Program_STIP_Project_Locations__FY_24_33__/FeatureServer/1",
+      "dataset_url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/Statewide_Transportation_Improvement_Program_STIP_Project_Locations__FY_24_33__/FeatureServer/1",
       "jurisdiction": "New Jersey Department of Transportation",
       "coverage": [
         {
@@ -12737,17 +12941,17 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
+        "proposed": [],
+        "approved": [
           "Programmed"
         ],
-        "approved": [],
         "operating": [],
         "exclude": []
       },
       "extra_where": "PROJ_RECD IS NOT NULL",
       "spatial_zip_radius_mi": 3,
       "record_url_precision": "dataset",
-      "_receipts": "2026-08-05 eleven-zero-coverage-states pass. NJDOT's OWN AGO service (owner NJDOTGIS), layer 0 'Tran_STIP_24_33'. ENTITY + PURPOSE CONFIRMED FROM CONTENTS: the service description opens 'Federal legislation requires that each state develop one multimoda[l]...' - it is the STIP. Found by the GENERIC q=STIP query; the per-state 'NJDOT projects' search surfaced only a stale ConstructionMap_2019, so the generic query is what found the real source. 264 rows, esriGeometryPolyline (rides featurePoint). NOT STALE - THE PROGRAM IS CURRENT EVEN THOUGH THE DATE COLUMNS LAG: the layer is the FY2024-FY2033 STIP and carries per-year funding columns FY_2024 through FY_2033. Its date columns are historical by nature: PROJ_RECD ('project received') max 2023-08-03 with 246/264 non-null, DESCRIPTION_UPDATE max 2023-03-24, AWARD_DATE ENTIRELY NULL, UPDATED_DATE max 2012-10-26 (a decoy - do not pick it). That is a different finding from STALE and must not be recorded as one. NO recency_days ON PURPOSE, measured not assumed: a 1825-day window (cutoff 2021-08-06) leaves only 28 of 264 rows - it would discard 89% of a CURRENT program because PROJ_RECD is a receipt date. extra_where requires a date instead, giving 246 of 264 (93%); the 18 undated rows are the stated ceiling. status_const 'Programmed' -> proposed, following the MDOT precedent, because there is NO usable status column: CMSSTATUS is BLANK on 253 of 264 (blank 253 + 'N/A' 8 + 'Determination Required' 3 = 264 exact via groupBy). use_type_const 'Utility' with no type_map, matching every other DOT entry (UDOT/TxDOT/NDOT/MDOT). No ZIP column, so spatial_zip_radius_mi 3. record_url_precision dataset - no per-record URL exists. HOST NOTE: services.arcgis.com is proven reachable by dozens of live entries, so this carries materially less edge-runtime risk than a state-hosted server; still verified from arcgis_reports post-deploy."
+      "_receipts": "2026-08-05 eleven-zero-coverage-states pass. NJDOT's OWN AGO service (owner NJDOTGIS), layer 0 'Tran_STIP_24_33'. ENTITY + PURPOSE CONFIRMED FROM CONTENTS: the service description opens 'Federal legislation requires that each state develop one multimoda[l]...' - it is the STIP. Found by the GENERIC q=STIP query; the per-state 'NJDOT projects' search surfaced only a stale ConstructionMap_2019, so the generic query is what found the real source. 264 rows, esriGeometryPolyline (rides featurePoint). NOT STALE - THE PROGRAM IS CURRENT EVEN THOUGH THE DATE COLUMNS LAG: the layer is the FY2024-FY2033 STIP and carries per-year funding columns FY_2024 through FY_2033. Its date columns are historical by nature: PROJ_RECD ('project received') max 2023-08-03 with 246/264 non-null, DESCRIPTION_UPDATE max 2023-03-24, AWARD_DATE ENTIRELY NULL, UPDATED_DATE max 2012-10-26 (a decoy - do not pick it). That is a different finding from STALE and must not be recorded as one. NO recency_days ON PURPOSE, measured not assumed: a 1825-day window (cutoff 2021-08-06) leaves only 28 of 264 rows - it would discard 89% of a CURRENT program because PROJ_RECD is a receipt date. extra_where requires a date instead, giving 246 of 264 (93%); the 18 undated rows are the stated ceiling. status_const 'Programmed' -> proposed, following the MDOT precedent, because there is NO usable status column: CMSSTATUS is BLANK on 253 of 264 (blank 253 + 'N/A' 8 + 'Determination Required' 3 = 264 exact via groupBy). use_type_const 'Utility' with no type_map, matching every other DOT entry (UDOT/TxDOT/NDOT/MDOT). No ZIP column, so spatial_zip_radius_mi 3. record_url_precision dataset - no per-record URL exists. HOST NOTE: services.arcgis.com is proven reachable by dozens of live entries, so this carries materially less edge-runtime risk than a state-hosted server; still verified from arcgis_reports post-deploy. [CORRECTED 2026-12-07 via live probe, no token] The original service Statewide_Transportation_Improvement_Program_STIP_Project_Locations/FeatureServer/0 now answers {code 499 'Token Required'}. NJDOT's PUBLIC copy is item 6822cafe59e44c078fbf19ad4b361ca2 (owner NJDOTGIS, access public), service ...STIP_Project_Locations__FY_24_33__/FeatureServer/1: the same 264 polylines, last data edit 2026-11-19, identical column names (ROUTE, PROJECT_NAME, PROJ_RECD, DESCRIPT, UPC). Only the address changed."
     },
     {
       "registry_id": "maine-dot-public-projects",
@@ -14792,8 +14996,8 @@
     {
       "registry_id": "mndot-stip-roadway-projects",
       "platform": "arcgis",
-      "service_url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/2026_2035_Capital_Highway_Investment_Plan_Feature_Layers_view/FeatureServer/22",
-      "dataset_url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/2026_2035_Capital_Highway_Investment_Plan_Feature_Layers_view/FeatureServer/22",
+      "service_url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/2026_2035_Capital_Highway_Investment_Plan_Feature_Layers_view/FeatureServer/2",
+      "dataset_url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/2026_2035_Capital_Highway_Investment_Plan_Feature_Layers_view/FeatureServer/2",
       "jurisdiction": "Minnesota Department of Transportation (MnDOT)",
       "coverage": [
         {
@@ -14802,7 +15006,7 @@
       ],
       "column_map": {
         "title": [
-          "Descriptio"
+          "Description"
         ],
         "status_raw": null,
         "address": [
@@ -14824,13 +15028,13 @@
       "use_type_const": "Utility",
       "spatial_zip_radius_mi": 3,
       "record_url_precision": "dataset",
-      "_receipts": "STIP ROADWAY (layer 22, 534 rows, FY2026-2029 = the COMMITTED four-year program -> status_const 'Approved'). [VERIFIED 2026-08-14 via pg_net against the live endpoint, in the connector's own scope] MnDOT's 2026-2035 Capital Highway Investment Plan. Minnesota was the largest county-only state with NO statewide source: 140 dark of 174 ZIP pages (19.5% live). ORG IS PUBLIC: mndot.maps.arcgis.com/sharing/rest/portals/self returns id=qWbGMYB49y8mLbRt, name='Minnesota Department of Transportation', urlKey=mndot, access=public, so orgid-scoped search WAS available. gis.dot.state.mn.us fails DNS outright ('Couldn't resolve host name') - the 5th consecutive state where a guessed server host was dead; the service was found through the OWNER ACCOUNT 'MnDOT_GIS' (the OregonDOTGIS / KanDOT move). THE SERVICE CARRIES FOUR LAYERS AND THEY ARE NOT INTERCHANGEABLE: 0 'CHIP Bridge Projects' (500), 13 'STIP Bridge Projects' (271), 22 'STIP Roadway Projects' (534), 23 'CHIP Roadway Projects' (431). DISJOINTNESS WAS PROVEN, NOT ASSUMED - this is the houston-plat-applications double-emit hazard, which exact-identity dedup CANNOT catch across two source_registry_ids. groupBy Fiscal_Yea, both layers, live: STIP Roadway = 2026:160 + 2027:149 + 2028:141 + 2029:84 = 534 (sums exactly); CHIP Roadway = 2030:54 + 2031:62 + 2032:65 + 2033:84 + 2034:73 + 2035:93 = 431 (sums exactly). ZERO fiscal-year overlap: MnDOT PARTITIONS the ten-year plan (STIP = committed years 1-4, CHIP = planned years 5-10) rather than nesting STIP inside CHIP. That is why both roadway layers are wired as SEPARATE entries and why doing so is safe. NEITHER LAYER HAS A STATUS COLUMN (fields: SP_Number, Descriptio, County, Route_Name, Fiscal_Yea, Estimated_, Area_Trans, Project_Le/Se/We, Score|Project_Score) - so status_const is used, the detroit-building-permits pattern, and the FY partition supplies the semantics honestly: the committed 4-year STIP is Approved, the longer-range CHIP tail is Proposed. Both values are self-describing; no opaque code is published. COLUMN POPULATION VERIFIED BEFORE MAPPING (the arlington/harris-county-permits failure class - config that looks complete and silently emits nothing): on BOTH layers Descriptio IS NULL -> 0 and SP_Number IS NULL -> 0. Real sampled rows: ISANTI / 3006-39 / 'Rebuild Hwy 95 from Fern St to Fillmore St in Cambridge, install fiber optic cable from CR 14 to Alabama St, and improve accessibility to meet modern standards' / MN 95; HENNEPIN / 2783-168 / 'Replace bridges on University and 4th St over I-35W in Minneapolis'; ST LOUIS / 6918-104 / 'Fiber extension and camera installation at select locations along Hwy 53 and Hwy 169'. NO file_date: Fiscal_Yea is a YEAR (Integer 2026), not a date, and there is no date column - file_date and file_date_kind are OMITTED rather than fabricated from a year. 18 pre-existing entries already omit them, including akdot-stip-24-27, adot-tip-fy2026-2030, okdot-workplan-roadways, nysdot-capital-program-projects, modot-stip-locations-accepted and scdot-project-viewer-lines. recency_days is therefore ABSENT - nothing to window on. esriGeometryPolyline, so records ride the existing featurePoint() polyline-centroid path. use_type_const 'Utility' rather than a type_map: every row is highway/bridge/traffic infrastructure, and use_type is a CLOSED six-value vocabulary (lib/map.js::TYPE_EXACT). record_url_precision 'dataset': no per-record URL column, so it falls back to the verified-live service endpoint (the Boulder/Philadelphia precedent). spatial_zip_radius_mi 3: no ZIP column; records place by their OWN polyline-derived point. STALE/SCOPED SIBLINGS REJECTED WITH RECEIPTS: 'MnDOT 2020 Construction Projects' (modified 2020-04-30), 'MnDOT 2021 Construction Projects District Feature Layers' (2023-09-18), 'STIP Bridge Projects on Tribal Nations' and 'STIP Pavement Projects on Tribal Nations' (both 2024-05-24 AND scoped to tribal nations, not statewide), '2025-2034 Capital Highway Investment Plan' (the SUPERSEDED prior edition). \u26a0\ufe0f BRIDGE LAYERS 0 AND 13 (771 rows) ARE DELIBERATELY NOT WIRED HERE. The FY partition almost certainly holds for them too, but 'almost certainly' is an assumption and this is exactly the class where assuming costs a double-emit. Run the same groupBy Fiscal_Yea test on layers 0 and 13 first, then wire them as two more entries. \u26a0\ufe0f RISK: every probe is pg_net; edge-runtime reachability of services.arcgis.com is well established by the other AGO-hosted entries, but this specific service is UNVERIFIED until the post-deploy smoke. If blocked it yields 0 records, never wrong data."
+      "_receipts": "STIP ROADWAY (layer 22, 534 rows, FY2026-2029 = the COMMITTED four-year program -> status_const 'Approved'). [VERIFIED 2026-08-14 via pg_net against the live endpoint, in the connector's own scope] MnDOT's 2026-2035 Capital Highway Investment Plan. Minnesota was the largest county-only state with NO statewide source: 140 dark of 174 ZIP pages (19.5% live). ORG IS PUBLIC: mndot.maps.arcgis.com/sharing/rest/portals/self returns id=qWbGMYB49y8mLbRt, name='Minnesota Department of Transportation', urlKey=mndot, access=public, so orgid-scoped search WAS available. gis.dot.state.mn.us fails DNS outright ('Couldn't resolve host name') - the 5th consecutive state where a guessed server host was dead; the service was found through the OWNER ACCOUNT 'MnDOT_GIS' (the OregonDOTGIS / KanDOT move). THE SERVICE CARRIES FOUR LAYERS AND THEY ARE NOT INTERCHANGEABLE: 0 'CHIP Bridge Projects' (500), 13 'STIP Bridge Projects' (271), 22 'STIP Roadway Projects' (534), 23 'CHIP Roadway Projects' (431). DISJOINTNESS WAS PROVEN, NOT ASSUMED - this is the houston-plat-applications double-emit hazard, which exact-identity dedup CANNOT catch across two source_registry_ids. groupBy Fiscal_Yea, both layers, live: STIP Roadway = 2026:160 + 2027:149 + 2028:141 + 2029:84 = 534 (sums exactly); CHIP Roadway = 2030:54 + 2031:62 + 2032:65 + 2033:84 + 2034:73 + 2035:93 = 431 (sums exactly). ZERO fiscal-year overlap: MnDOT PARTITIONS the ten-year plan (STIP = committed years 1-4, CHIP = planned years 5-10) rather than nesting STIP inside CHIP. That is why both roadway layers are wired as SEPARATE entries and why doing so is safe. NEITHER LAYER HAS A STATUS COLUMN (fields: SP_Number, Descriptio, County, Route_Name, Fiscal_Yea, Estimated_, Area_Trans, Project_Le/Se/We, Score|Project_Score) - so status_const is used, the detroit-building-permits pattern, and the FY partition supplies the semantics honestly: the committed 4-year STIP is Approved, the longer-range CHIP tail is Proposed. Both values are self-describing; no opaque code is published. COLUMN POPULATION VERIFIED BEFORE MAPPING (the arlington/harris-county-permits failure class - config that looks complete and silently emits nothing): on BOTH layers Descriptio IS NULL -> 0 and SP_Number IS NULL -> 0. Real sampled rows: ISANTI / 3006-39 / 'Rebuild Hwy 95 from Fern St to Fillmore St in Cambridge, install fiber optic cable from CR 14 to Alabama St, and improve accessibility to meet modern standards' / MN 95; HENNEPIN / 2783-168 / 'Replace bridges on University and 4th St over I-35W in Minneapolis'; ST LOUIS / 6918-104 / 'Fiber extension and camera installation at select locations along Hwy 53 and Hwy 169'. NO file_date: Fiscal_Yea is a YEAR (Integer 2026), not a date, and there is no date column - file_date and file_date_kind are OMITTED rather than fabricated from a year. 18 pre-existing entries already omit them, including akdot-stip-24-27, adot-tip-fy2026-2030, okdot-workplan-roadways, nysdot-capital-program-projects, modot-stip-locations-accepted and scdot-project-viewer-lines. recency_days is therefore ABSENT - nothing to window on. esriGeometryPolyline, so records ride the existing featurePoint() polyline-centroid path. use_type_const 'Utility' rather than a type_map: every row is highway/bridge/traffic infrastructure, and use_type is a CLOSED six-value vocabulary (lib/map.js::TYPE_EXACT). record_url_precision 'dataset': no per-record URL column, so it falls back to the verified-live service endpoint (the Boulder/Philadelphia precedent). spatial_zip_radius_mi 3: no ZIP column; records place by their OWN polyline-derived point. STALE/SCOPED SIBLINGS REJECTED WITH RECEIPTS: 'MnDOT 2020 Construction Projects' (modified 2020-04-30), 'MnDOT 2021 Construction Projects District Feature Layers' (2023-09-18), 'STIP Bridge Projects on Tribal Nations' and 'STIP Pavement Projects on Tribal Nations' (both 2024-05-24 AND scoped to tribal nations, not statewide), '2025-2034 Capital Highway Investment Plan' (the SUPERSEDED prior edition). \u26a0\ufe0f BRIDGE LAYERS 0 AND 13 (771 rows) ARE DELIBERATELY NOT WIRED HERE. The FY partition almost certainly holds for them too, but 'almost certainly' is an assumption and this is exactly the class where assuming costs a double-emit. Run the same groupBy Fiscal_Yea test on layers 0 and 13 first, then wire them as two more entries. \u26a0\ufe0f RISK: every probe is pg_net; edge-runtime reachability of services.arcgis.com is well established by the other AGO-hosted entries, but this specific service is UNVERIFIED until the post-deploy smoke. If blocked it yields 0 records, never wrong data. [CORRECTED 2026-12-07 via live probe, no token] Layer 22 no longer exists on this service (HTTP 200 with a 'was not found' error). The live layer is 2: STIP Roadway Projects, 528 features, Fiscal_Year 2027-2030, last edit 2026-12-02; the MnDOT web map 25e5330e4d2c446796da15e6a5d9b5f1 is now titled 2027-2036 CHIP while the service name is unchanged. The title column is 'Description' (the old 'Descriptio' was the shapefile-truncated name). Status stays the programme constant."
     },
     {
       "registry_id": "mndot-chip-roadway-projects",
       "platform": "arcgis",
-      "service_url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/2026_2035_Capital_Highway_Investment_Plan_Feature_Layers_view/FeatureServer/23",
-      "dataset_url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/2026_2035_Capital_Highway_Investment_Plan_Feature_Layers_view/FeatureServer/23",
+      "service_url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/2026_2035_Capital_Highway_Investment_Plan_Feature_Layers_view/FeatureServer/4",
+      "dataset_url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/2026_2035_Capital_Highway_Investment_Plan_Feature_Layers_view/FeatureServer/4",
       "jurisdiction": "Minnesota Department of Transportation (MnDOT)",
       "coverage": [
         {
@@ -14839,7 +15043,7 @@
       ],
       "column_map": {
         "title": [
-          "Descriptio"
+          "Description"
         ],
         "status_raw": null,
         "address": [
@@ -14861,7 +15065,7 @@
       "use_type_const": "Utility",
       "spatial_zip_radius_mi": 3,
       "record_url_precision": "dataset",
-      "_receipts": "CHIP ROADWAY (layer 23, 431 rows, FY2030-2035 = the longer-range plan years 5-10 -> status_const 'Proposed'). [VERIFIED 2026-08-14 via pg_net against the live endpoint, in the connector's own scope] MnDOT's 2026-2035 Capital Highway Investment Plan. Minnesota was the largest county-only state with NO statewide source: 140 dark of 174 ZIP pages (19.5% live). ORG IS PUBLIC: mndot.maps.arcgis.com/sharing/rest/portals/self returns id=qWbGMYB49y8mLbRt, name='Minnesota Department of Transportation', urlKey=mndot, access=public, so orgid-scoped search WAS available. gis.dot.state.mn.us fails DNS outright ('Couldn't resolve host name') - the 5th consecutive state where a guessed server host was dead; the service was found through the OWNER ACCOUNT 'MnDOT_GIS' (the OregonDOTGIS / KanDOT move). THE SERVICE CARRIES FOUR LAYERS AND THEY ARE NOT INTERCHANGEABLE: 0 'CHIP Bridge Projects' (500), 13 'STIP Bridge Projects' (271), 22 'STIP Roadway Projects' (534), 23 'CHIP Roadway Projects' (431). DISJOINTNESS WAS PROVEN, NOT ASSUMED - this is the houston-plat-applications double-emit hazard, which exact-identity dedup CANNOT catch across two source_registry_ids. groupBy Fiscal_Yea, both layers, live: STIP Roadway = 2026:160 + 2027:149 + 2028:141 + 2029:84 = 534 (sums exactly); CHIP Roadway = 2030:54 + 2031:62 + 2032:65 + 2033:84 + 2034:73 + 2035:93 = 431 (sums exactly). ZERO fiscal-year overlap: MnDOT PARTITIONS the ten-year plan (STIP = committed years 1-4, CHIP = planned years 5-10) rather than nesting STIP inside CHIP. That is why both roadway layers are wired as SEPARATE entries and why doing so is safe. NEITHER LAYER HAS A STATUS COLUMN (fields: SP_Number, Descriptio, County, Route_Name, Fiscal_Yea, Estimated_, Area_Trans, Project_Le/Se/We, Score|Project_Score) - so status_const is used, the detroit-building-permits pattern, and the FY partition supplies the semantics honestly: the committed 4-year STIP is Approved, the longer-range CHIP tail is Proposed. Both values are self-describing; no opaque code is published. COLUMN POPULATION VERIFIED BEFORE MAPPING (the arlington/harris-county-permits failure class - config that looks complete and silently emits nothing): on BOTH layers Descriptio IS NULL -> 0 and SP_Number IS NULL -> 0. Real sampled rows: ISANTI / 3006-39 / 'Rebuild Hwy 95 from Fern St to Fillmore St in Cambridge, install fiber optic cable from CR 14 to Alabama St, and improve accessibility to meet modern standards' / MN 95; HENNEPIN / 2783-168 / 'Replace bridges on University and 4th St over I-35W in Minneapolis'; ST LOUIS / 6918-104 / 'Fiber extension and camera installation at select locations along Hwy 53 and Hwy 169'. NO file_date: Fiscal_Yea is a YEAR (Integer 2026), not a date, and there is no date column - file_date and file_date_kind are OMITTED rather than fabricated from a year. 18 pre-existing entries already omit them, including akdot-stip-24-27, adot-tip-fy2026-2030, okdot-workplan-roadways, nysdot-capital-program-projects, modot-stip-locations-accepted and scdot-project-viewer-lines. recency_days is therefore ABSENT - nothing to window on. esriGeometryPolyline, so records ride the existing featurePoint() polyline-centroid path. use_type_const 'Utility' rather than a type_map: every row is highway/bridge/traffic infrastructure, and use_type is a CLOSED six-value vocabulary (lib/map.js::TYPE_EXACT). record_url_precision 'dataset': no per-record URL column, so it falls back to the verified-live service endpoint (the Boulder/Philadelphia precedent). spatial_zip_radius_mi 3: no ZIP column; records place by their OWN polyline-derived point. STALE/SCOPED SIBLINGS REJECTED WITH RECEIPTS: 'MnDOT 2020 Construction Projects' (modified 2020-04-30), 'MnDOT 2021 Construction Projects District Feature Layers' (2023-09-18), 'STIP Bridge Projects on Tribal Nations' and 'STIP Pavement Projects on Tribal Nations' (both 2024-05-24 AND scoped to tribal nations, not statewide), '2025-2034 Capital Highway Investment Plan' (the SUPERSEDED prior edition). \u26a0\ufe0f BRIDGE LAYERS 0 AND 13 (771 rows) ARE DELIBERATELY NOT WIRED HERE. The FY partition almost certainly holds for them too, but 'almost certainly' is an assumption and this is exactly the class where assuming costs a double-emit. Run the same groupBy Fiscal_Yea test on layers 0 and 13 first, then wire them as two more entries. \u26a0\ufe0f RISK: every probe is pg_net; edge-runtime reachability of services.arcgis.com is well established by the other AGO-hosted entries, but this specific service is UNVERIFIED until the post-deploy smoke. If blocked it yields 0 records, never wrong data."
+      "_receipts": "CHIP ROADWAY (layer 23, 431 rows, FY2030-2035 = the longer-range plan years 5-10 -> status_const 'Proposed'). [VERIFIED 2026-08-14 via pg_net against the live endpoint, in the connector's own scope] MnDOT's 2026-2035 Capital Highway Investment Plan. Minnesota was the largest county-only state with NO statewide source: 140 dark of 174 ZIP pages (19.5% live). ORG IS PUBLIC: mndot.maps.arcgis.com/sharing/rest/portals/self returns id=qWbGMYB49y8mLbRt, name='Minnesota Department of Transportation', urlKey=mndot, access=public, so orgid-scoped search WAS available. gis.dot.state.mn.us fails DNS outright ('Couldn't resolve host name') - the 5th consecutive state where a guessed server host was dead; the service was found through the OWNER ACCOUNT 'MnDOT_GIS' (the OregonDOTGIS / KanDOT move). THE SERVICE CARRIES FOUR LAYERS AND THEY ARE NOT INTERCHANGEABLE: 0 'CHIP Bridge Projects' (500), 13 'STIP Bridge Projects' (271), 22 'STIP Roadway Projects' (534), 23 'CHIP Roadway Projects' (431). DISJOINTNESS WAS PROVEN, NOT ASSUMED - this is the houston-plat-applications double-emit hazard, which exact-identity dedup CANNOT catch across two source_registry_ids. groupBy Fiscal_Yea, both layers, live: STIP Roadway = 2026:160 + 2027:149 + 2028:141 + 2029:84 = 534 (sums exactly); CHIP Roadway = 2030:54 + 2031:62 + 2032:65 + 2033:84 + 2034:73 + 2035:93 = 431 (sums exactly). ZERO fiscal-year overlap: MnDOT PARTITIONS the ten-year plan (STIP = committed years 1-4, CHIP = planned years 5-10) rather than nesting STIP inside CHIP. That is why both roadway layers are wired as SEPARATE entries and why doing so is safe. NEITHER LAYER HAS A STATUS COLUMN (fields: SP_Number, Descriptio, County, Route_Name, Fiscal_Yea, Estimated_, Area_Trans, Project_Le/Se/We, Score|Project_Score) - so status_const is used, the detroit-building-permits pattern, and the FY partition supplies the semantics honestly: the committed 4-year STIP is Approved, the longer-range CHIP tail is Proposed. Both values are self-describing; no opaque code is published. COLUMN POPULATION VERIFIED BEFORE MAPPING (the arlington/harris-county-permits failure class - config that looks complete and silently emits nothing): on BOTH layers Descriptio IS NULL -> 0 and SP_Number IS NULL -> 0. Real sampled rows: ISANTI / 3006-39 / 'Rebuild Hwy 95 from Fern St to Fillmore St in Cambridge, install fiber optic cable from CR 14 to Alabama St, and improve accessibility to meet modern standards' / MN 95; HENNEPIN / 2783-168 / 'Replace bridges on University and 4th St over I-35W in Minneapolis'; ST LOUIS / 6918-104 / 'Fiber extension and camera installation at select locations along Hwy 53 and Hwy 169'. NO file_date: Fiscal_Yea is a YEAR (Integer 2026), not a date, and there is no date column - file_date and file_date_kind are OMITTED rather than fabricated from a year. 18 pre-existing entries already omit them, including akdot-stip-24-27, adot-tip-fy2026-2030, okdot-workplan-roadways, nysdot-capital-program-projects, modot-stip-locations-accepted and scdot-project-viewer-lines. recency_days is therefore ABSENT - nothing to window on. esriGeometryPolyline, so records ride the existing featurePoint() polyline-centroid path. use_type_const 'Utility' rather than a type_map: every row is highway/bridge/traffic infrastructure, and use_type is a CLOSED six-value vocabulary (lib/map.js::TYPE_EXACT). record_url_precision 'dataset': no per-record URL column, so it falls back to the verified-live service endpoint (the Boulder/Philadelphia precedent). spatial_zip_radius_mi 3: no ZIP column; records place by their OWN polyline-derived point. STALE/SCOPED SIBLINGS REJECTED WITH RECEIPTS: 'MnDOT 2020 Construction Projects' (modified 2020-04-30), 'MnDOT 2021 Construction Projects District Feature Layers' (2023-09-18), 'STIP Bridge Projects on Tribal Nations' and 'STIP Pavement Projects on Tribal Nations' (both 2024-05-24 AND scoped to tribal nations, not statewide), '2025-2034 Capital Highway Investment Plan' (the SUPERSEDED prior edition). \u26a0\ufe0f BRIDGE LAYERS 0 AND 13 (771 rows) ARE DELIBERATELY NOT WIRED HERE. The FY partition almost certainly holds for them too, but 'almost certainly' is an assumption and this is exactly the class where assuming costs a double-emit. Run the same groupBy Fiscal_Yea test on layers 0 and 13 first, then wire them as two more entries. \u26a0\ufe0f RISK: every probe is pg_net; edge-runtime reachability of services.arcgis.com is well established by the other AGO-hosted entries, but this specific service is UNVERIFIED until the post-deploy smoke. If blocked it yields 0 records, never wrong data. [CORRECTED 2026-12-07 via live probe, no token] Layer 23 no longer exists on this service (HTTP 200 with a 'was not found' error). The live layer is 4: CHIP Roadway Projects, 438 features, Fiscal_Year 2031-2036, last edit 2026-12-02; the MnDOT web map 25e5330e4d2c446796da15e6a5d9b5f1 is now titled 2027-2036 CHIP while the service name is unchanged. The title column is 'Description' (the old 'Descriptio' was the shapefile-truncated name). Status stays the programme constant."
     },
     {
       "registry_id": "ndot-program-book-segments",
@@ -16885,7 +17089,7 @@
     {
       "registry_id": "oregon-dot-stip-projects",
       "platform": "arcgis",
-      "service_url": "https://gis.odot.state.or.us/arcgis1006/rest/services/facs_stip/data_catalog/MapServer/361",
+      "service_url": "https://gis.odot.state.or.us/arcgis1006/rest/services/facs_stip/data_catalog/MapServer/416",
       "dataset_url": "https://www.oregon.gov/odot/STIP/Pages/index.aspx",
       "jurisdiction": "Oregon Department of Transportation (ODOT)",
       "coverage": [
@@ -16900,17 +17104,17 @@
         "lat": "__lat",
         "lng": "__lng"
       },
-      "status_const": "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)",
+      "status_const": "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)",
       "status_to_bucket": {
         "proposed": [
-          "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)"
+          "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)"
         ],
         "approved": [],
         "operating": [],
         "exclude": []
       },
       "use_type_const": "Utility",
-      "extra_where": "PROJ_PHASE_CURRENT_STIP_YR_NO >= 2026",
+      "extra_where": "PROJ_PHASE_CURRENT_STIP_YR_NO >= 2027",
       "spatial_zip_radius_mi": 3,
       "out_fields": [
         "OBJECTID",
@@ -16921,12 +17125,12 @@
       ],
       "record_url_precision": "dataset",
       "yields_to": "oregon-dot-stip-projects-lines",
-      "_receipts": "[VERIFIED 2026-08-28 via pg_net against the live endpoint, in the connector's own scope] ODOT Statewide Transportation Improvement Program 2024-2027, layers 361 (points, 595 rows) and 362 (lines, 684 rows) of facs_stip/data_catalog on the agency's OWN server gis.odot.state.or.us. OREGON'S FIRST STATEWIDE SOURCE \u2014 OR had five city-scoped entries (portland/salem/bend) and statewide.OR was EMPTY, leaving Lane 37, Jackson 18, Yamhill 12, Benton 9 and Hood River 3 with no coverage at all. \u26a0\ufe0f THE REST ROOT IS VERSIONED: gis.odot.state.or.us/arcgis returns HTTP 500 'Runtime Error'; the live root is /arcgis1006. A bare-path 500 is NOT evidence the agency has no GIS. \u26a0\ufe0f ACRONYM COLLISION \u2014 'odot-*' in this registry is OHIO (odot-current-projects). Oregon is 'oregon-dot-*' deliberately; do not read one as the other (the NDOT/NVDOT/NDDOT class). \u26a0\ufe0f THE LAT/LONGTD COLUMNS ARE A TRAP: both layers declare LAT and LONGTD (aliases 'Beginning Latitude'/'Beginning Longitude') and BOTH ARE NULL on live rows, while the SHAPE geometry is populated and correct (sample PROJ_KEY_NO 21719 -> x -124.2262, y 43.288..., wkid 4326). Mapping lat/lng to those columns would have emitted every record with no coordinates. The entry reads the connector's flattened __lat/__lng. REAL NAMED PROJECTS with full descriptions: 'OR42: US101 to Cedar Point Rd' (Coos, repair or replace culverts, federal fish-passage requirements), 'I-5: Monument Dr - N. Grants Pass' (Josephine), 'Cornelius Pass Hwy & US30 ITS improvements' (Multnomah). FRESHNESS: GIS_PRC_DT ('GIS Process Date') is '08/28/2026' on ALL 595 point rows \u2014 the layer was regenerated the day it was probed. BID_LET_DT runs 2024-01-05 to 2027-10-21, i.e. bid lettings scheduled 14 months forward. 0 rows have a null BID_LET_DT. COMPLETE VOCABULARIES, every one summing EXACTLY to its layer count with 0 nulls: COUNTYNAME 32 values -> 595 (points) and PROJ_PHASE_CURRENT_STIP_YR_NO 14 values -> 595 / 12 values -> 684. THE FORWARD WINDOW (the WYDOT discipline, byte-identical in shape to its drft_year >= 2026): PROJ_PHASE_CURRENT_STIP_YR_NO carries PAST years \u2014 285 of 595 point rows and 435 of 684 line rows are 2013-2025. A 2013 phase-year project may already be built and this service carries no evidence either way, so those rows are EXCLUDED rather than guessed: calling them proposed asserts not-yet-built without evidence, calling them operating fabricates completion. The window keeps 310 point + 249 line rows. NO file_date, DELIBERATELY (the sd-stip founder rider): PROJ_TRGT_DT and BID_LET_DT are FORECAST scheduling dates, and GIS_PRC_DT is the layer's own rebuild stamp, not a filing date. NO type_map: there is no work-type column at all. MNTR_CD ('Monitor Code') is the only type-ish field and is an UNDECODED 2-value code \u2014 PSEDOC 384 / CONST 211 on points (=595) and PSEDOC 363 / CONST 321 on lines (=684). It READS as a phase pair (PS&E-and-DOC vs Construction), which would let CONST bucket to `approved`, but the ARDOT discipline requires a DECODE RECEIPT from the agency's own material and there is none: the layer description and copyrightText are empty, the field alias says only 'Monitor Code', and the MapServer legend carries no labels for layers 361/362. Bucketing on a plausible reading would be a guess, so every row takes the status_const and buckets to `proposed` \u2014 the SD/MT/NE/WY STIP fleet shape. LOGGED, NOT DONE: decoding MNTR_CD would correctly move 211 point + 321 line rows to `approved`; that needs a founder-visible decode receipt first. REJECTED WITH RECEIPTS, same round: the other 20 folders on this server plus the ~250 sibling layers in data_catalog are ASSET INVENTORY, NEEDS and RISK surfaces (Bridges, SHN_Postmiles, Traffic-AADT, ADA Ramp Needs, Late-Century Wildfire Risk, ...) \u2014 the NDDOT bridge class; the SUPERSEDED STIP vintages 198/199 (2021-2024), 316-319, 200-203 and 202/203 are NOT wired, only the pair named '- Current'; odot.maps.arcgis.com is the GENERIC ANONYMOUS PORTAL (null name, null id), not an org \u2014 the Corvallis S.p.A. trap; AGO org uUvqNMGPm7axC2dD is named 'Oregon ArcGIS Online', the state's shared org rather than an ODOT-owned one, so the agency server is the first-party read. dataset_url is ODOT's own STIP page (HTTP 200 same round); neither layer has a per-record URL column, so precision is `dataset` and templating one would be guessing. THIS ENTRY reads layer 361, the POINT half, and YIELDS to the lines entry. The overlap is MEASURED, not assumed: on the wired forward subset the points carry 137 distinct PROJ_KEY_NO and the lines 60, sharing 22 \u2014 union 175 distinct projects. Without the yield those 22 would double-emit across two source_registry_ids, which exact-identity dedup cannot catch (the Houston-plats class). Points yield to lines because a polyline intersects many ZIP radii where a point sits in exactly one. 310 rows in the window, Lane 43 \u2014 Lane's 49 records across the pair are what lift its 37 dark pages."
+      "_receipts": "[REPOINTED 2026-12-08, measured live in the connector's own scope: the agency's current STIP layers are 416 (points, 397 rows) and 417 (lines, 210 rows), same schema as 361/362 (now the superseded 2024-2027 vintage, 593 and 681 rows). Window is the STIP's own years, PROJ_PHASE_CURRENT_STIP_YR_NO >= 2027: 241 point rows / 110 keys, 106 line rows / 37 keys, 14 keys on both halves, 133 distinct. Bucket stays proposed: no agency adoption evidence read yet (see CLAUDE.md 0aa).] [VERIFIED 2026-08-28 via pg_net against the live endpoint, in the connector's own scope] ODOT Statewide Transportation Improvement Program 2024-2027, layers 361 (points, 595 rows) and 362 (lines, 684 rows) of facs_stip/data_catalog on the agency's OWN server gis.odot.state.or.us. OREGON'S FIRST STATEWIDE SOURCE \u2014 OR had five city-scoped entries (portland/salem/bend) and statewide.OR was EMPTY, leaving Lane 37, Jackson 18, Yamhill 12, Benton 9 and Hood River 3 with no coverage at all. \u26a0\ufe0f THE REST ROOT IS VERSIONED: gis.odot.state.or.us/arcgis returns HTTP 500 'Runtime Error'; the live root is /arcgis1006. A bare-path 500 is NOT evidence the agency has no GIS. \u26a0\ufe0f ACRONYM COLLISION \u2014 'odot-*' in this registry is OHIO (odot-current-projects). Oregon is 'oregon-dot-*' deliberately; do not read one as the other (the NDOT/NVDOT/NDDOT class). \u26a0\ufe0f THE LAT/LONGTD COLUMNS ARE A TRAP: both layers declare LAT and LONGTD (aliases 'Beginning Latitude'/'Beginning Longitude') and BOTH ARE NULL on live rows, while the SHAPE geometry is populated and correct (sample PROJ_KEY_NO 21719 -> x -124.2262, y 43.288..., wkid 4326). Mapping lat/lng to those columns would have emitted every record with no coordinates. The entry reads the connector's flattened __lat/__lng. REAL NAMED PROJECTS with full descriptions: 'OR42: US101 to Cedar Point Rd' (Coos, repair or replace culverts, federal fish-passage requirements), 'I-5: Monument Dr - N. Grants Pass' (Josephine), 'Cornelius Pass Hwy & US30 ITS improvements' (Multnomah). FRESHNESS: GIS_PRC_DT ('GIS Process Date') is '08/28/2026' on ALL 595 point rows \u2014 the layer was regenerated the day it was probed. BID_LET_DT runs 2024-01-05 to 2027-10-21, i.e. bid lettings scheduled 14 months forward. 0 rows have a null BID_LET_DT. COMPLETE VOCABULARIES, every one summing EXACTLY to its layer count with 0 nulls: COUNTYNAME 32 values -> 595 (points) and PROJ_PHASE_CURRENT_STIP_YR_NO 14 values -> 595 / 12 values -> 684. THE FORWARD WINDOW (the WYDOT discipline, byte-identical in shape to its drft_year >= 2026): PROJ_PHASE_CURRENT_STIP_YR_NO carries PAST years \u2014 285 of 595 point rows and 435 of 684 line rows are 2013-2025. A 2013 phase-year project may already be built and this service carries no evidence either way, so those rows are EXCLUDED rather than guessed: calling them proposed asserts not-yet-built without evidence, calling them operating fabricates completion. The window keeps 310 point + 249 line rows. NO file_date, DELIBERATELY (the sd-stip founder rider): PROJ_TRGT_DT and BID_LET_DT are FORECAST scheduling dates, and GIS_PRC_DT is the layer's own rebuild stamp, not a filing date. NO type_map: there is no work-type column at all. MNTR_CD ('Monitor Code') is the only type-ish field and is an UNDECODED 2-value code \u2014 PSEDOC 384 / CONST 211 on points (=595) and PSEDOC 363 / CONST 321 on lines (=684). It READS as a phase pair (PS&E-and-DOC vs Construction), which would let CONST bucket to `approved`, but the ARDOT discipline requires a DECODE RECEIPT from the agency's own material and there is none: the layer description and copyrightText are empty, the field alias says only 'Monitor Code', and the MapServer legend carries no labels for layers 361/362. Bucketing on a plausible reading would be a guess, so every row takes the status_const and buckets to `proposed` \u2014 the SD/MT/NE/WY STIP fleet shape. LOGGED, NOT DONE: decoding MNTR_CD would correctly move 211 point + 321 line rows to `approved`; that needs a founder-visible decode receipt first. REJECTED WITH RECEIPTS, same round: the other 20 folders on this server plus the ~250 sibling layers in data_catalog are ASSET INVENTORY, NEEDS and RISK surfaces (Bridges, SHN_Postmiles, Traffic-AADT, ADA Ramp Needs, Late-Century Wildfire Risk, ...) \u2014 the NDDOT bridge class; the SUPERSEDED STIP vintages 198/199 (2021-2024), 316-319, 200-203 and 202/203 are NOT wired, only the pair named '- Current'; odot.maps.arcgis.com is the GENERIC ANONYMOUS PORTAL (null name, null id), not an org \u2014 the Corvallis S.p.A. trap; AGO org uUvqNMGPm7axC2dD is named 'Oregon ArcGIS Online', the state's shared org rather than an ODOT-owned one, so the agency server is the first-party read. dataset_url is ODOT's own STIP page (HTTP 200 same round); neither layer has a per-record URL column, so precision is `dataset` and templating one would be guessing. THIS ENTRY reads layer 361, the POINT half, and YIELDS to the lines entry. The overlap is MEASURED, not assumed: on the wired forward subset the points carry 137 distinct PROJ_KEY_NO and the lines 60, sharing 22 \u2014 union 175 distinct projects. Without the yield those 22 would double-emit across two source_registry_ids, which exact-identity dedup cannot catch (the Houston-plats class). Points yield to lines because a polyline intersects many ZIP radii where a point sits in exactly one. 310 rows in the window, Lane 43 \u2014 Lane's 49 records across the pair are what lift its 37 dark pages."
     },
     {
       "registry_id": "oregon-dot-stip-projects-lines",
       "platform": "arcgis",
-      "service_url": "https://gis.odot.state.or.us/arcgis1006/rest/services/facs_stip/data_catalog/MapServer/362",
+      "service_url": "https://gis.odot.state.or.us/arcgis1006/rest/services/facs_stip/data_catalog/MapServer/417",
       "dataset_url": "https://www.oregon.gov/odot/STIP/Pages/index.aspx",
       "jurisdiction": "Oregon Department of Transportation (ODOT)",
       "coverage": [
@@ -16941,17 +17145,17 @@
         "lat": "__lat",
         "lng": "__lng"
       },
-      "status_const": "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)",
+      "status_const": "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)",
       "status_to_bucket": {
         "proposed": [
-          "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)"
+          "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)"
         ],
         "approved": [],
         "operating": [],
         "exclude": []
       },
       "use_type_const": "Utility",
-      "extra_where": "PROJ_PHASE_CURRENT_STIP_YR_NO >= 2026",
+      "extra_where": "PROJ_PHASE_CURRENT_STIP_YR_NO >= 2027",
       "spatial_zip_radius_mi": 3,
       "out_fields": [
         "OBJECTID",
@@ -16961,7 +17165,7 @@
         "PROJ_PHASE_CURRENT_STIP_YR_NO"
       ],
       "record_url_precision": "dataset",
-      "_receipts": "[VERIFIED 2026-08-28 via pg_net against the live endpoint, in the connector's own scope] ODOT Statewide Transportation Improvement Program 2024-2027, layers 361 (points, 595 rows) and 362 (lines, 684 rows) of facs_stip/data_catalog on the agency's OWN server gis.odot.state.or.us. OREGON'S FIRST STATEWIDE SOURCE \u2014 OR had five city-scoped entries (portland/salem/bend) and statewide.OR was EMPTY, leaving Lane 37, Jackson 18, Yamhill 12, Benton 9 and Hood River 3 with no coverage at all. \u26a0\ufe0f THE REST ROOT IS VERSIONED: gis.odot.state.or.us/arcgis returns HTTP 500 'Runtime Error'; the live root is /arcgis1006. A bare-path 500 is NOT evidence the agency has no GIS. \u26a0\ufe0f ACRONYM COLLISION \u2014 'odot-*' in this registry is OHIO (odot-current-projects). Oregon is 'oregon-dot-*' deliberately; do not read one as the other (the NDOT/NVDOT/NDDOT class). \u26a0\ufe0f THE LAT/LONGTD COLUMNS ARE A TRAP: both layers declare LAT and LONGTD (aliases 'Beginning Latitude'/'Beginning Longitude') and BOTH ARE NULL on live rows, while the SHAPE geometry is populated and correct (sample PROJ_KEY_NO 21719 -> x -124.2262, y 43.288..., wkid 4326). Mapping lat/lng to those columns would have emitted every record with no coordinates. The entry reads the connector's flattened __lat/__lng. REAL NAMED PROJECTS with full descriptions: 'OR42: US101 to Cedar Point Rd' (Coos, repair or replace culverts, federal fish-passage requirements), 'I-5: Monument Dr - N. Grants Pass' (Josephine), 'Cornelius Pass Hwy & US30 ITS improvements' (Multnomah). FRESHNESS: GIS_PRC_DT ('GIS Process Date') is '08/28/2026' on ALL 595 point rows \u2014 the layer was regenerated the day it was probed. BID_LET_DT runs 2024-01-05 to 2027-10-21, i.e. bid lettings scheduled 14 months forward. 0 rows have a null BID_LET_DT. COMPLETE VOCABULARIES, every one summing EXACTLY to its layer count with 0 nulls: COUNTYNAME 32 values -> 595 (points) and PROJ_PHASE_CURRENT_STIP_YR_NO 14 values -> 595 / 12 values -> 684. THE FORWARD WINDOW (the WYDOT discipline, byte-identical in shape to its drft_year >= 2026): PROJ_PHASE_CURRENT_STIP_YR_NO carries PAST years \u2014 285 of 595 point rows and 435 of 684 line rows are 2013-2025. A 2013 phase-year project may already be built and this service carries no evidence either way, so those rows are EXCLUDED rather than guessed: calling them proposed asserts not-yet-built without evidence, calling them operating fabricates completion. The window keeps 310 point + 249 line rows. NO file_date, DELIBERATELY (the sd-stip founder rider): PROJ_TRGT_DT and BID_LET_DT are FORECAST scheduling dates, and GIS_PRC_DT is the layer's own rebuild stamp, not a filing date. NO type_map: there is no work-type column at all. MNTR_CD ('Monitor Code') is the only type-ish field and is an UNDECODED 2-value code \u2014 PSEDOC 384 / CONST 211 on points (=595) and PSEDOC 363 / CONST 321 on lines (=684). It READS as a phase pair (PS&E-and-DOC vs Construction), which would let CONST bucket to `approved`, but the ARDOT discipline requires a DECODE RECEIPT from the agency's own material and there is none: the layer description and copyrightText are empty, the field alias says only 'Monitor Code', and the MapServer legend carries no labels for layers 361/362. Bucketing on a plausible reading would be a guess, so every row takes the status_const and buckets to `proposed` \u2014 the SD/MT/NE/WY STIP fleet shape. LOGGED, NOT DONE: decoding MNTR_CD would correctly move 211 point + 321 line rows to `approved`; that needs a founder-visible decode receipt first. REJECTED WITH RECEIPTS, same round: the other 20 folders on this server plus the ~250 sibling layers in data_catalog are ASSET INVENTORY, NEEDS and RISK surfaces (Bridges, SHN_Postmiles, Traffic-AADT, ADA Ramp Needs, Late-Century Wildfire Risk, ...) \u2014 the NDDOT bridge class; the SUPERSEDED STIP vintages 198/199 (2021-2024), 316-319, 200-203 and 202/203 are NOT wired, only the pair named '- Current'; odot.maps.arcgis.com is the GENERIC ANONYMOUS PORTAL (null name, null id), not an org \u2014 the Corvallis S.p.A. trap; AGO org uUvqNMGPm7axC2dD is named 'Oregon ArcGIS Online', the state's shared org rather than an ODOT-owned one, so the agency server is the first-party read. dataset_url is ODOT's own STIP page (HTTP 200 same round); neither layer has a per-record URL column, so precision is `dataset` and templating one would be guessing. THIS ENTRY reads layer 362, the POLYLINE half; featurePoint() pins it at the midpoint of the longest path. 249 rows in the window, 60 distinct PROJ_KEY_NO, Lane 6. Note COUNTYNAME on this layer includes the non-county value 'VARIOUS' (3 rows) \u2014 never map it as a county; coverage is statewide and scoping is spatial."
+      "_receipts": "[REPOINTED 2026-12-08, measured live in the connector's own scope: the agency's current STIP layers are 416 (points, 397 rows) and 417 (lines, 210 rows), same schema as 361/362 (now the superseded 2024-2027 vintage, 593 and 681 rows). Window is the STIP's own years, PROJ_PHASE_CURRENT_STIP_YR_NO >= 2027: 241 point rows / 110 keys, 106 line rows / 37 keys, 14 keys on both halves, 133 distinct. Bucket stays proposed: no agency adoption evidence read yet (see CLAUDE.md 0aa).] [VERIFIED 2026-08-28 via pg_net against the live endpoint, in the connector's own scope] ODOT Statewide Transportation Improvement Program 2024-2027, layers 361 (points, 595 rows) and 362 (lines, 684 rows) of facs_stip/data_catalog on the agency's OWN server gis.odot.state.or.us. OREGON'S FIRST STATEWIDE SOURCE \u2014 OR had five city-scoped entries (portland/salem/bend) and statewide.OR was EMPTY, leaving Lane 37, Jackson 18, Yamhill 12, Benton 9 and Hood River 3 with no coverage at all. \u26a0\ufe0f THE REST ROOT IS VERSIONED: gis.odot.state.or.us/arcgis returns HTTP 500 'Runtime Error'; the live root is /arcgis1006. A bare-path 500 is NOT evidence the agency has no GIS. \u26a0\ufe0f ACRONYM COLLISION \u2014 'odot-*' in this registry is OHIO (odot-current-projects). Oregon is 'oregon-dot-*' deliberately; do not read one as the other (the NDOT/NVDOT/NDDOT class). \u26a0\ufe0f THE LAT/LONGTD COLUMNS ARE A TRAP: both layers declare LAT and LONGTD (aliases 'Beginning Latitude'/'Beginning Longitude') and BOTH ARE NULL on live rows, while the SHAPE geometry is populated and correct (sample PROJ_KEY_NO 21719 -> x -124.2262, y 43.288..., wkid 4326). Mapping lat/lng to those columns would have emitted every record with no coordinates. The entry reads the connector's flattened __lat/__lng. REAL NAMED PROJECTS with full descriptions: 'OR42: US101 to Cedar Point Rd' (Coos, repair or replace culverts, federal fish-passage requirements), 'I-5: Monument Dr - N. Grants Pass' (Josephine), 'Cornelius Pass Hwy & US30 ITS improvements' (Multnomah). FRESHNESS: GIS_PRC_DT ('GIS Process Date') is '08/28/2026' on ALL 595 point rows \u2014 the layer was regenerated the day it was probed. BID_LET_DT runs 2024-01-05 to 2027-10-21, i.e. bid lettings scheduled 14 months forward. 0 rows have a null BID_LET_DT. COMPLETE VOCABULARIES, every one summing EXACTLY to its layer count with 0 nulls: COUNTYNAME 32 values -> 595 (points) and PROJ_PHASE_CURRENT_STIP_YR_NO 14 values -> 595 / 12 values -> 684. THE FORWARD WINDOW (the WYDOT discipline, byte-identical in shape to its drft_year >= 2026): PROJ_PHASE_CURRENT_STIP_YR_NO carries PAST years \u2014 285 of 595 point rows and 435 of 684 line rows are 2013-2025. A 2013 phase-year project may already be built and this service carries no evidence either way, so those rows are EXCLUDED rather than guessed: calling them proposed asserts not-yet-built without evidence, calling them operating fabricates completion. The window keeps 310 point + 249 line rows. NO file_date, DELIBERATELY (the sd-stip founder rider): PROJ_TRGT_DT and BID_LET_DT are FORECAST scheduling dates, and GIS_PRC_DT is the layer's own rebuild stamp, not a filing date. NO type_map: there is no work-type column at all. MNTR_CD ('Monitor Code') is the only type-ish field and is an UNDECODED 2-value code \u2014 PSEDOC 384 / CONST 211 on points (=595) and PSEDOC 363 / CONST 321 on lines (=684). It READS as a phase pair (PS&E-and-DOC vs Construction), which would let CONST bucket to `approved`, but the ARDOT discipline requires a DECODE RECEIPT from the agency's own material and there is none: the layer description and copyrightText are empty, the field alias says only 'Monitor Code', and the MapServer legend carries no labels for layers 361/362. Bucketing on a plausible reading would be a guess, so every row takes the status_const and buckets to `proposed` \u2014 the SD/MT/NE/WY STIP fleet shape. LOGGED, NOT DONE: decoding MNTR_CD would correctly move 211 point + 321 line rows to `approved`; that needs a founder-visible decode receipt first. REJECTED WITH RECEIPTS, same round: the other 20 folders on this server plus the ~250 sibling layers in data_catalog are ASSET INVENTORY, NEEDS and RISK surfaces (Bridges, SHN_Postmiles, Traffic-AADT, ADA Ramp Needs, Late-Century Wildfire Risk, ...) \u2014 the NDDOT bridge class; the SUPERSEDED STIP vintages 198/199 (2021-2024), 316-319, 200-203 and 202/203 are NOT wired, only the pair named '- Current'; odot.maps.arcgis.com is the GENERIC ANONYMOUS PORTAL (null name, null id), not an org \u2014 the Corvallis S.p.A. trap; AGO org uUvqNMGPm7axC2dD is named 'Oregon ArcGIS Online', the state's shared org rather than an ODOT-owned one, so the agency server is the first-party read. dataset_url is ODOT's own STIP page (HTTP 200 same round); neither layer has a per-record URL column, so precision is `dataset` and templating one would be guessing. THIS ENTRY reads layer 362, the POLYLINE half; featurePoint() pins it at the midpoint of the longest path. 249 rows in the window, 60 distinct PROJ_KEY_NO, Lane 6. Note COUNTYNAME on this layer includes the non-county value 'VARIOUS' (3 rows) \u2014 never map it as a county; coverage is statewide and scoping is spatial."
     },
     {
       "registry_id": "sonoma-county-fire-rebuild-permits",
@@ -17787,6 +17991,659 @@
       "recency_days": 365,
       "record_url_precision": "dataset",
       "_receipts": "2026-10-21 Colorado Map 1 dot pass (Douglas County, 14 ZIP pages with no dots). PROBED: 2026-10-21 via pg_net from Postgres (HTTP 200). Found in the county's own DCAT catalog (dcdata-dougco.opendata.arcgis.com), item 'All Permits', modified 2026-10-21. LAYER: All_Permits (geometry-less table), 286,337 rows; maxRecordCount 1000. Newest ISSUED_DATE 2026-10-18, newest APPLIED_DATE 2026-10-18. JURISDICTION: JURISDICTION has one distinct value over all rows: 'Douglas County' (unincorporated county; Castle Rock, Parker and Lone Tree issue their own permits). STATUS: STATUS_CURRENT returnDistinctValues over all rows: COMP, ISSUED. Last 365 days of Building+Demolition: COMP 1,325, ISSUED 1,460 (= 2,785). TYPES: Last 365 days, PERMIT_JOB_TYPE x SCOPE_OF_WORK x CONSTRUCTION_CATEGORY: Building New/Addition/Alteration x Residential 447/43/1,125, Multi-Family 100/0/1, Accessory Use 664/7/136, Commercial 95/1/128; Demolition (no scope, no category) 38. Sum 2,785. 'Other' category exists all-time (returnDistinctValues) and is mapped to Development. Mechanical 3,653, Roofing 1,217, Electrical 974 and Driveway 10 are dropped at source. LOCATION: LOCATION is the publisher's own point as text '(lat, lng)' (e.g. '(39.537744, -104.965045)'), read by latlng_text_col. Blank on 38 of 2,785 rows in the window; those fall back to the address geocode. ZIP: ORIGINAL_ZIP is native and covers 13 of the 14 Douglas ZIP pages with no Map 1 dots on 2026-10-21 (80104 37, 80108 263, 80109 56, 80116 93, 80118 138, 80124 61, 80125 666, 80126 312, 80129 245, 80130 168, 80134 387, 80135 91, 80138 161); 80163 has none. PII: No person or company name field is mapped or fetched. RECORD_URL: No per-record URL field; dataset precision on the layer itself (Boulder precedent). USE_TYPE_CONST: a Demolition row has an EMPTY SCOPE_OF_WORK and an EMPTY CONSTRUCTION_CATEGORY (the publisher stated nothing), so it takes the generic Development label; every non-empty pair is in type_map."
+    },
+    {
+      "registry_id": "hawaii-county-special-permits",
+      "platform": "arcgis",
+      "service_url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Special_Permits/FeatureServer/25",
+      "dataset_url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Special_Permits/FeatureServer/25",
+      "jurisdiction": "County of Hawai\u02bbi Planning Department \u2014 Special Permits",
+      "coverage": [
+        {
+          "state": "HI",
+          "county": "Hawaii"
+        }
+      ],
+      "column_map": {
+        "title": "TYPE",
+        "status_raw": "STATUS",
+        "type_source": "TYPE",
+        "file_date": "DATE",
+        "lat": "__lat",
+        "lng": "__lng",
+        "record_url": "LINK2"
+      },
+      "file_date_kind": "hearing",
+      "extra_where": "LINK2 LIKE '%/year2025/%' OR LINK2 LIKE '%/year2026/%' OR LINK2 LIKE '%/year2027/%' OR LINK2 LIKE '%/year2028/%' OR LINK2 LIKE '%/year2029/%'",
+      "identity_fields": ["LINK2"],
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Approved",
+          "LUC - Approved",
+          "Decision/Order - Approved",
+          "Approved Time Extension",
+          "Approved Extension",
+          "Approved Amendment",
+          "LUC - Approved Extension",
+          "Approved Expansion",
+          "Partially Approved",
+          "Approved Office Addition",
+          "Decision/Order - Partial Approval",
+          "Approved Deferred Paving",
+          "Approved Retail Expansion",
+          "Approved Exterior Signage",
+          "LUC - Approved Amendment",
+          "Approved Youth Fellowship Hall",
+          "LUC Approved",
+          "Apporved",
+          "Approved Preschool Use",
+          "Approved 1-Year Extension",
+          "Approved Exttension",
+          "Approved Expansed Use",
+          "LUC - Approved Extention",
+          "FOF/COL - Approved",
+          "LUC-Approved",
+          "Amended",
+          "Modified",
+          "LUC - Modified Conditions"
+        ],
+        "operating": [],
+        "exclude": [
+          "Null and Void",
+          "Revoked",
+          "Nullified",
+          "Void",
+          "Cancelled",
+          "Terminated",
+          "EXPIRED",
+          "Nullifed",
+          "Revoked - see #714",
+          "Recinded",
+          "Expired - Nullified",
+          "Amendment Denied",
+          "Decision/Order",
+          "Deferred",
+          "Partial",
+          "Contested",
+          "3rd Circuit Court",
+          "Permitted Use",
+          "Cease",
+          "Director's Recommendations",
+          "Time Extension"
+        ],
+        "denied": [
+          "Denied",
+          "Decision/Order - Denied",
+          "LUC - Denied"
+        ],
+        "withdrawn": [
+          "Withdrawn"
+        ]
+      },
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "record",
+      "vocab_terminal": "Rule 5 \u2014 free-text type field. TYPE holds 704 distinct values summing to the layer's 1,233 rows (a groupBy on 2026-12-03), almost all singletons (\"Bed and Breakfast\" 75, \"Church\" 69, \"Quarry\" 52, \"Telecommunication Tower\" 41, then \"3-Bedroom B&B Operation\", \"Establish a Church and Related Improveme\", \"331001051\" \u2026). There is no bounded vocabulary to map, so type_map cannot be completed and records fall through to the keyword classifier.",
+      "_receipts": "[CORRECTED 2026-12-07, measured live: the county overwrote PERMIT_NO and TMK1 with 1 on 1,232 of 1,234 rows (2 null; layer edited 2026-12-07 20:11Z, still 1 at 23:34Z), so PERMIT_NO >= 2025000000 matched 0 rows. Window is now the LINK2 year folder (21 rows for 2025-2026), identity_fields LINK2, case_number dropped because it reads the constant 1. Revisit if the county restores PERMIT_NO.] 2026-12-03 SUBSCRIBER-ZIP PERMIT AUDIT, ZIP 96740 (Kailua Kona, Hawaii County HI). County of Hawai\u02bbi Planning Department layer on the county's own ArcGIS Online org C2LPusZs5OXNGFDn (item owner gis.pl.admin@hawaiicounty.gov_hawaiicountygis, access public). Layer 25 of Special_Permits/FeatureServer, esriGeometryPoint, 1,233 rows island-wide, 136 of them inside the ZCTA 96740 polygon (Census TIGERweb 2020, intersect test), lastEditDate 2026-11-19. 53 STATUS values enumerated by groupBy (sum 1,233 = layer count) and each placed in exactly one bucket: approved = every value that names an approval, amendment or modification; denied = Denied, Decision/Order - Denied, LUC - Denied; withdrawn = Withdrawn; exclude = lapses and non-rulings (Null and Void, Revoked, Nullified, Void, Cancelled, Terminated, EXPIRED, Recinded and the typo variants Nullifed and Revoked - see #714), a sub-proceeding (Amendment Denied), and values that state no outcome (Decision/Order, Deferred, Partial, Contested, 3rd Circuit Court, Permitted Use, Cease, Director's Recommendations, Time Extension). DATE is TEXT in M/D/YYYY. Shapes live: 9/99/99 456, 99/99/99 160, 99/99/9999 519, 9/9/99 59, 99/9/99 17, 9/99/9999 10, 9/9/9999 4, 99/9/9999 1, 99/9999/99 1, '(see file)' 3, blank 3. isoDay reads only the 4-digit-year forms; a 2-digit year is never century-guessed, so those rows stay dateless. The layer does not state what DATE means (its metadata PDF is not machine-readable here). file_date_kind is 'hearing' because the same department publishes the same role as HEARING_DA on its Use Permits, SMA Major, SMA Minor, SMA Exemptions and Variances layers and the connector defines hearing as 'the ONLY date some planning layers publish'; that reading is INFERRED, not stated by the county. (file_date_label would have been the honest tool but the ArcGIS connector ignores it: test/connector-option-surface.test.mjs.) WINDOW: a string date has no SQL comparison, so the window is the permit number, whose first four digits are the issuing year (newest rows 2026000129, 2026000138, 2026000148); PERMIT_NO >= 2025000000 keeps the current and prior year and widens, never narrows, each January. IN-WINDOW (45 days to 2026-12-03, by DATE 11/17/2026): 3 rows in ZIP 96740 and 3 island-wide, all 'Approved', all 3-bedroom bed-and-breakfast permits. SCOPE: the ZIP's pinned centre is the Kailua-Kona point (19.6531, -155.9798); those 3 rows are 3.4 to 4.7 miles from it, so spatial_zip_radius_mi is 5 (the fleet's 3 would miss all three). In-ZIP rows within 3 mi of the pin 52 of 136, 6 mi 106, 10 mi 120. record_url = LINK2, a per-permit PDF on gis.hawaiicounty.gov/public (HEAD 200 application/pdf), RECORD precision. TITLE is TYPE only: APPLICANT is mostly a private person and is not shown. Licence: the item states none (licenseInfo empty), the data is published openly by the county; cadence: edited as the department records actions (last edit 2026-11-19). gis.hawaiicounty.gov/robots.txt keeps crawlers off ITS ArcGIS REST endpoints; this service is on arcgis.com, and the record links are under /public/, which that file allows. NOT WIRED from the same org because their newest in-ZIP date is outside the window: DPW Building Permits (newest real approval 2022-07-14; a few rows carry year 2900-5004 typos), Use Permits (2026-07-16), SMA Major (2026-06-18), SMA Minor (2026-02-06), SMA Exemptions (2026-02-13), Variances (2026-08-11), Ohana Permits (2020-10-12), Additional Farm Dwelling Agreements (2022-09-06), Planned Unit Developments (2016-02-25)."
+    },
+    {
+      "registry_id": "hawaii-county-final-subdivisions",
+      "platform": "arcgis",
+      "service_url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Final_Subdivisions/FeatureServer/10",
+      "dataset_url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Final_Subdivisions/FeatureServer/10",
+      "jurisdiction": "County of Hawai\u02bbi Planning Department \u2014 Final Subdivisions",
+      "coverage": [
+        {
+          "state": "HI",
+          "county": "Hawaii"
+        }
+      ],
+      "column_map": {
+        "title": "SUB_NO",
+        "file_date": "Approved_D",
+        "case_number": "SUB_NO",
+        "lat": "__lat",
+        "lng": "__lng",
+        "record_url": "IMAGE2"
+      },
+      "file_date_kind": "decided",
+      "status_const": "Final Subdivision Approved",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Final Subdivision Approved"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "use_type_const": "Development",
+      "recency_days": 730,
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "record",
+      "_receipts": "2026-12-03 SUBSCRIBER-ZIP PERMIT AUDIT, ZIP 96740 (Kailua Kona, Hawaii County HI). County of Hawai\u02bbi Planning Department layer on the county's own ArcGIS Online org C2LPusZs5OXNGFDn. Layer 10 of Final_Subdivisions/FeatureServer, esriGeometryPolygon, 10,874 rows island-wide (approvals back to 1918), 1,533 inside the ZCTA 96740 polygon, lastEditDate 2026-11-19. Approved_D is a real esriFieldTypeDate, so recency_days applies as a DATE literal (730 days). There is no status column: every row is a final-subdivision approval by construction, so status_const 'Final Subdivision Approved' feeds the approved bucket and file_date_kind is 'decided' (Approved_D is the approval date). Fields: SUB_NO, FP_NO, LCT_NO, IMAGE1 (a county file-share path, not used), IMAGE2 (public URL), LUDCODE (land-use district: U 5,524, A 4,981, R 220, C 137, mixed forms and 2 null), Approved_D. IN-WINDOW (45 days to 2026-12-03): 1 row in ZIP 96740, SUB_NO pls2024-000236, Approved_D 2026-10-26, LUDCODE R; 4 island-wide. The next in-ZIP approvals are 2026-10-14, 2026-06-16, 2026-05-16, 2026-04-01 and 2025-11-13, so the 730-day window holds a handful of records, not the 1,533. record_url = IMAGE2, the county's plat image (HEAD 200 image/tiff, 978,496 bytes, for the in-window row), RECORD precision. A second row's IMAGE2 names pls2024-000367 against SUB_NO pls2025-000367 (a county data-entry mismatch); the link is used as published. TITLE is the subdivision number only: the layer carries no name or description, so the pin reads like 'pls2024-000236' and the use type is the generic Development. Polygon geometry: the connector derives the pin from the rings (featurePoint); spatial_zip_radius_mi 5 matches Special Permits (the ZIP is large and its pinned centre is the Kailua-Kona point). Licence: none stated on the item; cadence: edited as approvals are recorded (last edit 2026-11-19)."
+    },
+    {
+      "registry_id": "centennial-active-development-permits",
+      "platform": "arcgis",
+      "service_url": "https://maps.centennialco.gov/arcgis/rest/services/Active_Development_Permits/FeatureServer/0",
+      "dataset_url": "https://maps.centennialco.gov/arcgis/rest/services/Active_Development_Permits/FeatureServer/0",
+      "jurisdiction": "City of Centennial, Colorado",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Arapahoe"
+        }
+      ],
+      "column_map": {
+        "title": "DESCRIPTION",
+        "status_raw": "PERMIT_STATUS",
+        "type_source": "PERMIT_TYPE",
+        "file_date": "APPLICATION_DATE",
+        "decision_date": "ISSUE_DATE",
+        "address": [
+          "MAIN_ADDRESS_LINE1",
+          "MAIN_ADDRESS_LINE2"
+        ],
+        "case_number": "PERMIT_NUMBER",
+        "record_url": "Permit_Link",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "extra_where": "WORK_CLASS IN ('New','Addition','Demolition','Development Permit','Accessory Dwelling Unit (ADU)')",
+      "type_map": {
+        "Residential": "Residential",
+        "Multi-Family": "Residential",
+        "Accessory Dwelling Unit (ADU)": "Residential",
+        "Commercial": "Commercial",
+        "Development Permit": "Development"
+      },
+      "commercial_work_evidence": {
+        "column": "WORK_CLASS",
+        "qualifying": [
+          "New",
+          "Addition"
+        ],
+        "note": "PERMIT_TYPE is the building class; WORK_CLASS is the work (New / Addition / Demolition), the Douglas County pattern. Tenant Improvement, Alterations, Low Voltage, Roof and Sign classes are dropped at source."
+      },
+      "status_to_bucket": {
+        "proposed": [
+          "In Review",
+          "Submitted - Online",
+          "Needs Attention"
+        ],
+        "approved": [
+          "Issued"
+        ],
+        "operating": [
+          "Complete"
+        ],
+        "exclude": [
+          "On Hold",
+          "Plan Approval Expired",
+          "Stop Work Order",
+          "Expired"
+        ],
+        "denied": [
+          "Denied"
+        ]
+      },
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 3,
+      "incremental_field": "APPLICATION_DATE",
+      "record_url_precision": "record",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass (session 36, ZIPs 80111/80112/80121/80122 had 0 development rows). Found in the city's own open-data hub (open-centennial.opendata.arcgis.com, item 'Active Development Permits', hub licence 'User is Liable' = disclaimer only) and probed live on the city's own ArcGIS Server (maps.centennialco.gov, HTTP 200, public, no login). Layer 0 'Retail_ActiveDevelopment_Permits', esriGeometryPoint, 3,398 rows, APPLICATION_DATE 2021-12-06..2026-12-02 (3,398 of 3,398 dated; 82 in the last 45 days), ISSUE_DATE newest 2026-12-01. Per-record Tyler EnerGov link in Permit_Link (record precision). VOCABULARIES enumerated with returnDistinctValues in the connector's own scope (extra_where + 365 days): PERMIT_TYPE 5 values (ADU, Commercial, Development Permit, Multi-Family, Residential), WORK_CLASS 5, PERMIT_STATUS 7 of the layer's 10 (the other three, 'Plan Approval Expired', 'Stop Work Order', 'Denied', exist in the full layer and are mapped too). Status words copied from the response. 'Complete' -> operating (a finaled permit, Adams 'Case Finaled' precedent); 'Issued' -> approved (issued permit = Approved, CLAUDE.md 7.12a); 'On Hold'/'Expired' -> exclude (2026-08-18 fleet ruling). 'Needs Attention' (69 rows) is mapped proposed: the city's word for an application awaiting corrections; UNVERIFIED beyond that. No ZIP column and the address line carries 'Centennial, CO 80122' text only, so spatial_zip_radius_mi 3 around the ZIP centroid scopes it (Boulder County precedent). NOT VERIFIED: engine fetch from the Supabase edge runtime (WAF) and production routing; this entry is not deployed. Source limit: CITY LIMITS ONLY. TERMS CHECK 2026-12-04: the layer's own metadata states no use limit. The city's Website Policies and Disclosures (Administrative Directive 2018-CO-AD-01, https://www.centennialco.gov/files/sharedassets/public/v/2/documents/ada-notice-and-website-policy/website-terms-of-use-signed.pdf, linked from https://www.centennialco.gov/Site-Footer/Sub-Footer-Links/Website-Terms-of-Use/Privacy-Policy) was fetched with a plain automated request (HTTP 200) and read in full: cookies, third-party disclosure, link policy and an accuracy disclaimer; it states no restriction on reuse, commercial use or redistribution of city data. No bar found."
+    },
+    {
+      "registry_id": "centennial-active-development-plans",
+      "platform": "arcgis",
+      "service_url": "https://maps.centennialco.gov/arcgis/rest/services/ActiveDevelopment_Plans/FeatureServer/0",
+      "dataset_url": "https://maps.centennialco.gov/arcgis/rest/services/ActiveDevelopment_Plans/FeatureServer/0",
+      "jurisdiction": "City of Centennial, Colorado",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Arapahoe"
+        }
+      ],
+      "column_map": {
+        "title": "DESCRIPTION",
+        "status_raw": "PLAN_STATUS",
+        "file_date": "APPLY_DATE",
+        "address": [
+          "MAIN_ADDRESS_LINE1",
+          "MAIN_ADDRESS_LINE2"
+        ],
+        "case_number": "PLAN_NUMBER",
+        "record_url": "Plan_Link",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [
+          "In Review"
+        ],
+        "approved": [
+          "Approved"
+        ],
+        "operating": [],
+        "exclude": [
+          "Review Expired",
+          "Approval Expired",
+          "On Hold"
+        ],
+        "denied": [
+          "Denied"
+        ],
+        "withdrawn": [
+          "Withdrawn"
+        ]
+      },
+      "status_unresolved": [
+        {
+          "value": "Closed",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 38,
+          "asked": "NOT YET ASKED. 'Closed' on a land-use plan does not say whether the plan was completed, abandoned or superseded, so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        }
+      ],
+      "recency_days": 730,
+      "spatial_zip_radius_mi": 3,
+      "incremental_field": "APPLY_DATE",
+      "record_url_precision": "record",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass (session 36). City of Centennial own ArcGIS Server, layer 0 'Active Development Plans', esriGeometryPoint, 207 rows, APPLY_DATE 2021-12-14..2026-11-20 (207 of 207 dated; 3 in the last 45 days), per-record link in Plan_Link. PLAN_TYPE (Annexation, Conditional Use, Final Plat, Planned Unit Development, Regulating Plan, Rezoning Plan, Sign Design Program, Site Plan, Variance, City Initiated Rezoning) is a closed list but describes the application, not a building class, so use_type_const 'Development' (Weld / Sussex precedent). PLAN_STATUS 8 values enumerated in the full layer: Approval Expired 4, Approved 82, Closed 38, Denied 4, In Review 67, On Hold 2, Review Expired 6, Withdrawn 4. A planning tracker has no operating end state, so operating is empty. Hub licence 'User is Liable'. Not deployed; engine fetch NOT VERIFIED. Source limit: CITY LIMITS ONLY. TERMS CHECK 2026-12-04: the layer's own metadata states no use limit. The city's Website Policies and Disclosures (Administrative Directive 2018-CO-AD-01, https://www.centennialco.gov/files/sharedassets/public/v/2/documents/ada-notice-and-website-policy/website-terms-of-use-signed.pdf, linked from https://www.centennialco.gov/Site-Footer/Sub-Footer-Links/Website-Terms-of-Use/Privacy-Policy) was fetched with a plain automated request (HTTP 200) and read in full: cookies, third-party disclosure, link policy and an accuracy disclaimer; it states no restriction on reuse, commercial use or redistribution of city data. No bar found."
+    },
+    {
+      "registry_id": "jefferson-county-co-planning-zoning-permits",
+      "platform": "arcgis",
+      "service_url": "https://gisportal.jeffco.us/server2/rest/services/PZ_Dashboard_Permits_V7/MapServer/8",
+      "dataset_url": "https://gisportal.jeffco.us/server2/rest/services/PZ_Dashboard_Permits_V7/MapServer/8",
+      "jurisdiction": "Jefferson County, Colorado Planning and Zoning (unincorporated areas only; not municipal)",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Jefferson"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "FOLDTYPELONG",
+          "PROPERTYNAME"
+        ],
+        "status_raw": "STATUSDESC",
+        "file_date": "INDATE",
+        "decision_date": "ISSUEDATE",
+        "address": "PROPERTYNAME",
+        "case_number": "CASENUMBER",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "extra_where": "FOLDERTYPE <> 'STRL'",
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [
+          "New",
+          "Case Intake",
+          "Case Assignment",
+          "Initial App Review",
+          "Sufficiency Review",
+          "Staff Review",
+          "Review",
+          "Zoning Plan Review",
+          "1st Referral",
+          "1st Referral Response",
+          "2nd Referral",
+          "2nd Referral Response",
+          "3rd Referral Response",
+          "4th Referral Response",
+          "5th Referral Response",
+          "Report/Response Preparation",
+          "Scheduling Hearing(s)",
+          "PC Hearing Stage",
+          "Post Hearing Review",
+          "Internet Pending",
+          "Accepted",
+          "Ready to Issue"
+        ],
+        "approved": [
+          "Approved",
+          "Plans Approved"
+        ],
+        "operating": [],
+        "exclude": [
+          "License Active"
+        ]
+      },
+      "status_unresolved": [
+        {
+          "value": "Pending",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 56,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Open",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 1,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Active",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 4,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Final Documents",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 2,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Recording",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 2,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Active Finals",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 2,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Complete",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 1,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        },
+        {
+          "value": "Closed",
+          "first_seen": "2026-12-03",
+          "records_at_first_seen": 89,
+          "asked": "NOT YET ASKED. The county's own word does not say whether the case reached a decision or a construction end state (planning cases and building permits share this status list), so it is left unmapped (the connector excludes and surfaces it) rather than guessed."
+        }
+      ],
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 5,
+      "incremental_field": "INDATE",
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass (session 36; Jefferson County had 8 of 11 ZIPs with no development rows). Jefferson County's own ArcGIS Server (gisportal.jeffco.us/server2), MapServer 'PZ_Dashboard_Permits_V7' layer 8, esriGeometryPoint, 861 rows, probed live (HTTP 200, public, no login). INDATE (application received) newest 2026-12-03; 57 rows in the last 45 days; ISSUEDATE and FINALDATE also present. FOLDERTYPE has 13 codes (RZ SU PF FPA STRL MA PA SA SD MAA GPA PFP BP); FOLDTYPELONG 12 values (Site Approval, Rezoning, Minor Adjustment Application, Floodplain Development Permit, Short Term Rental License, Building Permit, Site Development Plan, Special Use, Preliminary Application, Grading Permit Application, Minor Adjustment, Preliminary - Final Plat). Short-term-rental licences (STRL) are dropped at source. STATUSDESC has 33 distinct values (returnDistinctValues, copied from the response): 22 mapped proposed, 2 approved, 1 excluded; 8 are deliberately UNMAPPED (see status_unresolved) because the word does not state a lifecycle. The layer is a mix of planning cases and Building Permits whose free-text WORKDESC/FOLDERDESC states no building class, so use_type_const 'Development' (Rule 5, free text). No per-record public link exists in the layer, so the link is the layer itself (dataset precision). TERMS, read 2026-12-03 at layer level: layer 8 description 'Planning and Zoning Permits V7', copyrightText empty; the service's own metadata (/info/metadata) has an EMPTY useLimit and an empty credit line, and its stated purpose is 'Select Planning and Zoning permits for Jefferson County, Colorado, pulled from the Amanda 7 platform'. So the layer states NO licence, NO use limit and NO restriction. The county's open-data hub separately states CC BY 4.0 for its catalogue and asks that Planning and Zoning be credited; that hub notice is not repeated on this layer, so it is recorded as a courtesy credit (Jefferson County Planning and Zoning), not as a condition. No payment, login or token is required (HTTP 200 anonymous). No commercial-use restriction found (national source policy). Not deployed; engine fetch NOT VERIFIED. Source limit: UNINCORPORATED JEFFERSON COUNTY ONLY. TERMS CHECK 2026-12-04: the county website disclaimer page (read) carries an all-rights-reserved copyright notice and an accuracy disclaimer and states no ban on commercial use or redistribution; the layer itself states no licence. No bar found."
+    },
+    {
+      "registry_id": "timnath-development-applications",
+      "platform": "arcgis",
+      "service_url": "https://services8.arcgis.com/3YIR96vhqaHuYDYU/arcgis/rest/services/Development_Applications_Status_Public/FeatureServer/0",
+      "dataset_url": "https://services8.arcgis.com/3YIR96vhqaHuYDYU/arcgis/rest/services/Development_Applications_Status_Public/FeatureServer/0",
+      "jurisdiction": "Town of Timnath, Colorado",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Larimer"
+        }
+      ],
+      "column_map": {
+        "title": "Name",
+        "status_raw": "Status",
+        "file_date": "AppDate",
+        "address": "Name",
+        "case_number": "RecordNum",
+        "record_url": "Link",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "file_date_kind": "filed",
+      "use_type_const": "Development",
+      "status_to_bucket": {
+        "proposed": [
+          "In Review"
+        ],
+        "approved": [
+          "Approved",
+          "Under Construction"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "recency_days": 730,
+      "spatial_zip_radius_mi": 5,
+      "incremental_field": "AppDate",
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-03 Colorado chip-coverage pass round 2 (ZIP 80547 Timnath). The town's own ArcGIS Online org (services8.arcgis.com/3YIR96vhqaHuYDYU, owner GIS_Administration), layer 'Development Applications Status Public' behind the town's 'Development Applications Map' web map. esriGeometryPoint, 25 rows, public, no login (HTTP 200). AppDate populated on 25 of 25 (2026-02-05..2026-09-16). Fields NGBHMeeting, PCHearing, TCHearing, COIssued also exist (COIssued carries a 1900 sentinel and is not mapped). ApplicationType (Administrative Plat, Annexation, Change of Use, Comprehensive Plan Amendment, Concept Review, Conditional Use, Disconnection, Final Plat, Minor Subdivision, Modification to Prior Approval, Preliminary Plat, Site Plan, Waiver, Zoning Map Amendment) names the application, not a building class, so use_type_const 'Development'. Status has 3 values, verbatim: Approved, In Review, Under Construction; 'Under Construction' is approved (an entitlement that is being built, Longmont UC precedent), never operating. Per-record Link is populated on a minority of rows, so the link is the layer itself (dataset precision). Terms UNSTATED by the layer. Not deployed; engine fetch NOT VERIFIED. Source limit: TOWN OF TIMNATH ONLY. TERMS CHECK 2026-12-04: the layer's own metadata states no use limit. The town's Privacy Policy and Disclaimer page could NOT be read by an automated request: https://timnath.org/website-accessibility/ answered HTTP 406 (tried 2026-12-04, plain request, no browser spoofing or other workaround attempted). Its terms are therefore UNKNOWN, not 'none stated'. No commercial-use bar found on anything that could be read."
+    },
+    {
+      "registry_id": "mhfd-projects",
+      "platform": "arcgis",
+      "service_url": "https://gis.mhfd.org/server/rest/services/MHFD/Projects/FeatureServer/0",
+      "dataset_url": "https://gis-mhfd.hub.arcgis.com/",
+      "jurisdiction": "Mile High Flood District (special district, Denver metro)",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Adams"
+        },
+        {
+          "state": "CO",
+          "county": "Arapahoe"
+        },
+        {
+          "state": "CO",
+          "county": "Boulder"
+        },
+        {
+          "state": "CO",
+          "county": "Broomfield"
+        },
+        {
+          "state": "CO",
+          "county": "Denver"
+        },
+        {
+          "state": "CO",
+          "county": "Douglas"
+        },
+        {
+          "state": "CO",
+          "county": "Jefferson"
+        }
+      ],
+      "column_map": {
+        "title": "project_name",
+        "status_raw": "phase_name",
+        "type_source": "project_type_name",
+        "file_date": "project_start_date",
+        "source_updated": "modified_date",
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "project_id"
+      },
+      "use_type_const": "Water & drainage",
+      "status_to_bucket": {
+        "proposed": [
+          "Startup",
+          "Design"
+        ],
+        "approved": [
+          "Construction",
+          "In Progress"
+        ],
+        "operating": [],
+        "exclude": [
+          "Post Construction",
+          "Closed",
+          "Cancelled",
+          "Inactive"
+        ]
+      },
+      "extra_where": "status_name = 'Active' AND project_type_name IN ('Capital Improvement','Restoration','Development Improvement')",
+      "spatial_zip_radius_mi": 3,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. Mile High Flood District projects layer (FeatureServer/0, esriGeometryPolyline, 1,021 rows; listed in the district's own ArcGIS Hub DCAT feed gis-mhfd.hub.arcgis.com/api/feed/dcat-us/1.1.json, HTTP 200 2026-12-07). Re-probed by the session: 188 rows match extra_where (Active + Capital Improvement/Restoration/Development Improvement), phase_name Startup 98 / Design 54 / Construction 36, project_start_date populated on all 188 (1999-12-29..2026-12-01, 21 in the last 365 days), counties Arapahoe 42 / Jefferson 31 / Douglas 29 / Adams 25 / Boulder 24 / Denver 23 / Broomfield 4 / blank 12. Drainage and flood-control work, so use_type Utility (Roads & infrastructure chip); proposed new type label 'Water & drainage'. Closed, Cancelled, Inactive and Post Construction rows are excluded (Study, Acquisition and General Maintenance types are filtered out at source: they are not construction). The layer has no per-record link, so the link is the layer itself. TERMS (quoted from the catalog): all materials are provided 'as is' without warranties of any kind; users assume all risks associated with its use. No commercial, internal-use or approval restriction is stated; commercial reuse not barred. Not deployed; engine fetch NOT VERIFIED."
+    },
+    {
+      "registry_id": "denver-capital-projects",
+      "platform": "arcgis",
+      "service_url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Denver_Capital_Funding_Projects/FeatureServer/414",
+      "dataset_url": "https://opendata-geospatialdenver.hub.arcgis.com/datasets/d26339f9e0634d3e81980cc60a432fc6_414",
+      "jurisdiction": "City and County of Denver (capital projects)",
+      "coverage": [
+        {
+          "state": "CO",
+          "county": "Denver"
+        }
+      ],
+      "column_map": {
+        "title": "PROJECT_NAME",
+        "status_raw": "PROJECT_PHASE",
+        "type_source": "PROJECT_SCOPE_PRIM",
+        "file_date": "PROJECT_START_DATE",
+        "record_url": "INFORMATION_LINK",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "type_map": {
+        "Mobility and Safety": "Utility",
+        "Transit": "Utility",
+        "Bridges": "Utility",
+        "Storm": "Water & drainage",
+        "Sanitary": "Water & drainage",
+        "Parks": "Civic/Public",
+        "Arts & Venues": "Civic/Public",
+        "Public Safety": "Civic/Public",
+        "Denver Public Library": "Civic/Public",
+        "DOTI Facilities": "Civic/Public",
+        "Other": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [
+          "Not Started"
+        ],
+        "approved": [
+          "In Progress"
+        ],
+        "operating": [],
+        "exclude": [
+          "Complete",
+          "On Hold"
+        ]
+      },
+      "spatial_zip_radius_mi": 2,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. Denver's capital funding projects layer (FeatureServer/414 'DEV_CAPITALPROJECTS_A', esriGeometryPolygon, 501 rows, on the city's open-data hub opendata-geospatialdenver.hub.arcgis.com, HTTP 200 2026-12-07). Re-probed: PROJECT_START_DATE populated on 501 of 501; PROJECT_PHASE In Progress 329 / Complete 139 / Not Started 12 / On Hold 9 (350 not complete); INFORMATION_LINK on 124 of those 350, else the layer itself. Complete rows are excluded (139 finished projects with no current effect). PROJECT_SCOPE_PRIM values mapped verbatim; rows whose scope is blank or one of the program names (Asset Management, CASR, Green Infrastructure, Host, New, None, Planning, Special Initiatives, Stand Alone) are unclassified by design, never guessed. TERMS UNKNOWN: the hub item carries no license text (the DCAT license field is the placeholder '{{description}}') and the city's Terms of Use page (https://www.denvergov.org/Terms-of-Use, HTTP 200) states only a disclaimer: 'Be advised that the information available on this website may not reflect official positions of the city.' No commercial-use bar was found on anything that could be read (same standing as timnath-development-applications). Not deployed; engine fetch NOT VERIFIED."
+    },
+    {
+      "registry_id": "usfs-timber-harvest-co",
+      "platform": "arcgis",
+      "service_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TimberHarvest_01/MapServer/11",
+      "dataset_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TimberHarvest_01/MapServer/11",
+      "jurisdiction": "USDA Forest Service (FACTS) timber harvest, Colorado",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "sale_name",
+          "activity_name"
+        ],
+        "status_raw": "stage_desc",
+        "file_date": "date_completed",
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "facts_id"
+      },
+      "file_date_kind": "completed",
+      "use_type_const": "Forest management",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [],
+        "operating": [
+          "Accomplished"
+        ],
+        "exclude": []
+      },
+      "extra_where": "state_abbr = 'CO'",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. USFS EDW Timber Harvest 2021-Current layer 11 (MapServer, polygon, HTTP 200). Colorado: 2,333 rows, all with planned, awarded and completed dates and stage_desc 'Accomplished' (the only value); date_completed newest 2026-11-12, 156 completed in the last 365 days. Every record is a finished harvest, so the stage is Operating (completed), never a plan. Proposed new type label: 'Forest management / tree removal'; mapped to Industrial (commercial timber sale) until a label is approved. Service copyrightText is empty (timber, silviculture) or the attribution 'United States Forest Service Natural Resource Manager (NRM) Forest Activity Tracking System (FACTS)' (fuels); no use restriction is stated on the service. The agency itself says activities are self-reported and the layer does not contain all treatments, so an empty ZIP is NOT proof of no activity. Federal data: commercial reuse not barred."
+    },
+    {
+      "registry_id": "usfs-silviculture-tsi-co",
+      "platform": "arcgis",
+      "service_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_SilvicultureTimberstandImprovement_01/MapServer/9",
+      "dataset_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_SilvicultureTimberstandImprovement_01/MapServer/9",
+      "jurisdiction": "USDA Forest Service (FACTS) silviculture timber stand improvement, Colorado",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "sale_name",
+          "activity_name"
+        ],
+        "status_raw": "stage_desc",
+        "file_date": "date_completed",
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "facts_id"
+      },
+      "file_date_kind": "completed",
+      "use_type_const": "Forest management",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [],
+        "operating": [
+          "Accomplished"
+        ],
+        "exclude": []
+      },
+      "extra_where": "state_abbr = 'CO'",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. USFS EDW Silviculture Timberstand Improvement 2021-Current layer 9 (MapServer, polygon, HTTP 200). Colorado: 787 rows, stage_desc 'Accomplished', newest date_completed 2026-11-15, 139 completed in the last 365 days. Thinning and stand improvement are vegetation treatments, not buildings, so use_type Development (Other project) until a 'Forest management / tree removal' label is approved. Service copyrightText is empty (timber, silviculture) or the attribution 'United States Forest Service Natural Resource Manager (NRM) Forest Activity Tracking System (FACTS)' (fuels); no use restriction is stated on the service. The agency itself says activities are self-reported and the layer does not contain all treatments, so an empty ZIP is NOT proof of no activity. Federal data: commercial reuse not barred."
+    },
+    {
+      "registry_id": "usfs-hazardous-fuels-co",
+      "platform": "arcgis",
+      "service_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_HazardousFuelsTreatments_01/MapServer/15",
+      "dataset_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_HazardousFuelsTreatments_01/MapServer/15",
+      "jurisdiction": "USDA Forest Service (FACTS) hazardous fuel treatments, Colorado",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "treatment_name",
+          "activity"
+        ],
+        "status_raw": "stage_value",
+        "file_date": "date_completed",
+        "lat": "__lat",
+        "lng": "__lng",
+        "case_number": "facts_id"
+      },
+      "file_date_kind": "completed",
+      "use_type_const": "Forest management",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [],
+        "operating": [
+          "Accomplished"
+        ],
+        "exclude": []
+      },
+      "extra_where": "state_abbr = 'CO'",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 5,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 Colorado development + environmental change pass. USFS EDW Hazardous Fuel Treatment Reduction polygon layer 15 (MapServer, HTTP 200). Colorado: 29,350 rows; only stage_value 'Accomplished' rows are kept as Operating (completed work), planned and awarded rows are never shown as projects because their dates run as far as 2046. Newest date_completed 2026-11-15, 966 completed in the last 365 days. Service copyrightText is empty (timber, silviculture) or the attribution 'United States Forest Service Natural Resource Manager (NRM) Forest Activity Tracking System (FACTS)' (fuels); no use restriction is stated on the service. The agency itself says activities are self-reported and the layer does not contain all treatments, so an empty ZIP is NOT proof of no activity. Federal data: commercial reuse not barred."
     }
   ],
   "ckan": [
@@ -18033,6 +18890,430 @@
       "record_url_template": "https://opendsd.sandiego.gov/web/approvals/{APPROVAL_ID}",
       "spatial_zip_radius_mi": 3,
       "_receipts": "2026-07-16 CA wire pass (FIRST csv entry - new additive sources/csv.ts, fetch-once memo). FRESH SAME-DAY: max APPROVAL_ISSUE_DATE 2026-07-15 over 28,515 rows (15.0 MB YTD-2026 file; runner csv_stats receipt, run 29508593119). Vocabulary VERBATIM from the same run: statuses Issued/Closed/Inspecting/Inspection Followup/Cancelled -> Issued+Inspecting+Inspection Followup=approved, Closed=operating (Boston precedent), Cancelled=exclude; 151 type|status combos enumerated - kept 10 construction/land-use types, DROPPED at parse: Traffic Control (5,807), No-Plan trades combos, Photovoltaic SB 379 (rooftop solar), Construction Noise, Transportation, Right Of Way Pmt-Const Plan, Electrical/Mechanical/Plumbing Pmt, Fire Pmt variants, Sign Pmt, Zone History Letter + paperwork classes. NO ZIP column -> spatial_zip_radius_mi 3 on each row's OWN GIS_LATITUDE/GIS_LONGITUDE (which also self-excludes the file's garbage-coordinate rows: max GIS_LONGITUDE=324108.6 observed - a bad point can never sit near a centroid). RECORD-PRECISION record_url VERIFIED: opendsd.sandiego.gov API discriminates (ApprovalId 2618042 -> full record matching the CSV row; 999999999 -> 'could not be found') so /web/approvals/{APPROVAL_ID} is a real per-record official page. PROJECT_STATUS NOT used (17,813 blanks); APPROVAL_STATUS is the status column. File is YTD-2026 (inherent recency window). | 2026-07-27 icon-completeness pass: the dataset is APPROVED/issued permits by construction (its own title), so no pre-issuance status exists in the published domain and proposed:[] is the truth. Existing approved/operating/exclude assignments were left untouched. | SUPERSEDED 2026-07-30. The 2026-07-16 enumeration (28,515 rows, 151 type|status combos) was correct when run and found 5 statuses. The 2026-07-27 icon-completeness line then inferred from the dataset title that no pre-issuance status COULD exist - that inference is what is wrong. Live drift check 2026-07-30 returned 'Pending Invoice Payment' with 11 in-window records. The vocabulary grew; the original enumeration is not being called incorrect. || file_date_kind 'issued' \u2014 SWEPT AND CONFIRMED 2026-08-09 against the live source, not inferred from the column name. The mapped column `APPROVAL_ISSUE_DATE` was verified to exist and to be the issue-dated one, and production confirms it PARSES (the entry emits dates). Method + per-entry verdict: docs/accuracy-audit-2026-08.md \u00a7Y6/\u00a7Y7/\u00a7Y8."
+    },
+    {
+      "registry_id": "hawaii-county-building-permits-extract",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/email-assets/permits/hawaii-county-building-permits.csv",
+      "dataset_url": "https://records.hawaiicounty.gov/weblink/Browse.aspx?dbid=1&startid=24977",
+      "jurisdiction": "County of Hawai\u02bbi Department of Public Works \u2014 Building Division (monthly Building Permits Extract)",
+      "coverage": [
+        {
+          "state": "HI",
+          "county": "Hawaii"
+        }
+      ],
+      "column_map": {
+        "title": "work_description",
+        "status_raw": "status",
+        "type_source": "scope_of_work",
+        "file_date": "issue_date",
+        "address": "address",
+        "lat": "lat",
+        "lng": "lng",
+        "case_number": "permit_number"
+      },
+      "file_date_kind": "issued",
+      "include_types": [
+        "New",
+        "Addition",
+        "Alteration",
+        "Demolition",
+        "Swimming Pool/Hot Tub/Jacuzzi",
+        "Emergency Demo/Repair/Reconstruction",
+        "Non-Res Emergency Demo/Repair/Reconstruction"
+      ],
+      "type_map": {
+        "New": "Development",
+        "Addition": "Development",
+        "Alteration": "Development",
+        "Demolition": "Development",
+        "Swimming Pool/Hot Tub/Jacuzzi": "Development",
+        "Emergency Demo/Repair/Reconstruction": "Development",
+        "Non-Res Emergency Demo/Repair/Reconstruction": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Issued"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "observed_types_unreviewed": [
+        "Photovoltaic",
+        "Electrical Only",
+        "Plumbing Only",
+        "Solar Water Heater"
+      ],
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 14,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-04 SUBSCRIBER-ZIP PERMIT WIRING, ZIP 96740 (Kailua-Kona, Hawaii County HI). The County publishes issued building permits only as a monthly xlsx in its WebLink folder 'Permits Issued' (startid 24977; one sub-folder per year; files posted about the 3rd of the following month, e.g. the November 2026 file uploaded 12/3/2026). The edge function has no xlsx connector and must not get one, so homesignal-ingest scripts/hawaii_permits_convert.py (daily 10:41 UTC, .github/workflows/hawaii-permits-convert.yml) converts the newest file into the CSV this entry reads and stores it in the public bucket email-assets/permits/ (state object alongside it). The converter lists the folder each run (no docid is hardcoded), records each file's docid and upload date, and reads an allowlist of columns only: OWNERNAME, CONTRACTOR and PLANSBY are never read or stored. Parent TMK ('3' + the first 8 digits of the 12-digit PARCELNUMBER) is joined to the County's own parcel layer (1offMapAssignments_gdb/FeatureServer/2, 880 of 887 parents = 99.2% on the Sep-Nov files); an interior point of the parcel is the record's lat/lng; a TMK with no parcel is quarantined, never guessed. Unit permits of one building (same parent TMK + scope + Private/Govt + use + valuation) are one row with unit_permits. STATUS: the file has no status column and every row is an issued permit, so the converter writes status 'Issued' and it maps to approved (CLAUDE.md 7.12a: an issued permit authorises work, it does not say the building is in use). Nothing is Operating or Proposed. Dry run on a runner 2026-12-04 over the 2025 annual extract and Jan-Nov 2026: 4,485 unit permits, 4,459 located (99.4%), 4,161 CSV rows, 28 quarantined. TYPE: type_source is ScopeofWork; include_types drops the four trades scopes at parse (Photovoltaic 394, Electrical Only 159, Plumbing Only 38, Solar Water Heater 28 island-wide in Sep-Nov), as the San Diego entry drops its trades noise; every kept scope maps to Development, so the Type comes from the shipped classifier on the work_description column ('<scope> - <TypeOfUse>') and the Residential gate. The county's OccupancyCode, ProjectClassCode and Private/Govt are in the CSV but are NOT used to assign Commercial or Civic: the founder's Commercial rule (sources/commercial-eligibility.ts) says occupancy alone does not establish Commercial work, and sources/csv.ts has no work-evidence gate. spatial_zip_radius_mi 14: ZIP 96740 spans about 13 miles from its centre (home point 19.6531,-155.9798) and a 3-mile circle reaches only 41% of its permit rows (5 mi 77%, 12 mi 99%); polygon membership on Map 1 is decided by N5, not by this radius. RIGHTS: terms of use for this file UNVERIFIED; a written terms request to the County records office is pending (founder). record_url is the WebLink folder (dataset precision): the files carry no per-permit link."
+    },
+    {
+      "registry_id": "spokane-county-permits-xls",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/county-permits/spokane/permits.csv",
+      "dataset_url": "https://www.arcgis.com/home/item.html?id=3fcb39ac614d41af9fd22b87af8ff245",
+      "jurisdiction": "Spokane County, Washington (Building and Planning Permits spreadsheet, CC BY)",
+      "coverage": [
+        {
+          "state": "WA",
+          "county": "Spokane"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "permit_type",
+          "project_description",
+          "address"
+        ],
+        "status_raw": "status",
+        "type_source": "permit_type",
+        "file_date": "issued_date",
+        "address": "address",
+        "case_number": "permit_number",
+        "zip": "zip",
+        "lat": "lat",
+        "lng": "lng"
+      },
+      "file_date_kind": "issued",
+      "include_types": [
+        "Commercial Alteration",
+        "Commercial New Building",
+        "Commercial Miscellaneous Structure",
+        "Commercial/Multi Family New Building",
+        "Commercial Alterations/Tenant Improvements",
+        "Commercial Duplicate Building on Same Site",
+        "Commercial Alterations - Minor",
+        "Commercial Addition",
+        "Commercial Phase, SHELL ONLY",
+        "Commercial Phased Structure COMPLETION",
+        "Commercial Phased Footing/Foundation Only",
+        "Commercial Phased Completion",
+        "Commercial Building, New",
+        "Commercial Alterations / Tenant Improvements",
+        "Commercial Phased, FOOTING/FOUNDATION ONLY",
+        "Commercial Change of Use",
+        "Commercial Coach",
+        "Commercial Phased, Final Only",
+        "Residential New Dwelling",
+        "Residential Accessory Structure",
+        "Residential Alteration",
+        "Residential Miscellaneous",
+        "Residential New Single-Family Dwelling",
+        "Residential Manufactured Home Placement",
+        "Residential Accessory Structure (Garage, Carport, Lean-To, Shop)",
+        "Residential Addition",
+        "Residential Multi Use Plan",
+        "Manufactured Home Placement",
+        "Residential Deck",
+        "Residential Minor Alteration",
+        "Residential New Duplex",
+        "Residential Dwelling/Garage - MUPs One SFD",
+        "Swimming Pool - Residential",
+        "Residential Change of Use",
+        "Residential Patio/Roof Cover",
+        "Residential Phased, Footing/Foundation",
+        "Residential Dwelling/Garage - One SFD",
+        "Residential Retaining Wall",
+        "Residential Relocation",
+        "Residential Two Family MUP",
+        "Residential New Zero Lot Line Dwelling",
+        "Residential MUP",
+        "Swimming Pool - Res",
+        "Manufactured Home Park/Replacement",
+        "Residential Dwelling - Two Family",
+        "Residential Dwelling/Garage - MUPS Zero Lot Line",
+        "Residential Dwelling - Fire Disaster Rebuild",
+        "Residential, Shell Only",
+        "Residential Phased, Shell",
+        "Residential Phased, Final",
+        "Residential Modular Home",
+        "Townhouse",
+        "Tower",
+        "Residential Solar/Photo Voltaic - Ground Mount",
+        "Solar/Photo Voltaic - Ground Mount",
+        "Solar/Photo Voltaic - NonPrescriptive",
+        "Commercial Solar/Photo Voltaic - NonPrescriptive",
+        "Commercial Solar/Photo Voltaic - Ground Mount",
+        "Reservoir"
+      ],
+      "type_map": {
+        "Commercial Alteration": "Commercial",
+        "Commercial New Building": "Commercial",
+        "Commercial Miscellaneous Structure": "Commercial",
+        "Commercial/Multi Family New Building": "Commercial",
+        "Commercial Alterations/Tenant Improvements": "Commercial",
+        "Commercial Duplicate Building on Same Site": "Commercial",
+        "Commercial Alterations - Minor": "Commercial",
+        "Commercial Addition": "Commercial",
+        "Commercial Phase, SHELL ONLY": "Commercial",
+        "Commercial Phased Structure COMPLETION": "Commercial",
+        "Commercial Phased Footing/Foundation Only": "Commercial",
+        "Commercial Phased Completion": "Commercial",
+        "Commercial Building, New": "Commercial",
+        "Commercial Alterations / Tenant Improvements": "Commercial",
+        "Commercial Phased, FOOTING/FOUNDATION ONLY": "Commercial",
+        "Commercial Change of Use": "Commercial",
+        "Commercial Coach": "Commercial",
+        "Commercial Phased, Final Only": "Commercial",
+        "Residential New Dwelling": "Residential",
+        "Residential Accessory Structure": "Residential",
+        "Residential Alteration": "Residential",
+        "Residential Miscellaneous": "Residential",
+        "Residential New Single-Family Dwelling": "Residential",
+        "Residential Manufactured Home Placement": "Residential",
+        "Residential Accessory Structure (Garage, Carport, Lean-To, Shop)": "Residential",
+        "Residential Addition": "Residential",
+        "Residential Multi Use Plan": "Residential",
+        "Manufactured Home Placement": "Residential",
+        "Residential Deck": "Residential",
+        "Residential Minor Alteration": "Residential",
+        "Residential New Duplex": "Residential",
+        "Residential Dwelling/Garage - MUPs One SFD": "Residential",
+        "Swimming Pool - Residential": "Residential",
+        "Residential Change of Use": "Residential",
+        "Residential Patio/Roof Cover": "Residential",
+        "Residential Phased, Footing/Foundation": "Residential",
+        "Residential Dwelling/Garage - One SFD": "Residential",
+        "Residential Retaining Wall": "Residential",
+        "Residential Relocation": "Residential",
+        "Residential Two Family MUP": "Residential",
+        "Residential New Zero Lot Line Dwelling": "Residential",
+        "Residential MUP": "Residential",
+        "Swimming Pool - Res": "Residential",
+        "Manufactured Home Park/Replacement": "Residential",
+        "Residential Dwelling - Two Family": "Residential",
+        "Residential Dwelling/Garage - MUPS Zero Lot Line": "Residential",
+        "Residential Dwelling - Fire Disaster Rebuild": "Residential",
+        "Residential, Shell Only": "Residential",
+        "Residential Phased, Shell": "Residential",
+        "Residential Phased, Final": "Residential",
+        "Residential Modular Home": "Residential",
+        "Townhouse": "Residential",
+        "Tower": "Utility",
+        "Residential Solar/Photo Voltaic - Ground Mount": "Utility",
+        "Solar/Photo Voltaic - Ground Mount": "Utility",
+        "Solar/Photo Voltaic - NonPrescriptive": "Utility",
+        "Commercial Solar/Photo Voltaic - NonPrescriptive": "Utility",
+        "Commercial Solar/Photo Voltaic - Ground Mount": "Utility",
+        "Reservoir": "Utility"
+      },
+      "status_to_bucket": {
+        "proposed": [
+          "IN PROCESS"
+        ],
+        "approved": [
+          "ISSUED",
+          "READY TO ISSUE"
+        ],
+        "operating": [
+          "CLOSED",
+          "FINALED"
+        ],
+        "exclude": [
+          "EXPIRED WITH INSPECTIONS PENDING",
+          "EXPIRED",
+          "APPLICANT CANCELLED",
+          "CANCELLED",
+          "FEES REFUNDED",
+          "DELETED",
+          "OTHER REQ'S NEED TO BE ADDRESSED",
+          "MEETING CONCLUDED",
+          "NOT SUBMITTED",
+          "REISSUED",
+          "APPROVED NOT ISSUED"
+        ],
+        "denied": [
+          "DENIED"
+        ],
+        "withdrawn": []
+      },
+      "observed_types_unreviewed": [
+        "Mechanical Residential",
+        "Residential Roofing, Siding, Windows",
+        "Mechanical",
+        "Plumbing Residential",
+        "Reroof, Window Replacement, Siding",
+        "Mechanical Commercial",
+        "Residential Solar/Photo Voltaic - Prescriptive Roof Mounted",
+        "Project/Plan Revision",
+        "Plumbing",
+        "Mechanical, Residential",
+        "Plumbing Commercial",
+        "Safety Permit",
+        "On Site Septic Review",
+        "Fire - Alarm System",
+        "Fire - Auto Sprinkler System",
+        "Commercial Roofing, Siding, Windows",
+        "Fire - Alarm/Sprinkler System - Minor Alteration",
+        "Title Elimination",
+        "Safety Inspection",
+        "Sign - Wall/Marquee/Cabinet Replace",
+        "Fire Code",
+        "Fire - Alarm/Sprinkler System - Alteration",
+        "Mechanical, Commercial",
+        "Fire - Underground Fire Sprinkler Service",
+        "Sign Pylon",
+        "Plumbing, Residential",
+        "Roofing",
+        "Signs - Wall/Marquee/Cabinet replace",
+        "Solar/Photo Voltaic - Prescriptive",
+        "Plumbing, Commercial",
+        "Commercial Sign",
+        "On-site Septic Review",
+        "Windows",
+        "Fireworks Display",
+        "Signs - Pylon",
+        "Fence",
+        "Reissued after Expiration",
+        "Commercial Pre-Application Meeting",
+        "Commercial Preapplication",
+        "Siding",
+        "Demolition",
+        "Grading",
+        "Blasting",
+        "Solar/Photovoltaic Install",
+        "Grading - Residential",
+        "Grading - Commercial",
+        "Commercial Grading",
+        "Residential Grading",
+        "Timber Harvest"
+      ],
+      "recency_days": 365,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-05 SPOKANE COUNTY PERMIT SPREADSHEET (replaces the stale Avista-hosted layer spokane-county-building-planning-permits, retired in retired-sources.json). Spokane County's own org (ozNll27nt9ZtPWOn, owner GISspokane) publishes ArcGIS item 3fcb39ac614d41af9fd22b87af8ff245 'BuildingAndPlanningPermits' as a legacy binary .xls (md5 dbebdd53a11f38118a25e76bcd247496 on 2026-12-04; 49,724 rows; columns Permit Year, Permit Month, Issued Date, Final Date, Permit Number, Status, Status Description, Project Description, Parcel Number, Site Address, Site Zip, Permit Type, Jurisdiction; no applicant or owner columns), refreshed daily, license CC BY (item licenseInfo). The edge function has no .xls connector and must not get one, so a homesignal-ingest runner converts it into county-permits/spokane/permits.csv (every row issued in the last 12 months, 6,601 on 2026-12-04; Census batch geocoder fills lat/lng, rows it cannot match keep blank coordinates and are listed, not dropped) beside manifest.json and LICENSE.txt. TYPE: permit_type is the type column; 108 spellings seen in the window file (docs/spokane-county-permit-types-2026-12-04.md). include_types keeps 59 (1,803 window rows on the 2026-12-04 count) and drops 49 at parse (trades, fire, safety, signs, fence, re-roof/window/siding, septic, plan revisions, title elimination, fireworks, pre-application, rooftop solar, and by founder ruling 2026-12-05 Demolition 108, Grading 27, Blasting 7 and Solar/Photovoltaic Install 32 window rows, then every other grading or land-clearing spelling: Grading - Residential 13, Grading - Commercial 10, Commercial Grading, Residential Grading and Timber Harvest 0). Kept Residential spellings go through the Residential gate (FAMILY_RULES covers manufactured home placement). The CSV carries all window rows, so any type can be re-added by editing this list. STATUS (founder, 2026-12-05) over the 17 spellings in the file: ISSUED and READY TO ISSUE approved; IN PROCESS proposed; CLOSED and FINALED operating; DENIED denied (CLAUDE.md 7.05 decision-history contract: a denied application is kept, sourced and uncounted); excluded: EXPIRED, EXPIRED WITH INSPECTIONS PENDING, APPLICANT CANCELLED, CANCELLED, FEES REFUNDED, DELETED, OTHER REQ'S NEED TO BE ADDRESSED, MEETING CONCLUDED, NOT SUBMITTED, REISSUED, APPROVED NOT ISSUED. The runner fails on any other status and writes the exclusion counts to manifest.json. file_date_kind issued (Issued Date; CLOSED is a final inspection, an issued permit is approved per CLAUDE.md 7.12a). record_url is the item page (dataset precision): the spreadsheet carries no per-permit link. The county's Jurisdiction column is carried (48,860 of 49,724 rows read Spokane County; Millwood, Rockford, Fairfield, Spangle and Spokane Valley also appear, so those towns' permits are in the file; no rows were found for the City of Spokane's own ZIPs 99201-99204 on 2026-12-04)."
+    },
+    {
+      "registry_id": "colorado-cor4-construction-stormwater",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/county-permits/colorado-cor4/permits.csv",
+      "dataset_url": "https://echo.epa.gov/tools/data-downloads",
+      "jurisdiction": "U.S. EPA ECHO, ICIS-NPDES: Colorado construction stormwater certificates (permit COR400000)",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "facility_name",
+          "permit_type"
+        ],
+        "status_raw": "status",
+        "type_source": "permit_type",
+        "file_date": "effective_date",
+        "address": "address",
+        "case_number": "permit_id",
+        "zip": "zip",
+        "lat": "lat",
+        "lng": "lng"
+      },
+      "file_date_kind": "issued",
+      "type_map": {
+        "Construction stormwater certification (COR4)": "Development"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Effective",
+          "Administratively Continued"
+        ],
+        "operating": [],
+        "exclude": [
+          "Terminated",
+          "Expired"
+        ],
+        "denied": [],
+        "withdrawn": []
+      },
+      "recency_days": 365,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-07 EPA ICIS-NPDES COR4 construction stormwater certificates. Colorado's construction stormwater general permit is COR400000 and each site that files for coverage holds a certificate COR4nnnnnn. EPA ECHO publishes them in the ICIS-NPDES bulk download https://echo.epa.gov/files/echodownloads/npdes_downloads.zip (HTTP 200, 356,074,856 bytes on 2026-12-07, refreshed weekly by ECHO's data refresh; no login or key). ICIS_PERMITS.csv carries EFFECTIVE_DATE (the date the permit became effective) and ICIS_FACILITIES.csv the site name, address, ZIP and the geocode ICIS-NPDES itself maintains. The edge function cannot read a 340 MB zip, so a homesignal-ingest runner (scripts/colorado_cor4_convert.py, weekly) filters it to certificates effective in the last 365 days and publishes county-permits/colorado-cor4/permits.csv beside manifest.json and LICENSE.txt. Measured 2026-12-07: 20,972 COR4 rows in the file, 1,506 effective in the window (newest 2026-12-02), all 1,506 with a ZIP, 1,488 with the file's own point (98.8%); no third-party geocoder is used. STATUS over the window: Effective 1,449 and Administratively Continued (in the file, 568 in all years) are approved (an effective certificate authorizes land disturbance; it does not say work began or ended, CLAUDE.md 7.12a); Terminated 56 and Expired 1 are excluded because EPA's status does not say whether the site was finished or abandoned. TYPE: one constant type, mapped to Development (use_type), which draws as Other project: this is land disturbance (clearing, grading, stockpiling at a site of one acre or more under a Colorado construction stormwater certificate), not a building permit. The site name is FACILITY_NAME; the permittee (PERMIT_NAME, a company or a person) is never carried, and a name containing RESIDENCE/CABIN/SFR/SFD is replaced by 'Residential construction site' and bracketed text is dropped (41 of 1,506). record_url is the ECHO data-downloads page (dataset precision): a per-site ECHO Detailed Facility Report link was not used because that page is rendered by script and a bogus id returns the same HTTP 200 shell, so it could not be verified without a browser. TERMS (quoted, https://www.epa.gov/web-policies-and-procedures/epa-disclaimers, read 2026-12-07): 'Unless otherwise specified, geospatial data produced by the EPA is by default in the public domain and is not subject to domestic copyright protection under 17 U.S.C. 105.' and 'These documents may be freely distributed and used for non-commercial, scientific and educational purposes. Commercial use of the documents available from the EPA websites may be protected under the U.S. and Foreign Copyright Laws. Individual documents on the EPA website may have different copyright conditions, and that will be noted in those documents.' The ECHO data-downloads page and the ICIS-NPDES download summary state no separate license. Commercial reuse: not barred (permit and facility records are EPA's own federal data); the generic EPA copyright note is conditional ('may be protected') and names no restriction on this file."
+    },
+    {
+      "registry_id": "colorado-ecmc-approved-permits",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/county-permits/colorado-ecmc/permits.csv",
+      "dataset_url": "https://ecmc.colorado.gov/data-maps-reports/downloadable-data-documents",
+      "jurisdiction": "Colorado Energy & Carbon Management Commission (ECMC), approved oil and gas well permits (daily shapefile download converted to CSV)",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": "description",
+        "status_raw": "status",
+        "type_source": "permit_type",
+        "file_date": "approved_date",
+        "case_number": "permit_number",
+        "lat": "lat",
+        "lng": "lng"
+      },
+      "file_date_kind": "issued",
+      "type_map": {
+        "Drill": "Energy & utilities",
+        "Recomplete": "Energy & utilities",
+        "Deepen": "Energy & utilities",
+        "Reenter": "Energy & utilities"
+      },
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "Approved"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "record_url_template": "https://ecmc.state.co.us/cogisdb/Facility/FacilityDetail?api={api}",
+      "record_url_precision": "record",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 3,
+      "_receipts": "2026-12-07 Colorado ECMC oil and gas permits. First-party state source: the Colorado Energy & Carbon Management Commission's own Downloadable Data & Documents page (HTTP 200 2026-12-07) links daily zipped shapefiles PERMITS_SHP.ZIP and PERMITS_PENDING_SHP.ZIP on ecmc.state.co.us (HTTP 200, Last-Modified Sun, 06 Dec 2026 13:57:40 GMT; no login, token, key or fee). The agency's ArcGIS REST copy needs a token and is not used. The edge function does not read zipped shapefiles, so homesignal-ingest scripts/ecmc_permits_convert.py (daily 15:23 UTC, .github/workflows/ecmc-permits-convert.yml) converts both files into small public CSVs in the county-permits bucket under colorado-ecmc/ (allowlisted columns only: the operator and every other agency column are never read). TERMS (quoted from the agency's metadata): Colorado ECMC (Department of Natural Resources) metadata for PERMITS_SHP and PERMITS_PENDING_SHP, Access_Constraints: None; Use_Constraints: \"There are no restrictions on the use of this data provided that the user accepts the following disclaimer: The Colorado Department of Natural Resources (DNR) is not responsible and shall not be liable to the user for damages of any kind arising out of the use of data or information provided by the DNR, including the installation of the data or information, its use, or the results obtained from its use. Any data or information provided by the DNR is provided \\\"as is\\\" without warranty of any kind, either express or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose. Data or information provided by the DNR shall be used and relied upon only at the user's sole risk, and the user agrees to indemnify and hold harmless the DNR, its officials, officers, and employees from any liability arising out of the use of the data/information provided.\" Commercial reuse is not barred; the disclaimer is carried in LICENSE.txt beside the published CSV and the credit line is in _shared/source-attribution.json. Type: an oil and gas well permit is energy development; use_type is 'Energy & utilities', one of the extra Type names added in claude/colorado-new-type-chips (it is not in the closed six-value vocabulary, so the page falls back to its Type resolver until that change lands). APPROVED PERMITS: 665 rows on 2026-12-07 (Perm_Appr 2023-12-15 .. 2026-12-03, 344 in the last 365 days, all 665 with coordinates inside Colorado); Perm_Type DR 663 / RC 2; Facil_Stat AP on all 665 (Status_Codes.pdf, HTTP 200: AP = approved permit to drill wellbore, not yet reported as spud). Perm_Appr is the permit approval date, so file_date_kind is 'issued' (an approved permit is the issued permit) and the status word the converter writes is 'Approved'. Per-record link: the agency's COGIS Facility Detail page by 8-digit API (api column); three rows checked 2026-12-07, each page found and its Wellbore status date equals Perm_Appr (e.g. 05-001-10690 'AP - 12/3/2026'); a made-up API answers 'Could Not be found'. ZIP scoping: no ZIP column, so spatial_zip_radius_mi 3 on each row's own coordinates. Well permits are one row per wellbore, so a pad with many wells draws many markers at one point. Engine fetch NOT VERIFIED (not deployed)."
+    },
+    {
+      "registry_id": "colorado-ecmc-pending-permits",
+      "platform": "csv",
+      "url": "https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/county-permits/colorado-ecmc/pending.csv",
+      "dataset_url": "https://ecmc.colorado.gov/data-maps-reports/downloadable-data-documents",
+      "jurisdiction": "Colorado Energy & Carbon Management Commission (ECMC), oil and gas well permit applications not yet approved (daily shapefile download converted to CSV)",
+      "coverage": [
+        {
+          "state": "CO"
+        }
+      ],
+      "column_map": {
+        "title": "description",
+        "status_raw": "status",
+        "type_source": "permit_type",
+        "file_date": "received_date",
+        "case_number": "doc_number",
+        "lat": "lat",
+        "lng": "lng"
+      },
+      "file_date_kind": "filed",
+      "type_map": {
+        "Drill": "Energy & utilities",
+        "Recomplete": "Energy & utilities",
+        "Deepen": "Energy & utilities",
+        "Reenter": "Energy & utilities"
+      },
+      "status_to_bucket": {
+        "proposed": [
+          "Pending"
+        ],
+        "approved": [],
+        "operating": [],
+        "exclude": []
+      },
+      "record_url_template": "https://ecmc.state.co.us/cogisdb/Resources/Docs?DocNum={doc_number}",
+      "record_url_precision": "record",
+      "recency_days": 365,
+      "spatial_zip_radius_mi": 3,
+      "_receipts": "2026-12-07 Colorado ECMC oil and gas permits. First-party state source: the Colorado Energy & Carbon Management Commission's own Downloadable Data & Documents page (HTTP 200 2026-12-07) links daily zipped shapefiles PERMITS_SHP.ZIP and PERMITS_PENDING_SHP.ZIP on ecmc.state.co.us (HTTP 200, Last-Modified Sun, 06 Dec 2026 13:57:40 GMT; no login, token, key or fee). The agency's ArcGIS REST copy needs a token and is not used. The edge function does not read zipped shapefiles, so homesignal-ingest scripts/ecmc_permits_convert.py (daily 15:23 UTC, .github/workflows/ecmc-permits-convert.yml) converts both files into small public CSVs in the county-permits bucket under colorado-ecmc/ (allowlisted columns only: the operator and every other agency column are never read). TERMS (quoted from the agency's metadata): Colorado ECMC (Department of Natural Resources) metadata for PERMITS_SHP and PERMITS_PENDING_SHP, Access_Constraints: None; Use_Constraints: \"There are no restrictions on the use of this data provided that the user accepts the following disclaimer: The Colorado Department of Natural Resources (DNR) is not responsible and shall not be liable to the user for damages of any kind arising out of the use of data or information provided by the DNR, including the installation of the data or information, its use, or the results obtained from its use. Any data or information provided by the DNR is provided \\\"as is\\\" without warranty of any kind, either express or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose. Data or information provided by the DNR shall be used and relied upon only at the user's sole risk, and the user agrees to indemnify and hold harmless the DNR, its officials, officers, and employees from any liability arising out of the use of the data/information provided.\" Commercial reuse is not barred; the disclaimer is carried in LICENSE.txt beside the published CSV and the credit line is in _shared/source-attribution.json. Type: an oil and gas well permit is energy development; use_type is 'Energy & utilities', one of the extra Type names added in claude/colorado-new-type-chips (it is not in the closed six-value vocabulary, so the page falls back to its Type resolver until that change lands). PENDING PERMITS: 206 rows on 2026-12-07 (Recv_Date 2023-01-12 .. 2026-12-04, 182 in the last 365 days, all 206 with coordinates inside Colorado); Perm_Type DR 203 / RC 2 / RE 1. Recv_Date is the date ECMC received the Form 2, so file_date_kind is 'filed' and the status word the converter writes is 'Pending' (Proposed). Per-record link: the agency's COGIS document list for the Form 2 document number (Doc_Num); four rows checked 2026-12-07, each page lists 'FORM 2 SUBMITTED' with the same document number and a date equal to Recv_Date (e.g. 403270803 on 1/12/2023). The page does not discriminate a made-up number (it answers with an unrelated document), so the link is only as good as the Doc_Num; the converter writes it only from the agency's own column. ZIP scoping: spatial_zip_radius_mi 3 on each row's own coordinates. Rows older than recency_days 365 (24 of 206) are not shown. Engine fetch NOT VERIFIED (not deployed)."
     }
   ],
   "carto": [

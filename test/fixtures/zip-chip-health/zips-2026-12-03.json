@@ -1,0 +1,1503 @@
+{
+ "_note": "Row shapes read from production 2026-12-03 ~16:30Z (app_zip_projects_markers p_authoritative:true, zip_mode_report_sites, map1_dc_zip_members, hs_subscriber_zip_health core). 85083 rows are grouped by (status,type,type_raw) with one sample name per group, so name-driven rules are approximate there. now for the test = 2026-12-03T17:00:00Z.",
+ "zips": {
+  "46124": {
+   "rows": [
+    [
+     "indot-spms-active-projects",
+     "Proposed",
+     "Utility",
+     null,
+     "Replace Superstructure CR 1000 S over I-65",
+     "2028-08-09",
+     1
+    ],
+    [
+     "indot-spms-active-projects",
+     "Proposed",
+     "Utility",
+     null,
+     "Tree Removal and Trimming I 65",
+     "2027-10-14",
+     13
+    ],
+    [
+     "indot-spms-active-projects",
+     "Proposed",
+     "Utility",
+     null,
+     "Bridge Deck Overlay 01.00 S SR 252",
+     "2027-01-13",
+     1
+    ],
+    [
+     "indot-spms-active-projects",
+     "Approved",
+     "Utility",
+     null,
+     "HMA Overlay, Preventive Maintenance",
+     "2026-11-05",
+     7
+    ]
+   ],
+   "facilities": {
+    "energy": 3,
+    "industrial": 14,
+    "logistics": 4
+   },
+   "refreshed_at": "2026-12-03T13:40:00.072524+00:00",
+   "failing": []
+  },
+  "48854": {
+   "rows": [
+    [
+     "mdot-stip-projects",
+     "Proposed",
+     "Utility",
+     null,
+     "N Bush St Various Locations - Ingham County",
+     "2027-07-09",
+     1
+    ],
+    [
+     "mdot-stip-projects",
+     "Proposed",
+     "Utility",
+     null,
+     "N Bush St Various Locations - Ingham County",
+     "2027-07-09",
+     1
+    ]
+   ],
+   "facilities": {
+    "energy": 1,
+    "industrial": 14,
+    "logistics": 1
+   },
+   "refreshed_at": "2026-12-02T11:56:00.029141+00:00",
+   "failing": [],
+   "dc": [
+    {
+     "project_type": "datacenter",
+     "map_status": "Proposed",
+     "project_name": "Mason / Vevay Township Data Center",
+     "source_name": "Compute Atlas",
+     "source_key": "dc:test-48854",
+     "zip_membership": "member",
+     "lat": 42.5,
+     "lng": -84.4,
+     "source_url": "https://example.test/atlas"
+    }
+   ],
+   "stamped": [
+    [
+     "arcgis:mdot-stip-projects:227403#1",
+     "Proposed"
+    ],
+    [
+     "arcgis:mdot-stip-projects:227401#1",
+     "Proposed"
+    ],
+    [
+     "arcgis:mdot-stip-projects:215962#1",
+     "Approved"
+    ],
+    [
+     "arcgis:mdot-stip-projects:226633#2",
+     "Approved"
+    ],
+    [
+     "arcgis:mdot-stip-projects:226633#1",
+     "Approved"
+    ]
+   ]
+  },
+  "55024": {
+   "rows": [
+    [
+     "mndot-stip-roadway-projects",
+     "Approved",
+     "Utility",
+     null,
+     "Resurface Hwy 3 from just south of Hwy 50 (220th St) in Farmington",
+     null,
+     6
+    ]
+   ],
+   "facilities": {
+    "energy": 9,
+    "industrial": 17,
+    "logistics": 3
+   },
+   "refreshed_at": "2026-12-03T14:48:00.021968+00:00",
+   "failing": [
+    "mndot-stip-roadway-projects"
+   ]
+  },
+  "64166": {
+   "rows": [
+    [
+     "kcmo-building-permits",
+     "Approved",
+     "Development",
+     "CPPU - Building (Commercial)",
+     "Grading Only Brooke Hills 4th Plat Grading",
+     "2026-09-03",
+     1
+    ],
+    [
+     "kcmo-building-permits",
+     "Approved",
+     "Development",
+     "CPPU - Building (Residential)",
+     "Covered Deck",
+     "2026-08-28",
+     1
+    ],
+    [
+     "kcmo-development-cases",
+     "Approved",
+     "Development",
+     null,
+     "Meetinghouse on N Woodland Proposed meetinghouse with a stake suite",
+     "2026-01-09",
+     1
+    ],
+    [
+     "kcmo-development-cases",
+     "Approved",
+     "Development",
+     null,
+     "Lowry Meadows Minor Amendment An update to the phasing for the Brooke",
+     "2025-03-13",
+     1
+    ],
+    [
+     "kcmo-development-cases",
+     "Proposed",
+     "Development",
+     null,
+     "Brooke Hills 4th Plat BROOKE HILLS FOURTH PLAT",
+     "2023-11-13",
+     1
+    ]
+   ],
+   "facilities": {},
+   "refreshed_at": "2026-12-03T03:14:00.024754+00:00",
+   "failing": []
+  },
+  "85083": {
+   "rows": [
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Residential",
+     "RES PHOTOVOLTAIC SYSTEM",
+     "PHOTOVOLTAIC",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "OTC BATTERY SYSTEM",
+     "11.50 KW AC PV",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "OTC BATTERY SYSTEM",
+     "11.50 KW AC PV",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "OTC BATTERY SYSTEM",
+     "11.50 KW AC PV",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "OTC BATTERY SYSTEM",
+     "11.50 KW AC PV",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "OTC BATTERY SYSTEM",
+     "11.50 KW AC PV",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "OTC BATTERY SYSTEM",
+     "11.50 KW AC PV",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "OTC BATTERY SYSTEM",
+     "11.50 KW AC PV",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+     "10.00 KW AC PV & 13.50 KWH BES",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+     "10.00 KW AC PV & 13.50 KWH BES",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+     "10.00 KW AC PV & 13.50 KWH BES",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+     "10.00 KW AC PV & 13.50 KWH BES",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+     "10.00 KW AC PV & 13.50 KWH BES",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+     "10.00 KW AC PV & 13.50 KWH BES",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM",
+     "23.00 KW AC PV & 27.00 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM",
+     "23.00 KW AC PV & 27.00 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM",
+     "23.00 KW AC PV & 27.00 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM",
+     "23.00 KW AC PV & 27.00 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM",
+     "23.00 KW AC PV & 27.00 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CIVIL SINGLE LOT PERMIT",
+     "27840  N 33RD AVE - CSL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CIVIL SINGLE LOT PERMIT",
+     "27840  N 33RD AVE - CSL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CIVIL SINGLE LOT PERMIT",
+     "27840  N 33RD AVE - CSL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CIVIL SINGLE LOT PERMIT",
+     "27840  N 33RD AVE - CSL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CIVIL SINGLE LOT PERMIT",
+     "27840  N 33RD AVE - CSL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "HILLSIDE GRADING CIVIL PERMIT",
+     "26005464",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "HILLSIDE GRADING CIVIL PERMIT",
+     "26005464",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "HILLSIDE GRADING CIVIL PERMIT",
+     "26005464",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "HILLSIDE GRADING CIVIL PERMIT",
+     "26005464",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER SERVICES HYDRANT METER",
+     "HYDRANT METER- 27442 N 39TH AVE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER SERVICES HYDRANT METER",
+     "HYDRANT METER- 27442 N 39TH AVE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER SERVICES HYDRANT METER",
+     "HYDRANT METER- 27442 N 39TH AVE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER SERVICES HYDRANT METER",
+     "HYDRANT METER- 27442 N 39TH AVE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "other project",
+     "FP AUTO SPRINKLER RES-INSTALL/MODIFY",
+     "CHAVEZ RESIDENCE MAIN - SPRINKLERS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "other project",
+     "FP AUTO SPRINKLER RES-INSTALL/MODIFY",
+     "CHAVEZ RESIDENCE MAIN - SPRINKLERS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "other project",
+     "FP AUTO SPRINKLER RES-INSTALL/MODIFY",
+     "CHAVEZ RESIDENCE MAIN - SPRINKLERS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM",
+     "15.20 KW AC PV INSTALL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM",
+     "15.20 KW AC PV INSTALL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC SYSTEM",
+     "15.20 KW AC PV INSTALL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "other project",
+     "FIRE PREVENTION SERVICE REQUEST",
+     "SANDRA DAY O'CONNOR SCHOOL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "other project",
+     "FIRE PREVENTION SERVICE REQUEST",
+     "SANDRA DAY O'CONNOR SCHOOL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "other project",
+     "FIRE PREVENTION SERVICE REQUEST",
+     "SANDRA DAY O'CONNOR SCHOOL",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER CIVIL PERMIT",
+     "3126 W JOMAX  WATER",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER CIVIL PERMIT",
+     "3126 W JOMAX  WATER",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER CIVIL PERMIT",
+     "3126 W JOMAX  WATER",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CONCRETE CIVIL PERMIT",
+     "CONCRETE IN ROW PERMIT",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CONCRETE CIVIL PERMIT",
+     "CONCRETE IN ROW PERMIT",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "DRAINAGE FACILITY CIVIL PERMIT",
+     "3637 W MULHOLLAND DR - STORM DRAIN",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "DRAINAGE FACILITY CIVIL PERMIT",
+     "3637 W MULHOLLAND DR - STORM DRAIN",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER SERVICES FIRE FLOW",
+     "FLOW TEST - DYNAMITE BLVD X 33RD AVE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WATER SERVICES FIRE FLOW",
+     "FLOW TEST - DYNAMITE BLVD X 33RD AVE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "SEWER CIVIL PERMIT",
+     "3126 W JOMAX SEWER",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "SEWER CIVIL PERMIT",
+     "3126 W JOMAX SEWER",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Development",
+     "SIGN  PERMIT",
+     "WALMART",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Development",
+     "SIGN  PERMIT",
+     "WALMART",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "SITE PERMIT",
+     "26008660",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "SITE PERMIT",
+     "26008660",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CIVIL PAVEMENT RESTORATION",
+     "3126 W JOMAX PAV REPAIR",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "CIVIL PAVEMENT RESTORATION",
+     "3126 W JOMAX PAV REPAIR",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Industrial",
+     "LIQ PROP GAS SYS INSTALL/MODIFY U/G",
+     "250 GALLON U/G PROPANE TANK",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Industrial",
+     "LIQ PROP GAS SYS INSTALL/MODIFY U/G",
+     "250 GALLON U/G PROPANE TANK",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Utility",
+     "OTC PLMB",
+     "Plumbing, Domestic Water Repipe",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "other project",
+     "FP ALARM SYSTEM DIALER-OTC",
+     "Fire Alarm Dialer",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Utility",
+     "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+     "11.50 KW AC PV & 13.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "other project",
+     "FP HAZARDOUS MATERIAL STORAGE/HANDLING",
+     "HAZ MAT STORE/HAND/USE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Proposed",
+     "Development",
+     "WATER SERVICES HYDRANT METER",
+     "HYDRANT METER- 26830 N 33RD AVE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "PAVING CIVIL PERMIT",
+     "ON & OFFSITE PAVING",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "STORM WATER MGT CIVIL PERMIT",
+     "26009158",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Proposed",
+     "Development",
+     "GRADING/DRAINAGE CIVIL PERMIT",
+     "3513  W MULHOLLAND CSL HILLSIDE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "other project",
+     "FP AUTO SPRINKLER MOD (1-20 HEADS)-OTC",
+     "Sprkler Sys Mod",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "other project",
+     "FP FLAMM/CMBST LIQ STO/HNDL CLS I,II/III",
+     "FLAMM COMB LIQ STORE/HAND/USE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Proposed",
+     "other project",
+     "FP AUTO SPRINKLER RES-INSTALL/MODIFY",
+     "STETSON VALLEY - SPRINKLER",
+     "2026-01-01",
+     1
+    ],
+    [
+     "adot-tip-fy2026-2030",
+     "Approved",
+     "Utility",
+     null,
+     "303L: Lake Pleasant Parkway - 51st Avenue General Purpose Lane and TI",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "GRADING/DRAINAGE CIVIL PERMIT",
+     "SUNSET RIDGE GRADING",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Development",
+     "WTR SERVICES DUST CONTROL HYDRANT METER",
+     "LAST HYD AT END OF CULDASAC OF TOPANGA T",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "other project",
+     "REPAIR GARAGE",
+     "KERRYS CARCARE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Industrial",
+     "LIQ PROPANE GAS SYS ABOVE GROUND INSTALL",
+     "INSTALL 500GAL A/G LPG TANK",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Industrial",
+     "LP GAS CONTAINER < 125 GAL INSTALL OTC",
+     "INSTALL OF (1) 120 GAL LPG TANK",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Proposed",
+     "Utility",
+     "OTC BATTERY SYSTEM",
+     "INSTALL 27 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "other project",
+     "FP STATIONARY LEAD-ACID BATTERY SYSTEM",
+     "40.50 KWH BESS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Commercial",
+     "STRUC/MECH/ELEC",
+     "PYRAMID PEAK WTP HVAC IMPROVEMENTS",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Proposed",
+     "Commercial",
+     "STRUC/ELEC",
+     "GLENDALE PYRAMID PEAK UPS UPGRADE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-proposed-zoning",
+     "Proposed",
+     "Development",
+     null,
+     "Z-120-26 R1-10",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Proposed",
+     "other project",
+     "FP AUTO SPRINKLER INSTALLATION",
+     "WALMART 4233 TI",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "other project",
+     "FP COMPRESSED GAS SYS STORAGE/HANDLING",
+     "COMP GAS STORE/USE/HANDLE",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Proposed",
+     "other project",
+     "FIRE PREVENTION DEFICIENCY CORRECTION",
+     "T160456",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Operating",
+     "Development",
+     "DEMOLITION",
+     "SPLASH PAD DEMO",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Proposed",
+     "Development",
+     "CIVIL SINGLE LOT PERMIT",
+     "T969315",
+     "2026-01-01",
+     1
+    ],
+    [
+     "phoenix-building-permits",
+     "Approved",
+     "Industrial",
+     "ABANDON, CLOSE OR PLACE TANK TEMP O/S",
+     "HAZARDOUS FACILITY CLOSURE",
+     "2026-01-01",
+     1
+    ]
+   ],
+   "facilities": {
+    "energy": 1,
+    "industrial": 4
+   },
+   "refreshed_at": "2026-12-03T03:16:00.042851+00:00",
+   "failing": []
+  },
+  "85755": {
+   "rows": [
+    [
+     "tucson-residential-building-permits",
+     "Approved",
+     "Residential",
+     "Residential Addition/Alteration Permit",
+     "Residential Addition/Alteration Permit",
+     "2026-06-11",
+     1
+    ],
+    [
+     "adot-tip-fy2026-2030",
+     "Approved",
+     "Utility",
+     null,
+     "Catalina State Park Main Entrance Crossing Vehicle crossing",
+     null,
+     1
+    ]
+   ],
+   "facilities": {
+    "industrial": 3
+   },
+   "refreshed_at": "2026-12-03T06:46:00.038696+00:00",
+   "failing": []
+  },
+  "96740": {
+   "rows": [
+    [
+     "hdot-active-design-projects",
+     "Approved",
+     "Utility",
+     null,
+     "ASPHALT PAVEMENT PRESERVATION, RESURFACING, AND RECONSTRUCTION",
+     null,
+     47
+    ],
+    [
+     "hdot-active-design-projects",
+     "Approved",
+     "Utility",
+     null,
+     "QUEEN KAHUMANU HIGHWAY WIDENING PHASE 2 TRAIL MITIGATION highway widen",
+     null,
+     35
+    ],
+    [
+     "hdot-active-design-projects",
+     "Approved",
+     "Utility",
+     null,
+     "HI STATE - INSTALLATION OF ENHANCED PAVEMENT MARKING",
+     null,
+     11
+    ],
+    [
+     "hdot-active-design-projects",
+     "Proposed",
+     "Utility",
+     null,
+     "TRANSPORTATION CORRIDOR ASSESSMENT- RTE 11",
+     null,
+     6
+    ],
+    [
+     "hdot-active-design-projects",
+     "Proposed",
+     "Utility",
+     null,
+     "HAWAII STATE - HAWAII BELT ROAD, INSTALLATION OF NATIONAL ELECTRIC VEH",
+     null,
+     1
+    ],
+    [
+     "hdot-active-design-projects",
+     "Approved",
+     "Utility",
+     null,
+     "HI STATE - QUEEN KAAHUMANU HIGHWAY WIDENING, PHASE 2",
+     null,
+     8
+    ],
+    [
+     "hdot-active-design-projects",
+     "Approved",
+     "Utility",
+     null,
+     "QUEEN KAAHUMANU HIGHWAY WIDENING, PHASE 2, KEALAKEHE PARKWAY",
+     null,
+     8
+    ]
+   ],
+   "facilities": {
+    "energy": 12,
+    "industrial": 23,
+    "logistics": 5
+   },
+   "refreshed_at": "2026-12-03T06:32:00.029333+00:00",
+   "failing": []
+  },
+  "98684": {
+   "rows": [
+    [
+     "wa-ecology-sepa-register",
+     "Proposed",
+     "Development",
+     "Project",
+     "Harmony Terrace Subdivision",
+     "2026-08-12",
+     1
+    ],
+    [
+     "wsdot-project-delivery-plan-complete",
+     "Operating",
+     "Utility",
+     null,
+     "I-205/Glenn Jackson Bridge to I-5 - Concrete Panel Replacement",
+     "2023-10-06",
+     2
+    ],
+    [
+     "wsdot-project-delivery-plan-complete",
+     "Operating",
+     "Utility",
+     null,
+     "I-205/0.4 Miles N of SR 14 to Salmon Creek Bridge - Joint Rehab",
+     "2023-10-06",
+     2
+    ]
+   ],
+   "facilities": {
+    "industrial": 12,
+    "logistics": 2
+   },
+   "refreshed_at": "2026-12-03T08:42:00.026421+00:00",
+   "failing": []
+  },
+  "07001": {
+   "rows": [
+    [
+     "nj-stip-projects",
+     "Proposed",
+     "Utility",
+     null,
+     "35 Route  35, Route 9 to Colonia Boulevard",
+     "2015-01-21",
+     3
+    ]
+   ],
+   "facilities": {
+    "energy": 2,
+    "industrial": 14,
+    "logistics": 6
+   },
+   "refreshed_at": "2026-12-02T00:40:00.075893+00:00",
+   "failing": [
+    "nj-stip-projects"
+   ]
+  }
+ },
+ "causes": {
+  "48854": {
+   "nowhere_count": 2,
+   "nowhere": [
+    {
+     "source_key": "arcgis:mdot-stip-projects:215962",
+     "registry_id": "mdot-stip-projects",
+     "status": "Approved",
+     "created_after_cutoff": false,
+     "reason": "POINT_REJECTED"
+    },
+    {
+     "source_key": "arcgis:mdot-stip-projects:226633",
+     "registry_id": "mdot-stip-projects",
+     "status": "Approved",
+     "created_after_cutoff": false,
+     "reason": "POINT_REJECTED"
+    }
+   ],
+   "elsewhere_by_registry": {}
+  },
+  "85083": {
+   "nowhere_count": 11,
+   "nowhere": [
+    {
+     "source_key": "arcgis:phoenix-building-permits:26011311",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:26011312",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:26011313",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:26011315",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:T166108",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:T166109",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:T166111",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:T166112",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:T166113",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:T166114",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    },
+    {
+     "source_key": "arcgis:phoenix-building-permits:T166115",
+     "registry_id": "phoenix-building-permits",
+     "status": "Approved",
+     "created_after_cutoff": true,
+     "reason": null
+    }
+   ],
+   "elsewhere_by_registry": {
+    "phoenix-building-permits": 1973,
+    "phoenix-proposed-zoning": 2
+   }
+  }
+ }
+}
