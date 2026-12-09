@@ -3022,3 +3022,16 @@ Test: `test/phoenix-civic-subject.test.mjs`.
   - The 8 that still fit no rule: "Kahua Kahe Maile Integrated Care Hub" (2 rows), "To Construct and Operate a Church, etc", "3 Year Time Extension to Condition 4", "Orthopedic office as home occupation", "331001051", "Est. of food vendors, ag class, sales", "Construct & use access driveway by HMBC".
 
 Takes effect after the edge function is deployed and each ZIP refreshes. Test: `test/hawaii-permit-types.test.mjs`.
+
+
+## §0ad — IDAHO ITIP: PROGRAMMED IS APPROVED FOR THE FOUR COMMITTED YEARS ONLY ⚖️ FOUNDER RULING (2026-12-09)
+
+Applies §0aa to `itd-itip-projects` (layer 3, points) and `itd-itip-projects-lines` (layer 0, lines) of `ITIP_2025/FeatureServer`. The feed has no status column, so the status is read from `ProgramYear` (status_raw), and the old single constant (`status_const`, always Proposed) is gone.
+- **ProgramYear 2027, 2028, 2029, 2030 -> Approved.** **2031, 2032, 2033 and "Preliminary" -> Proposed.** An unseen year is unmapped and flagged, never guessed.
+- **Evidence (read 2026-12-09).**
+  - The Idaho Transportation Board's consent item of 9/17/2026 resolves that it "approves the Recommended FY 2027 - 2033 Idaho Transportation Investment Program" and authorizes staff "to submit the federal version of the ITIP (the Statewide Transportation Improvement Program) for federal approval". It states that the IIJA "requires that a fiscally constrained list of projects covering a 4-year minimum be provided in a statewide transportation improvement program". The project lists are stamped "FY 2027 - FY 2033 Approved ITIP ... 9/17/26" and "SUBJECT TO REVISION DUE TO REASONS SUCH AS FUNDING, OBLIGATION LIMITATION, PROJECT SCOPE, COST".
+  - ITD's own "ITIP - STIP - TIP: What's the difference?" sheet (apps.itd.idaho.gov/apps/Fund/STIP-TIP-ITIP.pdf) says the ITIP holds seven years of individually identified projects, and the STIP "contains four-years (federally funded) and one year (planning) of grouped projects".
+- **What is NOT established.** ITD's STIP page (itd.idaho.gov/stip/), fetched 2026-12-09, still names FY2026-2032 as the current approved federal STIP, with an FHWA/FTA approval letter for that one. No FHWA/FTA approval of an FY2027 STIP was found. ITD's pages disagree on the STIP's length (seven years, or four plus one). The mapping therefore rests on the Board's adoption and the four-year federal minimum, not on a federal approval of this edition. A 2027 project is also in the already-approved FY2026-2032 STIP window, but that was not checked project by project.
+- **Counts on the live statewide layers (2026-12-09).** Points (layer 3): 704 approved (2027: 225, 2028: 169, 2029: 173, 2030: 137), 348 proposed (2031: 109, 2032: 78, 2033: 71, Preliminary: 90). Lines (layer 0): 301 approved (115, 66, 67, 53), 206 proposed (45, 27, 31, 103).
+- Not changed: type, geometry, dates, recency, the points-yield-to-lines rule, scope.
+- Takes effect after the edge function is deployed and each ZIP refreshes. Tests: `test/dot-programmed-idaho.test.mjs` (fails on the old constant mapping), `test/idaho-itip-pair.test.mjs`.

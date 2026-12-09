@@ -1,5 +1,8 @@
 -- TAB 2 · THE FEED INVENTORY CARDS READ A STORED ANSWER, REFRESHED EVERY 10 MINUTES (2026-12-09).
--- STATUS: PROPOSAL, NOT APPLIED. Needs the founder's explicit approval in the session that applies it.
+-- STATUS: APPLIED 2026-12-09 14:43Z (founder: "Apply, for head SHA 75f45f7e…"), migration `dashboard_snapshot_tab2_20261209`, run from this file
+-- as merged in #3290 (only this comment block differs from what ran). Read back: summary body md5 72d52c88…, job 131 `*/10 * * * *` active, table RLS on with no
+-- anon/authenticated grants; first refresh 14:43:46Z (101 + 3,307 rows), scheduled refreshes 14:50 and 15:00 both succeeded; Feed Inventory rows equal the
+-- old view (0 differences each way). A replay is refused by the md5 guard below, by design.
 -- ONE transaction (apply_migration). Rollback: docs/dashboard-snapshot-tab2.rollback.sql.
 --
 -- WHY (measured read-only on production 2026-12-07/09, signed-in role statement_timeout = 8 s):
