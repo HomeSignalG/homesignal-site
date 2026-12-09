@@ -209,8 +209,9 @@ jobs:
             echo "ERROR: could not fetch the published city pages' data — refusing to drop city pages"
             exit 1
           fi
-          PURL='https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/email-assets/seo/development-seo-projects.json'
-          if ! curl -fsSL --retry 3 --retry-delay 2 "$PURL" -o data/development_seo_projects.json; then
+          # One document or a manifest plus shards: the fetcher reads the manifest, downloads every
+          # shard it names, and runs the same reader the build uses (scripts/dev_seo_projects.py).
+          if ! python3 scripts/fetch_dev_seo_projects.py 'https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/email-assets/seo' data; then
             echo "ERROR: could not fetch the published project pages' data — refusing to drop project pages"
             exit 1
           fi
@@ -230,7 +231,9 @@ jobs:
               print(f"::warning::IDENTITY-ONLY BUILD: accepting a Rule D plane up to {limit:g}h old (normal guard is 36h)")
           p = json.load(open("data/development_seo_plane.json"))
           c = json.load(open("data/development_seo_cities.json"))
-          pj = json.load(open("data/development_seo_projects.json"))
+          sys.path.insert(0, "scripts")
+          import dev_seo_projects
+          pj = dev_seo_projects.load_projects_doc("data/development_seo_projects.json")
           if p.get("identity") != "base_project_key":
               sys.exit("ERROR: fetched plane identity is not base_project_key")
           raw = p.get("generated_at") or ""
