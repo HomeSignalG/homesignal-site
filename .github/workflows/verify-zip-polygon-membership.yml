@@ -2,7 +2,8 @@
 # Fails if any development row is stored under a ZIP while its point is outside that ZIP's polygon.
 # Reads only the ZIPs listed (default 97222 and 97202), through the public anon key: app_projects (public select) and
 # public.app_zcta_boundary (anon EXECUTE). The self-test runs first and must pass, or nothing is read.
-# No schedule on purpose (cost control): run it by hand, or it runs when its own files change.
+# Manual dispatch only, on purpose (cost control and rollout): it fails today by design and must never block another PR.
+# It is NOT a required check.
 name: verify-zip-polygon-membership
 
 on:
@@ -12,12 +13,6 @@ on:
         description: "Comma-separated 5-digit ZIPs to check"
         required: false
         default: "97222,97202"
-  push:
-    branches: ["claude/**"]
-    paths:
-      - "scripts/verify-zip-polygon-membership.mjs"
-      - "scripts/lib/zip-polygon-membership.mjs"
-      - ".github/workflows/verify-zip-polygon-membership.yml"
 
 permissions:
   contents: read
