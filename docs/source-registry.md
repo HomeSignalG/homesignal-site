@@ -3809,7 +3809,7 @@ not mapped; scoping is `spatial_zip_radius_mi: 5` on the layer's own point geome
 
 ### NOT wired — 3 rejections with receipts
 
-1. **NJ statewide (`data.nj.gov` `w9se-dmra`) — unscopable and unplaceable.** The dataset has **no
+1. **NJ statewide (`data.nj.gov` `w9se-dmra`) — unscopable and unplaceable.** ⬆️ **SUPERSEDED 2026-12-10 (see "NEW JERSEY block/lot pass" at the end of this file): block + lot + municipality code DOES place a permit, through the state's own parcel layer. The reasoning below is the dated record; it never tested that join.** The dataset has **no
    ZIP column, no street-address column and no geometry**: the 36 columns are comu/treasurycode/
    muniname/munitype/county/recordid/**block**/**lot**/permitno/status/permitstatusdesc/permitdate/
    certdate/permittype/permittypedesc/certtype/certtypedesc/certcount/…fees…/usegroup/usegroupdesc/
@@ -13558,7 +13558,7 @@ Wired: **96740 Kailua-Kona (Hawaiʻi County)**, two ArcGIS entries. Nothing else
 | ZIP | Source | Result |
 |---|---|---|
 | 96740 | `hawaii-county-special-permits` (Special_Permits FeatureServer/25), `hawaii-county-final-subdivisions` (Final_Subdivisions FeatureServer/10) | WIRED. Connector dry-run on a runner for 96740 (5 mi scope): Special Permits fetched 5 / emitted 5, Final Subdivisions fetched 14 / emitted 14, 0 quarantined, 0 unmapped statuses, 0 missing record links. |
-| 07001 | NJ DCA Socrata `w9se-dmra` | Not wired: no ZIP or coordinates, so a township-level filter cannot place a record on a ZIP page; dataset carries junk dates. |
+| 07001 | NJ DCA Socrata `w9se-dmra` | ⬆️ SUPERSEDED 2026-12-10: wired as `nj-dca-construction-permits` (block/lot joined to NJOGIS parcels; junk dates are removed by the recency window). Earlier note: not wired, no ZIP or coordinates. |
 | 85755 | Pima Development Permits layer / perm_all; Tucson feeds | Not wired: no qualifying records for the ZIP in the window; the ZIP's pinned centre sits at the ZIP edge, so the Tucson 3 mi scope reaches little of it. |
 | 46124 | Johnson County IN portals (jcmaps.org, Edinburgh planning page) | Not wired: jcmaps.org unreachable from the runner; no ZIP-matching layer found. |
 | 55024 | Dakota County / MN Geospatial Commons, Farmington ePermits | No automatable source (permit search needs a login; not bypassed). |
@@ -13639,3 +13639,19 @@ value "Demolition" on all 2,163 rows, so it leads the title ("Demolition <TYPE> 
 Both `portland-commercial-construction-permits` and `portland-commercial-demolition-permits` now declare OR/Clackamas besides Multnomah and Washington.
 Why: the City of Portland layers place permits inside ZIP 97222 (Clackamas County), measured 2026-12-07 by testing the layers' own points against the Census ZCTA polygon (1 permit location; 3 construction and 2 demolition records share it). ZIP 97267 holds none (the layers return 0 inside its whole bounding box), so it gains nothing.
 Founder rule: any part of a ZIP with Portland permits needs them. The coverage gate now runs these entries for all 24 Clackamas ZIP pages; Map 1 still places a record only by ZCTA polygon membership.
+
+## NEW JERSEY block/lot pass (2026-12-10) — `nj-dca-construction-permits`, platform `block_lot_permits`
+
+Why: ZIP 07001 (Avenel) is a Development-map email subscriber ZIP whose only local source was NJDOT road projects. The
+earlier pass rejected the DCA ledger as "no geometry"; the join to the state parcel layer was never tried.
+
+- **Ledger:** `https://data.nj.gov/resource/w9se-dmra.json` (NJ DCA Construction Permit Data; 2,756,725 rows; Public Domain per the dataset page). Columns used: `comu` (municipality code), `block`, `lot`, `permitdate`, `permittypedesc`, `status`, `permitno`, `usegroup(desc)`, `squarefeet`, `constcost`, `certdate`. No address, ZIP, coordinates, owner or applicant column.
+- **Parcels:** NJOGIS `Parcels_Composite_NJ_WM/FeatureServer/0` (public ArcGIS layer; `PCL_MUN` + `PCLBLOCK` + `PCLLOT`, polygons). The layer states no licence line; its disclaimer says polygons do not represent legal boundaries.
+- **Measured live 2026-12-10:** 60 of 60 newest Woodbridge permits matched a parcel on `comu = PCL_MUN = 1225` + block + lot. 3,259 Woodbridge parcels touch ZIP 07001's boundary; of 5,801 Woodbridge permits since 2025-06-01, **719 fall in 07001** (Alteration 674, Demolition 27, Addition 10, New 8). Newest Woodbridge permit 2026-10-02: the ledger lags about two months.
+- **Vocabularies (enumerated, each sums to the row count):** permit type Alteration 2,461,923 / New 115,085 / Demolition 112,836 / Addition 66,881; status P 'Permit' 1,400,255 / C 'Certificate' 1,356,470. Kept New, Addition, Demolition. P -> approved (§7.12a: an issued permit is Approved), C -> operating.
+- **Junk dates:** 9,380 rows carry dates from 1113 to 2925; the 540-day window and the today+1 ceiling remove them.
+- **How a permit is placed:** the connector asks the parcel layer which municipalities have parcels inside the ZIP's box, reads the in-window New/Addition/Demolition rows for those municipalities, looks each block/lot up, and pins the parcel centroid. A key with no parcel, or several parcels more than 150 m apart (condominium qualifier lots), is quarantined, never placed. Membership in the ZIP is the canonical polygon's verdict (`zip_scope_members`); with no boundary the connector emits nothing. The pin is labelled approximate (`location_basis`).
+- **record_url** is the dataset page (dataset precision): the ledger has no per-record page.
+- **Not changed:** NJ rows already in the cache stay as they are; records appear as each ZIP refreshes after `get-address-report` is deployed.
+- Tests: `test/block-lot-permits.test.ts` (real ledger rows, real parcel answers, the real 07001 polygon; 8 deliberate breaks each caught), plus the coverage-gate pin in `test/zip-scope-members.test.mjs`.
+- **Same-day negative finding, recorded so nobody re-proposes it:** the Pima County rezoning layer (`gisdata.pima.gov` OverlayZoningBase layer 5) intersects ZIP 85755 with 39 polygons but fills `APPL_DATE` on 2 of them (newest 2017-11-03), has `AA_STATUS = ACTIVE` on all 39 and `last_edited_date` no newer than 2024-11-12. It is a zoning base map, not a case tracker. Not wired.
