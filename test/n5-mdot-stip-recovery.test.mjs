@@ -74,5 +74,12 @@ ok(/from geo\.n5_geom g/.test(probe) && /g\.provenance = 'recovered_authoritativ
 ok(/h\.has_geom/.test(SHARD) && /gg?\.provenance = 'recovered_authoritative'\) as has_geom/.test(SHARD),
    '5b: the key verdict also reads only recovered_authoritative geometry (the two now agree)');
 
+// 6. a captured key whose app_projects row has since left carries no identity basis (freeze LEFT JOINs app_projects),
+// so recovery treats it as recoverable and looks its id up as the registry's case-number column. Measured 2026-12-10:
+// 7 txdot keys (OBJECTIDs 38008, 43345, ...) were filed RECOVERY_NOT_RETURNED because the key tail was an OBJECTID
+// while the registry's identity is CONTROL_SECT_JOB; none of the 7 rows is in app_projects now. The verdict must say so.
+ok(/'basis', coalesce\(f\.source_key_basis, 'UNKNOWN_ROW_LEFT_APP_PROJECTS'\)/.test(SHARD),
+   '6: a key verdict for a key with no stored basis names UNKNOWN_ROW_LEFT_APP_PROJECTS instead of dropping the basis');
+
 console.log('\n' + (n - bad) + ' passed, ' + bad + ' failed of ' + n);
 process.exit(bad ? 1 : 0);

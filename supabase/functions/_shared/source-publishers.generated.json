@@ -748,13 +748,11 @@
   },
   "ncdot-stip-projects-lines": {
    "agency": "North Carolina Department of Transportation (NCDOT) — 2026-2035 State Transportation Improvement Program (STIP)",
-   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP",
-   "status_const": "Programmed in the NCDOT 2026-2035 State Transportation Improvement Program"
+   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP"
   },
   "ncdot-stip-projects-points": {
    "agency": "North Carolina Department of Transportation (NCDOT) — 2026-2035 State Transportation Improvement Program (STIP)",
-   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP",
-   "status_const": "Programmed in the NCDOT 2026-2035 State Transportation Improvement Program"
+   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP"
   },
   "nddot-special-road-fund-projects": {
    "agency": "North Dakota Department of Transportation (NDDOT)",

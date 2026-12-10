@@ -717,7 +717,8 @@ def record_key_verdicts(z3, rec):
     sql(HEAVY_TIMEOUT_SQL + f"""
 insert into geo.n5_generation_key_verdict (generation_id, source_key, registry_id, verdict, detail)
 select distinct on (f.source_key) {lit(GENERATION)}, f.source_key, f.registry_id, v.verdict,
-       jsonb_build_object('z3', {lit(z3)}, 'treatment', f.treatment, 'basis', f.source_key_basis)
+       jsonb_build_object('z3', {lit(z3)}, 'treatment', f.treatment,
+         'basis', coalesce(f.source_key_basis, 'UNKNOWN_ROW_LEFT_APP_PROJECTS'))
   from geo.n5_frozen f
   cross join lateral (select exists (select 1 from geo.n5_geom g where g.source_key = f.source_key
                                        and g.provenance = 'recovered_authoritative') as has_geom) h

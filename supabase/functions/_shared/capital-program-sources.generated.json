@@ -67,11 +67,11 @@
     },
     "ncdot-stip-projects-lines": {
       "evidence_field": "_receipts",
-      "evidence_phrase": "transportation improvement program"
+      "evidence_phrase": "stip"
     },
     "ncdot-stip-projects-points": {
       "evidence_field": "_receipts",
-      "evidence_phrase": "transportation improvement program"
+      "evidence_phrase": "stip"
     },
     "nddot-special-road-fund-projects": {
       "evidence_field": "_receipts",
