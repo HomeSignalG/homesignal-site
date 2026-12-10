@@ -171,5 +171,33 @@ console.log("8. failures are reported, not hidden");
   check("a failed ledger read emits nothing and says why", r.sites.length === 0 && r.reports[0].quarantined[0].reason === "ledger_fetch_failed");
 }
 
+console.log("9. the membership RPC's 1,000-point ceiling (live 2026-12-10: 701 ledger rows failed closed)");
+{
+  const big = Array.from({ length: 1200 }, (_, n) => ({ ...LEDGER[0], pk: `big${n}`, permitno: `BIG-${n}` }));
+  const sizes: number[] = [];
+  const strict = async (pts: ReadonlyArray<readonly [number, number]>) => {
+    sizes.push(pts.length);
+    if (pts.length > 1000) throw new Error("rpc_error: zip_scope_members: at most 1000 points per call");
+    return members(pts);
+  };
+  const r = await run(mockFetch({ ledger: big }), { zipMembers: strict });
+  check("1,200 permits are all placed: no call exceeds the ceiling and nothing fails closed", r.sites.length === 1200 && Math.max(...sizes) <= 900 && !r.reports[0].quarantined.some((q) => q.reason === "zip_membership_failed"), `emitted ${r.sites.length}, calls ${JSON.stringify(sizes)}`);
+  check("centroids are asked first, one per permit; no parcel sample points are requested when every centroid is a member", sizes.reduce((a, b) => a + b, 0) === 1200, JSON.stringify(sizes));
+}
+{
+  const sizes: number[] = [];
+  const spy = async (pts: ReadonlyArray<readonly [number, number]>) => { sizes.push(pts.length); return members(pts); };
+  const p859 = PARCELS.features.find((p) => p.attributes.PCLBLOCK === "859.12")!;
+  const ring = [[-74.27, 40.5764], [-74.2745, 40.5764], [-74.2745, 40.5769], [-74.27, 40.5769], [-74.27, 40.5764]];
+  const shifted = { ...p859, centroid: { x: -74.20, y: 40.5766 }, geometry: { rings: [ring] } };
+  const r = await run(mockFetch({ parcels: PARCELS.features.map((p) => (p === p859 ? shifted : p)) }), { zipMembers: spy });
+  const own = r.sites.filter((x) => (x as unknown as Record<string, unknown>).parcel_block === "859.12");
+  check("sample points are requested only for the permits whose centroid is outside, in a second batch", sizes.length === 2 && sizes[0] === 4 && sizes[1] > 0 && own.length === 2 && own.every((x) => (x as unknown as Record<string, unknown>).location_basis === "parcel_portion_in_zip"), JSON.stringify(sizes));
+}
+{
+  const r = await run(mockFetch(), { zipMembers: async () => ["member"] as never });
+  check("a membership answer of the wrong length fails closed", r.sites.length === 0 && r.reports[0].quarantined.some((q) => q.reason === "zip_membership_failed"));
+}
+
 if (failures) { console.error(`\n${failures} check(s) failed`); process.exit(1); }
 console.log("\nall block-lot-permits checks passed");

@@ -83,6 +83,8 @@ export interface BlockLotPermitsDeps {
 export interface BlockLotCommunityRow { state?: string | null; county?: string | null; }
 
 type Ring = number[][];
+/** Points per membership call; the RPC's own ceiling is 1,000. */
+const MEMBERSHIP_BATCH = 900;
 interface ParcelHit { muni: string; block: string; lot: string; lat: number; lng: number; rings?: Ring[] }
 
 function haversineM(a: [number, number], b: [number, number]): number {
@@ -258,22 +260,39 @@ async function runEntry(entry: BlockLotPermitsRegistryEntry, zip: string, deps: 
   if (!pins.length) return { records, report };
 
   // 5. ZIP membership from the canonical polygon. The centroid when it is a member; otherwise a point ON the parcel.
-  let verdicts: string[];
+  // The membership RPC refuses more than 1,000 points per call (live 2026-12-10: 701 ledger rows sent several thousand
+  // candidate points and the whole run failed closed). So: ask in batches, centroids first, and sample points ON a
+  // parcel only for the permits whose centroid is not a member.
+  const verdictsFor = async (pts: (readonly [number, number])[]): Promise<boolean[]> => {
+    const out: boolean[] = [];
+    for (let i = 0; i < pts.length; i += MEMBERSHIP_BATCH) {
+      const part = pts.slice(i, i + MEMBERSHIP_BATCH);
+      const v = (await deps.zipMembers!(part)) as unknown as string[];
+      if (!Array.isArray(v) || v.length !== part.length) throw new Error("membership answer does not match the request");
+      out.push(...v.map((x) => x === "member"));
+    }
+    return out;
+  };
+  let kept: boolean[];
   try {
-    const flat = pins.flatMap((p) => p.cands.map((c) => [c.lat, c.lng] as const));
-    verdicts = flat.length ? (await deps.zipMembers(flat)) as string[] : [];
+    const centroidMember = await verdictsFor(pins.map((p) => [p.lat, p.lng] as const));
+    kept = centroidMember.slice();
+    const need = pins.map((_, i) => i).filter((i) => !centroidMember[i] && pins[i].cands.length > 1);
+    const flat = need.flatMap((i) => pins[i].cands.slice(1).map((c) => [c.lat, c.lng] as const));
+    const sampled = flat.length ? await verdictsFor(flat) : [];
+    let at = 0;
+    for (const i of need) {
+      const p = pins[i];
+      const cs = p.cands.slice(1);
+      const v = sampled.slice(at, at + cs.length); at += cs.length;
+      if (!v.some(Boolean)) continue;
+      const members = cs.filter((_, n) => v[n]);
+      const pool = members.some((m) => m.kind === "interior") ? members.filter((m) => m.kind === "interior") : members;
+      const best = pool.reduce((a, c) => (haversineM([p.lat, p.lng], [a.lat, a.lng]) <= haversineM([p.lat, p.lng], [c.lat, c.lng]) ? a : c));
+      p.lat = best.lat; p.lng = best.lng; p.overlap = true;
+      kept[i] = true;
+    }
   } catch (e) { quarantine("zip_membership_failed", String((e as Error).message)); return { records, report }; }
-  let at = 0;
-  const kept: boolean[] = pins.map((p) => {
-    const v = verdicts.slice(at, at + p.cands.length).map((x) => x === "member"); at += p.cands.length;
-    if (!v.some(Boolean)) return false;
-    if (v[0]) return true;
-    const members = p.cands.filter((_, i) => v[i]);
-    const pool = members.some((m) => m.kind === "interior") ? members.filter((m) => m.kind === "interior") : members;
-    const best = pool.reduce((a, c) => (haversineM([p.lat, p.lng], [a.lat, a.lng]) <= haversineM([p.lat, p.lng], [c.lat, c.lng]) ? a : c));
-    p.lat = best.lat; p.lng = best.lng; p.overlap = true;
-    return true;
-  });
 
   // 6. Emit.
   const seen = new Set<string>();
