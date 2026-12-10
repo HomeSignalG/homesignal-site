@@ -7151,3 +7151,13 @@ with some old and some new rows (live 80021 showed 4 of its 9 notices after run 
 - **Worst feed wins:** Error, Stale, Unknown, then Healthy or Verified zero (both in one tile shows Healthy). Paused feeds never lower a tile; all paused = Paused; no applicable feed = N/A.
 - **Today:** government meetings and notices are Unknown until per-feed read times exist (homesignal-ingest#1199); local news is Unknown until per-ZIP read times exist. The 53 h / 72 h development rule and the "has records" windows are PROVISIONAL, listed in one place (`HS.zipHealthProvisional`, mirrored in the doc), until the freshness SLA is decided.
 - Test: `test/subscriber-zip-health.test.mjs` §8 (fails if a label outside the seven appears, a roll-up badge appears, or the provisional list and the doc disagree).
+
+## DEVELOPMENT ACTIVITY REPORT, national-8 (2026-11-19): BOULDER AUDIT, UNIVERSAL CLASSIFICATION FIXES (`relevance-4`)
+
+Found on a Boulder CO report; fixed in the shared decision (`relevance()` in `_shared/national-report.ts`), never per record. Test: `test/report-quality-national8.test.mjs`.
+- **Size words are not construction.** story/stories, dwelling units, townhouses/homes, high/mid rise count as new construction only beside an affirmative word (new, construct, build, erect, proposed, allow). An addition wins over them.
+- **A negated change of use is not a change of use** ("no change of use / in use / of occupancy", "existing use remains unchanged"), removed clause by clause. A permit "revision" is judged by its underlying scope.
+- **Demolition names a building or structure.** Interior partitions, finishes and storefronts are routine tenant work. Strong routine phrases (water damage, like-for-like, window replacements, tenant finish/buildout) outrank the residential answer and building-wide exterior.
+- **Impact wording** (online, PDF, shared): "The official record does not specify a construction schedule or potential impacts on nearby properties." Coverage paragraph is the fixed customer wording; no feed counts. Links read "Official record" only when the agency's own number is in the link, else "Official agency database".
+- **Category filters reach the overview and Change History** (`data-da-type`/`data-da-stage`; the overview ranks within what the filter shows). The Share box's Copy link icon is an SVG; mailto:/sms: links open no new tab.
+- Ranking method unchanged. Not done: Client Briefing counts under a filter, PDF whitespace, the "Change History shows addresses" item.

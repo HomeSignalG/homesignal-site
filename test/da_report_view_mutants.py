@@ -87,7 +87,7 @@ m('javascript_url_accepted', "return s.length <= 2000 && HTTP_URL.test(s) ? s : 
 m('ftp_url_accepted', "var HTTP_URL = /^https?:\\/\\/", "var HTTP_URL = /^(https?|ftp):\\/\\/")
 m('url_whitespace_allowed', "[^\\s\"'<>`\\\\]+$/i;", "[^\"'<>`\\\\]+$/i;")
 m('url_quote_allowed', "[^\\s\"'<>`\\\\]+$/i;", "[^\\s<>`\\\\]+$/i;")
-m('link_without_noopener', "target=\"_blank\" rel=\"noopener noreferrer\">Official source ", "target=\"_blank\">Official source ")
+m('link_without_noopener', "target=\"_blank\" rel=\"noopener noreferrer\">' + (s.link_kind", "target=\"_blank\">' + (s.link_kind")
 m('link_url_unvalidated', 'var href = safeHref(s.url);', 'var href = txt(s.url);')  # re-anchored 2026-10-07 (audit fix 10): the anchor no longer matched the shipped code
 m('link_name_loses_record', " for ' + esc(titleOf(p)) + ' (opens in a new tab)</span>", " (opens in a new tab)</span>")
 # ---- the address ------------------------------------------------------------------------------------------------------------------------------------------
@@ -150,7 +150,7 @@ m('filter_ignores_type', "(state.type === 'all' || it.getAttribute('data-da-type
 m('filter_ignores_stage', "(state.stage === 'all' || it.getAttribute('data-da-stage') === state.stage || it.getAttribute('data-da-sub') === state.stage)", "true", [BROWSER])
 m('filter_deletes_cards', "if (on) it.removeAttribute('hidden'); else it.setAttribute('hidden', '');", "if (!on && it.parentNode) it.parentNode.removeChild(it);", [BROWSER])
 m('filter_aria_pressed_stale', "for (var m = 0; m < same.length; m++) same[m].setAttribute('aria-pressed', same[m] === b ? 'true' : 'false');", "", [BROWSER])
-m('mount_does_not_enhance', "    el.innerHTML = html(response, opts);\n    enhance(el);", "    el.innerHTML = html(response, opts);", [BROWSER])
+m('mount_does_not_enhance', "    el.innerHTML = html(response, opts);\n    enhance(el, { m: read(response), response: response });", "    el.innerHTML = html(response, opts);", [BROWSER])
 m('css_hidden_not_enforced', "    '.da-rv [hidden]{display:none!important}',\n", "", [BROWSER])
 # ---- header, hero and history wording ----------------------------------------------------------------------------------------------------------------------
 m('brokerage_dropped', "var who = [opts.brokerage, opts.agent]", "var who = [opts.agent]")
@@ -177,7 +177,7 @@ m('stale_warning_dropped', "(rd && rd.old ? '<span class=\"da-rv-sub da-rv-stale
 m('stale_warning_on_every_row', "(rd && rd.old ? '<span class=\"da-rv-sub da-rv-stale\"", "(rd ? '<span class=\"da-rv-sub da-rv-stale\"")
 m('decided_impact_dropped', "if (isDecided(p)) return { kind: 'denied_or_withdrawn', text: QOL_DECIDED };", "")
 m('impact_ignores_basis', "if (b && has(QOL_BY_BASIS, b)) return { kind: 'documented', text: QOL_BY_BASIS[b] };", "if (b && has(QOL_BY_BASIS, b)) return { kind: 'documented', text: QOL_BY_BASIS.public_facility };")  # national-6: the impact sentence is keyed by the record's relevance basis, no longer by its Type  # re-anchored 2026-11-02 (national-6)
-m('source_link_shows_address', "'\" target=\"_blank\" rel=\"noopener noreferrer\">Official source '", "'\" target=\"_blank\" rel=\"noopener noreferrer\">' + esc(href) + ' '")
+m('source_link_shows_address', "(s.link_kind === 'record' ? 'Official record ' :", "(s.link_kind === 'record' ? esc(href) + ' ' :")
 m('evidence_repeats_impact', "      + (att ? '<p class=\"da-rv-attr\">'", "      + line('Impact', qolImpact(p).text)\n      + (att ? '<p class=\"da-rv-attr\">'")
 # WHOSE WORD IS WHOSE (2026-10-11): the Stage cell's agency line is the source agency's own word; the card's bucket line is HomeSignal's lifecycle
 m('agency_label_reverted', "var AGENCY_LABEL = 'Source agency status';", "var AGENCY_LABEL = 'Agency stage';")
@@ -205,7 +205,7 @@ m('unknown_reason_read_as_filing_only', "filingOnly: isObj(v) && v.reason === 'f
 m('words_match_substring', "return !!x && x === wordsOf(b); }", "return !!x && wordsOf(b).indexOf(x) >= 0; }")
 m('unstaged_row_not_filterable', "'<tr role=\"row\" data-da-type=\"' + esc(typeKeyOf(p)) + '\" data-da-stage=\"' + (k || (lifeKey(p) === 'operating' ? 'operating' : 'none')) + '\"' + subAttr(p, k) + '>'", "'<tr role=\"row\"' + (k ? ' data-da-type=\"' + esc(typeKeyOf(p)) + '\" data-da-stage=\"' + k + '\"' : '') + '>'", [BROWSER])
 m('two_tables', "var items = [];\n    STAGES.forEach(function (k) { m.staged[k].forEach(function (p) { items.push({ p: p, k: k }); }); });", "var items = [];\n    STAGES.forEach(function (k) { m.staged[k].forEach(function (p) { items.push({ p: p, k: k }); items.push({ p: p, k: k }); }); });")
-m('records_before_briefing', '    if (m.total) parts.push(briefing(report, m, response));\n    if (!report.projects.length) { parts.push(outcomeSection(report)); if (outcomeKeyOf(report) !== \'NO_SIGNIFICANT_CHANGES\') parts.push(excludedNote(report)); }\n    else if (!some) parts.push(section(\'outcome\', TITLES.records, \'<p class="da-rv-p da-rv-outcome-p">\' + esc(NONE_RELEVANT) + \'</p>\', \'da-rv-hero\'));\n    if (m.total) parts.push(filtersSection(current.concat(m.operating, m.unstaged), m));\n    var showLc = opts.showLifecycle === true;\n    if (m.numbered.length) parts.push(mapSection(m.numbered, response, report, m));\n    if (m.total) parts.push(recordsSection(m, response, showLc));\n', '    if (!report.projects.length) { parts.push(outcomeSection(report)); if (outcomeKeyOf(report) !== \'NO_SIGNIFICANT_CHANGES\') parts.push(excludedNote(report)); }\n    else if (!some) parts.push(section(\'outcome\', TITLES.records, \'<p class="da-rv-p da-rv-outcome-p">\' + esc(NONE_RELEVANT) + \'</p>\', \'da-rv-hero\'));\n    if (m.total) parts.push(filtersSection(current.concat(m.operating, m.unstaged), m));\n    var showLc = opts.showLifecycle === true;\n    if (m.numbered.length) parts.push(mapSection(m.numbered, response, report, m));\n    if (m.total) parts.push(recordsSection(m, response, showLc));\n    if (m.total) parts.push(briefing(report, m, response));\n')  # re-anchored 2026-11-02 (national-6)
+m('records_before_briefing', '    if (m.total) parts.push(\'<div data-da-briefhost="">\' + briefing(report, m, response) + \'</div>\');\n', '')  # re-anchored 2026-11-19 (national-8)
 m('map_below_table', "    if (m.numbered.length) parts.push(mapSection(m.numbered, response, report, m));\n    if (m.total) parts.push(recordsSection(m, response, showLc));", "    if (m.total) parts.push(recordsSection(m, response, showLc));\n    if (m.numbered.length) parts.push(mapSection(m.numbered, response, report, m));")  # re-anchored 2026-11-02 (national-6)
 # founder 2026-11-01: the Type/Stage filters print, the PDF follows them, and a line says what was picked
 m('print_shows_chips', "'.da-rv-sec--filters .da-rv-frow,.da-rv-sec--filters .da-rv-quiet,.da-rv-sec--filters .da-rv-h2{display:none!important}", "'.da-rv-sec--filters .da-rv-quiet{display:none!important}", [BROWSER, NATIONAL7, REVIEW])

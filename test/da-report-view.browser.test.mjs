@@ -267,7 +267,7 @@ HP('k-first').source.attribution = '<iframe srcdoc="<script>parent.__pwned=4</sc
     return {
       rows: vis('.da-rv-table tbody tr'), marks: vis('.da-rv-mk'), noMatch: [...document.querySelectorAll('.da-rv-nomatch')].filter((e) => !e.hasAttribute('hidden')).length,
       pressed: [...document.querySelectorAll('.da-rv-chip[aria-pressed="true"]')].map((b) => b.dataset.daFilter + ':' + b.dataset.daValue).sort().join(),
-      briefing: document.querySelector('[data-da-briefing]').textContent,
+      briefing: (document.querySelector('[data-da-briefhost]') || {}).textContent || '',
     };
   });
   const s0 = await state();
@@ -278,7 +278,7 @@ HP('k-first').source.attribution = '<iframe srcdoc="<script>parent.__pwned=4</sc
   await page.click('.da-rv-chip[data-da-filter="type"][data-da-value="residential"]');
   const s2 = await state();
   ok(s2.rows === 1 && s2.marks === 1 && s2.pressed === 'stage:proposed,type:residential', '7c Type and Stage combine: Residential + Proposed leaves the one proposed residential record, in the table and on the map', s2);
-  ok(s2.briefing === s0.briefing, '7d filtering changes what is shown, never the report: the briefing is unchanged', [s2.briefing.length, s0.briefing.length]);
+  ok(s2.briefing !== s0.briefing && /Filters on: this briefing counts the 1 record the filters show, of 8 in the report\./.test(s2.briefing), '7d filtering changes the briefing to the records the filters show, and says so (national-8); the saved report is unchanged', [s2.briefing.length, s0.briefing.length]);
   // 2026-11-03: an issued permit and work under way are separate chips; the first of them is pressed
   await page.click('.da-rv-chip[data-da-filter="stage"][data-da-value="permit_issued"], .da-rv-chip[data-da-filter="stage"][data-da-value="under_construction"]');
   const s2b = await state();
@@ -398,8 +398,8 @@ HP('k-first').source.attribution = '<iframe srcdoc="<script>parent.__pwned=4</sc
       const tOpen = tClosed;
       ok(n(tClosed, /Official record:/g) >= 7 && !/Supporting evidence for each record/.test(tClosed) && HDR4.test(tClosed),
         '12k the printed report carries every record\'s Supporting Evidence in the table (no toggle, no second list, nothing to open first)', { records: n(tClosed, /Official record:/g) });
-      ok(n(tClosed, /Official source/g) === 8 && n(tClosed, /The record documents|Denied or withdrawn:/g) >= 7 /* national-6 (2026-11-02): record-specific impact sentences */ && n(tClosed, /https:\/\/example\.gov\/records\//g) === 0,
-        '12l the printed report carries the four-column table and exactly one "Official source" link per record (8 of 8), with no raw web address printed', { src: n(tClosed, /Official source/g), urls: n(tClosed, /https:\/\/example\.gov\/records\//g) });
+      ok(n(tClosed, /Official (?:source|agency database|record) →/g) === 8 && n(tClosed, /The record documents|Denied or withdrawn:/g) >= 7 /* national-6 (2026-11-02): record-specific impact sentences */ && n(tClosed, /https:\/\/example\.gov\/records\//g) === 0,
+        '12l the printed report carries the four-column table and exactly one "Official source" link per record (8 of 8), with no raw web address printed', { src: n(tClosed, /Official (?:source|agency database|record) →/g), urls: n(tClosed, /https:\/\/example\.gov\/records\//g) });
       const ann = links(fReport);
       if (ann === null) console.log('SKIP — 12l2 PDF link annotations: python3 with pypdf is not available on this machine');
       else ok(ann.length === 8 && new Set(ann.map((a) => a[1])).size === 8 && ann.every((a) => /^https:\/\/example\.gov\/records\/k-/.test(a[1])), '12l1 the saved PDF holds eight real link annotations, one per record, each to that record\'s own official address', ann);
@@ -432,9 +432,9 @@ HP('k-first').source.attribution = '<iframe srcdoc="<script>parent.__pwned=4</sc
         '12p a 40-record report paginates (' + pcl + ' pages) and the table header repeats on every page that carries rows', { pcl, withRows: withRows.length });
       let split = 0;
       for (let i = 0; i < 40; i++) { const nm = 'Project ' + String(i).padStart(2, '0') + ' Long'; /* national-6 (2026-11-02): the overview and Change History also name records; the table's own row is the occurrence that carries its link */
-        const inRow = tl.some((t) => { const lines = t.split('\n'); return lines.some((l, li) => l.includes(nm) && /Official source/.test(lines.slice(li, li + 8).join(' '))); }); if (!inRow) split++; }
+        const inRow = tl.some((t) => { const lines = t.split('\n'); return lines.some((l, li) => l.includes(nm) && /Official (?:source|agency database|record) →/.test(lines.slice(li, li + 8).join(' '))); }); if (!inRow) split++; }
       ok(split === 0, '12q in a 40-record report no row is stranded: each record\'s name has its "Official source" link on the same page', split);
-      ok(n(tl.join('\f'), /Official source/g) === 40 && (annL === null || (annL.length === 40 && annL.every((a) => /^https:\/\//.test(a[1])))), '12q2 in a 40-record report every one of the 40 records keeps its own clickable "Official source" link in the PDF', { text: n(tl.join('\f'), /Official source/g), annotations: annL && annL.length });
+      ok(n(tl.join('\f'), /Official (?:source|agency database|record) →/g) === 40 && (annL === null || (annL.length === 40 && annL.every((a) => /^https:\/\//.test(a[1])))), '12q2 in a 40-record report every one of the 40 records keeps its own clickable "Official source" link in the PDF', { text: n(tl.join('\f'), /Official (?:source|agency database|record) →/g), annotations: annL && annL.length });
     }
     await ctx.close();
   }
@@ -533,7 +533,7 @@ HP('k-first').source.attribution = '<iframe srcdoc="<script>parent.__pwned=4</sc
     const all = await shown();
     await page.click('.da-rv-chip[data-da-filter="stage"][data-da-value="proposed"]');
     const f = await shown();
-    ok(all.rows.length === 8 && f.rows.length === 4 && f.links === 4 && f.evCells === 4 && f.marks === 4 && f.brief === all.brief && f.count === all.count, `14d (${label}) a Stage filter removes whole records: 4 rows, 4 evidence cells and 4 links remain (none orphaned), the map follows, the briefing and totals do not change`, { all, f });
+    ok(all.rows.length === 8 && f.rows.length === 4 && f.links === 4 && f.evCells === 4 && f.marks === 4 && f.brief !== all.brief && f.count === all.count, `14d (${label}) a Stage filter removes whole records: 4 rows, 4 evidence cells and 4 links remain (none orphaned), the map follows, the briefing is rebuilt for the 4 records shown (national-8)`, { all, f });
     await page.click('.da-rv-chip[data-da-filter="type"][data-da-value="commercial"]');
     const t = await shown();
     ok(t.rows.length === 2 && t.evCells === 2 && t.links === 2, `14d2 (${label}) Type and Stage filters combine on whole rows (2 commercial proposed records, 2 evidence cells)`, t);
