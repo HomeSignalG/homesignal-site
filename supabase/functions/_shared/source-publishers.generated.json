@@ -974,6 +974,7 @@
   "nj-dca-construction-permits": {
    "agency": "New Jersey Department of Community Affairs — Construction Permit Data",
    "dataset": "data.nj.gov",
+   "link_kind": "database",
    "date_label": "Permit issue date in the DCA permit ledger"
   },
   "nj-stip-projects": {
