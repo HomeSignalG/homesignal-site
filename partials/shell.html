@@ -6,7 +6,7 @@
 <!-- THE HORIZONTAL HEADER (founder, Revised Index Design, 2026-09-30). It replaced the left
      sidebar and the old top bar. The three primary items are navigation plan v3's (Explore |
      My Places | Enterprise); this layout is the later decision on how they are shown.
-       Explore = index.html. community.html, homesignalmap.html (Map 1), development.html,
+       Explore = index.html. community.html, development-map.html (Map 1), development.html,
          property.html, reports.html and every generated /community/<zip>/ page declare
          data-nav="explore" and light it.
        My Places = properties.html. dashboard.html ("What's Changed") and alerts.html ("Alert
@@ -39,7 +39,7 @@
         <button type="button" class="hs-navcaret" id="hs-explore-toggle" aria-label="Explore pages" aria-expanded="false" aria-controls="hs-explore-sub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="hs-navsub" id="hs-explore-sub">
           <a href="development.html" data-sub="qol">Quality of Life Impact</a>
-          <a href="homesignalmap.html" data-sub="map">Development Map</a>
+          <a href="development-map.html" data-sub="map">Development Map</a>
           <a href="community.html" data-sub="activity">Activity</a>
         </div>
       </div>
@@ -60,10 +60,10 @@
            "Enterprise" itself still goes to development-activity.html. The entries carry no
            data-nav, so they never light a primary item. -->
       <div class="hs-navgroup" id="hs-enterprise">
-        <a href="development-activity.html" data-nav="enterprise">Enterprise</a>
-        <button type="button" class="hs-navcaret" id="hs-enterprise-toggle" aria-label="Enterprise pages" aria-expanded="false" aria-controls="hs-enterprise-sub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <a href="development-activity.html" data-nav="enterprise">Reports</a>
+        <button type="button" class="hs-navcaret" id="hs-enterprise-toggle" aria-label="Reports pages" aria-expanded="false" aria-controls="hs-enterprise-sub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="hs-navsub" id="hs-enterprise-sub">
-          <a href="development-activity.html" data-sub="overview">Enterprise overview</a>
+          <a href="development-activity.html" data-sub="overview">Overview</a>
           <a href="development-activity-reports.html" data-sub="reports">My reports</a>
         </div>
       </div>
@@ -227,7 +227,7 @@
       <div class="savingline">Saving to your account · <b id="tmEmail">not signed in</b></div>
       <div id="tmForm">
         <button class="mbtn" type="button" onclick="HS.saveTopics()">Save alerts</button>
-        <div class="mnote">No spam · Unsubscribe anytime</div>
+        <div class="mnote" id="tmConsentCopy">No spam · Unsubscribe anytime</div>
       </div>
       <div id="tmDone" class="success hidden"><div class="ck">✓</div><h4>Alerts saved</h4><p id="tmDoneMsg">You'll be notified about these topics.</p></div>
     </div>

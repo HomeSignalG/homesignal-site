@@ -3766,6 +3766,12 @@ its source used ("Solid Waste Transfer Station [Utility]"). This also changes th
   (`QOL_BY_FACILITY`). Reports saved before have no kind and read as before.
 - Test: `test/heavy-facility-type.test.mjs` (real production names, both directions).
 
+## 7.12a-1 A REPLACEMENT DWELLING IS NEW RESIDENTIAL DEVELOPMENT, IN EVERY COUNTY FEED (founder, 2026-12-03, national 2026-12-04)
+
+A dwelling built to replace one that is gone, torn down or burned qualifies as Residential development nationally. The tight phrase list and its roof, siding, window, trade and repair veto live in `lib/residential-qualify.js` (`REPLACEMENT_DWELLING`, `REPLACEMENT_VETO`); never "replace + house" alone. **The rule applies to building-permit rows only (founder, 2026-12-04).** A record whose class field (`type_raw`) is a land-use or zoning class (`LAND_USE_CLASS`: zoning, rezone, subdivision, partition, land division, land use, site plan, design review, conditional use, variance, plat, replat, annexation, planning) is left to the existing rules. Why: the first build also newly drew 234 Jackson County OR land-use rows (125 Approved, 109 Proposed; `jackson-county-or-land-use-permits`, class "Zoning"), and 130 of them sit at the same point as a Jackson building-permit row Map 1 already draws (135 within about 100 m): likely double counts, not confirmed pair by pair. How Jackson land-use is drawn is a separate later decision (possibly deduplicating against building permits).
+- Measured 2026-12-04 over every `app_projects` development row naming "replac" (16 id-range chunks on the read-only runner): the variant changes 12 building-permit rows and nothing else (Centre PA 6, Boulder 1, Montgomery MD 1, NYC DOB 4). Of those, 7 are typed Residential and so reach the gate on Map 1 and in the Development Activity Report (Boulder 1, Centre 2, NYC 4); the other 5 are typed non-residential and are unchanged in both. The 234 Jackson land-use rows stay as they were.
+- Other land-use feeds are unaffected: 33 land-use/zoning/planning feeds checked, 0 newly drawn outside Jackson. Several of them already draw land-use approvals (Austin, Fairfax, Delaware PA, ...); whether those double count building permits is a backlog item in `QUEUE.md`..
+
 ## 7.12a AN ISSUED PERMIT IS "APPROVED", NOT "OPERATING NOW" ⚖️ FOUNDER RULING (2026-10-20)
 
 **A source whose only date is the permit's issue date (`file_date_kind: "issued"`) and that has no
@@ -4974,10 +4980,14 @@ proven load-bearing by mutation). **Units 1 and 3 are untouched; `data_quality`,
   Self-describing values were resolved against the layer's **own `PER_TYPE` department code**
   (a live `PER_TYPE × PER_TYPE_DESC × SCOPE_DESC` crosstab): `F####` is the Fire range, and
   **63 of its 136 values are not `FP `/`FIRE`-prefixed** (DEDICATED FUNCTION MONITORING F175,
-  PRE-ACTION SYSTEM F107, PRIVATE FIRE FLOW TEST F810 …) — Civic/Public on the code, never a
-  guess; where the fire permit's SUBJECT is industrial (INDUSTRIAL OVEN, WRECKING YARDS, HIGH
-  PILE COMBUSTIBLE STORAGE …) the subject wins, and solar PV (5,558 rows) is Utility, not a fire
-  inspection.
+  PRE-ACTION SYSTEM F107, PRIVATE FIRE FLOW TEST F810 …). 🛑 **CORRECTED 2026-12-04 (founder):
+  the fire range is NOT Civic/Public.** Fire-prevention (FP) types are a code-compliance class, not a
+  subject, and all 96 stay mapped to "other project". A permit is Civic by its SUBJECT: its own title
+  names a school (`HS.projectType.civicSubjectName`, opt-in `civic_subject` on this entry), or the source itself
+  states a Civic/Public class (AVIATION FACILITY). Nothing else is inferred; see
+  `docs/maps-go-live-governance.md` §0ab. Where the fire permit's SUBJECT is industrial (INDUSTRIAL
+  OVEN, WRECKING YARDS, HIGH PILE COMBUSTIBLE STORAGE …) the subject wins, and solar PV (5,558 rows)
+  is Utility, not a fire inspection.
   ⚠️ **CI status, so nobody re-investigates: `verify-development` FAILED (run 30319267075) but
   NO Phoenix page is in its failure list** — 390 lines over 165 ZIPs, the only Arizona-range
   entries being 85724 + 85745, **both Tucson/Pima**; **0 of the 136 Maricopa ZIPs failed**. It is
@@ -7082,6 +7092,65 @@ Tests: `test/county-cases-fixture.test.ts`. County-wide notices stay separate (h
   - **Single-lot amendments are routine only when they state no scale** (`single_lot_minor_if` / `scale_if` in the registry). A large project on one lot stays in.
   - **A pin needs a working county case page** that carries its own case id; a 404, or a "not found" screen served as HTTP 200 (`page_gone_if`), is quarantined `record_page_gone`.
 - **Held cases (2026-11-17):** registry `hold_cases` [{case_id, reason}] quarantines a case as `held_pending_verification` whatever status the county list shows. Used for Sahhali South (851-25-000549/548-PLNG): the county's CivicPlus list page still reads Planning Commission Hearing (newest status text Jan 2026) while a decision is reported elsewhere that could not be retrieved. Remove the hold only with the verified decision on file. Test: `test/county-cases-fixture.test.ts`.
+
+## SOURCE ONBOARDING MUST ESTABLISH DEVELOPMENT ACTIVITY REPORT INTEGRATION (founder, 2026-11-19)
+
+Every existing and future JODY development-related data source must be evaluated for Development Activity Report integration.
+Source onboarding must establish whether eligible records reach the canonical address-level report pipeline (`n5_projects_within_radius` -> `app_projects`
+hydration -> `national-report.ts` assemble) or document a valid exclusion reason.
+Development Map integration alone does not establish Development Activity Report integration. Registry presence alone is not proof either, and a source
+that returns zero rows near an address is not proof it was checked.
+- Measured 2026-11-19 (1777 Broadway, Boulder CO): within 5 mi only `boulder-construction-permits` is served (1,171 points, 0 lines or areas). No other source
+  covers Boulder (no CDOT, Boulder County or city planning-case feed in the registry), so that gap is source inventory, not report integration.
+  The `record_kind = development` hydrate filter is NOT a defect there: 0 of 1,171 keys had another kind (the 159,733 `facility` rows are the EPA plane).
+- Defects fixed: a transportation agency's own project program whose title says nothing ("SH 119 safety improvements") was classed `not_established` and left out,
+  although Map 1 draws it; and a radius key with no hydrated row vanished silently (now `excluded.not_hydrated`).
+- Test: `test/report-source-completeness.test.mjs` (point, linear and area records from TX, UT, WA, CO, filed more than 90 days ago).
+- **Reconciled 2026-11-19:** the ledger is `docs/source-ledger/source-integration-ledger.json` (259 rows: 257 registry families + 2 unregistered; built by `scripts/build-source-ledger.py` from `docs/source-ledger/audit-snapshot-2026-11-19.csv`, rows md5 `a776c7e2…`); the backlog is `docs/source-remediation-backlog-2026-11-19.md`. "Spatially connected" (the active generation returns the source) is NOT end-to-end integration: hydration and report eligibility are UNVERIFIED for every real source, and no source is "fully verified". `record_kind = development` removes only the EPA facility plane (no development family is stored as `facility`).
+- **PERMANENT SOURCE-INTEGRATION ACCEPTANCE (CTO, 2026-11-19).** Onboarding or changing a development source is not done until: (1) it has a ledger row; (2) its served keys hydrate to `app_projects` development rows (a lost key is counted `not_hydrated` and the report says `RECORDS_NOT_LOADED`; only a family in `retired-sources.json`, which needs a cited decision, is exempt; absence of rows is NEVER evidence of retirement); (3) point, line and polygon geometry reach the report through the existing spatial interface; (4) a transportation record is filed as Roads & infrastructure by provenance only when the registry's own text documents a capital-project program (`capital-program-sources.generated.json`; an agency name or the word "project" is never evidence); (5) an empty or incomplete retrieval is never presented as a confirmed absence. Tests: `test/report-source-completeness.test.mjs`, `test/source-ledger.test.mjs`.
+- **Ledger is frozen evidence; failures are judged on every applicable source (2026-11-19).** `docs/source-ledger/audit-membership-2026-11-19.json` + the snapshot CSV are IMMUTABLE; the ledger never reads the live registry, and a source registered later is UNVERIFIED until audited (`test/lib/source-ledger-current.mjs`), so adding a source never breaks CI. `readReportInputs` reads failure evidence for the families that hydrated, the families of every key the spatial read found, and the families whose declared coverage (`source-coverage.generated.json`, `scripts/gen-source-coverage.mjs`) names the subject's verified state/county (`communities`); unknown geography applies nothing. Deploy set for the shared engine: get-development-activity-report, follow-development-report, run-property-watch, manage-property-watch.
+
+## GOVERNMENT & CIVIC NOTICE WINDOW IN `app_refresh_zip` ⚖️ FOUNDER RULING (2026-11-27) — BUILT, NOT APPLIED
+
+A Government & civic notice shows by its OWN date: `notice_date >= today - 14 AND notice_date <= today + 90`, where notice_date is the existing sane
+`published_at` else `created_at::date`. It replaces the old rule (`created_at >= now() - 14 days`, ingest time), which hid a future-dated notice
+ingested more than 14 days ago (measured 2026-11-27: 2,110 alerts across 132 communities; ZIP 80021 lost two Jefferson County BoCC items of 11-17).
+Order under the 48 cap: upcoming soonest first, then past newest first, then id. ONLY the notice insert changes: the Local News insert (own 14-day
+ingest window) and the shortcut inserts (`app_notice_in_window`) are untouched; the 365/730 floor stays.
+- SQL of record `docs/app-refresh-zip-notice-window.sql` (+ `.rollback.sql`): a splice of the live body, fail-closed on its md5 guard, archived first.
+  ⚠️ Another session splices `app_refresh_zip` too: if the live md5 moved, the migration refuses; re-read the live body and re-author the guard.
+- Pages change only on each ZIP's next refresh (about every 53 hours). Test: `test/app-refresh-zip-notice-window.test.mjs` (disposable Postgres).
+
+## THE PAGE BUILDER READS ONE CONSISTENT NOTICE SET PER ZIP (issue #3158, 2026-11-29)
+
+`scripts/gen_zip_pages.py::fetch_data` reads `app_changes` in ~195 keyset pages with no shared snapshot, and
+`app_refresh_zip` deletes and re-inserts a ZIP's rows with new uuids. A refresh committing between two pages left a ZIP
+with some old and some new rows (live 80021 showed 4 of its 9 notices after run #3566).
+- **Fix (option c2):** `reread_moved_zips` reads `app_community_meta` once more after the scan. Every ZIP whose
+  `updated_at` differs from the "before" read (exact value compare) is fetched again with `app_changes?zip=eq.<zip>`, one
+  request, and replaces that ZIP's scanned rows. `app_refresh_zip` writes a ZIP's rows and its meta row in one transaction.
+- **Why per ZIP is enough:** every output built from these rows (page, Rule F, sitemaps, the Rule F evidence list) is a
+  per-ZIP value; nothing combines `app_changes` across ZIPs. A refresh after the second meta read cannot matter, the scan is over.
+- **Fails closed:** a failed or incomplete second meta read, a failed re-read, or a re-read that answers another ZIP's rows
+  fails the build. More than `MOVED_ZIP_CEILING` (500) moved ZIPs fails it too, with a message.
+- **Log:** one line per build, `app_changes consistency: N ZIP(s) re-read after the scan; first 10: ...`.
+- **Cost:** +13 requests for the second meta read (12,751 rows at STEP 1000) and one small request per moved ZIP.
+- **Not covered:** the other tables the builder reads are appended to or updated in place, so a mid-read change there is not
+  a mix. A snapshot (REPEATABLE READ) was ruled out: PostgREST cannot hold one across requests, and a direct database
+  connection in the Pages build would break the production-key boundary.
+- Test: `test/gen-zip-pages-consistent-read.test.mjs` (mock PostgREST playing a refresh between pages; 35 checks; removing
+  the hook fails 18 of them).
+
+## ZIP PAGE HEALTH: WHAT "HEALTHY" MEANS ⚖️ FOUNDER-APPROVED (2026-12-06)
+
+**"Healthy" is a per-tile claim about the whole ZIP page, never about "the ZIP report was refreshed".** The full definition is `docs/zip-page-health-definition.md`; its one decision lives in `HS.feedStatus` / `HS.zipTileStatus` (`lib/acq-subscriber-zip-health.js`), and nothing else may assign a health label.
+- **Separate from the Live bar (Rule #0b, unchanged).** Live = the wiring works and an honest-empty page is fine. Health asks whether each ZIP page tile (development, local news, government meetings, government notices) has records AND a successful recent read. A ZIP can be Live and still Unknown.
+- **Labels are the Government Notices workbook's seven only:** Healthy, Stale, Error, Verified zero, Unknown, N/A, Paused. Inventing another label is not allowed.
+- **A label may never claim more than was measured.** Nothing is Healthy by default. A refresh on schedule is not Healthy by itself; the tile also needs records (or a read that verified zero) and no failure in 48 h.
+- **Each tile has its own status; there is no overall badge** until the founder asks for one.
+- **Worst feed wins:** Error, Stale, Unknown, then Healthy or Verified zero (both in one tile shows Healthy). Paused feeds never lower a tile; all paused = Paused; no applicable feed = N/A.
+- **Today:** government meetings and notices are Unknown until per-feed read times exist (homesignal-ingest#1199); local news is Unknown until per-ZIP read times exist. The 53 h / 72 h development rule and the "has records" windows are PROVISIONAL, listed in one place (`HS.zipHealthProvisional`, mirrored in the doc), until the freshness SLA is decided.
+- Test: `test/subscriber-zip-health.test.mjs` §8 (fails if a label outside the seven appears, a roll-up badge appears, or the provisional list and the doc disagree).
 
 ## DEVELOPMENT ACTIVITY REPORT, national-8 (2026-11-19): BOULDER AUDIT, UNIVERSAL CLASSIFICATION FIXES (`relevance-4`)
 

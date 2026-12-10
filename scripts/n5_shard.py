@@ -62,6 +62,7 @@ EXCLUDED_SOURCES = {
         "no case_number and no identity_fields in the registry; identity is row_id. "
         "EXCLUDED until configured - reported as excluded, never as zero.",
 }
+WS_FALLBACK_MAX = 300   # per registry per shard: the LIKE net is for the few keys an exact match missed, not a bulk path
 UNRECOVERABLE_BASES = ("source_id:row_id", "source_id:title(MUTABLE)")
 
 
@@ -317,6 +318,10 @@ def recover_shard(z3, registry):
             report.append({"registry_id": rid, "status": "NO_RECOVERABLE_KEYS",
                            "unstable": n_unstable})
             continue
+        # A HIT MUST BE RECOVERED GEOMETRY. A key that was PROVEN in an earlier generation has one
+        # provenance=proven_stored_point row (pt:1); publish and the key verdicts read only
+        # recovered_authoritative rows, so counting that row as a hit left every such key unfetched
+        # and filed it RECOVERY_NOT_RETURNED (mdot-stip-projects, 601 keys, 2026-12-06).
         # PRESENCE IS NOT COMPLETENESS. insert_batched writes a registry's features in
         # chunks, so a process killed mid-insert leaves SOME of a key's features behind -
         # and a probe that asks only "is this source_key present?" then reads those keys
@@ -339,6 +344,7 @@ def recover_shard(z3, registry):
                       from geo.n5_geom g
                       join geo.n5_frozen f on f.source_key = g.source_key
                      where f.z3={lit(z3)} and f.treatment='RECOVERY' and f.registry_id={lit(rid)}
+                       and g.provenance = 'recovered_authoritative'
                        and (f.source_key_basis is null or f.source_key_basis not in
                             ({','.join(lit(b) for b in UNRECOVERABLE_BASES)}));""",
                 "cache probe", read_only=True)}, False
@@ -505,6 +511,38 @@ def fetch_features(rid, entry, keys, z3):
         i += len(part)
         if len(want) > 2000 and (i // chunk) % 20 == 0:
             say(f"  {rid} recovery progress", f"{i:,} / {len(want):,} identities")
+    # WHITESPACE FALLBACK. The key is the publisher's identity STRIPPED (cases[] above and the connector both strip), but
+    # some publishers STORE the identity with stray whitespace: ' 5081163', ' STP BP24(14)', 'AP-2026-0001\r\n',
+    # 'LDPSM-2024-00001\r\n'. `ident IN ('5081163')` is an exact match and returns nothing for them, so a key the
+    # publisher still serves was filed RECOVERY_NOT_RETURNED (weld, charlotte, vtrans, timnath: 16 keys, 2026-12-09).
+    # Only for keys the exact query returned nothing for, ask by LIKE '%key%' and accept a feature ONLY when its
+    # stripped identity equals the key exactly, so the wider net can never attach a different record.
+    got = {sk for sk, _ in feats}
+    missing = sorted(c for c, sk in cases.items() if sk not in got and "%" not in c)
+    ws_found = 0
+    if quoted and not alias_file and 0 < len(missing) <= WS_FALLBACK_MAX:
+        wk = {c: cases[c] for c in missing}
+        wchunk, wi = 10, 0
+        while wi < len(missing):
+            part = missing[wi:wi + wchunk]
+            cond = " OR ".join(f"{ident} LIKE '%{c.replace(chr(39), chr(39) * 2)}%'" for c in part)
+            j, _why = http(url + "/query", {"where": cond, "outFields": ident, "returnGeometry": "true",
+                                            "outSR": str(CANON_SRID), "f": "json"}, method="POST")
+            if j is None or esri(j) or j.get("exceededTransferLimit"):
+                if len(part) > 1:
+                    wchunk = max(1, len(part) // 2)
+                    continue
+                errors += 1   # one identity that cannot be asked: it stays unreturned, and is counted
+                wi += 1
+                continue
+            for ft in j.get("features") or []:
+                sk = wk.get(str((ft.get("attributes") or {}).get(ident)).strip())
+                if sk is not None:
+                    feats.append((sk, ft))
+                    ws_found += 1
+            wi += len(part)
+        if ws_found:
+            say(f"  {rid} whitespace fallback", f"{ws_found} feature(s) found for keys the exact query missed")
     # A registry-wide acquisition has no originating shard, and `lit(None)` would write
     # the literal string 'None' into a char(3) column rather than SQL NULL - i.e. a
     # fabricated provenance value that looks like a ZIP3. Emit NULL instead.

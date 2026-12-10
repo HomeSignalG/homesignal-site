@@ -108,7 +108,7 @@ async function open(width, height, embed) {
         body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
     return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
   });
-  await page.goto(base + '/homesignalmap.html?' + (embed ? 'embed=1&' : '') + 'zip=78617', { waitUntil: 'domcontentloaded' });
+  await page.goto(base + '/development-map.html?' + (embed ? 'embed=1&' : '') + 'zip=78617', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Array.isArray(window.__HS_SITES), null, { timeout: 30000 });
   await page.waitForTimeout(700);
   return page;
@@ -184,8 +184,8 @@ for (const [w, h] of [[868, 520], [868, 720], [358, 620], [868, 400], [358, 300]
   ok(clicked.status.onScreen && clicked.type.onScreen && clicked.reg.onScreen,
     '2f ...and the panel survives that too');
   // The controls are not merely present — they are the real ones, with their chips.
-  ok(clicked.chips.status === 4 && clicked.chips.type === 7 && clicked.chips.reg === 3,
-    '2g the panel still carries its 4 status / 7 type / 3 regulatory controls (Regulatory facilities + State cleanup sites, 2026-10-21 + Water rights filings, 2026-10-29)',
+  ok(clicked.chips.status === 4 && clicked.chips.type === 11 && clicked.chips.reg === 3,
+    '2g the panel still carries its 4 status / 11 type (7 core + 4 extra) / 3 regulatory controls (Regulatory facilities + State cleanup sites, 2026-10-21 + Water rights filings, 2026-10-29)',
     JSON.stringify(clicked.chips));
   await page.context().close();
 }

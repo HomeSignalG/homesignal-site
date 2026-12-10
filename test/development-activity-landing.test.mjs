@@ -74,8 +74,8 @@ ok(!/(^|\n)\s*(html|body|\.page|\.block|\.mbtn|\.wchip|\.field|\.btn)\s*[{,]/.te
 console.log('--- 2. the 100726 revision copy and the existing price ---');
 const COPY = [
   'HomeSignal Development Activity',
-  'See what’s being proposed, approved, and built around a property — before it surprises your client.',
-  'HomeSignal gives real-estate professionals a sourced view of Development Activity around a property, organized by Type and Stage.',
+  'See what’s being proposed, approved, and built around a property.',
+  'HomeSignal gives you a sourced view of Development Activity around a property, organized by Type and Stage.',
   'You know what’s there. HomeSignal shows you what’s changing.',
   'View a sample report →',
   'Click Type or Stage',
@@ -182,7 +182,7 @@ ok(!hrefs.some((h) => /checkout|lemonsqueezy|stripe|subscribe/i.test(h)) && href
 ok(!/HS\.requireAuth|HS\.openAuth|signin=1/.test(noComments), 'the landing page itself never opens sign-in; the Billing card does');
 // sitemap.xml is not a link a visitor follows: it is judged by the sitemap tripwire below.
 const otherSources = ['index.html', 'about.html', 'contact.html', 'how-it-works.html', 'privacy.html', 'terms.html', 'dashboard.html', 'alerts.html',
-  'development.html', 'properties.html', 'property.html', 'reports.html', 'community.html', 'homesignalmap.html', 'partials/shell.html', 'shell.js',
+  'development.html', 'properties.html', 'property.html', 'reports.html', 'community.html', 'development-map.html', 'partials/shell.html', 'shell.js',
   'scripts/gen_zip_pages.py', 'lib/community-page.js'];
 const linkedFrom = otherSources.filter((f) => { try { return read(f).includes(PAGE); } catch (e) { return false; } });
 ok(shipped, 'DEPLOYED (founder, 2026-09-29): the page is in the scripts/stage_site.py allowlist, so it publishes');
@@ -214,7 +214,7 @@ ok(homeLinks.length === 1 && /id="homeEnterpriseCta"/.test(homeLinks[0]) && />Ex
 const shellPrimary = shellLinks.filter((l) => /data-nav="enterprise"/.test(l));
 const shellSub = shellLinks.filter((l) => /data-sub="overview"/.test(l));
 ok(shellLinks.length === 2 && shellPrimary.length === 1 && shellSub.length === 1
-   && /<a\s+href="development-activity\.html"[^>]*>[\s\S]{0,80}?Enterprise<\/a>/.test(shellSrc),
+   && /<a\s+href="development-activity\.html"[^>]*>[\s\S]{0,80}?Reports<\/a>/.test(shellSrc),
   'v3 the shell links it twice: the "Enterprise" primary item and the dropdown\'s "Enterprise overview"', shellLinks);
 ok(inSitemap, 'LISTED: the page is in the sitemap generator\'s static list (scripts/gen_sitemap.py STATIC)', { inSitemap });
 ok(!/data-commerce[^>]*>[\s\S]*?id="daEnterprise"[\s\S]*?<\/div>/.test(markup.replace(/<div data-commerce[^>]*>[\s\S]*?<\/span>\s*<\/div>/g, '')),

@@ -16,6 +16,15 @@ name: verify-communities
 # modeled under the wrong state renders perfectly, it just inherits a foreign state's
 # government. See docs/cross-state-zip-root-defect.md.
 
+# LOAD LIMITS (founder, 2026-12-04). A push-triggered full walk (run 47383084065) made ~300,000 requests to production from one
+# runner in two hours and coincided with the database timeouts. So:
+#   * there is NO push trigger: a merge to main no longer starts a walk;
+#   * a pull request, or a manual dispatch, runs a CAPPED sample (job verify-capped, 20-minute bound);
+#   * the nightly job (verify-full) walks ONE ROTATING QUARTER of the ZIPs (position mod 4 == day-of-year mod 4) plus a fixed
+#     canary set of ~100 ZIPs (every state, every page type) in every run, so every ZIP is walked once every four nights;
+#     est. 3,260 pages x (2.0 s page + 1.5 s pause) / 3 workers = about 64 minutes, inside the 75-minute bound;
+#   * a manual dispatch with full=true walks EVERY ZIP (about 4 hours at 3 workers, so its bound is 300 minutes);
+#   * a newer run of the same kind cancels an older one, per job, so runs never stack up against production.
 on:
   workflow_dispatch:
     inputs:
@@ -23,10 +32,13 @@ on:
         description: 'Optional: scope to one county (e.g. "Salt Lake")'
         required: false
         default: ''
+      full:
+        description: 'true = walk every ZIP page (the nightly job). Default: capped sample.'
+        required: false
+        default: ''
   schedule:
-    - cron: '17 13 * * *'   # daily 13:17 UTC — catches regressions after any deploy/data change
-  push:
-    branches: [main]
+    - cron: '17 9 * * *'   # daily 09:17 UTC = 01:17 PST / 02:17 PDT, 04:17 EST. After the 02:00-08:55 UTC change-observation window; before the US morning.
+  pull_request:
     paths:
       - 'community.html'
       - 'config.js'
@@ -38,12 +50,14 @@ on:
       - '.github/workflows/verify-communities.yml'
 
 jobs:
-  verify:
+  verify-capped:
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.event.inputs.full != 'true') }}
     runs-on: ubuntu-24.04   # ubuntu-latest became 26.04 (2026-10-27); Playwright 1.56 cannot install chromium there
-    # Bound added 2026-08-02: an unbounded job inherits GitHub's 6-HOUR default, which is how
-    # verify-geocodes burned 11 consecutive 6 h cancellations on an account previously halted
-    # at $0. Measured max successful run: 42.8 min -> bound 120.
-    timeout-minutes: 120
+    # An unbounded job inherits GitHub's 6-HOUR default (verify-geocodes burned 11 consecutive 6 h cancellations in 2026-08).
+    timeout-minutes: 20
+    concurrency:
+      group: verify-communities-capped-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,4 +72,60 @@ jobs:
           # instead of the site's own pages. Same change as verify-zip-pages-live (#1980).
           SITE_BASE: https://jodytracks.com
           COUNTY: ${{ github.event.inputs.county }}
+          # Capped sample: the first 150 ZIPs in the script's own order (deterministic, the same pages each run).
+          SAMPLE: '150'
+          CONCURRENCY: '2'
+          DELAY_MS: '1500'
+        run: node scripts/verify-communities.mjs
+
+  verify-full:
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.full == 'true') }}
+    runs-on: ubuntu-24.04
+    # Nightly rotating quarter: 75 (estimate ~64 min; measured basis: the 2026-12-04 21:28Z full walk took 53 min at concurrency 8,
+    # about 2.0 s per page per worker). Manual full=true: 300, because a whole walk at 3 workers + 1.5 s pause is about 4 hours.
+    timeout-minutes: ${{ github.event_name == 'schedule' && 75 || 300 }}
+    concurrency:
+      group: verify-communities-full
+      cancel-in-progress: true
+    steps:
+      # Quiet window (scheduled runs only): a run that starts outside 09:00-10:30 UTC skips the walk and ends successfully.
+      # 09:00 is after the 02:00-08:55 change-observation window; 10:30 leaves room to finish a ~64 min walk by about 11:35.
+      # Manual full=true is exempt. A skipped night leaves that quarter and the canary unwalked (see the PR description).
+      - name: Quiet-window check
+        id: window
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          NOW=$(date -u +%H:%M); MIN=$((10#$(date -u +%H) * 60 + 10#$(date -u +%M)))
+          QUARTER=$(( 10#$(date -u +%j) % 4 ))
+          if [ "$EVENT" = "schedule" ] && { [ "$MIN" -lt 540 ] || [ "$MIN" -gt 630 ]; }; then
+            echo "skipped: outside quiet window (started ${NOW}Z, window 09:00-10:30Z, quarter ${QUARTER} of 4 not walked)"
+            echo "::warning title=verify-communities skipped::Started ${NOW}Z, outside 09:00-10:30Z. Quarter ${QUARTER} (day-of-year mod 4) and the canary were NOT walked."
+            echo "### verify-communities nightly SKIPPED: outside quiet window" >> "$GITHUB_STEP_SUMMARY"
+            echo "Started ${NOW}Z (window 09:00-10:30Z). Quarter ${QUARTER} and the canary set were not walked." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.window.outputs.skip != 'true'
+        uses: actions/checkout@v4
+      - if: steps.window.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright (chromium)
+        if: steps.window.outputs.skip != 'true'
+        run: npm init -y >/dev/null 2>&1 && npm i -D playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium
+      - name: Verify community pages
+        if: steps.window.outputs.skip != 'true'
+        env:
+          # The Jody origin (docs/brand/brand-contract.v1.json, current_identity jody). homesignal.net now
+          # 301s here; the walk follows redirects, but it then measured a redirect hop and a foreign host
+          # instead of the site's own pages. Same change as verify-zip-pages-live (#1980).
+          SITE_BASE: https://jodytracks.com
+          COUNTY: ${{ github.event.inputs.county }}
+          SAMPLE: '0'          # 0 = every ZIP page (when ROTATE is empty)
+          ROTATE: ${{ github.event_name == 'schedule' && 'quarter' || '' }}   # nightly: one rotating quarter + the canary set; manual full=true: everything
+          CONCURRENCY: '3'
+          DELAY_MS: '1500'     # pause after each page, per worker
         run: node scripts/verify-communities.mjs

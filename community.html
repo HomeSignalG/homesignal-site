@@ -7,7 +7,7 @@
 <title>HomeSignal — Activity</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://qwnnmljucajnexpxdgxr.supabase.co wss://qwnnmljucajnexpxdgxr.supabase.co; frame-src 'self'; child-src 'self'; form-action 'self'">
 <link rel="stylesheet" href="layout.css?v=0a9f8b10">
-<link rel="stylesheet" href="app.css?v=a6a760af">
+<link rel="stylesheet" href="app.css?v=409c0e59">
 </head>
 <body data-nav="explore" data-explore="activity">
 <template id="hs-content"><div class="page" id="commPage"></div></template>
@@ -21,20 +21,23 @@
      rather than an absence sentence. Without this file both fail CLOSED (outcome 'unavailable',
      no absence claim, no sentence) — so it is loaded, not depended on silently. -->
 <script src="lib/zip-authoritative.js?v=20261029a"></script>
-<script src="lib/data.js?v=4033ae3a"></script>
-<script src="lib/topic-prefs.js?v=fe87d99b"></script>
-<script src="lib/templates.js?v=7373e258"></script>
+<script src="lib/data.js?v=a09f47cd"></script>
+<script src="lib/topic-prefs.js?v=d6564e56"></script>
+<script src="lib/generated/source-notes.js?v=d664d5de"></script>
+<script src="lib/templates.js?v=142b24fd"></script>
 <script src="lib/impact.js"></script>
 <!-- lib/project-type.js — the canonical Development Type (pure: no DOM, no map runtime, no
      network). The Development & Growth cards read HS.canonicalProjectType from it for their
      Type badge: the SAME classifier Map 1 draws with. lib/map.js is NOT loaded here and must
      not be (test/zcta-boundary-reader.test.mjs §5a). Loaded by scripts/gen_zip_pages.py too. -->
-<script src="lib/project-type.js?v=852af398"></script>
+<script src="lib/project-type.js?v=3d3751bf"></script>
 <script src="lib/premium-waitlist.js?v=3cb9baaf"></script>
 <script src="lib/community-request.js?v=e1d9c7d7"></script>
-<script src="shell.js?v=4fa4fbd4"></script>
+<script src="shell.js?v=92aa00b7"></script>
 <script src="lib/gov-notice-copy.js"></script>
+<script src="lib/coverage-copy.js"></script>
 <script src="lib/water-rights.js?v=add4200a"></script>
-<script src="lib/community-page.js?v=97633cae"></script>
+<script src="lib/project-page-link.js?v=20261126a"></script>
+<script src="lib/community-page.js?v=1c130aa4"></script>
 </body>
 </html>

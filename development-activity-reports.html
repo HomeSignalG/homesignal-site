@@ -424,7 +424,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
 <header class="sitebar">
   <div class="in hs-container">
     <a class="sb-brand" href="index.html"><span class="sb-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></span><span>Home<span>Signal</span></span></a>
-    <nav class="sb-nav" aria-label="HomeSignal site"><a href="index.html">Explore</a><a href="properties.html">My Places</a><a href="development-activity.html" aria-current="page">Enterprise</a></nav>
+    <nav class="sb-nav" aria-label="HomeSignal site"><a href="index.html">Explore</a><a href="properties.html">My Places</a><a href="development-activity.html" aria-current="page">Reports</a></nav>
     <div class="sb-acct">
       <!-- Report usage is ACCOUNT STATUS, not page content: the trial function's own words and the one plan action, here in the account zone. -->
       <section id="trial" aria-live="polite">
@@ -637,10 +637,10 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     <div class="auth-toggle" id="auth-back-wrap" style="display:none;"><button type="button" class="auth-link" id="auth-back-link">Use a different email</button></div>
   </div>
 </div>
-<script src="lib/project-type.js?v=852af398"></script>
-<script src="lib/da-report-view.js?v=ecb62e6c"></script>
+<script src="lib/project-type.js?v=3d3751bf"></script>
+<script src="lib/da-report-view.js?v=ace205d5"></script>
 <script src="lib/da-report-compare.js?v=a97e336e"></script>
-<script src="lib/share-modal.js?v=971e0041"></script>
+<script src="lib/share-modal.js?v=75133599"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
 // ============================================================================
@@ -1588,7 +1588,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
       var until = dateWords(body.expires_at);
       shareSay('Client link made.', false);
       $('share-link').value = link;
-      $('share-note').textContent = 'Send this link to your client. Anyone who has it can read this report' + (until ? ', until ' + until : '') + '. Your client link is displayed only once. If you lose it, select Share with Client to generate a new link.';
+      $('share-note').textContent = 'Send this link to your client. Anyone who has it can read this report' + (until ? ', until ' + until : '') + '. Your client link is displayed only once. If you lose it, you can generate a new link by selecting Share with Client.';
       $('share-copy').textContent = 'Copy link';
       $('share-new').hidden = false;
       refreshShares();

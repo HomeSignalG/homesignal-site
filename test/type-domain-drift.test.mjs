@@ -149,23 +149,29 @@ const UNCHANGED = [
   // column B1_PER_SUB_TYPE; that filter moved to extra_where and the Type now comes from GENERAL_TYPE
   // through type_map. Its five baseline values (Fire Protection, MEP, Plans Examination, Sign,
   // Special) were work types, so they left the baseline with it: 123 -> 118.
-  ok(WHITELISTED.length === 12,
-    `D1 the include_types fleet is the expected 12 entries (${WHITELISTED.length})`,
+  // 12 -> 13 on 2026-12-04: hawaii-county-building-permits-extract joined (csv; scope whitelist that drops the four
+  // trades scopes, which are its seeded baseline: 118 -> 122).
+  // 13 -> 14 on 2026-12-05: spokane-county-permits-xls joined (csv; permit-type allowlist, its 49 dropped spellings
+  // are the seeded baseline: 122 -> 171).
+  // 14 -> 15 on 2026-12-07: clark-county-active-dev-permits gained include_types when it was repointed to the full
+  // ProposedDevelopments_PublicView layer (Pre-Application Conference and Post Decision are its seeded baseline: 171 -> 173).
+  ok(WHITELISTED.length === 15,
+    `D1 the include_types fleet is the expected 15 entries (${WHITELISTED.length})`,
     WHITELISTED.map((e) => e.registry_id).join(', '));
   const applies = WHITELISTED.filter(typeDriftApplies);
   ok(applies.length === WHITELISTED.length,
-    'D2 every whitelisted entry resolves a single type column, so all 12 are checkable',
+    'D2 every whitelisted entry resolves a single type column, so all 15 are checkable',
     WHITELISTED.filter((e) => !typeDriftApplies(e)).map((e) => e.registry_id).join(', '));
 
   const seeded = WHITELISTED.filter(hasBaseline);
-  ok(seeded.length === 11,
-    `D3 11 entries carry a seeded baseline (${seeded.length})`, seeded.map((e) => e.registry_id).join(', '));
+  ok(seeded.length === 14,
+    `D3 14 entries carry a seeded baseline (${seeded.length})`, seeded.map((e) => e.registry_id).join(', '));
   const pending = WHITELISTED.filter((e) => !hasBaseline(e)).map((e) => e.registry_id).sort();
   ok(JSON.stringify(pending) === JSON.stringify(['san-diego-approved-permits']),
     'D4 …and exactly the one that could not be enumerated is BASELINE NOT ESTABLISHED',
     JSON.stringify(pending));
   const total = seeded.reduce((s, e) => s + e.observed_types_unreviewed.length, 0);
-  ok(total === 118, `D5 118 values are recorded observed-not-fetched (${total})`);
+  ok(total === 173, `D5 173 values are recorded observed-not-fetched (${total})`);
 
   // A baseline value that is ALSO whitelisted would be a contradiction: fetched and unfetched.
   // VERBATIM on the baseline side, trimmed on the config side — the connector's own asymmetry.

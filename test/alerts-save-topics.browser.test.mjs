@@ -163,8 +163,8 @@ ok(Array.isArray(a.p_subscriptions) && a.p_subscriptions.some(s => s.topic === C
 ok(a.p_email === 'resident@example.com', '3d as the account that just signed in', a.p_email);
 ok(page.url() === base + LANDING, '3e the page did NOT navigate: ?zip= is intact', page.url());
 ok(await page.locator('#tmDone').isVisible()
-   && /You'll be alerted about 1 government notices topic/.test(await page.locator('#tmDoneMsg').textContent()),
-  '3f the picker says the alerts were saved', await page.locator('#tmDoneMsg').textContent());
+   && (await page.locator('#tmDoneMsg').textContent()) === 'Saved. Alerts start only if verified coverage is added.',
+  '3f the picker says it was saved, and promises no delivery for Government Notices', await page.locator('#tmDoneMsg').textContent());
 ok(!(await page.locator('#authModal').isVisible()), '3g the sign-in closed itself');
 const iVerify = F.log.findIndex(e => e.kind === 'verify');
 const iSave = F.log.findIndex(e => e.kind === 'rpc' && e.name === 'signup_complete');
@@ -179,10 +179,10 @@ await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base
 // The new account's onboarding covers the page, so call the header button's own handler.
 ok(await page.getAttribute('#hs-share', 'onclick') === "HS.openModal('shareModal')", '4 the header Share button opens #shareModal');
 await page.evaluate(() => HS.openModal('shareModal'));
-await page.waitForFunction(() => document.querySelectorAll('#shareGrid .sopt').length === 12, null, { timeout: 5000 }).catch(() => {});
+await page.waitForFunction(() => document.querySelectorAll('#shareGrid .sopt').length === 14, null, { timeout: 5000 }).catch(() => {});
 ok(await page.locator('#shareModal').isVisible(), '4a Share opens the site Share box');
 const targets = await page.$$eval('#shareGrid .sopt', (els) => els.map((e) => e.lastChild.textContent.trim()));
-ok(targets.length === 12 && targets[0] === 'Copy link' && targets[11] === 'LinkedIn', '4b it lists the 12 share targets', targets);
+ok(targets.length === 14 && targets[0] === 'Copy link' && targets[13] === 'LinkedIn', '4b it lists the 14 share targets', targets);
 ok((await page.textContent('#shareUrl')).includes('alerts.html?zip=97702'), '4c it shares this page', await page.textContent('#shareUrl'));
 await page.evaluate(() => document.querySelector('#shareGrid [data-hs-copy]').click());
 ok((await page.evaluate(() => navigator.clipboard.readText())).endsWith('/alerts.html?zip=97702'), '4d Copy link copies this page');

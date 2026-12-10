@@ -13483,3 +13483,159 @@ section / tax lots its own request text names to the county's public Taxlots Fea
   its map disclaimer says the data is for context only and may not reflect the latest information. No written prohibition on commercial use of the
   service was found. The connector reads only the lot key and centroid for the few lots a case names (no owner or mailing fields, no bulk copy).
   robots.txt: the `*` group sets Crawl-delay 10 and does not disallow the case pages, so requests to the county host are spaced 10 s apart.
+
+## BOULDER COUNTY ACCELA APPLICATIONS (2026-11-19) — `boulder-county-accela-applications` prepared (NOT deployed)
+
+Boulder County's own ArcGIS Server, `PLANNING/OP_Accela_Point` MapServer layer 0 (point, WGS84): 277,404 rows, newest ApplicationDate 2026-11,
+Planning 81,301 + Building 146,438 rows. **UNINCORPORATED Boulder County only. It is not a municipal feed** for Longmont, Lafayette, Louisville,
+Superior, Broomfield or the City of Boulder, and the registry label says so. Whether the layer holds any municipal-jurisdiction rows is unverified
+(sampled rows were unincorporated addresses).
+- **Scope:** a 28-value `DocketType` whitelist (new residences and commercial buildings, additions, ADUs, deconstruction, site-plan, special-use,
+  subdivision, variance, floodplain and grading cases, small-cell wireless). Roofing, mechanical, electrical, plumbing and window permits are out.
+- **Vocabulary:** `DocketType` and `ApplicationStatus` are verbatim live groupBy output (pg_net, Planning + Building rows since 2025-11-19). 71 statuses
+  are bucketed; those whose meaning the county does not state (Mapped, Final Balance Due, Post Approval, Transfer to Building) are `exclude`.
+- **Record link:** `Link` (Accela CapDetail) per record; planning cases also carry `DocketLink`. Not HTTP-fetched.
+- **Not yet done:** a dry run through the deployed engine; the county's terms of use / copyright text for the service (the read was not completed); an
+  Accela-portal check of the status meanings. Test: `test/boulder-county-accela-connector.test.mjs` (real captured rows in `fixtures/boulder-county/`).
+
+**Other Colorado sources probed 2026-11-19 (none wired):**
+- **CDOT:** `dtdapps.coloradodot.info` answered HTTP 522 from Postgres (pg_net); an ArcGIS Hub search found no CDOT project layer. Needs a runner probe.
+- **Louisville:** `Planning/Current_Case_Tracking` (26 cases) is stale, newest hearing 2018. `Energov/Energov_View` is address points only.
+- **Lafayette:** the city's ArcGIS org lists no permit or planning layer. **Superior:** only zoning and future-land-use layers (Willdan org).
+- **Longmont, Broomfield:** no official permit layer found in a Hub search; the guessed GIS hosts did not resolve or timed out. Needs a rendered-portal probe.
+
+### Boulder County Accela: dry run, report path and the 365-day window (2026-11-19)
+- **Dry run:** the connector's own query for the ZIP 80501 envelope (pg_net against the live layer, 9-docket subset) returned 7 features, every one with a geometry and a per-record `Link`; newest ApplicationDate 2026-09-21; the dockets and statuses in the sample all map. Source terms: the service publishes an empty `copyrightText`, no written restriction was found on the service; the county's GIS disclaimer page was not read.
+- **Path to the Development Activity Report:** registry entry → `get-address-report` ZIP refresh (needs a deploy) → `development_reports.sites` → `app_refresh_zip` → `app_projects` (`registry_id`, `record_url` becomes `source_ref`, both required by the report) → N5 generation (daily) → `n5_projects_within_radius` → report. The generated publisher file was stale and is regenerated here, or the report would print no agency for this source.
+- **Window finding:** the report keeps an approved or proposed record of any age, but acquisition keeps `ApplicationDate` within 365 days. Measured on the live layer: 364 `New Residence` applications older than a year still read "Permit Issued", and 5,337 whitelisted applications older than a year sit in a proposed- or approved-type status (many are old approvals that are not active). The window needs a founder decision before deploy.
+- **Longmont (city's own server):** `pwnrmaps.ci.longmont.co.us/arcgis_public/rest/services/PLANNING/Planning_Map_2025/FeatureServer/10` "Active Developments", 212 polygons, last edited 2026-11-13. Statuses are opaque codes (A, DR, PH, R, UC, W) with no published legend found; `Submittal_Date` is a string; `Website_URL` is mostly null. Not wired until the city's legend is verified.
+- **CDOT `open_data_sde` layers 24 (18,625 lines) and 25 (1,315 points):** reachable and standard ArcGIS, but 1,289 of 1,315 points have a blank `SAPPROJECTSTATUS` (the rest "X"), no per-record link, and only edit dates. A lifecycle would have to come from the `CURR_STIP` flag (the KDOT STIP precedent). Not wired; needs a ruling.
+- **Louisville:** the "current developments" page links an ArcGIS Experience titled "Louisville Timeline", not an application layer. **Broomfield:** the Planning page links a Google My Map and a Bang-the-Table-style hub, no data service. **Lafayette:** the portal page links only to permit forms. **Superior:** the page answers HTTP 403 to automated requests (not worked around).
+
+### Boulder County Accela: status-based window, rights, and sibling findings (2026-11-19)
+- **Window (founder decision, 2026-11-19):** `recency_expr` keeps applications from the last 365 days OR older ones (back to 2021-01-01) whose status is still open or pending (under review, incomplete, public review, BOCC hearing, issued/approved). Withdrawn, void, denied, held, expired and superseded statuses are excluded by `status_to_bucket`. An old "Permit Issued" is Approved, never read as construction under way. The report's 90-day change rule is unchanged.
+- **Rights:** Boulder County's Open Data Terms of Use allow copying and adapting with attribution and disclaim warranty; the Map Disclaimer is an accuracy disclaimer. Neither forbids commercial or automated use. Under the national source policy no approval is needed; the dataset is labelled "Boulder County, Colorado (unincorporated areas only; not municipal)".
+- **Longmont Active Development Log (layer 10, not yet wired):** the layer's coded-value domain gives DR Development Review, NM Neighborhood Meeting, PH Public Hearing, A Approved, UC Under Construction, W Withdrawn, D Denial, R Resubmittal. Polygon geometry, string `Submittal_Date`; integration is next.
+- **CDOT STIP layers 24/25 (not wired):** the meaning of `CURR_STIP` is not documented (no domain, blank descriptions, values only "X" or blank) and the line dataset is listed CC BY-SA 4.0. Not wired until CDOT states the field meaning.
+
+### Update 2026-11-19 (later): no date floor, POST proof, attribution, Longmont wired
+- **Boulder County window:** the fixed 2021-01-01 floor is removed. `recency_expr` is "filed in the last 365 days OR status is open/pending"; acquisition is bounded by the ZIP envelope, the verified status list and 1,000-row pagination. The 28-docket query is sent by the connector as a form POST (`arcgis.ts` switches past 1,900 characters); `test/boulder-county-accela-connector.test.mjs` asserts the POST body carries all 28 dockets and the window. The earlier GET failure was only the probe's, not the connector's.
+- **Attribution and terms applicability:** `source-attribution.json` + `docs/corporate-output-boulder-county-accela-2026-11-19.md`.
+- **Longmont `longmont-active-development` (layer 10):** wired. Codes from the layer's domain: DR/NM/PH/R proposed, A/UC approved, W/D excluded; polygon centroid pins; `Website_URL` is empty on all 212 rows, so the link is the City's Active Development Map page at dataset precision. Test: `test/longmont-active-development-connector.test.mjs`.
+- **CDOT:** held (CURR_STIP undefined; CC BY-SA 4.0 ShareAlike unresolved).
+- **EPA retrieval failures:** handed to homesignal-ingest#1148.
+- **Verification status:** offline (shipped connector, fixtures, registry tests). Production verification needs the `get-address-report` deploy, a ZIP refresh and the next N5 generation; not done, and not deployed.
+
+### City of Boulder permits are a city source, not county coverage (2026-11-19)
+- **What changed:** `boulder-construction-permits` now carries a registry `scope_note`, generated into `source-publishers.generated.json` and into every report's coverage note (`coverage.source_scope_notes`, printed by the report view as "Source scope"). The wording is: "This source contains City of Boulder permits only. It does not establish permit coverage for Lafayette, Louisville, Superior, or unincorporated Boulder County. Coverage for those areas, if available, depends on separate sources."
+- **What did not change:** the `{CO, Boulder}` coverage gate, the `OriginalZip` ZIP filter, the `jurisdiction` label, routing, adapters and stored records. The statement is not a limitation and does not change a report's coverage state.
+- **When it shows:** for any report where the source listed a record, where the spatial read found one of its keys, or where its declared county covers the subject's verified county. So a Lafayette or Louisville ZIP page reads it even though the Boulder source listed nothing there.
+- **`docs/decision-evidence-coverage-2026-09-20.json`:** a dated measurement artifact. It records `jurisdiction: "City of Boulder"` and `counties: 1` (the entry's declared county gate), makes no countywide claim, and is deliberately not rewritten. `counties: 1` means one declared county, not countywide permit coverage.
+- **Verification level:** local and fixture-based (`test/boulder-permit-scope-note.test.mjs`: shipped engine + shipped view on synthetic inputs for a Boulder ZIP 80302 and a Lafayette ZIP 80026, plus Denver and no-county controls). Live permit extraction, freshness, the deployed engine and production routing are NOT verified. Takes effect only after `get-address-report` is deployed; it must be deployed and confirmed before any BOLO ZIP refresh.
+
+### Coverage limits of the Boulder County and Longmont sources (2026-11-19)
+- **Boulder County Accela** covers UNINCORPORATED Boulder County only. It is not municipal coverage for the City of Boulder, Longmont, Lafayette, Louisville, Superior or Broomfield. The registry's county scope ("CO / Boulder") lets the connector run for a ZIP; it does not establish verified countywide permit coverage.
+- **Longmont Active Development** covers the City of Longmont's municipal jurisdiction, which spans Boulder and Weld counties (hence both county scopes). Its link is the City's Active Development Map page, labelled dataset-level; no per-record link exists.
+- **Limitation:** the existing scope mechanism is the county gate plus the ZIP envelope (`spatial_zip_radius_mi`). ZIP boundaries are not municipal jurisdiction boundaries, so a record is shown only where it has its own pin, and neither source proves coverage of a whole ZIP or city. Authoritative jurisdiction-boundary verification is assigned to Phase 2 of the coverage-policy session.
+- **Classification:** both are `local_permit_planning`. `source_class` is deferred to the Phase 1 coverage-policy PR; no new registry field is added here.
+- **Post-merge sequence (needs founder approval at each production step):** (1) merge #3052; (2) deploy `get-address-report` (`deploy-edge-functions.yml`, main); (3) refresh the BOLO ZIPs 80301-80305, 80310, 80501, 80503, 80504, 80026, 80027, 80020, 80021, 80023, 80516 through the rolling refresh or a targeted dispatch; (4) let the daily N5 generation complete (`n5_map1_build` healthy, new generation ACTIVE); (5) in real Development Activity Reports, verify Boulder County records (per-record `boco.org` Accela links, unincorporated label, attribution) and Longmont records (dataset-level link, stage words DR/PH/R proposed, A/UC approved), geographic scope and coverage disclosures.
+
+### Boulder County Accela: one rolling 365-day window, no status exception (2026-11-20, founder decision)
+- **Supersedes** the "status-based window" described in the 2026-11-19 sections above. Those sections are left as the dated record.
+- **Rule:** every Boulder County record is read only when `ApplicationDate` is within the last 365 days (`recency_days: 365` and the engine's default `ApplicationDate >= DATE '{cutoff}'`, cutoff = now - 365 x 86,400,000 ms, UTC date). There is no status-based exception and no fixed historical date. The registry's `recency_expr` was removed.
+- **What the rule history was:** the first commits used the 365-day window alone. A later commit added a fixed `2021-01-01` floor (never an established rule; the founder called it unauthorized). The next removed the floor but let a status list bypass the date window entirely, which admitted approved and final decisions of any age (measured in the stored rows for 80301-80305, 80501 and 80503: 5,435 approved rows older than 365 days against 164 recent).
+- **Older applications are excluded from this current-activity report, including those with pending statuses. They are not declared inactive or completed.** There is no historical section.
+- **Disclosure** (registry `scope_note`, printed by the report as "Source scope"): "Boulder County records shown are applications filed within the last 365 days. Older applications are excluded, including those with pending statuses, so this report is not a complete inventory of ongoing projects. County record statuses do not confirm that construction is underway." Geographic coverage wording is separate and unchanged (the jurisdiction label and the City of Boulder scope note).
+- **Stored rows are not changed by this edit.** Rows already saved from the earlier rule stay in `development_reports` / `app_projects` until their ZIP is refreshed under the new rule. Any removal of stored rows, refresh or generation is a separate, founder-approved production step and is not part of this change.
+- Tests: `test/boulder-county-accela-connector.test.mjs`, `test/boulder-permit-scope-note.test.mjs`.
+
+## SUBSCRIBER-ZIP PERMIT SOURCE AUDIT (2026-12-03)
+
+Scope: subscriber ZIPs with no working local permit feed. Probed from a GitHub runner (the sandbox has no egress); GET only, no logins.
+Wired: **96740 Kailua-Kona (Hawaiʻi County)**, two ArcGIS entries. Nothing else qualified. The source ledger
+(`docs/source-ledger/`) is frozen at the 2026-11-19 snapshot, so these findings live here, not in the ledger.
+
+| ZIP | Source | Result |
+|---|---|---|
+| 96740 | `hawaii-county-special-permits` (Special_Permits FeatureServer/25), `hawaii-county-final-subdivisions` (Final_Subdivisions FeatureServer/10) | WIRED. Connector dry-run on a runner for 96740 (5 mi scope): Special Permits fetched 5 / emitted 5, Final Subdivisions fetched 14 / emitted 14, 0 quarantined, 0 unmapped statuses, 0 missing record links. |
+| 07001 | NJ DCA Socrata `w9se-dmra` | Not wired: no ZIP or coordinates, so a township-level filter cannot place a record on a ZIP page; dataset carries junk dates. |
+| 85755 | Pima Development Permits layer / perm_all; Tucson feeds | Not wired: no qualifying records for the ZIP in the window; the ZIP's pinned centre sits at the ZIP edge, so the Tucson 3 mi scope reaches little of it. |
+| 46124 | Johnson County IN portals (jcmaps.org, Edinburgh planning page) | Not wired: jcmaps.org unreachable from the runner; no ZIP-matching layer found. |
+| 55024 | Dakota County / MN Geospatial Commons, Farmington ePermits | No automatable source (permit search needs a login; not bypassed). |
+| 48854 | Mason / Ingham | No automatable source found. |
+
+Caveats on the 96740 entries (unverified or inferred):
+- `file_date_kind: "hearing"` for Special Permits is inferred from sibling layers naming the date HEARING_DA; the connector ignores `file_date_label`.
+- Special Permit dates are M/D/YYYY text, so the window is applied by PERMIT_NO year prefix (`>= 2025000000`); 85 of 136 in-ZIP rows have unparseable dates and stay dateless.
+- Special Permits type is free text (unclassified); Final Subdivisions has an opaque id as title and the generic Development type. No license is stated on either item.
+
+## COLORADO CHIP-COVERAGE PASS (2026-12-03, session 36 follow-up)
+
+Branch `claude/gifted-mccarthy-030wqb`. Registry-only change; no deploy, no production write. Scorecard: `docs/colorado-zip-chip-scorecard-2026-12-03.csv`
+(`projected_*` columns are a PROJECTION from live source rows assigned by ZCTA polygon, not a measured serving result).
+- **Added (3, none deployed; engine fetch from the edge runtime NOT VERIFIED):** `centennial-active-development-permits` (212 in-window rows),
+  `centennial-active-development-plans` (80), `jefferson-county-co-planning-zoning-permits` (607). Receipts are in each entry's `_receipts`.
+  Source limits: Centennial = city limits only; Jefferson = unincorporated county only.
+- **Probed, not added:** Loveland `High_Value_BPs` (services1.arcgis.com/d4MV7N9xmuHYbLrF, 35 rows, 2023-10-17..2026-10-06, no status field, empty description,
+  $1M+ permits only, cadence unverified); Greeley/Evans (published GIS terms, see the leads file); Erie, El Paso County Planning, Arvada (no usable date); El Paso ROW (noise);
+  CDOT dtdapps Projects (no status or real dates).
+- **Not used (cost/login):** Pikes Peak Regional Building Department tab-delimited permit reports (Premium web account, $19.95/mo) and commercial aggregators (PermitStack, Builty, ContractorRecords). Full lead log: `docs/colorado-source-leads-2026-12-03.md`.
+- **No feed found via ArcGIS Online search:** Windsor (only bike/golf-cart/safe-routes layers), Frederick, Larimer County (parcel layers only), school-construction, Colorado DWR.
+
+### COLORADO CHIP-COVERAGE PASS, ROUND 2 (2026-12-03)
+- **Added (1, not deployed):** `timnath-development-applications` (25 rows, AppDate dated). `loveland-current-development-activity` was added and then REMOVED 2026-12-04: its own service metadata says "Not for public use outside of the city." Receipts are in each entry's `_receipts`.
+- **Jefferson layer terms recorded (2026-12-03):** layer copyrightText empty, service `useLimit` empty, no credit line, no token. The hub's CC BY 4.0 credit request is a courtesy, not a condition.
+- **Rejected after a re-look, with reason:**
+  - Erie `TOE_Projects_Edit_ViewOnly` (eags.erieco.gov, 61 rows): the only dates are GIS creation and edit timestamps (`creationdate`, `editdate`); `plancommdate` and `bot_date` are null on 61 of 61. 100% undated is the disqualifier (maps-go-live-governance.md, Toledo ruling). Erie `OpenData/11` Residential Development Activity: polygons with no date.
+  - El Paso County `PlanningProjectPoints2020Pilot` (463 rows): integer `Year` plus `File_Number` only, no date field. Same class as Toledo `Program_Year`, rejected by precedent.
+  - Colorado Springs `PlanDevTracker_PRO` (1,067 rows): no date field; `record_id` carries a 2-digit year (22: 6, 23: 53, 24: 367, 25: 374, 26: 267). An id year is not a date, and the governance doc does not allow approximating dates for an undated source, so no change.
+  - Fort Collins `Building_Permits` (2,116 rows): no date field; `B1_PER_ID1` carries the permit year (26: 901, 25: 235, HI: 137). Same decision as Colorado Springs, so no change.
+  - Berthoud `Development_Activity_2_view` (48 rows): only Substantial_Completion and warranty dates, null on nearly all rows. Larimer County `LcSubdivisionMajor`: 5,494 historic plats whose dates are GIS update times, not development activity.
+  - Johnstown `gis.johnstownco.gov/server` PD and Hosted folders: HTTP 499 Token Required, skipped (login). Windsor: web map holds boundaries and parcels only. Estes Park: no layer found.
+
+### COLORADO CHIP-COVERAGE PASS, ROUND 3 (2026-12-04): Larimer rejected on terms
+`larimer.gov/building/activity-reports` publishes monthly issued, applied and certificate-of-occupancy permit PDFs that parse cleanly. Larimer County's legal page (`larimer.gov/bocc/legal`) states: "Re-use, reproduction, or distribution for commercial purposes is prohibited." Registry entries, the `pdf_reports` csv input and its test were removed; recoverable from commit `e6b373f8` only with the county's written permission. Added instead this round: `weld-county-oil-gas-location-assessments`. Rejected with reasons: El Paso EDARP (per-lookup form, no confirmed dates), Colorado Springs Development Tracker/LDRS (no submittal date), Boulder County hub and CivicData (no new ZIPs), Weld Permit Data (no bulk dated table). Scorecards now carry cause `NS` = no usable public source (public data may exist but is undated, restricted, token-gated, or not bulk-accessible) and a `core_chips_backed` column (the 10 chips minus Roads & infrastructure and Civic & public; the 10-chip standard is unchanged).
+
+
+## PORTLAND COMMERCIAL CONSTRUCTION PERMITS (2026-12-04) — `portland-commercial-construction-permits`
+
+City of Portland BDS, `Public/BDS_Permit_Commercial_Construction/MapServer/15` (portlandmaps.com, ArcGIS). Point layer, 5,123 rows on 2026-12-03, every row `WORK_DESCRIPTION = New Construction`, newest `ISSUED` 2026-11-25. `MaxRecordCount` 4,000: the connector pages by offset (read 5,123 unique rows at 1,000 and at 4,000 per page).
+- **Type** is the building occupancy (`TYPE`, 13 values). 12 are mapped; **Utility (1,342 rows) is excluded** at source (`extra_where`): a 30-row sample was trash enclosures, tanks, a monopole and site work, none a dwelling. Assembly maps to Development, which draws as **Other project**.
+- **Status:** approved = Issued, Approved to Issue, Under Inspection; operating = Final; proposed = Application, Under Review; excluded = Expired, Abandoned, Admin Hold.
+- **Dates:** `ISSUED`, and for a row with no `ISSUED` (457 on 2026-12-03, every one with an `INTAKECOMPLETEDATE`) the intake date, read as a `filed` date (new connector option `file_date_fallback`). Window 730 days, expressed once in `recency_expr`.
+- **Case number** is `FOLDERKEY`; the record link is the row's own `PORTLAND_MAPS_URL` (`…/detail/permit/<FOLDERKEY>_did/`, FOLDERKEY in the link on 5,123 of 5,123 rows). **UNVERIFIED:** the portlandmaps.com detail page is a JavaScript shell (the same 26,927-byte page for a real and a made-up id), so it cannot be shown that the link opens the right record.
+- **Coverage:** Multnomah and Washington (the layer's own `COUNTY`: Multnomah 5,079, Washington 5, blank 39). Not Clackamas, so 97222 and 97267 (labelled Clackamas) do not run this source; 97267 has no layer point in its bounding box.
+- **Known miss, pinned in a test:** a permit the city cancelled can still read `STATUS = Final` (e.g. FOLDERKEY 2454923, "[16-JAN-09] Cancelled by …"); it is emitted as operating.
+- **Residential gate (not changed here):** 88% of the in-window Residential-typed rows read UNRESOLVED to the shared gate ("PDOX PS - NEW 31 UNIT APARTMENT BUILDING"), so most would not draw as Residential until a family rule is approved.
+- Tests: `test/portland-commercial-construction.test.ts`, `test/portland-commercial-chips.test.mjs`.
+
+## HAWAII COUNTY BUILDING PERMITS EXTRACT (2026-12-04, ZIP 96740)
+
+`hawaii-county-building-permits-extract` (csv, registry 265). The County publishes issued permits only as a monthly xlsx (WebLink folder "Permits Issued", startid 24977, one sub-folder per year, uploaded about the 3rd of the next month). No xlsx connector is added: homesignal-ingest `scripts/hawaii_permits_convert.py` (daily 10:41 UTC) lists the folder, takes the newest file, records its docid and upload date, joins the parent TMK to the County's own parcel layer, collapses unit permits per building, and publishes `email-assets/permits/hawaii-county-building-permits.csv` (the entry's `url`) plus a state object beside it. Name fields are never read. Status: every row is an issued permit, converter writes `Issued`, registry maps it to `approved`. The four trades scopes (Photovoltaic, Electrical Only, Plumbing Only, Solar Water Heater) are dropped at parse by `include_types`. Radius 14 mi because ZIP 96740 reaches about 13 mi from its home point (3 mi = 41% of its permit rows). Rights UNVERIFIED (written request to the County pending); see `docs/source-ledger/registered-since-audit.json`.
+
+## SPOKANE COUNTY PERMIT SPREADSHEET (2026-12-05, subscriber ZIPs in Spokane County WA)
+
+`spokane-county-permits-xls` (csv). Replaces `spokane-county-building-planning-permits` (the utility-hosted ArcGIS layer, retired in `retired-sources.json`: last edited 2025-05-22). The county's own spreadsheet (ArcGIS item 3fcb39ac614d41af9fd22b87af8ff245, `.xls`, daily, CC BY) is converted by a homesignal-ingest runner into `county-permits/spokane/permits.csv` (12-month window by Issued Date, Census batch geocoder, no applicant or owner names, unmatched rows kept with blank coordinates). Types: 108 spellings seen, 59 kept by `include_types`, per `docs/spokane-county-permit-types-2026-12-04.md` and the founder's rulings of 2026-12-05 (Demolition, Grading, Blasting, Solar/Photovoltaic Install and every other grading or land-clearing spelling dropped). Status: 17 spellings, 6 mapped (ISSUED and READY TO ISSUE approved, IN PROCESS proposed, CLOSED and FINALED operating, DENIED denied), 11 excluded. Not live until the bucket exists and the runner has published (bucket SQL `docs/county-permits-bucket.sql` is held).
+
+### COLORADO TERMS REVIEW (2026-12-04)
+- **Removed on terms:** `loveland-current-development-activity` (service iteminfo/metadata: "Not for public use outside of the city.") and `weld-county-oil-gas-location-assessments` (Weld County website disclaimer prohibits personal or commercial use of the site's information; reinstating needs written permission).
+- **Kept, terms recorded in each entry's `_receipts`:** Jefferson (no commercial bar; all-rights-reserved and accuracy disclaimer), Centennial permits and plans (Website Terms of Use PDF not read), Timnath (disclaimer page HTTP 406, not read).
+- **Scorecards recomputed without the two removed sources:** 10-chip standard 270 before, 382 served, 407 projected; core chips 254, 361, 385. Missing chips (served): A 338, B 193, D 83, E 159, F 0, NB 40, NS 245.
+
+
+## PORTLAND COMMERCIAL DEMOLITION PERMITS (2026-12-04) — `portland-commercial-demolition-permits`
+City of Portland BDS, `BDS_Permit_Commercial_Demo/MapServer/15` (point, 2,163 rows). Sibling of the construction entry above, same columns,
+same type map, same status map, same 730-day window (ISSUED, else INTAKECOMPLETEDATE as kind `filed`). `WORK_DESCRIPTION` is the single
+value "Demolition" on all 2,163 rows, so it leads the title ("Demolition <TYPE> <DESCRIPTION>") and no connector change was needed.
+- **Statuses:** Issued, Approved to Issue, Under Inspection -> approved; Final -> operating; Application, Under Review -> proposed; Expired -> excluded.
+- **Utility** (228 rows) excluded at source (`TYPE <> 'Utility'`).
+- **In window 2026-12-04: 197 rows** (38 dated by the intake fallback). Backing by chip: Commercial 88, Industrial 50, Civic/Public 17, Other project 22.
+- **20 Apartments/Condos demolitions are typed Residential and DROPPED by the shared residential gate** (it classes demolition as ROUTINE).
+  Founder ruling 2026-12-04: leave them dropped; a demolished apartment building is residential and no other chip would say so.
+  No FAMILY_RULES entry was added for this source.
+- Terms and record links: same Portland Maps `PORTLAND_MAPS_URL` per-record link as the construction entry.
+
+### Portland commercial permits: Clackamas coverage added (2026-12-07, founder)
+Both `portland-commercial-construction-permits` and `portland-commercial-demolition-permits` now declare OR/Clackamas besides Multnomah and Washington.
+Why: the City of Portland layers place permits inside ZIP 97222 (Clackamas County), measured 2026-12-07 by testing the layers' own points against the Census ZCTA polygon (1 permit location; 3 construction and 2 demolition records share it). ZIP 97267 holds none (the layers return 0 inside its whole bounding box), so it gains nothing.
+Founder rule: any part of a ZIP with Portland permits needs them. The coverage gate now runs these entries for all 24 Clackamas ZIP pages; Map 1 still places a record only by ZCTA polygon membership.

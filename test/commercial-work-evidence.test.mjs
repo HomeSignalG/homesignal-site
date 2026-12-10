@@ -174,7 +174,7 @@ console.log('§5 lib/map.js change is strictly ADDITIVE');
   ok(!HS.SHAPE_LEGEND.some(r => r.categoryKey === 'commercial' && r.shape !== 'hexagon'),
      '§5 Commercial is still the hexagon');
   eq(HS.CATEGORY_REGISTRY.commercial.symbol, 'hexagon', '§5 Commercial symbol unchanged');
-  eq(HS.SHAPE_LEGEND.length, 7, '§5 no legend row was added or removed');
+  eq(HS.SHAPE_LEGEND.filter(r => !HS.CATEGORY_REGISTRY[r.categoryKey].extra).length, 7, '§5 no CORE legend row was added or removed (the four extra Types are flagged `extra`)');
 }
 
 console.log('§6 the registry rules are complete, well-formed and generator-consistent');
@@ -278,7 +278,7 @@ console.log('§10 the LIVE page path labels the Type, not the Stage');
 {
   // The read-only gate reported "typeLabel receives the Stage word" from a DIRECT
   // HS.resolveMarker() call on the ZIP-mode site shape. That is NOT the page's path:
-  // homesignalmap.html calls HS.resolveTrackerMarker, which normalises through
+  // development-map.html calls HS.resolveTrackerMarker, which normalises through
   // HS.trackerSiteItem first (type <- use_type, status <- the bucket). Pinning the real path
   // here so the correction cannot silently regress into the defect that was reported.
   new Function('window', readFileSync(join(root, 'lib/zip-authoritative.js'), 'utf8'))(win);

@@ -1,0 +1,89 @@
+name: verify-report-functions
+# Type-checks the report functions, and runs a no-permission smoke of their side-effect-free modules, under the supported Deno version.
+# No secrets, no environment, read-only token, workflow_dispatch only. It never starts a server and never calls a HomeSignal,
+# Supabase, geocoding, email or other application service. The ONLY network use is `deno check` downloading library types
+# (jsr/npm) — dependency resolution, not an application call.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: verify-report-functions-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  DENO_NO_UPDATE_CHECK: '1'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.1.4 }
+      # GATING. Entry points are TYPE-CHECKED ONLY: they call Deno.serve() and read Deno.env at module top level, so they are never imported or run here.
+      # Covers the four entry points, their four handlers and every _shared module. EVERY error fails the job, on changed or unchanged lines alike.
+      # Nothing is filtered by diff. get-address-report is deliberately NOT in this set; it is covered by the non-gating step below.
+      - name: deno check (gating) — four entry points, four handlers, _shared
+        run: |
+          deno check \
+            supabase/functions/get-development-activity-report/index.ts \
+            supabase/functions/get-development-activity-report/handler.ts \
+            supabase/functions/follow-development-report/index.ts \
+            supabase/functions/follow-development-report/handler.ts \
+            supabase/functions/run-property-watch/index.ts \
+            supabase/functions/run-property-watch/handler.ts \
+            supabase/functions/manage-property-watch/index.ts \
+            supabase/functions/manage-property-watch/handler.ts \
+            supabase/functions/_shared/*.ts
+      # NON-GATING. get-address-report has known pre-existing type errors (29 on main at 80a4a747). This step keeps the gap visible: it prints the count and
+      # the errors by file, and never fails the job. source-dates.ts is covered HERE and by the smoke script, not by the gate, because its `import type`
+      # from ./socrata.ts makes deno check follow into socrata.ts, which has 3 of those known errors (it is erased at runtime).
+      - name: deno check (non-gating) — get-address-report files and source-dates.ts
+        id: gar
+        continue-on-error: true
+        run: |
+          set +e
+          deno check \
+            supabase/functions/get-address-report/index.ts \
+            supabase/functions/get-address-report/identity-aliases/index.ts \
+            supabase/functions/get-address-report/sources/arcgis.ts \
+            supabase/functions/get-address-report/sources/carto.ts \
+            supabase/functions/get-address-report/sources/ckan.ts \
+            supabase/functions/get-address-report/sources/county-cases.ts \
+            supabase/functions/get-address-report/sources/csv.ts \
+            supabase/functions/get-address-report/sources/socrata.ts \
+            supabase/functions/get-address-report/sources/source-dates.ts > gar-check.log 2>&1
+          rc=$?
+          sed 's/\x1b\[[0-9;]*m//g' gar-check.log > gar-plain.log
+          cat gar-plain.log
+          {
+            echo "### get-address-report type check (NON-GATING, exit code $rc)"
+            echo "Errors: $(grep -c 'ERROR\]' gar-plain.log)"
+            echo '```'
+            grep -o 'get-address-report/[A-Za-z0-9_./-]*\.ts:[0-9]*:[0-9]*' gar-plain.log | sed 's/:[0-9]*:[0-9]*$//' | sort | uniq -c
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      # Runs whether or not the non-gating step failed. NO permissions (no --allow-* flag), no network: any env read, network or file access throws.
+      # It imports the three handlers, manage-property-watch's handler, the pure _shared modules and source-dates.ts at runtime and asserts their output.
+      - name: deno run — smoke with no permissions
+        if: ${{ !cancelled() }}
+        run: deno run --no-prompt --no-remote scripts/deno-report-smoke.ts
+  baseline:
+    # INFORMATIONAL ONLY. Runs the same `deno check` on the base ref so a failure in `check` can be classified as new or pre-existing.
+    # It never gates; `check` above is the gate and is never filtered.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, persist-credentials: false }
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.1.4 }
+      - run: |
+          deno check \
+            supabase/functions/get-address-report/index.ts \
+            supabase/functions/get-development-activity-report/index.ts \
+            supabase/functions/follow-development-report/index.ts \
+            supabase/functions/run-property-watch/index.ts

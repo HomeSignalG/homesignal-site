@@ -173,7 +173,14 @@
   "boulder-construction-permits": {
    "agency": "City of Boulder",
    "dataset": "services.arcgis.com, service Construction_Permits",
-   "link_kind": "database"
+   "link_kind": "database",
+   "scope_note": "This source contains City of Boulder permits only. It does not establish permit coverage for Lafayette, Louisville, Superior, or unincorporated Boulder County. Coverage for those areas, if available, depends on separate sources."
+  },
+  "boulder-county-accela-applications": {
+   "agency": "Boulder County, Colorado (unincorporated areas only; not municipal)",
+   "dataset": "maps.bouldercounty.org, service PLANNING/OP_Accela_Point",
+   "link_kind": "record",
+   "scope_note": "Boulder County records shown are applications filed within the last 365 days. Older applications are excluded, including those with pending statuses, so this report is not a complete inventory of ongoing projects. County record statuses do not confirm that construction is underway."
   },
   "bozeman-building-permits": {
    "agency": "City of Bozeman, Montana",
@@ -241,6 +248,16 @@
    "dataset": "rogue.casagrandeaz.gov, service Planning/Active_Development_Sites",
    "link_kind": "database"
   },
+  "centennial-active-development-permits": {
+   "agency": "City of Centennial, Colorado",
+   "dataset": "maps.centennialco.gov, service Active_Development_Permits",
+   "link_kind": "record"
+  },
+  "centennial-active-development-plans": {
+   "agency": "City of Centennial, Colorado",
+   "dataset": "maps.centennialco.gov, service ActiveDevelopment_Plans",
+   "link_kind": "record"
+  },
   "centre-county-pa-building-permits": {
    "agency": "Centre County, Pennsylvania",
    "dataset": "gissites4.centrecountypa.gov, service Building_Permits",
@@ -298,7 +315,7 @@
   },
   "clark-county-active-dev-permits": {
    "agency": "Clark County",
-   "dataset": "gis.clark.wa.gov, service DevelopmentPermits/ActiveDevelopmentPermits",
+   "dataset": "gis.clark.wa.gov, service DevelopmentPermits/ProposedDevelopments_PublicView",
    "link_kind": "database"
   },
   "clark-county-active-projects": {
@@ -331,6 +348,27 @@
    "agency": "Coconino County, Arizona",
    "dataset": "services1.arcgis.com, service County_Permits",
    "link_kind": "database"
+  },
+  "colorado-cor4-construction-stormwater": {
+   "agency": "U.S. EPA ECHO, ICIS-NPDES: Colorado construction stormwater certificates (permit COR400000)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co",
+   "link_kind": "database"
+  },
+  "colorado-dwr-well-permits": {
+   "agency": "Colorado Division of Water Resources (well permits)",
+   "dataset": "data.colorado.gov, dataset wumm-7awb",
+   "link_kind": "database",
+   "date_label": "Well permit issued"
+  },
+  "colorado-ecmc-approved-permits": {
+   "agency": "Colorado Energy & Carbon Management Commission (ECMC), approved oil and gas well permits (daily shapefile download converted to CSV)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co",
+   "link_kind": "record"
+  },
+  "colorado-ecmc-pending-permits": {
+   "agency": "Colorado Energy & Carbon Management Commission (ECMC), oil and gas well permit applications not yet approved (daily shapefile download converted to CSV)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co",
+   "link_kind": "record"
   },
   "colorado-springs-planning-applications": {
    "agency": "City of Colorado Springs",
@@ -417,6 +455,11 @@
   "denton-county-dev-permits": {
    "agency": "Denton County",
    "dataset": "gis.dentoncounty.gov, service DEV_Permits",
+   "link_kind": "database"
+  },
+  "denver-capital-projects": {
+   "agency": "City and County of Denver (capital projects)",
+   "dataset": "services1.arcgis.com, service Denver_Capital_Funding_Projects",
    "link_kind": "database"
   },
   "denver-commercial-construction-permits": {
@@ -553,6 +596,22 @@
    "dataset": "utility.arcgis.com, service HartfordOpenDataTables",
    "link_kind": "database"
   },
+  "hawaii-county-building-permits-extract": {
+   "agency": "County of Hawaiʻi Department of Public Works — Building Division (monthly Building Permits Extract)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co",
+   "link_kind": "database"
+  },
+  "hawaii-county-final-subdivisions": {
+   "agency": "County of Hawaiʻi Planning Department — Final Subdivisions",
+   "dataset": "services1.arcgis.com, service Final_Subdivisions",
+   "link_kind": "record",
+   "status_const": "Final Subdivision Approved"
+  },
+  "hawaii-county-special-permits": {
+   "agency": "County of Hawaiʻi Planning Department — Special Permits",
+   "dataset": "services1.arcgis.com, service Special_Permits",
+   "link_kind": "record"
+  },
   "hdot-active-design-projects": {
    "agency": "Hawaii Department of Transportation (HDOT) — Active Design Projects",
    "dataset": "services.arcgis.com, service HDOT_Active_Design_Projects_Layer_view",
@@ -625,14 +684,12 @@
   "itd-itip-projects": {
    "agency": "Idaho Transportation Department (ITD) — Idaho Transportation Investment Program (ITIP), FY2027–2033",
    "dataset": "services1.arcgis.com, service ITIP_2025",
-   "link_kind": "database",
-   "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027–2033)"
+   "link_kind": "database"
   },
   "itd-itip-projects-lines": {
    "agency": "Idaho Transportation Department (ITD) — Idaho Transportation Investment Program (ITIP), FY2027–2033",
    "dataset": "services1.arcgis.com, service ITIP_2025",
-   "link_kind": "database",
-   "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027–2033)"
+   "link_kind": "database"
   },
   "jackson-county-or-building-permits": {
    "agency": "Jackson County, Oregon",
@@ -644,6 +701,11 @@
    "dataset": "jcportal.jacksoncountyor.gov, service Property/Permits_LandUse",
    "link_kind": "record"
   },
+  "jefferson-county-co-planning-zoning-permits": {
+   "agency": "Jefferson County, Colorado Planning and Zoning (unincorporated areas only; not municipal)",
+   "dataset": "gisportal.jeffco.us, service PZ_Dashboard_Permits_V7",
+   "link_kind": "database"
+  },
   "johns-creek-building-permits": {
    "agency": "City of Johns Creek, Georgia",
    "dataset": "services1.arcgis.com, service Building_Permits_Issued",
@@ -652,6 +714,11 @@
   "kcmo-building-permits": {
    "agency": "City of Kansas City, Missouri",
    "dataset": "data.kcmo.org, dataset w8jz-wjgn",
+   "link_kind": "database"
+  },
+  "kcmo-capital-projects": {
+   "agency": "City of Kansas City, Missouri (Capital Projects)",
+   "dataset": "mapd.kcmo.org, service AGOL",
    "link_kind": "database"
   },
   "kcmo-development-cases": {
@@ -710,6 +777,11 @@
    "dataset": "maps.littlerock.gov, service Permits_All",
    "link_kind": "database"
   },
+  "longmont-active-development": {
+   "agency": "City of Longmont, Colorado",
+   "dataset": "pwnrmaps.ci.longmont.co.us, service PLANNING/Planning_Map_2025",
+   "link_kind": "database"
+  },
   "loudoun-county-residential-permits": {
    "agency": "Loudoun County, Virginia",
    "dataset": "logis.loudoun.gov, service Projects/ResBuildingPermits",
@@ -766,6 +838,11 @@
   "mesa-building-permits": {
    "agency": "City of Mesa",
    "dataset": "data.mesaaz.gov, dataset dzpk-hxfb",
+   "link_kind": "database"
+  },
+  "mhfd-projects": {
+   "agency": "Mile High Flood District (special district, Denver metro)",
+   "dataset": "gis.mhfd.org, service MHFD/Projects",
    "link_kind": "database"
   },
   "miami-building-permits": {
@@ -898,7 +975,7 @@
   },
   "nj-stip-projects": {
    "agency": "New Jersey Department of Transportation",
-   "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations",
+   "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations__FY_24_33__",
    "link_kind": "database",
    "status_const": "Programmed"
   },
@@ -956,13 +1033,13 @@
    "agency": "Oregon Department of Transportation (ODOT)",
    "dataset": "gis.odot.state.or.us, service facs_stip/data_catalog",
    "link_kind": "database",
-   "status_const": "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)"
+   "status_const": "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)"
   },
   "oregon-dot-stip-projects-lines": {
    "agency": "Oregon Department of Transportation (ODOT)",
    "dataset": "gis.odot.state.or.us, service facs_stip/data_catalog",
    "link_kind": "database",
-   "status_const": "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)"
+   "status_const": "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)"
   },
   "overland-park-building-permits": {
    "agency": "City of Overland Park, Kansas",
@@ -989,6 +1066,12 @@
    "dataset": "maps.phoenix.gov, service Public/Planning_Permit",
    "link_kind": "database"
   },
+  "phoenix-proposed-zoning": {
+   "agency": "City of Phoenix Planning & Development Department (Proposed Zoning layer)",
+   "dataset": "maps.phoenix.gov, service Public/Planning_Permit",
+   "link_kind": "database",
+   "status_const": "Proposed Zoning"
+  },
   "pierce-county-pals-permits": {
    "agency": "Pierce County (PALS)",
    "dataset": "services2.arcgis.com, service Permits_Pierce_County",
@@ -1003,6 +1086,16 @@
    "agency": "City of Portland",
    "dataset": "www.portlandmaps.com, service COP_OpenData_PlanningDevelopment",
    "link_kind": "database"
+  },
+  "portland-commercial-construction-permits": {
+   "agency": "City of Portland",
+   "dataset": "www.portlandmaps.com, service Public/BDS_Permit_Commercial_Construction",
+   "link_kind": "record"
+  },
+  "portland-commercial-demolition-permits": {
+   "agency": "City of Portland",
+   "dataset": "www.portlandmaps.com, service Public/BDS_Permit_Commercial_Demo",
+   "link_kind": "record"
   },
   "portland-neighborhood-contact-applications": {
    "agency": "City of Portland",
@@ -1177,6 +1270,11 @@
    "dataset": "services3.arcgis.com, service Spokane_County_Building_and_Planning_Permits",
    "link_kind": "database"
   },
+  "spokane-county-permits-xls": {
+   "agency": "Spokane County, Washington (Building and Planning Permits spreadsheet, CC BY)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co",
+   "link_kind": "database"
+  },
   "stamford-major-developments": {
    "agency": "City of Stamford",
    "dataset": "services3.arcgis.com, service Stamford_Developments",
@@ -1235,6 +1333,11 @@
    "link_kind": "record",
    "date_label": "Date of Notice on the county's case page"
   },
+  "timnath-development-applications": {
+   "agency": "Town of Timnath, Colorado",
+   "dataset": "services8.arcgis.com, service Development_Applications_Status_Public",
+   "link_kind": "database"
+  },
   "topeka-building-permits": {
    "agency": "City of Topeka, Kansas",
    "dataset": "maps.topeka.gov, service CityworksViews/BuildingPermits",
@@ -1258,11 +1361,28 @@
   "udot-active-projects": {
    "agency": "Utah Department of Transportation",
    "dataset": "services.arcgis.com, service All_Projects",
-   "link_kind": "database"
+   "link_kind": "database",
+   "date_basis": "record_created"
   },
   "udot-active-projects-lines": {
    "agency": "Utah Department of Transportation",
    "dataset": "services.arcgis.com, service All_Projects",
+   "link_kind": "database",
+   "date_basis": "record_created"
+  },
+  "usfs-hazardous-fuels-co": {
+   "agency": "USDA Forest Service (FACTS) hazardous fuel treatments, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_HazardousFuelsTreatments_01",
+   "link_kind": "database"
+  },
+  "usfs-silviculture-tsi-co": {
+   "agency": "USDA Forest Service (FACTS) silviculture timber stand improvement, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_SilvicultureTimberstandImprovement_01",
+   "link_kind": "database"
+  },
+  "usfs-timber-harvest-co": {
+   "agency": "USDA Forest Service (FACTS) timber harvest, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_TimberHarvest_01",
    "link_kind": "database"
   },
   "vdot-syip-approved-projects": {

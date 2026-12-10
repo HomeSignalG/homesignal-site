@@ -207,7 +207,7 @@ function world({ trial = 'active', used = 0, admin = false, untraceable = false,
     // the report rate limit (docs/report-rate-limit.sql): the database's answer, a refusal when the test sets `w.rate`
     rateClaim: async () => (w.rate ? { allowed: false, ...w.rate } : { allowed: true }),
     zipSupported: async () => true,
-    radius: async () => (w.untraceable ? NO_FAMILY(RICH) : RICH).rows, hydrate: async () => (w.untraceable ? NO_FAMILY(RICH) : RICH).projects, ledger: async () => RICH.ledger ?? [], events: async () => RICH.events ?? [], health: async () => [],
+    radius: async () => (w.untraceable ? NO_FAMILY(RICH) : RICH).rows, hydrate: async () => (w.untraceable ? NO_FAMILY(RICH) : RICH).projects, ledger: async () => RICH.ledger ?? [], events: async () => RICH.events ?? [], health: async () => [], jurisdictions: async () => [],
     trialOf: async () => state(),
     planOf: async () => { if (w.billingFails) throw new RH.DataUnavailable('x'); return usage(); },
     issue: async (_u, key, intelligence, privateContext) => {
@@ -956,7 +956,7 @@ const waitShare = (page, re) => page.waitForFunction((src) => new RegExp(src).te
   ok(LINK.test(link) && link === SR.shareLink(link.split('#share=')[1]), '9e the link is shown, in the one form the server makes (the page builds none of it)', link);
   const created = shareCalls.filter((c) => c.body.action === 'create');
   ok(created.length === 1 && Object.keys(created[0].body).sort().join() === 'action,report_id', '9f the create request names the report and nothing else: no address, no client label, no expiry, no token');
-  ok(/displayed only once/.test(await text(page, "#share-note")) && /Anyone who has it can read this report/.test(await text(page, '#share-note')), '9g the page says the link is shown only once and that anyone who has it can read the report');
+  ok(/displayed only once/.test(await text(page, '#share-note')) && /Anyone who has it can read this report/.test(await text(page, '#share-note')), '9g the page says the link is shown only once and that anyone who has it can read the report');
   await waitShare(page, /Working/);
   const rows = await shareList(page);
   ok(rows.length === 1 && /^Working · made / .test(rows[0]) && /works until April 3, 2027/.test(rows[0]) && /Withdraw$/.test(rows[0]), '9h the list shows the link as working, with when it was made and when it stops', rows);
@@ -1000,9 +1000,9 @@ const waitShare = (page, re) => page.waitForFunction((src) => new RegExp(src).te
     '9o the report\'s Share button opens a popup that made ONE client link and shows it, with focus on Copy', { c0, now: createCount(), pop: { ...pop, html: undefined } });
   const lastCreate = shareCalls.filter((c) => c.body.action === 'create').pop();
   ok(Object.keys(lastCreate.body).sort().join() === 'action,report_id', '9o2 the popup\'s create request names the report and nothing else (no address, no label)');
-  const siteTargets = await page.evaluate(() => window.HS.SHARE_TARGETS.map((t) => (t.svg ? '' : t.ic) + t.t));
-  ok(pop.icons.length === 12 && pop.icons.join('|') === siteTargets.join('|'), '9o3 the popup shows the site\'s own 12 Share icons, in the site\'s order', pop.icons);
-  ok(pop.hrefs.length === 10 && pop.hrefs.every((h) => h.includes(encodeURIComponent(pop.link))) && !pop.hrefs.join(' ').includes(encodeURIComponent(addrTyped.split(',')[0])),
+  const siteTargets = await page.evaluate(() => window.HS.SHARE_TARGETS.map((t) => t.ic + t.t));
+  ok(pop.icons.length === 14 && pop.icons.join('|') === siteTargets.join('|'), '9o3 the popup shows the site\'s own 14 Share icons, in the site\'s order', pop.icons);
+  ok(pop.hrefs.length === 12 && pop.hrefs.every((h) => h.includes(encodeURIComponent(pop.link))) && !pop.hrefs.join(' ').includes(encodeURIComponent(addrTyped.split(',')[0])),
     '9o4 every icon link carries the same client link, and the message names no street address', pop.hrefs);
   ok(/Anyone who has it can read this report/.test(pop.note) && /displayed only once/.test(pop.note), '9o5 the popup says anyone with the link can read the report and that the link is shown once', pop.note);
   // copy
@@ -2049,7 +2049,7 @@ const navLinks = (page) => page.evaluate((sel) => {
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   };
 }, NAV_SEL);
-const WANT_LINKS = ['HomeSignal=index.html', 'Explore=index.html', 'My Places=properties.html', 'Enterprise=development-activity.html'];
+const WANT_LINKS = ['HomeSignal=index.html', 'Explore=index.html', 'My Places=properties.html', 'Reports=development-activity.html'];
 for (const [who, signedIn] of [['signed out', false], ['signed in', true]]) {
   const { ctx, page, errors, reports, trials, billingCalls } = await open({ signedIn });
   const n = await navLinks(page);
@@ -2057,7 +2057,7 @@ for (const [who, signedIn] of [['signed out', false], ['signed in', true]]) {
   ok(n && JSON.stringify(n.links.map((l) => l.text + '=' + l.href)) === JSON.stringify(WANT_LINKS),
     `15b ${who}: it holds the logo, Explore, My Places and Enterprise, as plain same-site links`, n && n.links);
   ok(n && n.links.every((l) => l.shown && l.h >= 44), `15c ${who}: every one is drawn, and tall enough to tap (44px)`, n && n.links);
-  ok(n && n.links.filter((l) => l.current).map((l) => l.text).join() === 'Enterprise', `15c2 ${who}: Enterprise is marked as the current section, and nothing else`, n && n.links);
+  ok(n && n.links.filter((l) => l.current).map((l) => l.text).join() === 'Reports', `15c2 ${who}: Enterprise is marked as the current section, and nothing else`, n && n.links);
   ok(n && n.who, `15c3 ${who}: the account area (email and Sign out, or Sign in) is in the bar`, n);
   // the page itself reads the plan when someone is signed in, so the claim is about the LINKS: touching them makes no request of its own
   await page.waitForTimeout(500);
@@ -2101,7 +2101,7 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
   ok(/^solid [1-9]/.test(ring), '15h2 a focused link shows a visible outline', ring);
   await ctx.close();
 }
-for (const [sel, want] of [['header.sitebar .sb-nav a:text-is("Enterprise")', /\/development-activity\.html$/], ['header.sitebar .sb-brand', /\/index\.html$/], ['header.sitebar .sb-nav a:text-is("My Places")', /\/properties\.html$/]]) {
+for (const [sel, want] of [['header.sitebar .sb-nav a:text-is("Reports")', /\/development-activity\.html$/], ['header.sitebar .sb-brand', /\/index\.html$/], ['header.sitebar .sb-nav a:text-is("My Places")', /\/properties\.html$/]]) {
   // 15i. they really go there (a real navigation to the real page, not a request the page makes)
   const { ctx, page } = await open();
   await Promise.all([page.waitForURL(want, { timeout: 15000 }).catch(() => null), page.click(sel)]);
