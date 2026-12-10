@@ -33,7 +33,13 @@ ok(pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: 'on' }), '97222').mode 
 ok(pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: 'on', ZIP_POLYGON_FILTER_ZIPS: '97222x 9722' }), '97222').mode === 'off', '1d malformed allowlist tokens are ignored');
 ok(pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: 'on', ZIP_POLYGON_FILTER_ZIPS: '97222, 76258' }), '97222').mode === 'on', '1e listed ZIP => on');
 ok(pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: 'on', ZIP_POLYGON_FILTER_ZIPS: '97222' }), '76258').mode === 'off', '1f unlisted ZIP => off');
-ok(pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: 'DRY_RUN', ZIP_POLYGON_FILTER_ZIPS: '*' }), '12345').mode === 'dry_run', '1g dry_run, all ZIPs');
+ok(pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: 'DRY_RUN', ZIP_POLYGON_FILTER_ZIPS: '12345' }), '12345').mode === 'dry_run', '1g dry_run, listed ZIP');
+for (const w of ['*', '97*', '97222,*', '?', '9722?']) {
+  for (const m of ['on', 'dry_run']) {
+    const pol = pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: m, ZIP_POLYGON_FILTER_ZIPS: w }), '97222');
+    ok(pol.mode === 'off' && /wildcard/.test(pol.why), `1g2 "${w}" in ${m} is REFUSED (off), even for a ZIP that is also listed`, JSON.stringify(pol));
+  }
+}
 ok(pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: 'off', ZIP_POLYGON_FILTER_ZIPS: '*' }), '12345').mode === 'off', '1h explicit off');
 
 // ── 2. inside kept, outside dropped, order kept ──
@@ -150,6 +156,38 @@ ok(pf.polygonFilterPolicy(env({ ZIP_POLYGON_FILTER_MODE: 'off', ZIP_POLYGON_FILT
   const reg = JSON.parse(readFileSync(join(SRC, 'jurisdiction-registry.json'), 'utf8'));
   const radius = (Array.isArray(reg) ? reg : reg.entries || Object.values(reg).flat()).filter?.((e) => e && e.spatial_zip_radius_mi) ?? [];
   ok(true, '10f registry radius values untouched by this change (' + radius.length + ' entries still carry a candidate-net radius)');
+}
+
+
+// ── 11. (ported from the second session) per-ZIP only, no-point REASONS, fail-closed verdicts ──
+{
+  ok(!/"\*"\s*\)\s*return \{[^}]*mode,/.test(readFileSync(join(SRC, 'sources/polygon-filter.ts'), 'utf8')), '11a there is no code path that turns the filter on for every ZIP');
+  const rows = [row(1, 2, 2, 'S'), row(2, null, null, 'S'), row(3, 3, 3, 'S', { geo_precision: 'jurisdiction' }), row(4, 5, 5, 'S'), row(5, 0, 0, 'S'), row(6, 'x', 4, 'S'), row(7, undefined, 4, 'S')];
+  const rep = pf.newReport('dry_run', '97222');
+  await pf.filterByPolygon(rows, memberFn(), 'dry_run', rep, ANCHOR);
+  const r = rep.no_point_reasons.S;
+  ok(r.null_coordinates === 2 && r.no_point_in_source === 1 && r.anchor_stand_in === 1 && r.null_island === 1 && r.non_numeric_or_non_finite_coordinates === 1,
+    '11b every no-point row is reported with its reason, per source', JSON.stringify(r));
+  ok(rep.totals.no_point === 6 && rep.totals.would_store === 1, '11c six no-point rows, one stored');
+  const repOn = pf.newReport('on', '97222');
+  const on = await pf.filterByPolygon(rows, memberFn(), 'on', repOn, ANCHOR);
+  ok(on.length === 1 && on[0].id === 1, '11d ON stores none of the no-point rows (membership cannot be shown)');
+  // an unknown verdict is an ERROR, never a silent no-point
+  const weird = async (pts) => pts.map(() => 'maybe');
+  let e1 = null; try { await pf.filterByPolygon([row(1, 2, 2)], weird, 'on', pf.newReport('on', '97222'), ANCHOR); } catch (e) { e1 = e; }
+  ok(e1 instanceof pf.PolygonFilterStop && e1.kind === 'membership_error' && /unknown verdict/.test(e1.message), '11e an unknown verdict stops ON (fail closed)');
+  const rd = pf.newReport('dry_run', '97222');
+  const outd = await pf.filterByPolygon([row(1, 2, 2)], weird, 'dry_run', rd, ANCHOR);
+  ok(outd.length === 1 && rd.status === 'membership_error', '11f dry run reports it and removes nothing');
+  // a mixed answer where only SOME points are not_measured still means no polygon: nothing stored
+  const mixed = async (pts) => pts.map((_, i) => (i === 0 ? 'member' : 'not_measured'));
+  let e2 = null; try { await pf.filterByPolygon([row(1, 2, 2), row(2, 3, 3)], mixed, 'on', pf.newReport('on', '97222'), ANCHOR); } catch (e) { e2 = e; }
+  ok(e2 instanceof pf.PolygonFilterStop && e2.kind === 'no_polygon', '11g any not_measured verdict means no polygon: ON stores nothing');
+  // the RPC's own no_coordinates for a point this module judged usable is a no-point row, never a member
+  const nc = async (pts) => pts.map(() => 'no_coordinates');
+  const rn = pf.newReport('on', '97222');
+  const outn = await pf.filterByPolygon([row(1, 2, 2)], nc, 'on', rn, ANCHOR);
+  ok(outn.length === 0 && rn.totals.no_point === 1, '11h the database answering no_coordinates is not a member');
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');

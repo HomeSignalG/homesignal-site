@@ -21,7 +21,7 @@
 //
 // MODES — server secrets only, never the request body (the endpoint is reachable with the public key)
 //   ZIP_POLYGON_FILTER_MODE   "off" (default) | "dry_run" | "on"
-//   ZIP_POLYGON_FILTER_ZIPS   comma/space separated 5-digit ZIPs, or "*" for every ZIP; read for dry_run and on
+//   ZIP_POLYGON_FILTER_ZIPS   comma/space separated 5-digit ZIPs ONLY (a per-ZIP allowlist; "*" is refused); read for dry_run and on
 //   off      nothing is called, nothing changes, no key is added to the response.
 //   dry_run  classifies and REPORTS; the rows returned are exactly what they would be with the flag off.
 //            Nothing is written, nothing is removed.
@@ -46,7 +46,9 @@ export function polygonFilterPolicy(get: (name: string) => string | undefined, z
     return { mode, why: raw && raw !== "off" ? `unknown ZIP_POLYGON_FILTER_MODE "${raw}" - treated as off` : "polygon filter off" };
   }
   const list = (get("ZIP_POLYGON_FILTER_ZIPS") ?? "").trim();
-  if (list === "*") return { mode, why: `mode=${mode}, all ZIPs` };
+  // PER-ZIP ALLOWLIST ONLY. "*" (or any wildcard) is REFUSED: it is treated as no allowlist, so it enables nothing. A national switch can only be
+  // added by a later, separately approved change. Only tokens that are exactly five digits count.
+  if (/[*?]/.test(list)) return { mode: "off", why: `ZIP_POLYGON_FILTER_ZIPS "${list}" contains a wildcard - refused; list ZIPs one by one` };
   const allowed = new Set(list.split(/[\s,]+/).filter((z) => /^\d{5}$/.test(z)));
   return allowed.has(zip)
     ? { mode, why: `mode=${mode}, ZIP on the allowlist` }
@@ -63,6 +65,8 @@ export interface PfRow {
 }
 
 export interface Counts { would_store: number; would_drop: number; no_point: number }
+/** Why a record has no usable point. Reported per source in `no_point_reasons`; the record is dropped when ON. */
+export type NoPointReason = "no_point_in_source" | "null_coordinates" | "non_numeric_or_non_finite_coordinates" | "null_island" | "anchor_stand_in";
 const zero = (): Counts => ({ would_store: 0, would_drop: 0, no_point: 0 });
 
 export type FilterStatus = "ok" | "no_polygon" | "membership_error";
@@ -76,10 +80,12 @@ export interface PolygonFilterReport {
   polygon: boolean;
   totals: Counts;
   by_source: Record<string, Counts>;
+  /** per source: how many no-point rows, by reason */
+  no_point_reasons: Record<string, Partial<Record<NoPointReason, number>>>;
 }
 
 export function newReport(mode: FilterMode, zip: string): PolygonFilterReport {
-  return { mode, zip, status: "ok", reason: null, polygon: true, totals: zero(), by_source: {} };
+  return { mode, zip, status: "ok", reason: null, polygon: true, totals: zero(), by_source: {}, no_point_reasons: {} };
 }
 
 /** Thrown only in ON mode. The caller answers with a non-2xx so the refresh stores nothing for the ZIP. */
@@ -90,17 +96,20 @@ export class PolygonFilterStop extends Error {
 
 const regOf = (r: PfRow): string => String(r.source_registry_id ?? r.registry_id ?? "unknown");
 
-/** A usable point: two finite numbers on a record that claims a place. A jurisdiction-level record, or a
- *  point equal to the report's own anchor (the engine writes the anchor onto a record that has none), is
- *  not a point. The anchor is used ONLY to recognise that stand-in; it never decides membership. */
-function usablePoint(r: PfRow, anchor: { lat: number; lng: number } | null): [number, number] | null {
+/** Why this record has no usable point, or null when it has one. A jurisdiction-level record, a point equal to the report's own
+ *  anchor (the engine writes the anchor onto a record that has none) and (0,0) are not points. The anchor is used ONLY to recognise that
+ *  stand-in; it never decides membership. */
+export function noPointReason(r: PfRow, anchor: { lat: number; lng: number } | null): NoPointReason | null {
   const lat = r.lat, lng = r.lng;
-  if (lat == null || lng == null || typeof lat !== "number" || typeof lng !== "number") return null;
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-  if (r.geo_precision === "jurisdiction") return null;
-  if (anchor && Math.abs(lat - anchor.lat) < 1e-9 && Math.abs(lng - anchor.lng) < 1e-9) return null;
-  return [lat, lng];
+  if (r.geo_precision === "jurisdiction") return "no_point_in_source";
+  if (lat == null || lng == null) return "null_coordinates";
+  if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng)) return "non_numeric_or_non_finite_coordinates";
+  if (lat === 0 && lng === 0) return "null_island";
+  if (anchor && Math.abs(lat - anchor.lat) < 1e-9 && Math.abs(lng - anchor.lng) < 1e-9) return "anchor_stand_in";
+  return null;
 }
+
+const VERDICTS: ReadonlySet<string> = new Set(["member", "outside", "not_measured", "no_coordinates"]);
 
 /**
  * Classify `rows` against this ZIP's polygon and update `rep`. Returns the rows to carry on with:
@@ -115,10 +124,10 @@ export async function filterByPolygon<T extends PfRow>(
 ): Promise<T[]> {
   const pts: Array<[number, number]> = [];
   const idx: number[] = [];
+  const reasons: Array<NoPointReason | null> = rows.map((r) => noPointReason(r, anchor));
   const verdicts: Array<Verdict | "no_point"> = rows.map((r, i) => {
-    const p = usablePoint(r, anchor);
-    if (!p) return "no_point";
-    pts.push(p); idx.push(i);
+    if (reasons[i]) return "no_point";
+    pts.push([r.lat as number, r.lng as number]); idx.push(i);
     return "outside" as Verdict;           // placeholder, overwritten below
   });
   try {
@@ -126,6 +135,8 @@ export async function filterByPolygon<T extends PfRow>(
       const chunk = pts.slice(s, s + MEMBERSHIP_BATCH);
       const out = await member(chunk);
       if (!Array.isArray(out) || out.length !== chunk.length) throw new Error("membership answer has the wrong length");
+      // FAIL CLOSED: a verdict this module does not know is an error, never a silent "no point".
+      if (!out.every((v) => VERDICTS.has(v))) throw new Error("membership answer carries an unknown verdict");
       out.forEach((v, j) => { verdicts[idx[s + j]] = v; });
     }
   } catch (e) {
@@ -146,7 +157,12 @@ export async function filterByPolygon<T extends PfRow>(
     const c = (rep.by_source[regOf(r)] ??= zero());
     if (v === "member") { c.would_store++; rep.totals.would_store++; kept.push(r); }
     else if (v === "outside") { c.would_drop++; rep.totals.would_drop++; }
-    else { c.no_point++; rep.totals.no_point++; }          // "no_point" and the RPC's own "no_coordinates"
+    else {
+      c.no_point++; rep.totals.no_point++;                  // "no_point" and the RPC's own "no_coordinates"
+      const why: NoPointReason = reasons[i] ?? "null_coordinates";
+      const by = (rep.no_point_reasons[regOf(r)] ??= {});
+      by[why] = (by[why] ?? 0) + 1;
+    }
   });
   return mode === "on" ? kept : rows.slice();
 }
