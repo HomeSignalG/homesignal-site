@@ -149,3 +149,19 @@ They remind only. No indexing requests, resubmissions, repository work or produc
 5. Equal crawl rates, even at 14 days, are inconclusive and do not identify a cause or rule out content effects.
 6. Also: Bing Webmaster for the same URLs; `sitemaps/map.xml` lastmods (treated move with their records, controls do not).
    Never request indexing or submit URLs for any of the 200.
+
+## Review results log (append-only; never edit an earlier entry)
+
+**2026-12-10 (checkpoint 3, about 29 days after deploy at ~2026-11-11 19:30Z).**
+- *Sample inspection (Search Console URL Inspection, free plan, 9 URLs):* 98116 plus treatment 02466, 02668, 02826, 02852
+  and control 01607, 02537, 02802, 02835. All 9 "URL is unknown to Google"; no last-crawl date. 5 treatment and 4 control
+  of 200 pilot URLs, not out of 100 per group. Too few to compare the groups.
+- *Map-sitemap Page indexing report (owner-provided, report last updated 2026-12-06, read 2026-12-10):* not indexed 12.7K;
+  discovered, currently not indexed 12,729; crawled, currently not indexed 9; excluded by noindex 3; indexed 1.
+  Sum of not-indexed statuses 12,741, the same as the 2026-11-12 baseline total (12,732 + 6 + 3). Changes since that
+  baseline: discovered -3 (12,732 to 12,729), crawled-not-indexed +3 (6 to 9), noindex 3, indexed 1. The report covers the
+  whole map sitemap and cannot say which URLs moved, so it cannot show whether treatment differs from control.
+- *Interpretation:* the 9 "unknown" inspections are consistent with these URLs being in the discovered-not-crawled
+  state (single-URL inspection can show such pages as unknown). Not verified per URL. No unassisted indexing observed.
+  The one indexed map is the manually requested page. Treatment and control are not distinguishable here.
+- Not checked: Bing; per-URL status of the remaining 191 pilot URLs; the cause of the 3 noindex pages.
