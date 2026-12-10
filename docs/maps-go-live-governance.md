@@ -3045,3 +3045,12 @@ Applies §0aa to `itd-itip-projects` (layer 3, points) and `itd-itip-projects-li
 - **Counts in the window (2026-12-09).** Points 594 (511 Approved / 83 Proposed); lines 873 (637 / 236). By ConstructionYear: 2026 271, 2027 119, 2028 60, 2029 37, 2030 24, 2031 29, 2032 7, 2033 5, 2034 4, PE-only 38 (per layer, first query).
 - **Known limit.** NCDOT's rule keys on right-of-way start; this mapping keys on ConstructionYear. 35 of 594 point rows and 112 of 873 line rows have ConstructionYear 2031+ but a right-of-way start in 2026-2030 and stay Proposed.
 - Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-ncdot.test.mjs` (fails on the old constant), `test/ncdot-stip-pair.test.mjs`.
+
+## §0af SDDOT STIP: PROGRAMMED IS APPROVED, BY LAYER (founder, 2026-12-10)
+
+- **Ruling.** The seven wired SD layers (`sd-stip-structures`, `-safety-points`, `-construction-reconstruction`, `-resurfacing`, `-pavement-preservation`, `-safety-lines`, `-railroad-crossings`; service `STIP/DOT_STIP_Approved`) map "Programmed" to Approved. This reverses the earlier stop rule that waited for FiscalYear values.
+- **Basis.** Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes. SDDOT's 2027-2030 STIP book states "This document received final approval from the SDDOT Transportation Commission on August 27, 2026" (four-year programme, FY2027-2030). Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification".
+- **Stale-layer risk.** Whether a layer still serves FY2026 rows is a freshness question, not a status question. If SDDOT has not refreshed a layer, older programme-year projects show as Approved until it does. FiscalYear is requested but not stored; a follow-up PR stores it so the distribution can be read from `app_projects`.
+- **Unchanged.** The developmental 2030-2033 layers stay unwired; type, geometry, dates and scope are untouched.
+- Stored rows (2026-12-10): 449 across five layers; structures and railroad crossings have none.
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-sd.test.mjs`, `test/sd-stip-connector.test.mjs`.
