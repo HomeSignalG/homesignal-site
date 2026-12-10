@@ -1,5 +1,6 @@
 -- TAB 2 / WEBSITE TAB · "BEHAVIOR BY ZIP" READS A STORED ANSWER, REFRESHED EVERY 15 MINUTES (2026-12-09).
--- STATUS: PROPOSAL, NOT APPLIED. Needs the founder's explicit "apply" for the head SHA that carries this file.
+-- STATUS: APPLIED to production 2026-12-10 15:05Z (migration zip_behavior_snapshot_tab2_20261210) on the founder's "apply" for head 691040062ce4e827b09138e53329056d1cd98432.
+-- First refresh 835 ms, 13,089 ZIPs; scheduled runs at :08 and :23 succeeded; the dashboard job ran on :14 and :24.
 -- ONE transaction (apply_migration). Rollback: docs/zip-behavior-snapshot-tab2.rollback.sql.
 -- Follows docs/dashboard-snapshot-tab2.sql (#3290, applied 2026-12-09 14:43Z): same table, same pattern.
 --
