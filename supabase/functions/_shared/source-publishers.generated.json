@@ -971,6 +971,11 @@
    "dataset": "maps.dot.nh.gov, service Projects/NHDOT_PROJECT_PROPOSALS_BY_TYPE",
    "link_kind": "record"
   },
+  "nj-dca-construction-permits": {
+   "agency": "New Jersey Department of Community Affairs — Construction Permit Data",
+   "dataset": "data.nj.gov",
+   "date_label": "Permit issue date in the DCA permit ledger"
+  },
   "nj-stip-projects": {
    "agency": "New Jersey Department of Transportation",
    "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations__FY_24_33__",

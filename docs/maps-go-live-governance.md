@@ -3045,3 +3045,27 @@ Applies §0aa to `itd-itip-projects` (layer 3, points) and `itd-itip-projects-li
 - **Counts in the window (2026-12-09).** Points 594 (511 Approved / 83 Proposed); lines 873 (637 / 236). By ConstructionYear: 2026 271, 2027 119, 2028 60, 2029 37, 2030 24, 2031 29, 2032 7, 2033 5, 2034 4, PE-only 38 (per layer, first query).
 - **Known limit.** NCDOT's rule keys on right-of-way start; this mapping keys on ConstructionYear. 35 of 594 point rows and 112 of 873 line rows have ConstructionYear 2031+ but a right-of-way start in 2026-2030 and stay Proposed.
 - Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-ncdot.test.mjs` (fails on the old constant), `test/ncdot-stip-pair.test.mjs`.
+
+## §0af SDDOT STIP: PROGRAMMED IS APPROVED, BY LAYER (founder, 2026-12-10)
+
+- **Ruling.** The seven wired SD layers (`sd-stip-structures`, `-safety-points`, `-construction-reconstruction`, `-resurfacing`, `-pavement-preservation`, `-safety-lines`, `-railroad-crossings`; service `STIP/DOT_STIP_Approved`) map "Programmed" to Approved. This reverses the earlier stop rule that waited for FiscalYear values.
+- **Basis.** Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes. SDDOT's 2027-2030 STIP book states "This document received final approval from the SDDOT Transportation Commission on August 27, 2026" (four-year programme, FY2027-2030). Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification".
+- **Stale-layer risk.** Whether a layer still serves FY2026 rows is a freshness question, not a status question. If SDDOT has not refreshed a layer, older programme-year projects show as Approved until it does. FiscalYear is requested but not stored; a follow-up PR stores it so the distribution can be read from `app_projects`.
+- **Unchanged.** The developmental 2030-2033 layers stay unwired; type, geometry, dates and scope are untouched.
+- Stored rows (2026-12-10): 449 across five layers; structures and railroad crossings have none.
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-sd.test.mjs`, `test/sd-stip-connector.test.mjs`.
+
+## §0ag WYDOT STIP: PROGRAMMED IS APPROVED (founder, 2026-12-10)
+
+- **Ruling.** `wydot-stip-projects` and `wydot-stip-projects-lines` (WYDOT ITSM_STIP_Data_Layers) map "Programmed" to Approved. Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification".
+- **Where I looked, and what I found.** The founder expected an August 2026 adoption. The Wyoming Transportation Commission's August 19-20, 2026 meeting (Evanston) did not adopt it. The adoption is in the Commission's October 14-15, 2026 packet, whose draft minutes of the September 16-17, 2026 meeting, item 8Aii, read: "Mr. Olsen recommended approval of the Fiscal Year 2027-2032 State Transportation Improvement Plan (STIP)" and "It was recommended by Mr. Olsen, moved by Vice Chair Willox, and seconded by Commissioner Holmes to approve the FY 2027 STIP. The motion carried unanimously." So the date is **September 17, 2026 (meeting of September 16-17)**, not August. The final FY2027 STIP file was posted August 26, 2026 and the draft was open for comment to September 1, 2026.
+- **Caveat.** The quoted minutes are headed "Draft Meeting Minutes" in the packet; I did not find final approved minutes. Windows unchanged (`drft_year >= 2026`; the FY2026 STIP was also adopted).
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-wydot.test.mjs`, `test/wydot-stip-pair.test.mjs`.
+
+## §0ah IOWA DOT FIVE YEAR PROGRAM: PROGRAMMED IS APPROVED (founder, 2026-12-10)
+
+- **Ruling.** `iowa-dot-five-year-program` maps "Programmed in the Iowa DOT 2027-2031 Five Year Program" to Approved. Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification" or "not a commitment".
+- **Adoption, from Iowa DOT's own pages (fetched 2026-12-10).** News release dated June 9, 2026: "The Iowa Transportation Commission (Commission) approved the Fiscal Year 2027-2031 Iowa Transportation Improvement Program (Program) at its meeting today." Program page: "The 2027-2031 Iowa Transportation Improvement Program was approved by the Iowa Transportation Commission at its meeting in Perry on June 9, 2026." The release adds: the Program "includes specific highway and bridge projects anticipated to be constructed over the next five years".
+- **Not found.** The founder asked me to quote a "not a commitment" sentence. It is not on either page. The nearest wording is "anticipated to be constructed". Nothing is claimed beyond that.
+- The layer is one adopted programme (Program = "2027-2031 Program", Year2 2027-2031, 668 polylines). `iowa-dot-bid-projects` and `-lines` (awarded contracts) are unchanged.
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-iowa.test.mjs`, `test/iowa-dot-five-year-program.test.mjs`.

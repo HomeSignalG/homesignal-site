@@ -15363,10 +15363,8 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed"],
         "operating": [],
         "exclude": []
       },
@@ -15381,7 +15379,7 @@
         "ConstructionYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": "2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 0 'Structures', 330 features (point), count receipt pg_net groupBy 2026-08-17."
+      "_receipts": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0af: 'Programmed' in SDDOT's approved STIP is APPROVED, by layer. Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes; the 2027-2030 book states final Transportation Commission approval on August 27, 2026. Whether a layer still shows FY2026 rows is a freshness question, not a status question. The developmental 2030-2033 layers stay unwired. Risk: a layer that still serves an older programme year would show those projects as Approved until SDDOT refreshes it.] 2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 0 'Structures', 330 features (point), count receipt pg_net groupBy 2026-08-17."
     },
     {
       "registry_id": "sd-stip-safety-points",
@@ -15408,10 +15406,8 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed"],
         "operating": [],
         "exclude": []
       },
@@ -15427,7 +15423,7 @@
         "ConstructionYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": "DUPLICATE GUARD (measured 2026-08-24). Layers 1 and 6 are BOTH named \"Safety\" and are the same work category in two geometries, so a project published as both a point and a line was emitted TWICE on any page within 3 mi of both. Measured on complete ProjectCtrlNbr sets (groupBy, each summing exactly to its layer row count): L1 74 distinct of 104 rows, L6 31 of 153, sharing 2 project control numbers. Points yield to lines because a polyline intersects many ZIP radii where a point sits in one. NOTE the full matrix: across all 21 pairs of the 7 wired SD layers this is the ONLY overlap - the other 20 pairs are disjoint, which is why the remaining five entries correctly declare no yield. | 2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 1 'Safety (points)', 104 features (point), count receipt pg_net groupBy 2026-08-17."
+      "_receipts": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0af: 'Programmed' in SDDOT's approved STIP is APPROVED, by layer. Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes; the 2027-2030 book states final Transportation Commission approval on August 27, 2026. Whether a layer still shows FY2026 rows is a freshness question, not a status question. The developmental 2030-2033 layers stay unwired. Risk: a layer that still serves an older programme year would show those projects as Approved until SDDOT refreshes it.] DUPLICATE GUARD (measured 2026-08-24). Layers 1 and 6 are BOTH named \"Safety\" and are the same work category in two geometries, so a project published as both a point and a line was emitted TWICE on any page within 3 mi of both. Measured on complete ProjectCtrlNbr sets (groupBy, each summing exactly to its layer row count): L1 74 distinct of 104 rows, L6 31 of 153, sharing 2 project control numbers. Points yield to lines because a polyline intersects many ZIP radii where a point sits in one. NOTE the full matrix: across all 21 pairs of the 7 wired SD layers this is the ONLY overlap - the other 20 pairs are disjoint, which is why the remaining five entries correctly declare no yield. | 2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 1 'Safety (points)', 104 features (point), count receipt pg_net groupBy 2026-08-17."
     },
     {
       "registry_id": "sd-stip-construction-reconstruction",
@@ -15453,10 +15449,8 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed"],
         "operating": [],
         "exclude": []
       },
@@ -15472,7 +15466,7 @@
         "ConstructionYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": "2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 2 'Construction Reconstruction', 140 features (polyline), count receipt pg_net groupBy 2026-08-17."
+      "_receipts": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0af: 'Programmed' in SDDOT's approved STIP is APPROVED, by layer. Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes; the 2027-2030 book states final Transportation Commission approval on August 27, 2026. Whether a layer still shows FY2026 rows is a freshness question, not a status question. The developmental 2030-2033 layers stay unwired. Risk: a layer that still serves an older programme year would show those projects as Approved until SDDOT refreshes it.] 2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 2 'Construction Reconstruction', 140 features (polyline), count receipt pg_net groupBy 2026-08-17."
     },
     {
       "registry_id": "sd-stip-resurfacing",
@@ -15498,10 +15492,8 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed"],
         "operating": [],
         "exclude": []
       },
@@ -15517,7 +15509,7 @@
         "ConstructionYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": "2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 3 'Resurfacing', 199 features (polyline), count receipt pg_net groupBy 2026-08-17."
+      "_receipts": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0af: 'Programmed' in SDDOT's approved STIP is APPROVED, by layer. Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes; the 2027-2030 book states final Transportation Commission approval on August 27, 2026. Whether a layer still shows FY2026 rows is a freshness question, not a status question. The developmental 2030-2033 layers stay unwired. Risk: a layer that still serves an older programme year would show those projects as Approved until SDDOT refreshes it.] 2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 3 'Resurfacing', 199 features (polyline), count receipt pg_net groupBy 2026-08-17."
     },
     {
       "registry_id": "sd-stip-pavement-preservation",
@@ -15543,10 +15535,8 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed"],
         "operating": [],
         "exclude": []
       },
@@ -15562,7 +15552,7 @@
         "ConstructionYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": "2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 4 'Pavement Preservation', 430 features (polyline), count receipt pg_net groupBy 2026-08-17."
+      "_receipts": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0af: 'Programmed' in SDDOT's approved STIP is APPROVED, by layer. Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes; the 2027-2030 book states final Transportation Commission approval on August 27, 2026. Whether a layer still shows FY2026 rows is a freshness question, not a status question. The developmental 2030-2033 layers stay unwired. Risk: a layer that still serves an older programme year would show those projects as Approved until SDDOT refreshes it.] 2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 4 'Pavement Preservation', 430 features (polyline), count receipt pg_net groupBy 2026-08-17."
     },
     {
       "registry_id": "sd-stip-safety-lines",
@@ -15588,10 +15578,8 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed"],
         "operating": [],
         "exclude": []
       },
@@ -15607,7 +15595,7 @@
         "ConstructionYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": "2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 6 'Safety (lines)', 153 features (polyline), count receipt pg_net groupBy 2026-08-17."
+      "_receipts": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0af: 'Programmed' in SDDOT's approved STIP is APPROVED, by layer. Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes; the 2027-2030 book states final Transportation Commission approval on August 27, 2026. Whether a layer still shows FY2026 rows is a freshness question, not a status question. The developmental 2030-2033 layers stay unwired. Risk: a layer that still serves an older programme year would show those projects as Approved until SDDOT refreshes it.] 2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 6 'Safety (lines)', 153 features (polyline), count receipt pg_net groupBy 2026-08-17."
     },
     {
       "registry_id": "sd-stip-railroad-crossings",
@@ -15633,10 +15621,8 @@
       "status_const": "Programmed",
       "use_type_const": "Utility",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed"],
         "operating": [],
         "exclude": []
       },
@@ -15652,7 +15638,7 @@
         "ConstructionYear"
       ],
       "record_url_precision": "dataset",
-      "_receipts": "2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 9 'Railroad Crossings', 44 features (point), count receipt pg_net groupBy 2026-08-17."
+      "_receipts": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0af: 'Programmed' in SDDOT's approved STIP is APPROVED, by layer. Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes; the 2027-2030 book states final Transportation Commission approval on August 27, 2026. Whether a layer still shows FY2026 rows is a freshness question, not a status question. The developmental 2030-2033 layers stay unwired. Risk: a layer that still serves an older programme year would show those projects as Approved until SDDOT refreshes it.] 2026-08-17 DOT RECON BATCH (founder-approved as proposed, all seven SD entries). SDDOT approved-STIP register on the state's OWN first-party domain dotgis.sd.gov (service STIP/DOT_STIP_Approved). Edge-probe 3/3 (requests 10448/10705/11041 - 267/250/275 ms). Layer IS the category: no status field, LettingDate/ReadyDate are FORECAST scheduling dates -> status_const 'Programmed' -> proposed (nj-stip/mndot-stip fleet shape), file_date DELIBERATELY ABSENT (founder rider: forecast dates rejected). ImproveDesc is free-text prose (Douglas-NV class - receipts show per-year prefixes, embedded CRLF, 'Rip Rap'/'Riprap' variants) -> use_type_const Utility per the 2026-08-03 ruling; ImproveDesc rides in the TITLE with LocDesc (measured: LocDesc 140/140 populated on L2, legible - 'US18 - Fm the E Jct of SD73 to W of Antelope Road/242 Ave'). Partition receipt across 10 non-empty category layers: 646 distinct ProjectCtrlNbrs, 50 in >1 layer - L0+L19=48 (L19 'Local Structure Projects' 53 rows DROPPED as the Houston-subset class), L1+L6=2 (kept, disclosed - point vs line safety representation). Dropped and LOGGED (no silent caps): L19 (53), L5 ADA (11), L20 Local Road Projects (2), L12/L18/L21 (0 rows), L7/L8/L21 Developmental STIP 2030-2033 (381 - forecast program per rider), L13/L14/L15 reference highways, L16 'Do Not Map'. Region-wide rows carry geometry x:'NaN' (string) - featurePoint's finite2 fails them CLOSED to coordinate-less area scope, never a fabricated pin (pinned by the connector test). Gate control: Bismarck ND 58501 never-fetches vs Sioux Falls SD 57104 (test/sd-stip-connector.test.mjs). Fixtures fixtures/sd-stip/*.json (pg_net 11557/11558, outSR=4326). THIS ENTRY: layer 9 'Railroad Crossings', 44 features (point), count receipt pg_net groupBy 2026-08-17."
     },
     {
       "registry_id": "ar-ardot-job-status-points",
@@ -16532,10 +16518,8 @@
       },
       "status_const": "Programmed in the WYDOT State Transportation Improvement Program (STIP)",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed in the WYDOT State Transportation Improvement Program (STIP)"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed in the WYDOT State Transportation Improvement Program (STIP)"],
         "operating": [],
         "exclude": []
       },
@@ -16554,7 +16538,7 @@
         "drft_year"
       ],
       "record_url_precision": "dataset",
-      "_receipts": {
+      "_receipts": {"changed_2026_12_10": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0ag: 'Programmed' in WYDOT's adopted STIP is APPROVED. The Wyoming Transportation Commission approved the FY 2027-2032 STIP at its September 16-17, 2026 meeting (draft minutes in the October 14-15, 2026 Commission packet, item 8Aii: 'It was recommended by Mr. Olsen, moved by Vice Chair Willox, and seconded by Commissioner Holmes to approve the FY 2027 STIP. The motion carried unanimously.'). The draft was open for comment to Sept 1, 2026; the FY2027 Final STIP file was posted Aug 26, 2026, ahead of the vote. The layer window (drft_year >= 2026) is unchanged: the FY2026 STIP was also adopted.] ", 
         "probed_utc": "2026-08-24",
         "discovery": "WYDOT had never been probed \u2014 0 occurrences of 'WYDOT' in docs/source-registry.md before this wire, and WY carried only sheridan-county-building-permits. A prior session note claiming WY's STIP exists only as an Oracle APEX document link (webapp.dot.state.wy.us/ao/f?p=951:1) and NOT as a feature service is WRONG and is retracted here: org-scoped AGO search surfaced five STIP feature services.",
         "first_party_proof": "The service org WI04Bd6haCzitbuQ was verified via /sharing/rest/portals/WI04Bd6haCzitbuQ \u2192 name 'WYDOT', urlKey 'WYDOT'. This matters because the four OTHER STIP services found (WYDOT_STIP_AGOL, WYDOT_STIPCombined_AGOL, WYDOT_STIPProjects_2021) are owned by 'Bridget.Wagner@hdrinc.com_HDR' \u2014 an HDR consultant account \u2014 and were last modified 2020-07-10, 2020-07-31 and 2021-07-15. Stale AND not first-party; rejected on both counts. The wired service is owner jalynda.mckay in the WYDOT org, modified 2025-09-16.",
@@ -16655,10 +16639,8 @@
       },
       "status_const": "Programmed in the WYDOT State Transportation Improvement Program (STIP)",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed in the WYDOT State Transportation Improvement Program (STIP)"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed in the WYDOT State Transportation Improvement Program (STIP)"],
         "operating": [],
         "exclude": []
       },
@@ -16677,7 +16659,7 @@
         "drft_year"
       ],
       "record_url_precision": "dataset",
-      "_receipts": {
+      "_receipts": {"changed_2026_12_10": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0ag: 'Programmed' in WYDOT's adopted STIP is APPROVED. The Wyoming Transportation Commission approved the FY 2027-2032 STIP at its September 16-17, 2026 meeting (draft minutes in the October 14-15, 2026 Commission packet, item 8Aii: 'It was recommended by Mr. Olsen, moved by Vice Chair Willox, and seconded by Commissioner Holmes to approve the FY 2027 STIP. The motion carried unanimously.'). The draft was open for comment to Sept 1, 2026; the FY2027 Final STIP file was posted Aug 26, 2026, ahead of the vote. The layer window (drft_year >= 2026) is unchanged: the FY2026 STIP was also adopted.] ", 
         "probed_utc": "2026-08-24",
         "discovery": "WYDOT had never been probed \u2014 0 occurrences of 'WYDOT' in docs/source-registry.md before this wire, and WY carried only sheridan-county-building-permits. A prior session note claiming WY's STIP exists only as an Oracle APEX document link (webapp.dot.state.wy.us/ao/f?p=951:1) and NOT as a feature service is WRONG and is retracted here: org-scoped AGO search surfaced five STIP feature services.",
         "first_party_proof": "The service org WI04Bd6haCzitbuQ was verified via /sharing/rest/portals/WI04Bd6haCzitbuQ \u2192 name 'WYDOT', urlKey 'WYDOT'. This matters because the four OTHER STIP services found (WYDOT_STIP_AGOL, WYDOT_STIPCombined_AGOL, WYDOT_STIPProjects_2021) are owned by 'Bridget.Wagner@hdrinc.com_HDR' \u2014 an HDR consultant account \u2014 and were last modified 2020-07-10, 2020-07-31 and 2021-07-15. Stale AND not first-party; rejected on both counts. The wired service is owner jalynda.mckay in the WYDOT org, modified 2025-09-16.",
@@ -17861,10 +17843,8 @@
       },
       "status_const": "Programmed in the Iowa DOT 2027-2031 Five Year Program",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed in the Iowa DOT 2027-2031 Five Year Program"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed in the Iowa DOT 2027-2031 Five Year Program"],
         "operating": [],
         "exclude": []
       },
@@ -17881,7 +17861,7 @@
         "County"
       ],
       "record_url_precision": "dataset",
-      "_receipts": {
+      "_receipts": {"changed_2026_12_10": "CHANGED 2026-12-10 (founder decision, governance 0ah): 'Programmed' in the Iowa DOT Five Year Program is APPROVED. Iowa DOT's own pages say the Commission approved the FY2027-2031 program at its June 9, 2026 meeting ('The Iowa Transportation Commission (Commission) approved the Fiscal Year 2027-2031 Iowa Transportation Improvement Program (Program) at its meeting today', iowadot.gov news release 2026-06-09; 'The 2027-2031 Iowa Transportation Improvement Program was approved by the Iowa Transportation Commission at its meeting in Perry on June 9, 2026', five-year-highway-program page). The layer is one adopted programme (Program = '2027-2031 Program', Year2 2027-2031). No 'not a commitment' sentence was found on those two pages.", 
         "probed": "2026-08-31 via pg_net (sandbox has no egress)",
         "rows": "668 polyline features; all 668 geometries retrieved untruncated (exceededTransferLimit absent)",
         "freshness": "layer editingInfo.lastEditDate = 1747584916000 -> 2026-05-18 16:15:16Z",
@@ -19462,6 +19442,88 @@
       "incremental_field": "date_status",
       "record_url_precision": "dataset",
       "_receipts": "2026-07-28 PHASE 3 (docs/implementation-packets/claude_code_phase3_prompt.md). STAGED CONFIG \u2014 the Opendatasoft connector does not exist yet, so this entry is inert until sources/opendatasoft.ts and an index.ts call land; see _opendatasoft_readme. Vocabularies are VERBATIM live facet output \u2014 recon-fetch runs 30381742794 (r1), 30381831357 (r2), 30381943709 (r3); targets scripts/recon/p3-round*.json. Dataset: 8,751 records, update_frequency MONTHLY, data_processed 2026-07-01, publisher Innovate Memphis. BOTH VOCABULARIES ARE COMPLETE \u2014 each sums to EXACTLY 8,751. status (3): Issued 4,707 / Closed - Complete 4,036 / Inspection Phase 8 \u2014 a real status column, so status_to_bucket applies and status_const is NOT used (the packet offered it as a fallback for status-less layers). TYPE DEVIATION FROM THE PACKET: the packet names permit_type, whose 5 values are WORK CLASSES (Alteration 3,889 / New Construction 1,900 / Accessory Structure 1,478 / Demolition 757 / Addition 727) and cannot reach the required 3 use-types. record_type is used instead \u2014 9 values, also summing exactly to 8,751, encoding use AND work class: Residential Alteration 2,373 / Residential New Construction 1,664 / Commercial Alteration 1,516 / Residential Accessory Structure 1,237 / Demolition 757 / Residential Addition 655 / Commercial Accessory Structure 241 / Commercial New Construction 236 / Commercial Addition 72 -> Residential + Commercial + Development = 3 use-types, 0 unmapped. ZIP SCOPING PROVEN THREE INDEPENDENT WAYS THAT AGREE: refine.zip_code=38002 -> nhits 750, q=zip_code:38002 -> nhits 750, and Explore v2.1 where=zip_code=\"38002\" -> total_count 750; control 38117 -> 351. GEOGRAPHY: per-record lat/lon doubles plus a centroid GeoJSON Point, geo_point_2d and a record-level geometry Point \u2014 no geocoding needed. date_status is a real ODS date field (e.g. 2025-10-24). record_url_precision is 'dataset': there is no per-record URL column and the metadata's Accela reference (aca-prod.accela.com/SHELBYCO/Default.aspx) is a portal ROOT, not a deep link \u2014 templating one would be guessing (Boulder/Philadelphia precedent). All 41 packet ZIPs are modeled and resolve to TN/Shelby (verified against public.communities)."
+    }
+  ],
+  "block_lot_permits": [
+    {
+      "registry_id": "nj-dca-construction-permits",
+      "platform": "block_lot_permits",
+      "domain": "data.nj.gov",
+      "dataset_id": "w9se-dmra",
+      "dataset_url": "https://data.nj.gov/d/w9se-dmra",
+      "jurisdiction": "New Jersey Department of Community Affairs — Construction Permit Data",
+      "coverage": [
+        {
+          "state": "NJ"
+        }
+      ],
+      "columns": {
+        "muni": "comu",
+        "block": "block",
+        "lot": "lot",
+        "date": "permitdate",
+        "type": "permittypedesc",
+        "status": "status",
+        "permit_no": "permitno",
+        "use_group": "usegroup",
+        "use_group_desc": "usegroupdesc",
+        "sq_ft": "squarefeet",
+        "cost": "constcost",
+        "cert_date": "certdate"
+      },
+      "parcel_url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+      "parcel_fields": {
+        "muni": "PCL_MUN",
+        "block": "PCLBLOCK",
+        "lot": "PCLLOT"
+      },
+      "bbox": {
+        "min_lat": 38.9,
+        "max_lat": 41.4,
+        "min_lng": -75.6,
+        "max_lng": -73.8
+      },
+      "include_permit_types": [
+        "New",
+        "Addition",
+        "Demolition"
+      ],
+      "status_to_bucket": {
+        "approved": [
+          "P"
+        ],
+        "operating": [
+          "C"
+        ]
+      },
+      "use_group_to_type": {
+        "R": "Residential",
+        "B": "Commercial",
+        "M": "Commercial",
+        "A": "Commercial",
+        "A-3": "Civic/Public",
+        "A-5": "Civic/Public",
+        "E": "Civic/Public",
+        "I": "Civic/Public",
+        "F": "Industrial",
+        "S": "Industrial",
+        "H": "Industrial",
+        "U": "Development"
+      },
+      "file_date_kind": "issued",
+      "file_date_label": "Permit issue date in the DCA permit ledger",
+      "record_url_precision": "dataset",
+      "recency_days": 540,
+      "max_rows": 1500,
+      "lookup_chunk": 40,
+      "max_spread_m": 150,
+      "_receipts": [
+        "2026-12-10 NEW JERSEY block/lot pass. DCA's own Socrata ledger data.nj.gov/resource/w9se-dmra (2,756,725 rows; Public Domain per the dataset page): columns comu / block / lot / permitdate / permittype(desc) / status / usegroup(desc) / squarefeet / constcost, with NO address, ZIP or geometry. Located only through NJOGIS Parcels_Composite_NJ_WM FeatureServer/0 (public ArcGIS layer; PCL_MUN + PCLBLOCK + PCLLOT, polygons): 60 of 60 newest Woodbridge Twp permits matched a parcel on comu=PCL_MUN=1225 + block + lot, and 719 of 5,801 Woodbridge permits since 2025-06-01 fall inside ZIP 07001's polygon.",
+        "Vocabularies enumerated live 2026-12-10 (each sums to the 2,756,725 rows): permittypedesc = Alteration 2,461,923 / New 115,085 / Demolition 112,836 / Addition 66,881; status = P 'Permit' 1,400,255 / C 'Certificate' 1,356,470. Kept: New, Addition, Demolition. Alteration is excluded at source (interior and like-for-like work dominates it). P -> approved (an issued permit authorises work: founder ruling 7.12a); C -> operating (a certificate of approval/occupancy has been issued).",
+        "9,380 ledger rows carry junk dates (earliest 1113-11-11, latest 2925-08-15): the recency window and the today+1 ceiling remove them. The ledger lags about two months (newest Woodbridge permit 2026-10-02 on 2026-12-10).",
+        "Use-group code -> Map type is the publisher's own closed list: R* Residential; B, M, A-1/A-2/A-4 Commercial; A-3, A-5, E, I Civic/Public; F, S, H Industrial; U (accessory) Development. Unknown codes fall to Development. No owner or applicant column exists and none is read.",
+        "The ledger has no per-record page, so record_url is the dataset page (dataset precision). The pin is a parcel centroid located by block/lot (location_approx). A block/lot naming several parcels (condominium qualifier lots) is pinned only when they lie within 150 m of each other; otherwise the permit is quarantined. NJOGIS states no licence line for the parcel layer; its disclaimer says polygons do not represent legal boundaries."
+      ]
     }
   ],
   "county_cases": [
