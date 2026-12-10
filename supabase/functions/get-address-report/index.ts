@@ -78,6 +78,7 @@ import {
 import { resolvePlanes } from "./sources/planes.ts";
 import { scopePolicy, zipScopeBounds } from "./sources/zip-bounds.ts";
 import { zipGeomMembershipRpc, zipMembershipRpc } from "./sources/scope-members.ts";
+import { filterByPolygon, newReport, PolygonFilterStop, polygonFilterPolicy } from "./sources/polygon-filter.ts";
 import { tabsForZip, type TabsPins } from "./sources/tdlr-tabs.ts";
 import { siteKey, tceqForZip, type TceqCommunityRow, type TceqEntity } from "./sources/tceq-cr.ts";
 import tabsPinsTravis from "./pins/tdlr-tabs-projects.travis.json" with { type: "json" };
@@ -735,6 +736,15 @@ async function handleRequest(req: Request): Promise<Response> {
     // never used without it (sources/scope-members.ts).
     const zipMembers = zipMembershipRpc(supabase, zip);
     const zipGeomMembers = zipGeomMembershipRpc(supabase, zip);
+    // POLYGON FILTER BEFORE STORING (sources/polygon-filter.ts).
+    // This change decides ZIP membership by the polygon boundary only.
+    // Off by default: with the flag off nothing below runs and the response is
+    // byte-for-byte what it was. Only function secrets decide (ZIP_POLYGON_FILTER_MODE / _ZIPS).
+    const pfPolicy = polygonFilterPolicy((k) => Deno.env.get(k), zip);
+    const pfRep = newReport(pfPolicy.mode, zip);
+    const pf = async <T extends Record<string, unknown>>(rows: T[]): Promise<T[]> =>
+      pfPolicy.mode === "off" ? rows
+        : await filterByPolygon(rows, zipMembers, pfPolicy.mode, pfRep, { lat: clat, lng: clng });
     if (policy.on && !scope.bounds) console.warn(`[scope] ${zip}: legacy centroid scope — ${scope.reason}`);
     // UNIT 4 — the two planes run concurrently under separate deadlines (sources/planes.ts).
     // The join still waits for both; overlay is capped at 45s+grace instead of the unbounded
@@ -893,6 +903,23 @@ async function handleRequest(req: Request): Promise<Response> {
       // `scope.bounds`; without a boundary this stays null and the connector falls back to its radius test.
       zipMembers: zipGeo.bounds ? zipMembers : null,
     });
+    // Every point-claiming connector record is judged by the ZIP polygon BEFORE it can be stored.
+    // (Area notices from devSites and the EPA plane are not point candidates here; the EPA plane
+    // already covers the polygon itself.) Off => each call returns its input untouched.
+    let pfSocrata: Record<string, unknown>[], pfArcgis: Record<string, unknown>[], pfCkan: Record<string, unknown>[],
+      pfCsv: Record<string, unknown>[], pfCarto: Record<string, unknown>[], pfCounty: Record<string, unknown>[];
+    try {
+      pfSocrata = await pf(socrata.sites as unknown as Record<string, unknown>[]);
+      pfArcgis = await pf(arcgis.sites as unknown as Record<string, unknown>[]);
+      pfCkan = await pf(ckan.sites as unknown as Record<string, unknown>[]);
+      pfCsv = await pf(csv.sites as unknown as Record<string, unknown>[]);
+      pfCarto = await pf(carto.sites as unknown as Record<string, unknown>[]);
+      pfCounty = await pf(countyCases.sites as unknown as Record<string, unknown>[]);
+    } catch (e) {
+      // ON mode and the polygon is missing or unreadable: STOP and say so; the answer is not a 2xx, so nothing is stored.
+      if (e instanceof PolygonFilterStop) return json({ error: e.message, polygon_filter: pfRep }, e.kind === "no_polygon" ? 422 : 503, cors);
+      throw e;
+    }
     // Anti-fabrication: a marker with no official record URL is not rendered, not counted.
     const dev = devRaw.filter((s) => (s.url as string) && (s.url as string).trim() !== "");
     // TABS filings are development records by construction (state permit registry) — stamp
@@ -905,7 +932,7 @@ async function handleRequest(req: Request): Promise<Response> {
     // `url` so the shared dev gate + page link logic (which read `url`) treat them like other dev items.
     // A point record (source coords or geocoded address) sits at its real lat/lng; a jurisdiction-scope
     // record anchors at the report centroid like any area item (its coordinates are never displayed).
-    const socrataSites: Record<string, unknown>[] = (socrata.sites as unknown as Record<string, unknown>[])
+    const socrataSites: Record<string, unknown>[] = (pfSocrata)
       .filter((s) => String(s.record_url || "").trim() !== "")
       .map((s) => {
         const lat = s.lat as number | null, lng = s.lng as number | null;
@@ -914,7 +941,7 @@ async function handleRequest(req: Request): Promise<Response> {
         return { ...s, url: s.record_url, e, n, lat: pt ? lat : clat, lng: pt ? lng : clng };
       });
     // ArcGIS records → engine site shape (identical mapping to socrataSites above).
-    const arcgisSites: Record<string, unknown>[] = (arcgis.sites as unknown as Record<string, unknown>[])
+    const arcgisSites: Record<string, unknown>[] = (pfArcgis)
       .filter((s) => String(s.record_url || "").trim() !== "")
       .map((s) => {
         const lat = s.lat as number | null, lng = s.lng as number | null;
@@ -923,7 +950,7 @@ async function handleRequest(req: Request): Promise<Response> {
         return { ...s, url: s.record_url, e, n, lat: pt ? lat : clat, lng: pt ? lng : clng };
       });
     // CKAN records → engine site shape (identical mapping to socrataSites above).
-    const ckanSites: Record<string, unknown>[] = (ckan.sites as unknown as Record<string, unknown>[])
+    const ckanSites: Record<string, unknown>[] = (pfCkan)
       .filter((s) => String(s.record_url || "").trim() !== "")
       .map((s) => {
         const lat = s.lat as number | null, lng = s.lng as number | null;
@@ -932,7 +959,7 @@ async function handleRequest(req: Request): Promise<Response> {
         return { ...s, url: s.record_url, e, n, lat: pt ? lat : clat, lng: pt ? lng : clng };
       });
     // CSV records → engine site shape (identical mapping to socrataSites above).
-    const csvSites: Record<string, unknown>[] = (csv.sites as unknown as Record<string, unknown>[])
+    const csvSites: Record<string, unknown>[] = (pfCsv)
       .filter((s) => String(s.record_url || "").trim() !== "")
       .map((s) => {
         const lat = s.lat as number | null, lng = s.lng as number | null;
@@ -941,7 +968,7 @@ async function handleRequest(req: Request): Promise<Response> {
         return { ...s, url: s.record_url, e, n, lat: pt ? lat : clat, lng: pt ? lng : clng };
       });
     // Carto records → engine site shape (identical mapping to socrataSites above).
-    const cartoSites: Record<string, unknown>[] = (carto.sites as unknown as Record<string, unknown>[])
+    const cartoSites: Record<string, unknown>[] = (pfCarto)
       .filter((s) => String(s.record_url || "").trim() !== "")
       .map((s) => {
         const lat = s.lat as number | null, lng = s.lng as number | null;
@@ -950,7 +977,7 @@ async function handleRequest(req: Request): Promise<Response> {
         return { ...s, url: s.record_url, e, n, lat: pt ? lat : clat, lng: pt ? lng : clng };
       });
     // County-case records → engine site shape (identical mapping to socrataSites above).
-    const countyCaseSites: Record<string, unknown>[] = (countyCases.sites as unknown as Record<string, unknown>[])
+    const countyCaseSites: Record<string, unknown>[] = (pfCounty)
       .filter((s) => String(s.record_url || "").trim() !== "")
       .map((s) => {
         const lat = s.lat as number | null, lng = s.lng as number | null;
@@ -1042,7 +1069,7 @@ async function handleRequest(req: Request): Promise<Response> {
     const envTceq = fac.filter((s) => (s.env as { tceq?: unknown } | undefined)?.tceq).length;
     // TABS records are development filings → counts.development, never counts.facilities.
     const facCoverage = facilityCoverage(facResult.epa);
-    return json({ zip, mode: "zip", home: { lat: clat, lng: clng }, radius_mi: zipRadius, access, paywall: PAYWALL_ENABLED, epa: facResult.epa, echo, cwa, counts: { facilities: fac.length, ...(facCoverage ? { facilities_coverage: facCoverage } : {}), proposed: proposedRecords.length, proposed_active: proposedActiveRecords.length, proposed_decided: decidedRecords.length, approved: approvedRecords.length, operating: operatingRecords.length, development: proposedRecords.length + approvedRecords.length + operatingRecords.length, comment_open: commentOpenRecords.length, civic: dev.length - devReal.length, locked }, tabs_quarantined: tabs.quarantined, socrata_reports: socrata.reports, arcgis_reports: arcgis.reports, ckan_reports: ckan.reports, csv_reports: csv.reports, carto_reports: carto.reports, county_cases_reports: countyCases.reports, env_records: { epa_matched: envEpa, tceq_matched: tceqStats.matched, tceq_dataset: tceq.dataset ?? null, tceq_entities: tceq.entities.length, tceq_quarantined: tceq.quarantined }, note: "ZIP-wide view (not a home). Development items are jurisdiction-level (scope=area); facilities (scope=point) are the EPA-registered facilities inside the ZIP boundary. Environmental records (EPA ECHO federal + TCEQ Central Registry state) are geo-matched to each facility. Not for resale.", sites }, 200, cors);
+    return json({ zip, mode: "zip", home: { lat: clat, lng: clng }, radius_mi: zipRadius, access, paywall: PAYWALL_ENABLED, epa: facResult.epa, echo, cwa, counts: { facilities: fac.length, ...(facCoverage ? { facilities_coverage: facCoverage } : {}), proposed: proposedRecords.length, proposed_active: proposedActiveRecords.length, proposed_decided: decidedRecords.length, approved: approvedRecords.length, operating: operatingRecords.length, development: proposedRecords.length + approvedRecords.length + operatingRecords.length, comment_open: commentOpenRecords.length, civic: dev.length - devReal.length, locked }, tabs_quarantined: tabs.quarantined, socrata_reports: socrata.reports, arcgis_reports: arcgis.reports, ckan_reports: ckan.reports, csv_reports: csv.reports, carto_reports: carto.reports, county_cases_reports: countyCases.reports, env_records: { epa_matched: envEpa, tceq_matched: tceqStats.matched, tceq_dataset: tceq.dataset ?? null, tceq_entities: tceq.entities.length, tceq_quarantined: tceq.quarantined }, note: "ZIP-wide view (not a home). Development items are jurisdiction-level (scope=area); facilities (scope=point) are the EPA-registered facilities inside the ZIP boundary. Environmental records (EPA ECHO federal + TCEQ Central Registry state) are geo-matched to each facility. Not for resale.", ...(pfPolicy.mode !== "off" ? { polygon_filter: pfRep } : {}), sites }, 200, cors);
   }
 
   const address = (body.address || "").trim();
