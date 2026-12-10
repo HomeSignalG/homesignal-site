@@ -3035,3 +3035,13 @@ Applies §0aa to `itd-itip-projects` (layer 3, points) and `itd-itip-projects-li
 - **Counts on the live statewide layers (2026-12-09).** Points (layer 3): 704 approved (2027: 225, 2028: 169, 2029: 173, 2030: 137), 348 proposed (2031: 109, 2032: 78, 2033: 71, Preliminary: 90). Lines (layer 0): 301 approved (115, 66, 67, 53), 206 proposed (45, 27, 31, 103).
 - Not changed: type, geometry, dates, recency, the points-yield-to-lines rule, scope.
 - Takes effect after the edge function is deployed and each ZIP refreshes. Tests: `test/dot-programmed-idaho.test.mjs` (fails on the old constant mapping), `test/idaho-itip-pair.test.mjs`.
+
+## §0ae NCDOT STIP: 5 + 5 SPLIT (founder, 2026-12-10)
+
+- **Rule applied (all agencies):** years of an adopted programme map to Approved even where the document says "subject to modification" or "not a binding commitment"; developmental, planning or informational years map to Proposed.
+- **Source.** NCDOT "Introduction to STIP Funding" (Feb 2026): the STIP is "Fiscally constrained in the first 5 years and entire 10 years". A project whose right-of-way starts in years 1-5 is "Scheduled for Delivery"; years 6-10 are "Funded for Preliminary Engineering (PE) Only". The ArcGIS layer description's "six delivery / four developmental" text conflicts with NCDOT's own document and is ignored.
+- **Mapping (`ncdot-stip-projects-points`, `-lines`).** `status_const` removed; status is read from `ConstructionYear`: 2026-2030 Approved; 2031-2035 and "FUNDED FOR PRELIMINARY ENGINEERING ONLY" Proposed (PE-only rows now enter the window). NOT FUNDED and blank years stay excluded.
+- **Both dates, as found.** NCDOT's STIP about page: Board of Transportation adopted July 2025, FHWA final approval December 2025. NCDOT's document list says "FHWA/FTA Approved November 2026". They disagree and are reported, not reconciled.
+- **Counts in the window (2026-12-09).** Points 594 (511 Approved / 83 Proposed); lines 873 (637 / 236). By ConstructionYear: 2026 271, 2027 119, 2028 60, 2029 37, 2030 24, 2031 29, 2032 7, 2033 5, 2034 4, PE-only 38 (per layer, first query).
+- **Known limit.** NCDOT's rule keys on right-of-way start; this mapping keys on ConstructionYear. 35 of 594 point rows and 112 of 873 line rows have ConstructionYear 2031+ but a right-of-way start in 2026-2030 and stay Proposed.
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-ncdot.test.mjs` (fails on the old constant), `test/ncdot-stip-pair.test.mjs`.
