@@ -11271,3 +11271,9 @@ Verdicts for the six DOT-only ZIPs plus 98684. "Wired" = in the registry and mer
 - **Chip audits (subscriber ZIP; OR, WA, CO coverage; Tab 2 chip health): NOT RUN.** Each needs the live database through `db-read.yml`; not started.
 - **96740 Type x Stage matrix: BLOCKED.** `app_projects.type` holds the source class, not the canonical Type; the matrix needs `lib/project-type.js` run over the rows, which needs a runner job with database read access. Not built.
 - **7-control-ZIP hash: BLOCKED.** No definition (which ZIPs, which fields, which hash) exists in the repo.
+
+## 2026-12-10 · Session 41, task 2: the 7 txdot `RECOVERY_NOT_RETURNED` keys (38008, 43345, 43969, 46744, 47729, 67912, 70750)
+
+- **Cause (measured):** the keys are `arcgis:txdot-projects-info-all:<OBJECTID>`. None of the 7 rows exists in `app_projects` now (query by key: 0 rows; by their CSJs: 0 rows), yet the layer still has those OBJECTIDs, now on Closed/Cancelled projects with a `CONTROL_SECT_JOB`. `scripts/n5_shard.py` freezes with `left join public.app_projects`, so a captured key whose row has left gets a NULL `source_key_basis`; a NULL basis counts as recoverable, the id is looked up as `CONTROL_SECT_JOB`, nothing matches, and the verdict reads NOT_RETURNED. Looking the id up as an OBJECTID instead would attach a different project to the key, so no recovery is attempted.
+- **Outcome:** intentionally unresolved. The verdict detail now says `basis: UNKNOWN_ROW_LEFT_APP_PROJECTS` (it was dropped as null). No behavior change. The layer has 86,893 rows, 59 with no CSJ; `app_projects` holds 577 txdot rows keyed by row id and 26,908 by case number.
+- **UNVERIFIED:** why the 7 rows left `app_projects` (not traced).
