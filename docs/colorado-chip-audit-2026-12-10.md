@@ -12,15 +12,15 @@ get-address-report deploy of 2026-12-07 (oldest refresh 2026-12-07 19:02Z; one f
 | centennial-active-development-plans | PASS | 124 / 9 | 124 / 9 | 2026-11-20 | |
 | jefferson-county-co-planning-zoning-permits | PASS | 1,682 / 13 | 1,682 / 13 | 2026-12-08 | |
 | timnath-development-applications | PASS | 74 / 4 | 74 / 4 | 2026-09-16 | newest date is the source's own newest |
-| mhfd-projects | PASS | 561 / 75 | 550 / 73 | 2026-12-01 | 11 cached sites in 2 ZIPs not yet in app_projects (materialization lag, not re-checked) |
+| mhfd-projects | PASS | 561 / 75 | 550 / 73 at 00:00Z; equal after rebuild | 2026-12-01 | Gap of 11 closed after the next rebuild (rebuild lag) |
 | denver-capital-projects | PASS | 1,583 / 25 | 1,531 / 24 | 2026-12-07 | Gap of 52 closed after the next rebuild (rebuild lag) |
 | usfs-timber-harvest-co | PASS | 2 / 1 | 2 / 1 | 2026-04-01 | |
 | usfs-hazardous-fuels-co | PASS | 73 / 13 | 73 / 13 | 2026-10-29 | |
 | usfs-silviculture-tsi-co | NOT_FETCHED | 0 / 0 | 0 / 0 | n/a | Cause: no records in range. The layer has 139 Colorado polygons completed in the last 365 days (live count 2026-12-10); 0 lie within 5 mi (the entry's `spatial_zip_radius_mi`) of any of the 146 modeled ZIP centroids; nearest is 34.5 mi. Not a connector fault; reachable only when mountain ZIPs (Summit, Eagle, Alamosa and similar) are modeled. |
 | colorado-dwr-well-permits | PASS | 73 / 52 | 70 / 49 | 2026-12-02 | Gap of 3 closed after the next rebuild (rebuild lag) |
 | colorado-ecmc-approved-permits | PASS | 12 / 1 | 12 / 1 | 2026-03-18 | |
-| colorado-ecmc-pending-permits | PASS (cache and app_projects) | 34 / 1 (ZIP 80543) | 0 / 0 | 2026-11-16 | ZIP 80543's report refreshed 2026-12-09 19:08Z, but its `app_community_meta` row was last materialized 18:31Z, before the refresh. Re-checked 2026-12-10 14:26Z: 80543 was rebuilt at 09:01Z; `app_projects` now holds 34 rows = 34 cached. Lag confirmed. The 34 are not yet in the serving Map 1 generation (cutoff 2026-12-09 00:41Z); they appear with the next generation. |
-| colorado-cor4-construction-stormwater | PASS | 809 / 127 | 712 / 117 | 2026-12-02 | Gap of 97 shrank to 12 after the rebuild; the 12 are NOT lag (see Rebuild lag below) |
+| colorado-ecmc-pending-permits | PASS (cache and app_projects) | 34 / 1 (ZIP 80543) | 0 / 0 at 00:00Z; 34 / 1 at 14:26Z | 2026-11-16 | ZIP 80543's report refreshed 2026-12-09 19:08Z, but its `app_community_meta` row was last materialized 18:31Z, before the refresh. Re-checked 2026-12-10 14:26Z: 80543 was rebuilt at 09:01Z; `app_projects` now holds 34 rows = 34 cached. Lag confirmed. The 34 are not yet in the serving Map 1 generation (cutoff 2026-12-09 00:41Z); they appear with the next generation. |
+| colorado-cor4-construction-stormwater | PASS | 809 / 127 | 712 / 117 at 00:00Z; 12 short at 14:26Z | 2026-12-02 | Gap of 97 shrank to 12 after the rebuild; the 12 are NOT lag (see Rebuild lag below) |
 
 Method: `development_reports.sites` grouped by `source_registry_id` for ZIPs `80*`/`81*` with `refreshed_at` after 2026-12-07 16:50Z;
 `app_projects` grouped by `registry_id` (record_kind development). Cache-versus-rows gaps are reported, not explained away: the cause

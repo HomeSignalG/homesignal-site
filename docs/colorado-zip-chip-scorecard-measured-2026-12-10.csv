@@ -1,4 +1,4 @@
-zip,city,county,n5_status,drawn_pins,date_backed_pins,projected_10_estimate_2026_12_03,drawn_10,date_backed_10,drawn_above_estimate,date_backed_above_estimate,water_pins_drawn,extra_chips_drawn,missing_standard_chips_drawn,sources_drawn_without_dates
+zip,city,county,n5_status,drawn_pins,date_backed_pins,projected_10_estimate_2026_12_03,drawn_10,date_backed_10,drawn_minus_estimate,date_backed_minus_estimate,water_pins_drawn,extra_chips_drawn,missing_standard_chips_drawn,sources_drawn_without_dates
 80001,Arvada,Jefferson,not_measured,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
 80002,Arvada,Jefferson,boundary_complete,15,15,4,3,3,-1,-1,1,1,datacenter industrial residential infrastructure commercial civic operating,
 80003,Westminster / Arvada,Adams,boundary_complete,24,24,5,4,4,-1,-1,3,1,datacenter industrial residential infrastructure commercial civic,
