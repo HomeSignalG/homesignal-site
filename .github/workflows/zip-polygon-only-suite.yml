@@ -1,0 +1,59 @@
+name: zip-polygon-only-suite
+
+# POLYGON-ONLY ZIP MEMBERSHIP (supabase/functions/get-address-report/sources/polygon-only.ts).
+# This change decides ZIP membership by the polygon boundary only.
+# Runs the SHIPPED docs/zip-membership-canonical.sql + docs/zip-scope-members.sql against a DISPOSABLE PostGIS: points exactly ON the
+# boundary (every vertex, every edge midpoint) are members, points 1e-9 degrees outside are not, ST_Covers equals the canonical verdict
+# over a grid that includes the boundary, the SRID/type of the stored polygons and of the tested point are the same, and a ZIP with no
+# polygon answers not_measured. Never addresses production.
+
+on:
+  pull_request:
+    paths:
+      - 'docs/zip-scope-members.sql'
+      - 'docs/zip-membership-canonical.sql'
+      - 'test/zip_polygon_only_pg/**'
+      - 'test/zip_scope_members_pg/fixture.sql'
+      - 'test/zip_membership_pg/fixture_schema.sql'
+      - '.github/workflows/zip-polygon-only-suite.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'test/zip_polygon_only_pg/**'
+
+jobs:
+  polygon-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: zip_polygon_only_disposable
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse to run if any Supabase credential is present
+        run: |
+          if [ -n "${SUPABASE_DB_URL:-}${SUPABASE_ACCESS_TOKEN:-}${SUPABASE_WRITE_KEY:-}" ]; then
+            echo "ABORT: this suite must only ever address the disposable container."; exit 1
+          fi
+      - name: Install psql
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client >/dev/null
+      - name: Boundary, SRID and no-polygon checks pass
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: zip_polygon_only_disposable
+        run: |
+          set -o pipefail
+          bash test/zip_polygon_only_pg/run.sh 2>&1 | grep -v NOTICE | tee /tmp/zpo.log

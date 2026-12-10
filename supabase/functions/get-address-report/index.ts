@@ -78,6 +78,7 @@ import {
 import { resolvePlanes } from "./sources/planes.ts";
 import { scopePolicy, zipScopeBounds } from "./sources/zip-bounds.ts";
 import { zipGeomMembershipRpc, zipMembershipRpc } from "./sources/scope-members.ts";
+import { keepPolygonMembers, polygonOnlyPolicy, type PolygonOnlyReport } from "./sources/polygon-only.ts";
 import { tabsForZip, type TabsPins } from "./sources/tdlr-tabs.ts";
 import { siteKey, tceqForZip, type TceqCommunityRow, type TceqEntity } from "./sources/tceq-cr.ts";
 import tabsPinsTravis from "./pins/tdlr-tabs-projects.travis.json" with { type: "json" };
@@ -893,6 +894,26 @@ async function handleRequest(req: Request): Promise<Response> {
       // `scope.bounds`; without a boundary this stays null and the connector falls back to its radius test.
       zipMembers: zipGeo.bounds ? zipMembers : null,
     });
+    // POLYGON-ONLY MEMBERSHIP (sources/polygon-only.ts). This change decides ZIP membership by the polygon boundary only.
+    // OFF by default; a per-ZIP allowlist in server secrets (ZIP_POLYGON_ONLY_MODE=allowlist + ZIP_POLYGON_ONLY_ZIPS).
+    // With the flag off this block does nothing and the response has no `polygon_only` key. With it on, every spatial
+    // source record is tested through the ONE membership RPC (public.zip_scope_members over geo.zcta_boundary) and only
+    // members are kept; a ZIP with no polygon keeps nothing from these sources; a failure to KNOW membership throws
+    // (the refresh layer keeps the previous cached row) and never falls back to the radius result.
+    let polygonOnlyReport: PolygonOnlyReport | null = null;
+    const polygonPolicy = polygonOnlyPolicy((k) => Deno.env.get(k), zip);
+    if (polygonPolicy.on) {
+      const { kept, report } = await keepPolygonMembers(zip, {
+        tabs: tabs.sites, socrata: socrata.sites as unknown as typeof tabs.sites, arcgis: arcgis.sites as unknown as typeof tabs.sites,
+        ckan: ckan.sites as unknown as typeof tabs.sites, csv: csv.sites as unknown as typeof tabs.sites,
+        carto: carto.sites as unknown as typeof tabs.sites, county_cases: countyCases.sites as unknown as typeof tabs.sites,
+      }, zipMembers);
+      tabs.sites = kept.tabs;
+      (socrata as { sites: unknown }).sites = kept.socrata; (arcgis as { sites: unknown }).sites = kept.arcgis;
+      (ckan as { sites: unknown }).sites = kept.ckan; (csv as { sites: unknown }).sites = kept.csv;
+      (carto as { sites: unknown }).sites = kept.carto; (countyCases as { sites: unknown }).sites = kept.county_cases;
+      polygonOnlyReport = report;
+    }
     // Anti-fabrication: a marker with no official record URL is not rendered, not counted.
     const dev = devRaw.filter((s) => (s.url as string) && (s.url as string).trim() !== "");
     // TABS filings are development records by construction (state permit registry) — stamp
@@ -1042,7 +1063,7 @@ async function handleRequest(req: Request): Promise<Response> {
     const envTceq = fac.filter((s) => (s.env as { tceq?: unknown } | undefined)?.tceq).length;
     // TABS records are development filings → counts.development, never counts.facilities.
     const facCoverage = facilityCoverage(facResult.epa);
-    return json({ zip, mode: "zip", home: { lat: clat, lng: clng }, radius_mi: zipRadius, access, paywall: PAYWALL_ENABLED, epa: facResult.epa, echo, cwa, counts: { facilities: fac.length, ...(facCoverage ? { facilities_coverage: facCoverage } : {}), proposed: proposedRecords.length, proposed_active: proposedActiveRecords.length, proposed_decided: decidedRecords.length, approved: approvedRecords.length, operating: operatingRecords.length, development: proposedRecords.length + approvedRecords.length + operatingRecords.length, comment_open: commentOpenRecords.length, civic: dev.length - devReal.length, locked }, tabs_quarantined: tabs.quarantined, socrata_reports: socrata.reports, arcgis_reports: arcgis.reports, ckan_reports: ckan.reports, csv_reports: csv.reports, carto_reports: carto.reports, county_cases_reports: countyCases.reports, env_records: { epa_matched: envEpa, tceq_matched: tceqStats.matched, tceq_dataset: tceq.dataset ?? null, tceq_entities: tceq.entities.length, tceq_quarantined: tceq.quarantined }, note: "ZIP-wide view (not a home). Development items are jurisdiction-level (scope=area); facilities (scope=point) are the EPA-registered facilities inside the ZIP boundary. Environmental records (EPA ECHO federal + TCEQ Central Registry state) are geo-matched to each facility. Not for resale.", sites }, 200, cors);
+    return json({ zip, mode: "zip", home: { lat: clat, lng: clng }, radius_mi: zipRadius, access, paywall: PAYWALL_ENABLED, epa: facResult.epa, echo, cwa, counts: { facilities: fac.length, ...(facCoverage ? { facilities_coverage: facCoverage } : {}), proposed: proposedRecords.length, proposed_active: proposedActiveRecords.length, proposed_decided: decidedRecords.length, approved: approvedRecords.length, operating: operatingRecords.length, development: proposedRecords.length + approvedRecords.length + operatingRecords.length, comment_open: commentOpenRecords.length, civic: dev.length - devReal.length, locked }, tabs_quarantined: tabs.quarantined, socrata_reports: socrata.reports, arcgis_reports: arcgis.reports, ckan_reports: ckan.reports, csv_reports: csv.reports, carto_reports: carto.reports, county_cases_reports: countyCases.reports, ...(polygonOnlyReport ? { polygon_only: polygonOnlyReport } : {}), env_records: { epa_matched: envEpa, tceq_matched: tceqStats.matched, tceq_dataset: tceq.dataset ?? null, tceq_entities: tceq.entities.length, tceq_quarantined: tceq.quarantined }, note: "ZIP-wide view (not a home). Development items are jurisdiction-level (scope=area); facilities (scope=point) are the EPA-registered facilities inside the ZIP boundary. Environmental records (EPA ECHO federal + TCEQ Central Registry state) are geo-matched to each facility. Not for resale.", sites }, 200, cors);
   }
 
   const address = (body.address || "").trim();
