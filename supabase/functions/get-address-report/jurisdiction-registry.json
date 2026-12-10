@@ -17843,10 +17843,8 @@
       },
       "status_const": "Programmed in the Iowa DOT 2027-2031 Five Year Program",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed in the Iowa DOT 2027-2031 Five Year Program"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed in the Iowa DOT 2027-2031 Five Year Program"],
         "operating": [],
         "exclude": []
       },
@@ -17863,7 +17861,7 @@
         "County"
       ],
       "record_url_precision": "dataset",
-      "_receipts": {
+      "_receipts": {"changed_2026_12_10": "CHANGED 2026-12-10 (founder decision, governance 0ah): 'Programmed' in the Iowa DOT Five Year Program is APPROVED. Iowa DOT's own pages say the Commission approved the FY2027-2031 program at its June 9, 2026 meeting ('The Iowa Transportation Commission (Commission) approved the Fiscal Year 2027-2031 Iowa Transportation Improvement Program (Program) at its meeting today', iowadot.gov news release 2026-06-09; 'The 2027-2031 Iowa Transportation Improvement Program was approved by the Iowa Transportation Commission at its meeting in Perry on June 9, 2026', five-year-highway-program page). The layer is one adopted programme (Program = '2027-2031 Program', Year2 2027-2031). No 'not a commitment' sentence was found on those two pages.", 
         "probed": "2026-08-31 via pg_net (sandbox has no egress)",
         "rows": "668 polyline features; all 668 geometries retrieved untruncated (exceededTransferLimit absent)",
         "freshness": "layer editingInfo.lastEditDate = 1747584916000 -> 2026-05-18 16:15:16Z",
