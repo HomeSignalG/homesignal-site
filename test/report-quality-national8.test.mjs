@@ -45,5 +45,6 @@ const share = readFileSync(new URL('../lib/share-modal.js', import.meta.url), 'u
 ok(/The official record does not specify a construction schedule or potential impacts on nearby properties\./.test(view) && !/states no schedule and no effect/.test(view), 'QoL wording replaced');
 ok(/This report reflects development activity identified within the property\\'s search radius/.test(view) && !/official source feed|Official agency data in this report/.test(view), 'coverage wording replaced, no feed count, no agency inventory');
 ok(/function filterModel/.test(view) && /overviewSection\(f, ctx\.response\)/.test(view) && /briefing\(ctx\.m\.report, f/.test(view), 'filters rebuild the overview and briefing from the filtered records');
-ok(/svg: 'M10\.6/.test(share) && /appLink\(h\) \? ''/.test(share), 'Copy link icon is an SVG; mailto/sms links open no new tab');
+// main's share box (merged 2026-12) implements this as link: true + LINK_SVG and isWeb(h): only http(s) links open a new tab
+ok(/link: true/.test(share) && /LINK_SVG/.test(share) && /isWeb\(h\) \? ' target="_blank"/.test(share), 'Copy link icon is an SVG; mailto/sms links open no new tab');
 process.exit(fails ? 1 : 0);
