@@ -3054,3 +3054,10 @@ Applies §0aa to `itd-itip-projects` (layer 3, points) and `itd-itip-projects-li
 - **Unchanged.** The developmental 2030-2033 layers stay unwired; type, geometry, dates and scope are untouched.
 - Stored rows (2026-12-10): 449 across five layers; structures and railroad crossings have none.
 - Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-sd.test.mjs`, `test/sd-stip-connector.test.mjs`.
+
+## §0ag WYDOT STIP: PROGRAMMED IS APPROVED (founder, 2026-12-10)
+
+- **Ruling.** `wydot-stip-projects` and `wydot-stip-projects-lines` (WYDOT ITSM_STIP_Data_Layers) map "Programmed" to Approved. Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification".
+- **Where I looked, and what I found.** The founder expected an August 2026 adoption. The Wyoming Transportation Commission's August 19-20, 2026 meeting (Evanston) did not adopt it. The adoption is in the Commission's October 14-15, 2026 packet, whose draft minutes of the September 16-17, 2026 meeting, item 8Aii, read: "Mr. Olsen recommended approval of the Fiscal Year 2027-2032 State Transportation Improvement Plan (STIP)" and "It was recommended by Mr. Olsen, moved by Vice Chair Willox, and seconded by Commissioner Holmes to approve the FY 2027 STIP. The motion carried unanimously." So the date is **September 17, 2026 (meeting of September 16-17)**, not August. The final FY2027 STIP file was posted August 26, 2026 and the draft was open for comment to September 1, 2026.
+- **Caveat.** The quoted minutes are headed "Draft Meeting Minutes" in the packet; I did not find final approved minutes. Windows unchanged (`drft_year >= 2026`; the FY2026 STIP was also adopted).
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-wydot.test.mjs`, `test/wydot-stip-pair.test.mjs`.

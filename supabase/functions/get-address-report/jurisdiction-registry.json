@@ -16518,10 +16518,8 @@
       },
       "status_const": "Programmed in the WYDOT State Transportation Improvement Program (STIP)",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed in the WYDOT State Transportation Improvement Program (STIP)"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed in the WYDOT State Transportation Improvement Program (STIP)"],
         "operating": [],
         "exclude": []
       },
@@ -16540,7 +16538,7 @@
         "drft_year"
       ],
       "record_url_precision": "dataset",
-      "_receipts": {
+      "_receipts": {"changed_2026_12_10": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0ag: 'Programmed' in WYDOT's adopted STIP is APPROVED. The Wyoming Transportation Commission approved the FY 2027-2032 STIP at its September 16-17, 2026 meeting (draft minutes in the October 14-15, 2026 Commission packet, item 8Aii: 'It was recommended by Mr. Olsen, moved by Vice Chair Willox, and seconded by Commissioner Holmes to approve the FY 2027 STIP. The motion carried unanimously.'). The draft was open for comment to Sept 1, 2026; the FY2027 Final STIP file was posted Aug 26, 2026, ahead of the vote. The layer window (drft_year >= 2026) is unchanged: the FY2026 STIP was also adopted.] ", 
         "probed_utc": "2026-08-24",
         "discovery": "WYDOT had never been probed \u2014 0 occurrences of 'WYDOT' in docs/source-registry.md before this wire, and WY carried only sheridan-county-building-permits. A prior session note claiming WY's STIP exists only as an Oracle APEX document link (webapp.dot.state.wy.us/ao/f?p=951:1) and NOT as a feature service is WRONG and is retracted here: org-scoped AGO search surfaced five STIP feature services.",
         "first_party_proof": "The service org WI04Bd6haCzitbuQ was verified via /sharing/rest/portals/WI04Bd6haCzitbuQ \u2192 name 'WYDOT', urlKey 'WYDOT'. This matters because the four OTHER STIP services found (WYDOT_STIP_AGOL, WYDOT_STIPCombined_AGOL, WYDOT_STIPProjects_2021) are owned by 'Bridget.Wagner@hdrinc.com_HDR' \u2014 an HDR consultant account \u2014 and were last modified 2020-07-10, 2020-07-31 and 2021-07-15. Stale AND not first-party; rejected on both counts. The wired service is owner jalynda.mckay in the WYDOT org, modified 2025-09-16.",
@@ -16641,10 +16639,8 @@
       },
       "status_const": "Programmed in the WYDOT State Transportation Improvement Program (STIP)",
       "status_to_bucket": {
-        "proposed": [
-          "Programmed in the WYDOT State Transportation Improvement Program (STIP)"
-        ],
-        "approved": [],
+        "proposed": [],
+        "approved": ["Programmed in the WYDOT State Transportation Improvement Program (STIP)"],
         "operating": [],
         "exclude": []
       },
@@ -16663,7 +16659,7 @@
         "drft_year"
       ],
       "record_url_precision": "dataset",
-      "_receipts": {
+      "_receipts": {"changed_2026_12_10": "[CHANGED 2026-12-10, founder decision 2026-12-10 and governance 0ag: 'Programmed' in WYDOT's adopted STIP is APPROVED. The Wyoming Transportation Commission approved the FY 2027-2032 STIP at its September 16-17, 2026 meeting (draft minutes in the October 14-15, 2026 Commission packet, item 8Aii: 'It was recommended by Mr. Olsen, moved by Vice Chair Willox, and seconded by Commissioner Holmes to approve the FY 2027 STIP. The motion carried unanimously.'). The draft was open for comment to Sept 1, 2026; the FY2027 Final STIP file was posted Aug 26, 2026, ahead of the vote. The layer window (drft_year >= 2026) is unchanged: the FY2026 STIP was also adopted.] ", 
         "probed_utc": "2026-08-24",
         "discovery": "WYDOT had never been probed \u2014 0 occurrences of 'WYDOT' in docs/source-registry.md before this wire, and WY carried only sheridan-county-building-permits. A prior session note claiming WY's STIP exists only as an Oracle APEX document link (webapp.dot.state.wy.us/ao/f?p=951:1) and NOT as a feature service is WRONG and is retracted here: org-scoped AGO search surfaced five STIP feature services.",
         "first_party_proof": "The service org WI04Bd6haCzitbuQ was verified via /sharing/rest/portals/WI04Bd6haCzitbuQ \u2192 name 'WYDOT', urlKey 'WYDOT'. This matters because the four OTHER STIP services found (WYDOT_STIP_AGOL, WYDOT_STIPCombined_AGOL, WYDOT_STIPProjects_2021) are owned by 'Bridget.Wagner@hdrinc.com_HDR' \u2014 an HDR consultant account \u2014 and were last modified 2020-07-10, 2020-07-31 and 2021-07-15. Stale AND not first-party; rejected on both counts. The wired service is owner jalynda.mckay in the WYDOT org, modified 2025-09-16.",
