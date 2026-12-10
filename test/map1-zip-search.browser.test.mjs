@@ -186,6 +186,8 @@ ok(o.sites > 0 && /Herndon/.test(o.h1), '1: starting place (20171) shows its rec
 
 const submitEnter = () => page.evaluate(() => document.getElementById('form').requestSubmit());
 const waitBoundary = (z) => page.waitForFunction((zz) => window.__HS_VERIFY && window.__HS_VERIFY.zipBoundary === zz, z, { timeout: 15000 }).catch(() => {});
+const emailShown = () => page.evaluate(() => { var b = document.getElementById('zipEmail'); return !!b && getComputedStyle(b).display !== 'none'; });
+const reqBtn = () => page.evaluate(() => { var b = document.getElementById('zipRequestBtn'); return b && !b.hidden ? b.textContent : null; });
 const note = () => page.evaluate(() => { var n = document.getElementById('zipNote'); return n && !n.hidden ? n.textContent : null; });
 const suggList = () => page.evaluate(() => { var b = document.getElementById('zipSuggest'); return b && !b.hidden ? Array.from(b.querySelectorAll('button')).map(x => x.textContent) : null; });
 async function typeZip(v) {
@@ -215,6 +217,9 @@ ok(pins === 0, '3c: no old pins on the map', String(pins));
 ok(!/no mapped area/.test(o.status) && !/no mapped area/.test(await page.evaluate(() => document.body.innerText)),
   '3d: a ZIP WITH a polygon never shows the "no mapped area" line');
 
+ok(await emailShown(), '3e: a covered ZIP page (52638) offers the email sign-up (positive control)');
+ok(await reqBtn() === null, '3f: ...and no "request a page" button');
+
 // 4. the search icon (the real click) and a suggestion click both work
 await typeZip('85083');
 await page.click('#go');
@@ -242,8 +247,18 @@ delete DELAY['64166'];
 await page.fill('#addr', '98684'); await submitEnter();
 await waitBoundary('98684'); await page.waitForTimeout(500);
 o = await st();
-ok(o.center === '98684' && o.h1 === 'Development in ZIP 98684' && o.sites === 0 && /no development records for ZIP 98684/.test(await note() || ''),
+ok(o.center === '98684' && o.h1 === 'Development in ZIP 98684' && o.sites === 0 && /ZIP 98684 is a real ZIP code, but JODY doesn.t have a page for it yet/.test(await note() || ''),
   '6: polygon-only ZIP: heading "Development in ZIP 98684", outline, empty state', JSON.stringify(o) + ' ' + await note());
+
+ok(!(await emailShown()), '6b: a real ZIP with no page offers NO email sign-up');
+ok(await reqBtn() === 'Request a page for ZIP 98684', '6c: ...it offers "Request a page for ZIP 98684"', String(await reqBtn()));
+await page.click('#zipRequestBtn');
+await page.waitForFunction(() => { var r = document.getElementById('locRequest'); return r && !r.classList.contains('hidden'); }, null, { timeout: 8000 }).catch(() => {});
+const rqState = await page.evaluate(() => ({ label: (document.getElementById('reqZipLabel') || {}).textContent,
+  reqShown: !document.getElementById('locRequest').classList.contains('hidden'),
+  modalOpen: document.getElementById('locModal').classList.contains('open') || getComputedStyle(document.getElementById('locModal')).display !== 'none' }));
+ok(rqState.reqShown && rqState.label === '98684', '6d: clicking it opens the shell area-request panel for 98684', JSON.stringify(rqState));
+await page.evaluate(() => HS.closeModal('locModal'));
 
 // 7. no community row and no polygon: "no measured boundary", nothing from the previous ZIP
 await page.fill('#addr', '99999'); await submitEnter();
@@ -252,12 +267,15 @@ o = await st();
 ok(o.center === null && o.h1 === 'Development in ZIP 99999' && o.sites === 0 && !o.resultsShown && /no measured boundary/.test(await note() || ''),
   '7: no polygon: heading, "no measured boundary", no outline, no stale records', JSON.stringify(o) + ' ' + await note());
 
+ok(!(await emailShown()) && await reqBtn() === null, '7b: a nonexistent ZIP (99999) offers no sign-up and no request');
+
 // 8. invalid input: a clear message and nothing stale left (4 digits, 6 digits, 00000)
 for (const [v, re] of [['5263', /five digits.*has 4/], ['526381', /five digits.*has 6/], ['00000', /not a ZIP code/]]) {
   await page.fill('#addr', '20171'); await submitEnter(); await page.waitForTimeout(700);
   await page.fill('#addr', v); await submitEnter(); await page.waitForTimeout(500);
   o = await st();
   ok(!o.resultsShown && o.sites === 0 && o.center === null && !/Herndon/.test(o.h1) && re.test(o.status), '8: "' + v + '" gives a clear message and clears the old place', JSON.stringify(o));
+  ok(!(await emailShown()) && await reqBtn() === null, '8c: "' + v + '" leaves no sign-up or request button');
 }
 ok(geocodeCalls.length === 0, '8b: invalid ZIPs never reach the address geocoder', String(geocodeCalls.length));
 

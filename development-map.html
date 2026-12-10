@@ -163,6 +163,9 @@
      2026-09-26). The old 640px cap wrapped "anytime." onto a second line. It still wraps
      where the screen is narrower than the sentence, so a phone never scrolls sideways. */
   .zip-email{display:none;margin:16px 0 4px}
+  .zip-email.off,body.zipmode .zip-email.off{display:none!important}   /* no ZIP page loaded: no sign-up */
+  .zip-request-btn{display:block;margin:8px 0 0;padding:12px 18px;min-height:44px;font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--green,#14573a);border:0;border-radius:10px;cursor:pointer}
+  .zip-request-btn[hidden]{display:none}
   body.zipmode .zip-email,body.addrzip .zip-email{display:block}
   .zip-email-for{font-size:13.5px;color:var(--ink);margin:0 0 8px}
   .zip-email-for:empty{display:none}
@@ -821,6 +824,7 @@
 
     <div class="status" id="status"></div>
     <div class="zip-note" id="zipNote" role="status" hidden></div>
+    <button type="button" class="zip-request-btn" id="zipRequestBtn" hidden></button>
 
     <div class="results" id="results">
       <div class="grid stacked">
@@ -2312,6 +2316,8 @@ HS.onReady(function(){
     paintZipBoundary(null);
     $("results").style.display = "none";
     setZipNote("");
+    hideZipEmail();                           // the sign-up belongs to a loaded ZIP page, never to a cleared view
+    var rq = $("zipRequestBtn"); if(rq){ rq.hidden = true; rq.removeAttribute("data-zip"); }
     var sub = document.querySelector(".sub"); if(sub) sub.textContent = "";
     var h1 = document.querySelector(".head h1"); if(h1) h1.textContent = "Development map";
     var eb = $("eyebrow"); if(eb) eb.textContent = "Development map";
@@ -2336,6 +2342,10 @@ HS.onReady(function(){
   }
   function zipSuggestText(z){ return z.zip + " — " + (z.place || "ZIP code") + (z.state ? ", " + z.state : ""); }
   var ZIP_SUGGEST_SEQ = 0;
+  function hideZipEmail(){
+    var box = $("zipEmail"); if(!box) return;
+    box.classList.add("off"); box.dataset.zip = "";
+  }
   function setZipNote(msg){ var n = $("zipNote"); if(!n) return; n.textContent = msg || ""; n.hidden = !msg; }
   function hideZipSuggest(){ var b = $("zipSuggest"); if(b){ b.hidden = true; b.textContent = ""; } }
   // Type-ahead: from three digits, the ZIP pages that start with what was typed (zips are
@@ -2443,7 +2453,14 @@ HS.onReady(function(){
       if(window.HS && HS.declareRouteZipPlace) HS.declareRouteZipPlace(zip);
       var noPage = !z.place && !z.state;
       loadZip(zip); loadDevTracker(zip);
-      if(noPage){ noZipPage(zip); setZipNote("JODY has no development records for ZIP " + zip + " yet. The outline shows the ZIP itself."); }
+      if(noPage){
+        // A real ZIP (it has a Census polygon) that JODY has no page for: no email sign-up, but
+        // the existing area-request flow, so the founder can have the page built.
+        noZipPage(zip); hideZipEmail();
+        setZipNote("ZIP " + zip + " is a real ZIP code, but JODY doesn\u2019t have a page for it yet. The outline shows the ZIP itself.");
+        var rq = $("zipRequestBtn");
+        if(rq){ rq.textContent = "Request a page for ZIP " + zip; rq.setAttribute("data-zip", zip); rq.hidden = false; }
+      }
     });
   }
   $("addr").addEventListener("input", updateZipSuggest);
@@ -2452,6 +2469,19 @@ HS.onReady(function(){
     if(!b) return;
     var zip = b.getAttribute("data-zip");
     if(zip){ $("addr").value = zip; searchZip(zip); }
+  });
+
+  // "Request a page for ZIP <zip>" opens the shell's ONE area-request flow (HS.openLoc ->
+  // HS.findCommunity -> HS.submitRequest -> public.community_requests), pre-filled. Nothing here
+  // writes anything; the visitor still enters an email and confirms in that modal.
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("#zipRequestBtn") : null;
+    if(!b) return;
+    var zip = b.getAttribute("data-zip");
+    if(!zip || !window.HS || typeof HS.openLoc !== "function") return;
+    HS.openLoc();
+    var zi = document.getElementById("locZip"); if(zi) zi.value = zip;
+    if(typeof HS.findCommunity === "function") HS.findCommunity();
   });
 
   // ADDRESS MODE, STEP 1 - the existing production geocoder. One call, no second geocoder,
@@ -2734,6 +2764,7 @@ HS.onReady(function(){
   function paintZipEmail(zip, forLine){
     var box = $("zipEmail"), btn = $("zipEmailBtn"), note = $("zipEmailNote"), msg = $("zipEmailMsg");
     if(!box || !btn || !window.HS || !HS.mapsZipEmailSignup) return;
+    box.classList.remove("off");
     box.dataset.zip = zip;
     if($("zipEmailFor")) $("zipEmailFor").textContent = forLine || "";
     if(note) note.textContent = HS.MAPS_CONSENT_COPY || "";
