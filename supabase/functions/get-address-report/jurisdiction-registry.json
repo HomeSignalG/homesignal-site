@@ -15358,7 +15358,8 @@
         "address": "CountyList",
         "lat": "__lat",
         "lng": "__lng",
-        "case_number": "ProjectCtrlNbr"
+        "case_number": "ProjectCtrlNbr",
+        "source_year": "FiscalYear"
       },
       "status_const": "Programmed",
       "use_type_const": "Utility",
@@ -15400,7 +15401,8 @@
         "address": "CountyList",
         "lat": "__lat",
         "lng": "__lng",
-        "case_number": "ProjectCtrlNbr"
+        "case_number": "ProjectCtrlNbr",
+        "source_year": "FiscalYear"
       },
       "yields_to": "sd-stip-safety-lines",
       "status_const": "Programmed",
@@ -15444,7 +15446,8 @@
         "address": "CountyList",
         "lat": "__lat",
         "lng": "__lng",
-        "case_number": "ProjectCtrlNbr"
+        "case_number": "ProjectCtrlNbr",
+        "source_year": "FiscalYear"
       },
       "status_const": "Programmed",
       "use_type_const": "Utility",
@@ -15487,7 +15490,8 @@
         "address": "CountyList",
         "lat": "__lat",
         "lng": "__lng",
-        "case_number": "ProjectCtrlNbr"
+        "case_number": "ProjectCtrlNbr",
+        "source_year": "FiscalYear"
       },
       "status_const": "Programmed",
       "use_type_const": "Utility",
@@ -15530,7 +15534,8 @@
         "address": "CountyList",
         "lat": "__lat",
         "lng": "__lng",
-        "case_number": "ProjectCtrlNbr"
+        "case_number": "ProjectCtrlNbr",
+        "source_year": "FiscalYear"
       },
       "status_const": "Programmed",
       "use_type_const": "Utility",
@@ -15573,7 +15578,8 @@
         "address": "CountyList",
         "lat": "__lat",
         "lng": "__lng",
-        "case_number": "ProjectCtrlNbr"
+        "case_number": "ProjectCtrlNbr",
+        "source_year": "FiscalYear"
       },
       "status_const": "Programmed",
       "use_type_const": "Utility",
@@ -15616,7 +15622,8 @@
         "address": "CountyList",
         "lat": "__lat",
         "lng": "__lng",
-        "case_number": "ProjectCtrlNbr"
+        "case_number": "ProjectCtrlNbr",
+        "source_year": "FiscalYear"
       },
       "status_const": "Programmed",
       "use_type_const": "Utility",

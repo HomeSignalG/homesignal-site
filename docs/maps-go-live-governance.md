@@ -3069,3 +3069,12 @@ Applies §0aa to `itd-itip-projects` (layer 3, points) and `itd-itip-projects-li
 - **Not found.** The founder asked me to quote a "not a commitment" sentence. It is not on either page. The nearest wording is "anticipated to be constructed". Nothing is claimed beyond that.
 - The layer is one adopted programme (Program = "2027-2031 Program", Year2 2027-2031, 668 polylines). `iowa-dot-bid-projects` and `-lines` (awarded contracts) are unchanged.
 - Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-iowa.test.mjs`, `test/iowa-dot-five-year-program.test.mjs`.
+
+## §0ai SD STIP FISCAL YEAR IS CARRIED AS `source_year` (founder, 2026-12-10)
+
+- **Why.** After §0af the status is by layer, so which programme year a layer still serves is a freshness question. The stored `app_projects` rows kept no year (start_date, end_date, type_raw and scope_text are empty on all 449 SD rows, measured 2026-12-10).
+- **What.** `FiscalYear` was already requested (`out_fields`). The seven `sd-stip-*` entries now map `column_map.source_year = "FiscalYear"`; `sources/source-year.ts` keeps only a four-digit year (2000-2100) and the arcgis connector emits it as the record's `source_year`. It is the publisher's own value: not a date, not a filing date, not a status, and not read by any classifier.
+- **Stored.** `docs/app-refresh-zip-source-year.sql` (PARKED, NOT APPLIED, with a rollback) splices one line into `app_refresh_zip`, so the year lands in `app_projects.provenance.source_year`. This is a provenance key, not a new column: the founder asked for a "year column", and a real column needs an ALTER TABLE plus every write and compare list in the 29 KB function. Say so if a column is wanted.
+- **Read it with** `select registry_id, provenance->>'source_year', count(*) from public.app_projects where registry_id like 'sd-stip%' group by 1,2` after the engine deploy, the splice and a refresh.
+- **Order.** Deploy the edge function (founder's go-ahead), apply the splice, let ZIPs refresh. Applied the other way round the key is simply absent.
+- Tests: `test/sd-source-year.test.mjs`.
