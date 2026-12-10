@@ -19464,6 +19464,88 @@
       "_receipts": "2026-07-28 PHASE 3 (docs/implementation-packets/claude_code_phase3_prompt.md). STAGED CONFIG \u2014 the Opendatasoft connector does not exist yet, so this entry is inert until sources/opendatasoft.ts and an index.ts call land; see _opendatasoft_readme. Vocabularies are VERBATIM live facet output \u2014 recon-fetch runs 30381742794 (r1), 30381831357 (r2), 30381943709 (r3); targets scripts/recon/p3-round*.json. Dataset: 8,751 records, update_frequency MONTHLY, data_processed 2026-07-01, publisher Innovate Memphis. BOTH VOCABULARIES ARE COMPLETE \u2014 each sums to EXACTLY 8,751. status (3): Issued 4,707 / Closed - Complete 4,036 / Inspection Phase 8 \u2014 a real status column, so status_to_bucket applies and status_const is NOT used (the packet offered it as a fallback for status-less layers). TYPE DEVIATION FROM THE PACKET: the packet names permit_type, whose 5 values are WORK CLASSES (Alteration 3,889 / New Construction 1,900 / Accessory Structure 1,478 / Demolition 757 / Addition 727) and cannot reach the required 3 use-types. record_type is used instead \u2014 9 values, also summing exactly to 8,751, encoding use AND work class: Residential Alteration 2,373 / Residential New Construction 1,664 / Commercial Alteration 1,516 / Residential Accessory Structure 1,237 / Demolition 757 / Residential Addition 655 / Commercial Accessory Structure 241 / Commercial New Construction 236 / Commercial Addition 72 -> Residential + Commercial + Development = 3 use-types, 0 unmapped. ZIP SCOPING PROVEN THREE INDEPENDENT WAYS THAT AGREE: refine.zip_code=38002 -> nhits 750, q=zip_code:38002 -> nhits 750, and Explore v2.1 where=zip_code=\"38002\" -> total_count 750; control 38117 -> 351. GEOGRAPHY: per-record lat/lon doubles plus a centroid GeoJSON Point, geo_point_2d and a record-level geometry Point \u2014 no geocoding needed. date_status is a real ODS date field (e.g. 2025-10-24). record_url_precision is 'dataset': there is no per-record URL column and the metadata's Accela reference (aca-prod.accela.com/SHELBYCO/Default.aspx) is a portal ROOT, not a deep link \u2014 templating one would be guessing (Boulder/Philadelphia precedent). All 41 packet ZIPs are modeled and resolve to TN/Shelby (verified against public.communities)."
     }
   ],
+  "block_lot_permits": [
+    {
+      "registry_id": "nj-dca-construction-permits",
+      "platform": "block_lot_permits",
+      "domain": "data.nj.gov",
+      "dataset_id": "w9se-dmra",
+      "dataset_url": "https://data.nj.gov/d/w9se-dmra",
+      "jurisdiction": "New Jersey Department of Community Affairs — Construction Permit Data",
+      "coverage": [
+        {
+          "state": "NJ"
+        }
+      ],
+      "columns": {
+        "muni": "comu",
+        "block": "block",
+        "lot": "lot",
+        "date": "permitdate",
+        "type": "permittypedesc",
+        "status": "status",
+        "permit_no": "permitno",
+        "use_group": "usegroup",
+        "use_group_desc": "usegroupdesc",
+        "sq_ft": "squarefeet",
+        "cost": "constcost",
+        "cert_date": "certdate"
+      },
+      "parcel_url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+      "parcel_fields": {
+        "muni": "PCL_MUN",
+        "block": "PCLBLOCK",
+        "lot": "PCLLOT"
+      },
+      "bbox": {
+        "min_lat": 38.9,
+        "max_lat": 41.4,
+        "min_lng": -75.6,
+        "max_lng": -73.8
+      },
+      "include_permit_types": [
+        "New",
+        "Addition",
+        "Demolition"
+      ],
+      "status_to_bucket": {
+        "approved": [
+          "P"
+        ],
+        "operating": [
+          "C"
+        ]
+      },
+      "use_group_to_type": {
+        "R": "Residential",
+        "B": "Commercial",
+        "M": "Commercial",
+        "A": "Commercial",
+        "A-3": "Civic/Public",
+        "A-5": "Civic/Public",
+        "E": "Civic/Public",
+        "I": "Civic/Public",
+        "F": "Industrial",
+        "S": "Industrial",
+        "H": "Industrial",
+        "U": "Development"
+      },
+      "file_date_kind": "issued",
+      "file_date_label": "Permit issue date in the DCA permit ledger",
+      "record_url_precision": "dataset",
+      "recency_days": 540,
+      "max_rows": 1500,
+      "lookup_chunk": 40,
+      "max_spread_m": 150,
+      "_receipts": [
+        "2026-12-10 NEW JERSEY block/lot pass. DCA's own Socrata ledger data.nj.gov/resource/w9se-dmra (2,756,725 rows; Public Domain per the dataset page): columns comu / block / lot / permitdate / permittype(desc) / status / usegroup(desc) / squarefeet / constcost, with NO address, ZIP or geometry. Located only through NJOGIS Parcels_Composite_NJ_WM FeatureServer/0 (public ArcGIS layer; PCL_MUN + PCLBLOCK + PCLLOT, polygons): 60 of 60 newest Woodbridge Twp permits matched a parcel on comu=PCL_MUN=1225 + block + lot, and 719 of 5,801 Woodbridge permits since 2025-06-01 fall inside ZIP 07001's polygon.",
+        "Vocabularies enumerated live 2026-12-10 (each sums to the 2,756,725 rows): permittypedesc = Alteration 2,461,923 / New 115,085 / Demolition 112,836 / Addition 66,881; status = P 'Permit' 1,400,255 / C 'Certificate' 1,356,470. Kept: New, Addition, Demolition. Alteration is excluded at source (interior and like-for-like work dominates it). P -> approved (an issued permit authorises work: founder ruling 7.12a); C -> operating (a certificate of approval/occupancy has been issued).",
+        "9,380 ledger rows carry junk dates (earliest 1113-11-11, latest 2925-08-15): the recency window and the today+1 ceiling remove them. The ledger lags about two months (newest Woodbridge permit 2026-10-02 on 2026-12-10).",
+        "Use-group code -> Map type is the publisher's own closed list: R* Residential; B, M, A-1/A-2/A-4 Commercial; A-3, A-5, E, I Civic/Public; F, S, H Industrial; U (accessory) Development. Unknown codes fall to Development. No owner or applicant column exists and none is read.",
+        "The ledger has no per-record page, so record_url is the dataset page (dataset precision). The pin is a parcel centroid located by block/lot (location_approx). A block/lot naming several parcels (condominium qualifier lots) is pinned only when they lie within 150 m of each other; otherwise the permit is quarantined. NJOGIS states no licence line for the parcel layer; its disclaimer says polygons do not represent legal boundaries."
+      ]
+    }
+  ],
   "county_cases": [
     {
       "registry_id": "tillamook-county-land-use-cases",
