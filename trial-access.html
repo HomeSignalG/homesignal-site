@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>HomeSignal — Confirm your trial</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://qwnnmljucajnexpxdgxr.supabase.co; form-action 'self'">
+<style>
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8fa;color:#16202a}
+main{max-width:480px;margin:10vh auto;padding:0 16px}
+.card{background:#fff;border:1px solid #d8dee4;border-radius:12px;padding:24px}
+h1{margin:0 0 8px;font-size:22px}p{margin:0 0 14px;color:#4a5864}
+button,a.go{display:inline-block;font:inherit;font-weight:600;background:#1a7f4b;color:#fff;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;text-decoration:none;min-height:44px;box-sizing:border-box}
+button[disabled]{opacity:.6;cursor:default}
+.err{color:#b3261e}
+</style>
+</head>
+<body>
+<!-- Landing page for the emailed trial link (docs/trial-requests.sql). It does NOTHING until the person presses the button: an email scanner that only opens
+     the link cannot use it up, because the single-use token is redeemed by the button's request, never by loading this page. The token rides in the URL
+     FRAGMENT, which a browser never sends to a server, so it is in no access log. -->
+<main>
+  <div class="card">
+    <h1>Confirm your trial</h1>
+    <p id="msg">Press the button to confirm this email address and open your trial.</p>
+    <button type="button" id="confirm">Confirm</button>
+    <p id="next" hidden><a class="go" href="development-activity-reports.html">Go to Development Reports</a></p>
+  </div>
+</main>
+<script>
+(function(){
+  var URL_ = 'https://qwnnmljucajnexpxdgxr.supabase.co/functions/v1/trial-request';
+  var token = (/(?:^|[#&])token=([0-9a-f]{64})(?:&|$)/.exec(location.hash) || [])[1] || '';
+  var btn = document.getElementById('confirm'), msg = document.getElementById('msg');
+  if (!token) { msg.textContent = 'This link is not complete. Open the link from your email again.'; msg.className = 'err'; btn.hidden = true; }
+  btn.addEventListener('click', async function(){
+    btn.disabled = true; msg.className = ''; msg.textContent = 'Confirming…';
+    var r = null, b = null;
+    try { r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3bm5tbGp1Y2FqbmV4cHhkZ3hyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MTAyOTgsImV4cCI6MjA5NTk4NjI5OH0.prpXB6lSIhWMAsdkkaxAfkvEodbojfUUyN4L4JbQE1U' }, body: JSON.stringify({ action: 'redeem', token: token }) }); b = await r.json().catch(function(){ return null; }); } catch (e) { r = null; }
+    if (r && r.status === 200 && b && b.status === 'OK') {
+      history.replaceState(null, '', location.pathname); // the used token leaves the address bar
+      msg.textContent = 'Confirmed. Sign in on the Development Reports page with this same email address to make your reports.';
+      btn.hidden = true; document.getElementById('next').hidden = false; return;
+    }
+    btn.disabled = false;
+    msg.className = 'err';
+    msg.textContent = r && r.status === 400 ? 'This link cannot be used. It may have expired (links last 15 minutes) or already been used. Reply to your approval email and we will send a new one.' : 'We could not confirm just now. Try again in a minute.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -92,8 +92,17 @@ export type TrialState = { status: string; credits_used: number; credits_remaini
  * `complete` is true for a trial whose 100 free reports are used. Such a member can no longer MAKE a report (the handler refuses it), but
  * their brokerage's stored reports stay readable (build step 6), so the gate lets them through and the handler decides by what they ask.
  */
-export type ReportCaller = { kind: 'admin' } | { kind: 'trial'; userId: string; trial: TrialState; complete: boolean };
-export type ReportGateDeps = AdminGateDeps & { trialOf: (userId: string) => Promise<TrialState | null> };
+export type ReportCaller = { kind: 'admin' } | { kind: 'trial'; userId: string; trial: TrialState; complete: boolean } | { kind: 'zip_trial'; trial: ZipTrial };
+/**
+ * A person's own 10-report trial (docs/trial-requests.sql): approved by the founder, email confirmed by the emailed link, and locked to one ZIP.
+ * It is a SEPARATE entitlement from the brokerage trial above: it shares no table, and it is asked only when the person has no brokerage membership.
+ */
+export type ZipTrial = { id: string; zip: string; remaining: number };
+export type ReportGateDeps = AdminGateDeps & {
+  trialOf: (userId: string) => Promise<TrialState | null>;
+  /** The person's own trial by their CONFIRMED sign-in email; null when there is none, or it is not approved and confirmed. Optional: a caller without it has no such trials. */
+  zipTrialOf?: (email: string) => Promise<ZipTrial | null>;
+};
 
 /** What a trial member is told about their own trial: never an id. */
 export function trialSummary(t: TrialState) {
@@ -118,6 +127,14 @@ export async function authorizeReportCaller(req: Request, deps: ReportGateDeps):
   if (!who.user.id) return reply(req, { error: 'forbidden' }, 403);
   let trial: TrialState | null;
   try { trial = await deps.trialOf(who.user.id); } catch { return reply(req, { error: 'unavailable' }, 502); }
+  if (!trial) {
+    // no brokerage trial: the person's own 10-report trial, by the email they PROVED they own (an unconfirmed email is never matched)
+    if (deps.zipTrialOf && who.user.confirmed === true) {
+      let own: ZipTrial | null;
+      try { own = await deps.zipTrialOf(who.user.email); } catch { return reply(req, { error: 'unavailable' }, 502); }
+      if (own) return { kind: 'zip_trial', trial: own };
+    }
+  }
   if (!trial) return reply(req, { error: 'forbidden' }, 403);
   const standing = trialStanding(trial);
   if (standing !== 'active' && standing !== 'complete') return reply(req, { error: 'forbidden' }, 403);

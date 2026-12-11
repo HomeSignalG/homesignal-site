@@ -100,8 +100,8 @@ ok(!/canonicalLifecycle|classifyProjectType|STAGE_EVIDENCE|presentationStage|rep
 ok(/V\.mount\(\$\('report'\), body, \{ subject: address, label: field\('label'\), brokerage: hd\.brokerage, agent: hd\.agent, live: shareable \? \['share', 'watch', 'pdf', 'compare'\] : \['share', 'pdf'\], hide: COMPARE_AT_LAUNCH \? \[\] : \['compare'\] \}\)/.test(code) && /<script src="lib\/da-report-view\.js\?v=[0-9a-f]{8}"><\/script>/.test(page),
   '3e the report is drawn by the shared view (lib/da-report-view.js), loaded with its content key');
 const csp = /http-equiv="Content-Security-Policy" content="([^"]*)"/.exec(page)[1];
-ok(/connect-src 'self' https:\/\/qwnnmljucajnexpxdgxr\.supabase\.co wss:\/\/qwnnmljucajnexpxdgxr\.supabase\.co;/.test(csp) && /script-src 'self' 'unsafe-inline' https:\/\/cdn\.jsdelivr\.net;/.test(csp),
-  '3f the page may connect only to itself and this Supabase project', csp);
+ok(/connect-src 'self' https:\/\/qwnnmljucajnexpxdgxr\.supabase\.co wss:\/\/qwnnmljucajnexpxdgxr\.supabase\.co;/.test(csp) && /script-src 'self' 'unsafe-inline' https:\/\/cdn\.jsdelivr\.net https:\/\/challenges\.cloudflare\.com; frame-src https:\/\/challenges\.cloudflare\.com;/.test(csp),
+  '3f the page may connect only to itself and this Supabase project (and the 3-report trial form\'s Turnstile check may load its script and frame from Cloudflare, nowhere else)', csp);
 const showTrial = fn('showTrial');
 const canMake = fn('canMake');
 ok(/\$\('go'\)\.disabled = busy \|\| !canMake\(\);/.test(showTrial) && /!canMake\(\)/.test(fn('run'))
@@ -145,7 +145,7 @@ for (const [what, re] of [['sign-in needed (401)', /httpStatus === 401/], ['tria
 }
 ok(!/say\([^)]*(body\.error|body\.status|body\.detail)/.test(code), '6b no raw error code is ever printed');
 const charge = fn('chargeLine');
-ok(/body\.replayed === true/.test(charge) && /body\.charged === true/.test(charge) && /c\.reason === 'NO_DATA_INGESTED'/.test(charge) && !/uses_report/.test(charge),
+ok(/body\.replayed === true/.test(charge) && /\n    if \(body\.charged === true\) return /.test(charge) && /c\.reason === 'NO_DATA_INGESTED'/.test(charge) && !/uses_report/.test(charge),
   '6c the charge line puts the report function\'s answer (charged, replayed, the credit reason) into words and decides nothing');
 ok(/does not use one/.test(showTrial) && /No data ingested/.test(showTrial), '6d the trial panel says that a "No data ingested" report does not use a free report (founder ruling R5)');
 
@@ -181,7 +181,7 @@ const team = fn('showTeam');
 ok(/if \(!on\) \{ \$\('minted'\)\.hidden = true; \$\('invite-link'\)\.value = '';/.test(team) && /\$\('team'\)\.hidden = !on;/.test(team),
   '7g hiding the card also forgets the link it showed');
 const onSess = fn('onSession');
-ok(/access = null; role = null; acctType = null; attempt = null; showSignup\(false\); showTeam\(false\);/.test(onSess) && /role = null; acctType = null; showSignup\(false\); showTeam\(false\); showSaved\(false\);[^\n]*\n[^\n]*\n\s*loadTrial\(\)/.test(onSess)
+ok(/access = null; (?:zipTrial = null; )?role = null; acctType = null; attempt = null; showSignup\(false\); showTeam\(false\);/.test(onSess) && /(?:zipTrial = null; )?role = null; acctType = null; showSignup\(false\); showTeam\(false\); showSaved\(false\);[^\n]*\n[^\n]*\n\s*loadTrial\(\)/.test(onSess)
    && /access = null; role = null; acctType = null; showSignup\(false\); showTeam\(false\);/.test(fn('trialUnreadable')),
   '7h signing out, a different person signing in, and an unreadable trial each forget the role and the link');
 ok(/var forUser = session\.user \? session\.user\.id : null;/.test(mint) && /if \(!session \|\| !session\.user \|\| session\.user\.id !== forUser\) \{ showTeam\(false\); return; \}/.test(mint)

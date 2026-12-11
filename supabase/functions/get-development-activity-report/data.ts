@@ -18,6 +18,7 @@ import { makeBillingReads } from '../_shared/billing-reads.ts';
 import { makeRateReads } from '../_shared/rate-reads.ts';
 import { makePrivateSubjectReads } from '../_shared/private-subject.ts';
 import { norm } from '../_shared/national-report.ts';
+import { makeTrialReads, normalizeEmail, trialMayReport } from '../_shared/trial-request.ts';
 import type { FetchFn } from '../_shared/service-rest.ts';
 import { LABEL_MAX } from './handler.ts';
 
@@ -37,6 +38,7 @@ export function makeDeps(cfg: Config, fetchFn: FetchFn): Deps {
   const billing = makeBillingReads(rpc);
   // the report rate limit: one definition, the database's (docs/report-rate-limit.sql); this file only calls it
   const rate = makeRateReads(rpc);
+  const trials = makeTrialReads(rpc);
 
   return {
     now: cfg.now ?? (() => new Date()),
@@ -79,6 +81,15 @@ export function makeDeps(cfg: Config, fetchFn: FetchFn): Deps {
     // ── the trial (build step 5b): every one of these goes through a database function that owns the decision ──
     trialOf: evaluation.trialOf,
     planOf: billing.usageOf,
+
+    // a person's own 10-report trial (docs/trial-requests.sql): every decision is a database function
+    async zipTrialOf(email) {
+      const emailNorm = normalizeEmail(email);
+      const s = emailNorm ? await trials.standing(emailNorm) : null;
+      return trialMayReport(s) ? { id: s.id, zip: s.zip_code, remaining: s.reports_remaining } : null;
+    },
+    zipTrialRunGet: trials.runGet,
+    zipTrialConsume: trials.consume,
     rateClaim: rate.claim,
 
     issue(userId, idempotencyKey, intelligence, privateContext, opts) {

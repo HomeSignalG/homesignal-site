@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>HomeSignal — Trial requests</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://qwnnmljucajnexpxdgxr.supabase.co wss://qwnnmljucajnexpxdgxr.supabase.co; form-action 'self'">
+<style>
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8fa;color:#16202a}
+main{margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5a6772;margin:0 0 16px}
+.err{color:#b3261e}.note{color:#5a6772}
+.wrap{overflow-x:auto;background:#fff;border:1px solid #d8dee4;border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px}th,td{padding:9px 10px;border-bottom:1px solid #eceff2;text-align:left;vertical-align:top;font-size:14px}
+th{background:#f0f3f6;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:#4a5864}
+.st{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12.5px;font-weight:600;background:#eceff2}
+.st.pending{background:#fff3cd}.st.approved{background:#d8f1e2}.st.needs_data{background:#dbe9fb}.st.declined{background:#f6d9d6}
+button{font:inherit;font-size:13px;font-weight:600;border:1px solid #c7ced6;background:#fff;border-radius:7px;padding:5px 10px;cursor:pointer;margin:2px 4px 2px 0}
+button.ok{background:#1a7f4b;border-color:#1a7f4b;color:#fff}button[disabled]{opacity:.55;cursor:default}
+.old{color:#b3261e;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Trial requests</h1>
+  <p class="sub">People who asked for a free trial. Check the zip code's data, then approve, ask for data, or decline. Admin only.</p>
+  <p id="msg" class="note" role="status">Loading…</p>
+  <div class="wrap" id="wrap" hidden>
+    <table>
+      <thead><tr><th>Requested</th><th>Email</th><th>Zip</th><th>Type</th><th>Status</th><th>Zip data updated</th><th>Records in zip</th><th>Reports left</th><th>Decide</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
+<script>
+(function(){
+  var SB_URL = 'https://qwnnmljucajnexpxdgxr.supabase.co';
+  var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3bm5tbGp1Y2FqbmV4cHhkZ3hyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MTAyOTgsImV4cCI6MjA5NTk4NjI5OH0.prpXB6lSIhWMAsdkkaxAfkvEodbojfUUyN4L4JbQE1U';
+  var FN = SB_URL + '/functions/v1/trial-admin';
+  var client = window.supabase.createClient(SB_URL, SB_ANON);
+  var msg = document.getElementById('msg'), rows = document.getElementById('rows'), wrap = document.getElementById('wrap');
+  var STALE_DAYS = 7; // a zip whose data is older than this is shown in red
+  function say(t, err){ msg.textContent = t || ''; msg.className = err ? 'err' : 'note'; }
+  async function call(payload){
+    var s = (await client.auth.getSession()).data.session;
+    if (!s) return { status: 401, body: null };
+    try {
+      var r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.access_token, 'apikey': SB_ANON }, body: JSON.stringify(payload) });
+      return { status: r.status, body: await r.json().catch(function(){ return null; }) };
+    } catch (e) { return { status: 0, body: null }; }
+  }
+  function cell(tr, text, cls){ var td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; }
+  function day(iso){ return iso ? new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : ''; }
+  function types(t){ return t === 'both' ? 'Overview + Development' : t === 'development' ? 'Development' : 'Overview'; }
+  async function decide(id, decision, btn){
+    if (decision === 'declined' && !confirm('Decline this request? The person is emailed.')) return;
+    var notes = decision === 'approved' ? '' : (prompt('Note for your records (optional):') || '');
+    btn.disabled = true; say('Saving…');
+    var r = await call({ action: 'decide', id: id, decision: decision, notes: notes });
+    if (r.status === 200 && r.body && r.body.status === 'OK') { say(r.body.email_sent === false ? 'Saved, but the email could not be sent. Use "Resend link" (approved) or write to them yourself.' : 'Saved and emailed.', r.body.email_sent === false); load(true); }
+    else { btn.disabled = false; say('Could not save (' + r.status + ').', true); }
+  }
+  async function resend(id, btn){
+    btn.disabled = true; say('Sending…');
+    var r = await call({ action: 'resend_link', id: id });
+    btn.disabled = false;
+    var good = r.status === 200 && r.body && r.body.email_sent === true;
+    say(good ? 'A new link was emailed.' : 'The link could not be sent (' + r.status + ').', !good);
+  }
+  function draw(list){
+    rows.textContent = '';
+    list.forEach(function(q){
+      var tr = document.createElement('tr');
+      cell(tr, day(q.created_at));
+      var em = cell(tr, q.email + (q.name ? ' (' + q.name + ')' : '')); if (q.company || q.use_case) em.title = [q.company, q.use_case].filter(Boolean).join(' - ');
+      cell(tr, q.zip_code); cell(tr, types(q.report_type));
+      var sttd = document.createElement('td'), sp = document.createElement('span'); sp.className = 'st ' + q.status; sp.textContent = q.status.replace('_', ' ') + (q.status === 'approved' && !q.email_verified ? ' · link not used' : ''); sttd.appendChild(sp); tr.appendChild(sttd);
+      var old = q.zip_last_updated ? (Date.now() - new Date(q.zip_last_updated).getTime()) / 86400000 > STALE_DAYS : true;
+      cell(tr, q.zip_last_updated ? day(q.zip_last_updated) : 'no data yet', old ? 'old' : '');
+      cell(tr, q.zip_dev_records === null ? '–' : q.zip_dev_records + ' development, ' + q.zip_facility_records + ' facilities');
+      cell(tr, String(q.reports_remaining));
+      var td = document.createElement('td');
+      [['approved', 'Approve', 'ok'], ['needs_data', 'Needs data', ''], ['declined', 'Decline', '']].forEach(function(d){
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = d[1]; if (d[2]) b.className = d[2]; if (q.status === d[0]) b.disabled = true;
+        b.addEventListener('click', function(){ decide(q.id, d[0], b); }); td.appendChild(b);
+      });
+      if (q.status === 'approved' && !q.email_verified) { var rb = document.createElement('button'); rb.type = 'button'; rb.textContent = 'Resend link'; rb.addEventListener('click', function(){ resend(q.id, rb); }); td.appendChild(rb); }
+      tr.appendChild(td); rows.appendChild(tr);
+    });
+  }
+  async function load(keep){
+    if (!keep) say('Loading…');
+    var r = await call({ action: 'list' });
+    if (r.status === 401) { say('Sign in first: open the Development Reports page, sign in with your admin email, then come back here.', true); return; }
+    if (r.status === 403) { say('This page is for HomeSignal admins only.', true); return; }
+    if (r.status !== 200 || !r.body || !Array.isArray(r.body.requests)) { say('The requests could not be read just now.', true); return; }
+    wrap.hidden = false; draw(r.body.requests);
+    if (!keep) say(r.body.requests.length ? '' : 'No requests yet.');
+  }
+  client.auth.onAuthStateChange(function(ev){ if (ev === 'SIGNED_IN') load(); });
+  load();
+})();
+</script>
+</body>
+</html>
