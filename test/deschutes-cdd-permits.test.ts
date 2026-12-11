@@ -157,6 +157,17 @@ console.log("\n5) polygon membership that cannot be known fails closed");
   check("strictZipMembers alone is enough (scope policy off)", out3.sites.length > 0, JSON.stringify(out3.reports[0].rejected));
 }
 
+console.log("\n5b) geocode time budget defers rows, never rejects them");
+{
+  check("shipped entry carries a geocode budget", typeof (ENTRY as any).geocode_budget_ms === "number" && (ENTRY as any).geocode_budget_ms > 0);
+  _clearCsvCache();
+  const slow = async (input: string) => { await new Promise((r) => setTimeout(r, 30)); return GEO[input] ?? null; };
+  const out = await csvForZip("97759", COMM, [{ ...(ENTRY as any), geocode_budget_ms: 10 }], depsFor({ geocode: slow }) as never);
+  const r = out.reports[0];
+  check("rows past the budget are deferred, not rejected", (r.deferred_geocode ?? 0) >= 1 && (r.rejected?.geocode_failed ?? 0) === 0, JSON.stringify([r.deferred_geocode, r.rejected]));
+  check("rows inside the budget still emit", out.sites.length >= 1, String(out.sites.length));
+}
+
 console.log("\n6) staged rollout + coverage");
 {
   const out = await run("97702");
