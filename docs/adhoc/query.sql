@@ -1,3 +1,3 @@
-select p.zip, count(*) rows_, count(distinct (p.registry_id,p.type,p.type_raw,left(p.name,50),p.status)) groups_
-from public.app_projects p where p.record_kind='development' and p.zip in ('07001','46124','48854','55024','64166','65742','78617','78681','85083','85755','97149','98684')
-group by p.zip order by 1;
+select * from (select zip z, type t, type_raw tr, left(name,45) n, status s, count(*) c
+from public.app_projects where record_kind='development' and zip in ('07001','46124','48854','55024','64166','65742','78617','78681','85083','85755','97149','98684')
+group by 1,2,3,4,5 order by 1,2,3,4,5) q offset 0 limit 190;
