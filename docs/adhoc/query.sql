@@ -1,2 +1,4 @@
-select u.source_key, u.zip, left(u.detail::text,260) d from geo.n5_generation_unresolved u
-where u.generation_id='n5-national-2026-12-10' and u.reason_code='RECOVERY_NOT_RETURNED' order by 1;
+select registry_id, source_key, source_key_basis, status, submitted_at, last_seen_at from public.app_projects
+where source_key in ('arcgis:jefferson-county-co-planning-zoning-permits:26-117508BP','arcgis:jefferson-county-co-planning-zoning-permits:26-124799BP','arcgis:ncdot-stip-projects-lines:HS-2005P','arcgis:raleigh-building-permits:BLDNR-058132-2026','arcgis:raleigh-building-permits:BLDR-058389-2026')
+union all
+select registry_id, source_key, source_key_basis, status, submitted_at, last_seen_at from public.app_projects where source_key like 'arcgis:txdot-projects-info-all:%' and source_key in ('arcgis:txdot-projects-info-all:28752','arcgis:txdot-projects-info-all:31829','arcgis:txdot-projects-info-all:4278','arcgis:txdot-projects-info-all:64485','arcgis:txdot-projects-info-all:71203');
