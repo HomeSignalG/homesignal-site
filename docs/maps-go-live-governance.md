@@ -3054,3 +3054,27 @@ Applies §0aa to `itd-itip-projects` (layer 3, points) and `itd-itip-projects-li
 - **Unchanged.** The developmental 2030-2033 layers stay unwired; type, geometry, dates and scope are untouched.
 - Stored rows (2026-12-10): 449 across five layers; structures and railroad crossings have none.
 - Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-sd.test.mjs`, `test/sd-stip-connector.test.mjs`.
+
+## §0ag WYDOT STIP: PROGRAMMED IS APPROVED (founder, 2026-12-10)
+
+- **Ruling.** `wydot-stip-projects` and `wydot-stip-projects-lines` (WYDOT ITSM_STIP_Data_Layers) map "Programmed" to Approved. Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification".
+- **Where I looked, and what I found.** The founder expected an August 2026 adoption. The Wyoming Transportation Commission's August 19-20, 2026 meeting (Evanston) did not adopt it. The adoption is in the Commission's October 14-15, 2026 packet, whose draft minutes of the September 16-17, 2026 meeting, item 8Aii, read: "Mr. Olsen recommended approval of the Fiscal Year 2027-2032 State Transportation Improvement Plan (STIP)" and "It was recommended by Mr. Olsen, moved by Vice Chair Willox, and seconded by Commissioner Holmes to approve the FY 2027 STIP. The motion carried unanimously." So the date is **September 17, 2026 (meeting of September 16-17)**, not August. The final FY2027 STIP file was posted August 26, 2026 and the draft was open for comment to September 1, 2026.
+- **Caveat.** The quoted minutes are headed "Draft Meeting Minutes" in the packet; I did not find final approved minutes. Windows unchanged (`drft_year >= 2026`; the FY2026 STIP was also adopted).
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-wydot.test.mjs`, `test/wydot-stip-pair.test.mjs`.
+
+## §0ah IOWA DOT FIVE YEAR PROGRAM: PROGRAMMED IS APPROVED (founder, 2026-12-10)
+
+- **Ruling.** `iowa-dot-five-year-program` maps "Programmed in the Iowa DOT 2027-2031 Five Year Program" to Approved. Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification" or "not a commitment".
+- **Adoption, from Iowa DOT's own pages (fetched 2026-12-10).** News release dated June 9, 2026: "The Iowa Transportation Commission (Commission) approved the Fiscal Year 2027-2031 Iowa Transportation Improvement Program (Program) at its meeting today." Program page: "The 2027-2031 Iowa Transportation Improvement Program was approved by the Iowa Transportation Commission at its meeting in Perry on June 9, 2026." The release adds: the Program "includes specific highway and bridge projects anticipated to be constructed over the next five years".
+- **Not found.** The founder asked me to quote a "not a commitment" sentence. It is not on either page. The nearest wording is "anticipated to be constructed". Nothing is claimed beyond that.
+- The layer is one adopted programme (Program = "2027-2031 Program", Year2 2027-2031, 668 polylines). `iowa-dot-bid-projects` and `-lines` (awarded contracts) are unchanged.
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-iowa.test.mjs`, `test/iowa-dot-five-year-program.test.mjs`.
+
+## §0ai SD STIP FISCAL YEAR IS CARRIED AS `source_year` (founder, 2026-12-10)
+
+- **Why.** After §0af the status is by layer, so which programme year a layer still serves is a freshness question. The stored `app_projects` rows kept no year (start_date, end_date, type_raw and scope_text are empty on all 449 SD rows, measured 2026-12-10).
+- **What.** `FiscalYear` was already requested (`out_fields`). The seven `sd-stip-*` entries now map `column_map.source_year = "FiscalYear"`; `sources/source-year.ts` keeps only a four-digit year (2000-2100) and the arcgis connector emits it as the record's `source_year`. It is the publisher's own value: not a date, not a filing date, not a status, and not read by any classifier.
+- **Stored.** `docs/app-refresh-zip-source-year.sql` (PARKED, NOT APPLIED, with a rollback) splices one line into `app_refresh_zip`, so the year lands in `app_projects.provenance.source_year`. This is a provenance key, not a new column: the founder asked for a "year column", and a real column needs an ALTER TABLE plus every write and compare list in the 29 KB function. Say so if a column is wanted.
+- **Read it with** `select registry_id, provenance->>'source_year', count(*) from public.app_projects where registry_id like 'sd-stip%' group by 1,2` after the engine deploy, the splice and a refresh.
+- **Order.** Deploy the edge function (founder's go-ahead), apply the splice, let ZIPs refresh. Applied the other way round the key is simply absent.
+- Tests: `test/sd-source-year.test.mjs`.

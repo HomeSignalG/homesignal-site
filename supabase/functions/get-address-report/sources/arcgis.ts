@@ -29,6 +29,7 @@ import { attemptFetch } from "./fetch-retry.ts";
 import { dropNullIsland } from "./null-island.ts";
 import { scopeField } from "./scope-text.ts";
 import { sourceDatesField } from "./source-dates.ts";
+import { sourceYearField } from "./source-year.ts";
 import { cleanApplicantTitle, isMinorRepairNoise } from "./record-hygiene.ts";
 import { centroidSquare, scopeBox, widensLegacy, type ZipBounds } from "./scope-box.ts";
 import { buildScopeReceipt, receiptVersion, type ScopeReceipt } from "./scope-receipt.ts";
@@ -732,6 +733,7 @@ async function normalizeRow(
     record_url_precision: precision,
     ...scopeField(readCol(row, cm.scope_text), title),
     ...sourceDatesField(row, cm, readCol, isoDay),
+    ...sourceYearField(readCol(row, cm.source_year)),
     ...geoQuality,
   };
   if (row[SCOPE_ORIGIN_KEY] === SCOPE_ORIGIN_MEMBER) rec.scope_origin = SCOPE_ORIGIN_MEMBER;

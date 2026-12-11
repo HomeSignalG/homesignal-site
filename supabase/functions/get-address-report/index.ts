@@ -100,11 +100,13 @@ import { IDENTITY_ALIAS_FILES } from "./identity-aliases/index.ts";
 import { ckanForZip, type CkanCommunityRow, type CkanRegistryEntry } from "./sources/ckan.ts";
 import { csvForZip, type CsvCommunityRow, type CsvRegistryEntry } from "./sources/csv.ts";
 import { countyCasesForZip, namesHeldCase, type CountyCommunityRow, type CountyCasesRegistryEntry } from "./sources/county-cases.ts";
+import { blockLotPermitsForZip, type BlockLotCommunityRow, type BlockLotPermitsRegistryEntry } from "./sources/block-lot-permits.ts";
 import { cartoForZip, type CartoCommunityRow, type CartoRegistryEntry } from "./sources/carto.ts";
 const ARCGIS_ENTRIES = (jurisdictionRegistry as unknown as { arcgis?: ArcgisRegistryEntry[] }).arcgis ?? [];
 const CKAN_ENTRIES = (jurisdictionRegistry as unknown as { ckan?: CkanRegistryEntry[] }).ckan ?? [];
 const CSV_ENTRIES = (jurisdictionRegistry as unknown as { csv?: CsvRegistryEntry[] }).csv ?? [];
 const COUNTY_CASES_ENTRIES = (jurisdictionRegistry as unknown as { county_cases?: CountyCasesRegistryEntry[] }).county_cases ?? [];
+const BLOCK_LOT_PERMITS_ENTRIES = (jurisdictionRegistry as unknown as { block_lot_permits?: BlockLotPermitsRegistryEntry[] }).block_lot_permits ?? [];
 const CARTO_ENTRIES = (jurisdictionRegistry as unknown as { carto?: CartoRegistryEntry[] }).carto ?? [];
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -903,6 +905,14 @@ async function handleRequest(req: Request): Promise<Response> {
       // `scope.bounds`; without a boundary this stays null and the connector falls back to its radius test.
       zipMembers: zipGeo.bounds ? zipMembers : null,
     });
+    // State permit ledgers that carry only municipality + block + lot (first consumer: New Jersey DCA). A permit is
+    // pinned only when it resolves to a parcel in the state's own parcel layer AND the parcel intersects this ZIP's
+    // polygon; without a boundary the connector emits nothing.
+    const blockLotPermits = await blockLotPermitsForZip(zip, (commRows ?? []) as BlockLotCommunityRow[], BLOCK_LOT_PERMITS_ENTRIES, {
+      fetch,
+      zipBounds: zipGeo.bounds ?? null,
+      zipMembers: zipGeo.bounds ? zipMembers : null,
+    });
     // Every point-claiming connector record is judged by the ZIP polygon BEFORE it can be stored.
     // (Area notices from devSites and the EPA plane are not point candidates here; the EPA plane
     // already covers the polygon itself.) Off => each call returns its input untouched.
@@ -985,6 +995,15 @@ async function handleRequest(req: Request): Promise<Response> {
         const [e, n] = pt ? toEN(clat, clng, lat as number, lng as number) : [0, 0];
         return { ...s, url: s.record_url, e, n, lat: pt ? lat : clat, lng: pt ? lng : clng };
       });
+    // Block/lot permit records → engine site shape (identical mapping to socrataSites above).
+    const blockLotPermitSites: Record<string, unknown>[] = (blockLotPermits.sites as unknown as Record<string, unknown>[])
+      .filter((s) => String(s.record_url || "").trim() !== "")
+      .map((s) => {
+        const lat = s.lat as number | null, lng = s.lng as number | null;
+        const pt = lat != null && lng != null;
+        const [e, n] = pt ? toEN(clat, clng, lat as number, lng as number) : [0, 0];
+        return { ...s, url: s.record_url, e, n, lat: pt ? lat : clat, lng: pt ? lng : clng };
+      });
     const fac = facRaw.filter((s) => (s.record_url as string) && (s.record_url as string).trim() !== "");
     // v17: persist the per-address dossier rows for this ZIP (small N; must never fail the page).
     const isTx = (commRows ?? []).some((c) => /^(tx|texas)$/i.test(String((c as { state?: string }).state || "").trim()));
@@ -1039,7 +1058,7 @@ async function handleRequest(req: Request): Promise<Response> {
     // never silent point-job loss. No stored id lists; recomputed per report.
     // A filing/issue date after today is refused (the record stays undated); sources/date-sanity.ts.
     const permitSites = dedupeExactPermits(applyYields(
-      refuseFutureFilingDates([...tabsSites, ...socrataSites, ...arcgisSites, ...ckanSites, ...csvSites, ...cartoSites, ...countyCaseSites], today),
+      refuseFutureFilingDates([...tabsSites, ...socrataSites, ...arcgisSites, ...ckanSites, ...csvSites, ...cartoSites, ...countyCaseSites, ...blockLotPermitSites], today),
       YIELDS_MAP,
     ));
     const devRecords = [...devReal, ...permitSites];
@@ -1069,7 +1088,7 @@ async function handleRequest(req: Request): Promise<Response> {
     const envTceq = fac.filter((s) => (s.env as { tceq?: unknown } | undefined)?.tceq).length;
     // TABS records are development filings → counts.development, never counts.facilities.
     const facCoverage = facilityCoverage(facResult.epa);
-    return json({ zip, mode: "zip", home: { lat: clat, lng: clng }, radius_mi: zipRadius, access, paywall: PAYWALL_ENABLED, epa: facResult.epa, echo, cwa, counts: { facilities: fac.length, ...(facCoverage ? { facilities_coverage: facCoverage } : {}), proposed: proposedRecords.length, proposed_active: proposedActiveRecords.length, proposed_decided: decidedRecords.length, approved: approvedRecords.length, operating: operatingRecords.length, development: proposedRecords.length + approvedRecords.length + operatingRecords.length, comment_open: commentOpenRecords.length, civic: dev.length - devReal.length, locked }, tabs_quarantined: tabs.quarantined, socrata_reports: socrata.reports, arcgis_reports: arcgis.reports, ckan_reports: ckan.reports, csv_reports: csv.reports, carto_reports: carto.reports, county_cases_reports: countyCases.reports, env_records: { epa_matched: envEpa, tceq_matched: tceqStats.matched, tceq_dataset: tceq.dataset ?? null, tceq_entities: tceq.entities.length, tceq_quarantined: tceq.quarantined }, note: "ZIP-wide view (not a home). Development items are jurisdiction-level (scope=area); facilities (scope=point) are the EPA-registered facilities inside the ZIP boundary. Environmental records (EPA ECHO federal + TCEQ Central Registry state) are geo-matched to each facility. Not for resale.", ...(pfPolicy.mode !== "off" ? { polygon_filter: pfRep } : {}), sites }, 200, cors);
+    return json({ zip, mode: "zip", home: { lat: clat, lng: clng }, radius_mi: zipRadius, access, paywall: PAYWALL_ENABLED, epa: facResult.epa, echo, cwa, counts: { facilities: fac.length, ...(facCoverage ? { facilities_coverage: facCoverage } : {}), proposed: proposedRecords.length, proposed_active: proposedActiveRecords.length, proposed_decided: decidedRecords.length, approved: approvedRecords.length, operating: operatingRecords.length, development: proposedRecords.length + approvedRecords.length + operatingRecords.length, comment_open: commentOpenRecords.length, civic: dev.length - devReal.length, locked }, tabs_quarantined: tabs.quarantined, socrata_reports: socrata.reports, arcgis_reports: arcgis.reports, ckan_reports: ckan.reports, csv_reports: csv.reports, carto_reports: carto.reports, county_cases_reports: countyCases.reports, block_lot_permits_reports: blockLotPermits.reports, env_records: { epa_matched: envEpa, tceq_matched: tceqStats.matched, tceq_dataset: tceq.dataset ?? null, tceq_entities: tceq.entities.length, tceq_quarantined: tceq.quarantined }, note: "ZIP-wide view (not a home). Development items are jurisdiction-level (scope=area); facilities (scope=point) are the EPA-registered facilities inside the ZIP boundary. Environmental records (EPA ECHO federal + TCEQ Central Registry state) are geo-matched to each facility. Not for resale.", ...(pfPolicy.mode !== "off" ? { polygon_filter: pfRep } : {}), sites }, 200, cors);
   }
 
   const address = (body.address || "").trim();
