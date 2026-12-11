@@ -46,3 +46,10 @@ Overland Park 535 of 166,997 and the families above. Needs ingest-side geocoding
 
 ## Referred, not changed here
 Relevance classification gaps "construct new 200,000 sq ft warehouse" and "construct new public library" are referred to PR #3048.
+
+## Priority 6: undated sources (added 2026-12-11, real-dates rule)
+A source whose rows carry no filing, issue, application or decision date cannot back a "date-backed" chip or a freshness claim. Both sources below stay registered and served: they are recorded, not removed. Measured 2026-12-10 on production (`app_projects`, `record_kind = 'development'`, Colorado ZIPs):
+- **colorado-springs-planning-applications:** 0 of 4,120 rows have `submitted_at`. Its registry `column_map` maps no `file_date` (title `record_name`, status `record_status`, type `record_type`, address `record_address`, case number `record_id`). It draws 1,012 pins in 27 El Paso ZIPs, 3 of El Paso's 1,023 drawn pins are dated, and all 3 come from other sources.
+- **fort-collins-building-permits:** 0 of 661 rows have `submitted_at`. Its `column_map` maps no `file_date` (title `B1_WORK_DESC`, status `B1_APPL_STATUS`, type `PERMITTYPE`, address `ADDRESS`, case number `PERMITNUM`, record link `WEB`). It draws 570 pins in 5 Larimer ZIPs.
+- **Not diagnosed:** whether either publisher's layer has a usable date field. Nothing was probed here; an entry is only changed after the layer's own field list is read, and a date is never filled from a refresh or fetch time.
+- **Acceptance:** either the registry maps a real date column and the rows store it (then the source drops off this list), or it stays listed here with the publisher's field list as the reason. Chip scorecards report these sources under "drawn" only (see `docs/colorado-chip-audit-2026-12-10.md`).
