@@ -305,8 +305,8 @@ const readFooter = (page) => page.evaluate(() => {
   };
 });
 // Six support links, then the Bluesky and YouTube icons (Reddit link removed, founder 2026-10-23; YouTube added 2026-10-23): an icon-only link, so its label comes from aria-label.
-const EXPECT_LABELS = ['How It Works', 'About', 'Contact', 'Privacy', 'Terms of Service', 'Refund Policy', '', ''];
-const EXPECT_HREFS = ['how-it-works.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'refund-policy.html', 'https://bsky.app/profile/jodytracks.com', 'https://www.youtube.com/@JodyTracks'];
+const EXPECT_LABELS = ['How It Works', 'About', 'Contact', 'Privacy', 'Terms of Service', 'Refund Policy', '', '', '', ''];
+const EXPECT_HREFS = ['how-it-works.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'refund-policy.html', 'https://bsky.app/profile/jodytracks.com', 'https://www.youtube.com/@JodyTracks', 'https://www.facebook.com/jodytracks', 'https://jodytracks.substack.com/'];
 await D.page.goto(base + '/index.html', { waitUntil: 'domcontentloaded' });
 await waitReady(D.page);
 let f = await readFooter(D.page);
