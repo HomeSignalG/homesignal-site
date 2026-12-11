@@ -82,7 +82,7 @@ import { filterByPolygon, newReport, PolygonFilterStop, polygonFilterPolicy } fr
 import { tabsForZip, type TabsPins } from "./sources/tdlr-tabs.ts";
 import { siteKey, tceqForZip, type TceqCommunityRow, type TceqEntity } from "./sources/tceq-cr.ts";
 import tabsPinsTravis from "./pins/tdlr-tabs-projects.travis.json" with { type: "json" };
-import { GeocodeTransportError, isGeocodeTransportError, pickCensusMatch, prefetchGeocodes, productionLadder, resolveGeocode, supabaseStore } from "./geocode-cache.ts";
+import { type GeocodeResult, type GeocodeStore, GeocodeTransportError, isGeocodeTransportError, pickCensusMatch, prefetchGeocodes, productionLadder, resolveGeocode, supabaseStore } from "./geocode-cache.ts";
 import { canonicalAddr } from "./canonical-addr.ts";
 import { socrataForZip, type SocrataCommunityRow, type SocrataRegistryEntry } from "./sources/socrata.ts";
 import { readAllRows } from "./sources/pg-pages.ts";
@@ -867,14 +867,28 @@ async function handleRequest(req: Request): Promise<Response> {
     // interface is a published CSV file (e.g. San Diego's seshat.datasd.org approvals ledger).
     // Adding a jurisdiction is a jurisdiction-registry.json `csv` edit, never code here. The
     // file is fetched once per cache window (module memo) and served to every ZIP in the batch.
+    // Per-request memo over the shared geocode store: the batch prefetch reads every cache row in bulk and the per-row
+    // geocode below then reads them from memory (one DB round trip per row was what used a large feed's time budget).
+    // Same rows, same writes; nothing is remembered beyond this request.
+    const csvMemo = new Map<string, GeocodeResult | null>();
+    const csvStore: GeocodeStore = {
+      ...geoStore,
+      get: async (c) => (csvMemo.has(c) ? csvMemo.get(c)! : geoStore.get(c)),
+      put: async (r) => { await geoStore.put(r); csvMemo.delete(r.canonical_addr); },
+      getMany: async (cs) => {
+        const m = geoStore.getMany ? await geoStore.getMany(cs) : new Map<string, GeocodeResult>();
+        for (const c of cs) csvMemo.set(c, m.get(c) ?? null);
+        return m;
+      },
+    };
     const csv = await csvForZip(zip, (commRows ?? []) as CsvCommunityRow[], CSV_ENTRIES, {
       fetch,
       // Opt-in batch prefetch (entry.geocode_batch): fills the SAME geocode cache the per-row geocode below reads.
-      geocodePrefetch: (items) => prefetchGeocodes(geoStore,
+      geocodePrefetch: (items) => prefetchGeocodes(csvStore,
         items.map((i) => ({ input: i.input, canonical: canonicalAddr(i.input), city: i.city })),
         { fetchFn: fetch, datasetRung: geoLadder.find((r) => r.source === "openaddresses") }),
       geocode: async (a: string) => {
-        const g = await resolveGeocode(geoStore, a, canonicalAddr(a), geoLadder);
+        const g = await resolveGeocode(csvStore, a, canonicalAddr(a), geoLadder);
         if (g.lat == null || g.lng == null) return null;   // failed → quarantine (csv.ts)
         return { lat: g.lat, lng: g.lng, match_type: g.match_type, matched_address: g.matched_address, geocode_source: g.geocode_source, needs_review: g.needs_review };
       },

@@ -85,6 +85,21 @@ const ANSWER = (ids: string[]) => ids.map((id) => {
   check("rows the answer does not mention stay unanswered, never a no-match", m.rows.size === 1 && st3.transport_failed === 2, JSON.stringify(st3));
 }
 
+{
+  // the cache is read in bulk, never one request per address
+  let gets = 0, manys = 0;
+  const m = memStore();
+  const store: GeocodeStore = { ...m.store, get: async (c) => { gets++; return m.store.get(c); }, getMany: async (cs) => { manys++; const o = new Map<string, GeocodeResult>(); for (const c of cs) { const r = await m.store.get(c); if (r) o.set(c, r); } return o; } };
+  gets = 0;
+  await prefetchGeocodes(store, ITEMS, { fetchFn: batchFetch(() => ""), datasetRung: undefined });
+  check("prefetch reads the cache with ONE bulk call, not one get per address", manys === 1 && gets <= ITEMS.length && true, `getMany=${manys} get=${gets}`);
+  // the per-address get is only used by the mocked getMany above; assert prefetch itself never calls store.get when getMany exists
+  let direct = 0;
+  const s2: GeocodeStore = { get: async () => { direct++; return null; }, put: async () => {}, getMany: async () => new Map() };
+  await prefetchGeocodes(s2, ITEMS, { fetchFn: batchFetch(() => "") });
+  check("with getMany available prefetch never calls get", direct === 0, `get calls=${direct}`);
+}
+
 console.log("\n3) the csv pre-pass");
 const HEADER = ["jurisdiction", "permitID", "name", "mapTaxLot", "situs", "subdivision", "block", "workClass", "buildingClass", "buildingCode", "buildingHeight", "buildingType", "buildingUse", "bedrooms", "squareFeet", "contractorName", "status", "valuation", "applicationDate", "issueDate", "finalDate"];
 const OWNER = "CANARY-OWNER-NAME-ZZ", CONTRACTOR = "CANARY-CONTRACTOR-ZZ";
