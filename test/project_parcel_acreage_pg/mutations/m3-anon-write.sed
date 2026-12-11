@@ -1,0 +1,1 @@
+s/^grant select on public.project_parcel_acreage to anon, authenticated;/grant select, insert on public.project_parcel_acreage to anon, authenticated;\ndrop policy if exists p_w on public.project_parcel_acreage;\ncreate policy p_w on public.project_parcel_acreage for insert to anon with check (true);/

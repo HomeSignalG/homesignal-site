@@ -1,0 +1,1 @@
+s/^grant select on public.project_parcel_acreage to anon, authenticated;/grant select on public.project_parcel_acreage to anon, authenticated;\ngrant select on public.project_parcel_acreage_history to anon;/
