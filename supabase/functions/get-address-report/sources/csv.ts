@@ -184,6 +184,8 @@ export interface CsvDeps {
   zipBounds?: ZipBounds | null;
   /** Tests box-only rows against the canonical polygon; the box is used only together with it. */
   zipMembers?: MembershipFn | null;
+  /** Polygon membership for strict (require_point_in_zip) entries only; never widens scope. */
+  strictZipMembers?: MembershipFn | null;
   /** Stamp geofence_status on the cache row (inside_zip / zip_mismatch / too_far). */
   noteFence?: (input: string, status: "inside_zip" | "zip_mismatch" | "too_far") => void | Promise<void>;
 }
@@ -462,7 +464,8 @@ async function normalizeRow(
           // THE POLYGON RULE (PR #3306): the point must be a member of THIS ZIP's boundary. Membership
           // that cannot be known fails closed: the record is rejected, never assumed to belong.
           let v: string = "not_measured";
-          if (deps.zipMembers) { try { v = (await deps.zipMembers([[g.lat, g.lng]]))[0] ?? "not_measured"; } catch { v = "not_measured"; } }
+          const strictFn = deps.strictZipMembers ?? deps.zipMembers;
+          if (strictFn) { try { v = (await strictFn([[g.lat, g.lng]]))[0] ?? "not_measured"; } catch { v = "not_measured"; } }
           if (v !== "member") {
             if (v === "outside") report.rejected!.zip_disagreement++; else report.rejected!.zip_not_measured++;
             if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: `geocoded point is ${v} for ZIP ${reportZip} - rejected`, sample: caseNo ?? "??" });
