@@ -428,7 +428,14 @@ async function taxlotPin(row: Record<string, unknown>, entry: CsvRegistryEntry, 
   if (!key) { report.taxlot!.invalid_key++; return null; }
   const st = RUN_LOTS.get(report);
   if (!st) return null;
-  if (!st.pins) st.pins = await loadParcelPins(deps.fetch as never, tf, st.keys);
+  if (!st.pins) {
+    // The parcel lookup is not geocoding: its time must not shrink the geocode budget (it deferred ~76 Redmond rows
+    // and dropped 65 permits off the page the first time it ran mid-loop).
+    const t0 = Date.now();
+    st.pins = await loadParcelPins(deps.fetch as never, tf, st.keys);
+    const started = RUN_STARTED.get(report);
+    if (started !== undefined) RUN_STARTED.set(report, started + (Date.now() - t0));
+  }
   const pin = st.pins.get(key) ?? { reason: "no_parcel" as const };
   if (!("lat" in pin)) report.taxlot![pin.reason]++;
   return pin;

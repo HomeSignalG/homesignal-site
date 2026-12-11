@@ -123,6 +123,20 @@ console.log("\n5) the parcel layer failing never breaks the run or stores anythi
   check("membership that cannot be known fails closed", out.sites.length === 0 && (out.reports[0] as any).taxlot.zip_not_measured === 1);
 }
 
+console.log("\n5b) the parcel lookup does not eat the geocode budget");
+{
+  _clearCsvCache(); parcelPosts = 0;
+  const lines = [1, 2, 3].map((n) => row({ permitID: `247-26-00020${n}-DWL`, situs: `${n}0${n} NOMATCH WAY SISTERS, OR 97759`, mapTaxLot: "141223C001400" }));
+  const csv = [HEADER.map(q).join(","), ...lines].join("\r\n") + "\r\n";
+  const slowLayer = (async (url: string, init?: RequestInit) => {
+    if (String(url).includes("/Taxlots/")) { await new Promise((r) => setTimeout(r, 200)); return new Response(JSON.stringify({ features: [{ attributes: { TAXLOT: "141223C001400" }, geometry: { rings: [SQUARE] } }] }), { status: 200 }); }
+    return new Response(csv, { status: 200 });
+  }) as typeof fetch;
+  const out = await csvForZip("97759", COMM, [{ ...(ENTRY as any), geocode_budget_ms: 100 }], { fetch: slowLayer, geocode: async () => null, zipMembers: members } as never);
+  const r = out.reports[0] as any;
+  check("a 200 ms parcel lookup under a 100 ms budget defers nothing", (r.deferred_geocode ?? 0) === 0 && out.sites.length === 3, JSON.stringify([r.deferred_geocode, out.sites.length]));
+}
+
 console.log("\n6) parcel loader on its own");
 {
   const calls: string[] = [];
