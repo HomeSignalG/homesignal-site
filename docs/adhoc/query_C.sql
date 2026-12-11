@@ -1,13 +1,14 @@
 
 -- QC: every development row with no point (lat or lng null), per source x state, with what else it carries
-with np as (
+with base as materialized (select * from public.app_projects where record_kind='development' and registry_id in ('vdot-syip-approved-projects-lines','bozeman-building-permits','wisdot-highway-program-6yr','east-baton-rouge-building-permits','little-rock-permits','san-marcos-planning-cases','adot-tip-fy2026-2030','gilbert-energov-permits','udot-active-projects-lines','wydot-stip-projects-lines','bellevue-permits','caltrans-sb1-projects','hdot-active-design-projects')),
+np as (
  select p.id, p.zip, p.registry_id rid, p.name, p.address, p.scope_text, p.type_raw, p.source_key, p.source_ref,
         p.provenance->>'case_number' cn, p.provenance->>'url_precision' up, p.provenance->>'jurisdiction' jur,
         coalesce(p.name,'')||' '||coalesce(p.scope_text,'')||' '||coalesce(p.type_raw,'') t
- from public.app_projects p where p.record_kind='development' and (p.lat is null or p.lng is null)),
+ from base p where (p.lat is null or p.lng is null)),
 rids as (select distinct rid from np),
 ptkeys as (select distinct q.registry_id rid, q.source_key sk, q.provenance->>'case_number' cn
-           from public.app_projects q where q.record_kind='development' and q.lat is not null and q.lng is not null and q.registry_id in (select rid from rids)),
+           from base q where q.lat is not null and q.lng is not null),
 st as (select z, min(state) s, count(distinct state) c from public.communities, unnest(zip_codes) z where level='zip' group by z),
 f as (
  select np.*, coalesce(st.s,'(unknown)') state,
