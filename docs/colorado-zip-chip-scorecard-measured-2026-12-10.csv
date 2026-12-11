@@ -1,0 +1,147 @@
+zip,city,county,n5_status,drawn_pins,date_backed_pins,projected_10_estimate_2026_12_03,drawn_10,date_backed_10,drawn_minus_estimate,date_backed_minus_estimate,water_pins_drawn,extra_chips_drawn,missing_standard_chips_drawn,sources_drawn_without_dates
+80001,Arvada,Jefferson,not_measured,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80002,Arvada,Jefferson,boundary_complete,15,15,4,3,3,-1,-1,1,1,datacenter industrial residential infrastructure commercial civic operating,
+80003,Westminster / Arvada,Adams,boundary_complete,24,24,5,4,4,-1,-1,3,1,datacenter industrial residential infrastructure commercial civic,
+80004,Arvada,Jefferson,boundary_complete,4,4,2,3,3,1,1,2,1,datacenter industrial residential infrastructure commercial civic operating,
+80005,Arvada,Jefferson,boundary_complete,7,7,3,4,4,1,1,1,1,datacenter industrial residential infrastructure commercial civic,
+80007,Arvada,Jefferson,boundary_complete,8,8,3,3,3,0,0,0,0,datacenter industrial residential infrastructure commercial civic operating,
+80010,Aurora,Adams,boundary_complete,350,350,6,7,7,1,1,5,1,datacenter residential operating,
+80011,Aurora,Adams,boundary_complete,563,562,8,9,7,1,-1,1,1,residential,Compute Atlas (Edward Kubiak)
+80012,Aurora,Arapahoe,boundary_complete,440,440,6,6,6,0,0,2,1,datacenter residential proposed operating,
+80013,Aurora,Arapahoe,boundary_complete,431,431,6,7,7,1,1,1,1,datacenter residential operating,
+80014,Aurora,Arapahoe,boundary_complete,304,303,7,7,5,0,-2,0,0,residential civic proposed,Compute Atlas (Edward Kubiak)
+80015,Aurora,Arapahoe,boundary_complete,176,176,8,8,8,0,0,5,1,datacenter residential,
+80016,Aurora,Arapahoe,boundary_complete,332,332,8,8,8,0,0,4,1,datacenter operating,
+80019,Aurora,Adams,boundary_complete,355,353,8,8,8,0,0,6,1,civic operating,Compute Atlas (Edward Kubiak)
+80020,Broomfield,Broomfield,boundary_complete,4,4,2,3,3,1,1,3,1,datacenter industrial residential infrastructure civic other operating,
+80021,Broomfield,Jefferson,boundary_complete,5,5,3,3,3,0,0,0,0,datacenter industrial residential infrastructure commercial civic operating,
+80022,Commerce City,Adams,boundary_complete,102,102,6,8,8,2,2,8,1,datacenter civic,
+80023,Brighton / Broomfield,Adams,boundary_complete,21,20,4,5,4,1,0,1,1,industrial residential infrastructure commercial civic,OpenStreetMap
+80026,Lafayette,Boulder,boundary_complete,9,9,7,6,6,-1,-1,0,0,datacenter infrastructure civic operating,
+80027,Louisville / Superior,Boulder,boundary_complete,2,2,2,2,2,0,0,0,0,datacenter industrial residential infrastructure commercial civic proposed operating,
+80033,Wheat Ridge,Jefferson,boundary_complete,4,4,,1,1,,,4,1,datacenter industrial residential infrastructure commercial civic other approved operating,
+80104,Castle Rock,Douglas,boundary_complete,10,10,4,4,4,0,0,0,0,datacenter industrial infrastructure civic other proposed,
+80108,Castle Rock,Douglas,boundary_complete,84,84,5,5,5,0,0,0,0,datacenter industrial infrastructure civic proposed,
+80109,Castle Rock,Douglas,boundary_complete,14,14,5,5,5,0,0,0,0,datacenter industrial infrastructure civic proposed,
+80111,Centennial,Arapahoe,boundary_complete,39,36,8,8,7,0,-1,6,1,infrastructure civic,Compute Atlas (Edward Kubiak) OpenStreetMap
+80112,Centennial,Arapahoe,boundary_complete,104,90,9,9,8,0,-1,12,1,infrastructure,Compute Atlas (Edward Kubiak) OpenStreetMap
+80113,Englewood,Arapahoe,boundary_complete,9,9,0,4,4,4,4,5,1,datacenter industrial residential infrastructure commercial operating,
+80116,Franktown,Douglas,boundary_complete,24,24,5,5,5,0,0,0,0,datacenter industrial infrastructure civic proposed,
+80118,Larkspur,Douglas,boundary_complete,19,19,5,5,5,0,0,0,0,datacenter industrial infrastructure civic proposed,
+80121,Centennial,Arapahoe,boundary_complete,14,14,4,5,5,1,1,3,1,datacenter industrial infrastructure civic operating,
+80122,Centennial,Arapahoe,boundary_complete,34,34,6,6,6,0,0,4,1,datacenter industrial infrastructure civic,
+80123,Littleton,Jefferson,boundary_complete,27,27,5,5,5,0,0,7,1,datacenter industrial infrastructure civic operating,
+80124,Lone Tree,Douglas,boundary_complete,7,7,4,4,4,0,0,2,1,datacenter industrial residential infrastructure civic other,
+80125,Roxborough,Douglas,boundary_complete,321,321,5,5,5,0,0,1,1,datacenter industrial infrastructure civic proposed,
+80126,Highlands Ranch,Douglas,boundary_complete,26,26,4,4,4,0,0,1,1,datacenter industrial residential infrastructure civic proposed,
+80127,Littleton,Jefferson,boundary_complete,58,58,3,3,3,0,0,1,1,datacenter industrial residential infrastructure commercial civic operating,
+80129,Highlands Ranch,Douglas,boundary_complete,77,75,5,6,5,1,0,1,1,industrial residential infrastructure civic,Compute Atlas (Edward Kubiak)
+80130,Highlands Ranch,Douglas,boundary_complete,7,7,3,3,3,0,0,0,0,datacenter industrial infrastructure civic other proposed operating,
+80134,Parker,Douglas,boundary_complete,69,68,6,6,5,0,-1,0,0,industrial infrastructure civic proposed,Compute Atlas (Edward Kubiak)
+80135,Sedalia,Douglas,boundary_complete,20,20,6,5,5,-1,-1,0,0,datacenter industrial infrastructure civic proposed,
+80138,Parker,Douglas,boundary_complete,69,69,5,5,5,0,0,0,0,datacenter industrial infrastructure civic proposed,
+80150,Littleton,Arapahoe,not_measured,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80163,Highlands Ranch,Douglas,not_measured,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80202,Denver,Denver,boundary_complete,311,308,4,6,4,2,0,1,1,industrial residential infrastructure civic,Compute Atlas (Edward Kubiak) OpenStreetMap
+80203,Denver,Denver,boundary_complete,80,77,5,5,3,0,-2,0,0,industrial infrastructure civic other proposed,Compute Atlas (Edward Kubiak) OpenStreetMap
+80204,Denver,Denver,boundary_complete,202,202,3,5,5,2,2,2,1,datacenter industrial infrastructure civic operating,
+80205,Denver,Denver,boundary_complete,145,145,3,3,3,0,0,0,0,datacenter industrial infrastructure civic other proposed operating,
+80206,Denver,Denver,boundary_complete,196,196,3,4,4,1,1,0,0,datacenter infrastructure civic other proposed operating,
+80207,Denver,Denver,boundary_complete,46,46,3,3,3,0,0,0,0,datacenter industrial infrastructure civic other proposed operating,
+80209,Denver,Denver,boundary_complete,144,144,3,4,4,1,1,1,1,datacenter industrial infrastructure civic other operating,
+80210,Denver,Denver,boundary_complete,229,229,3,5,5,2,2,3,1,datacenter industrial infrastructure civic operating,
+80211,Denver,Denver,boundary_complete,148,148,3,3,3,0,0,0,0,datacenter industrial infrastructure civic other proposed operating,
+80212,Denver,Denver,boundary_complete,103,103,4,5,5,1,1,1,1,datacenter industrial infrastructure civic operating,
+80216,Denver,Denver,boundary_complete,195,194,8,8,7,0,-1,3,1,infrastructure civic,Compute Atlas (Edward Kubiak)
+80218,Denver,Denver,boundary_complete,62,62,3,3,3,0,0,0,0,datacenter industrial infrastructure civic other proposed operating,
+80219,Denver,Denver,boundary_complete,40,40,3,3,3,0,0,0,0,datacenter industrial infrastructure civic other proposed operating,
+80220,Denver,Denver,boundary_complete,73,73,4,4,4,0,0,0,0,datacenter industrial infrastructure civic proposed operating,
+80222,Denver,Denver,boundary_complete,89,89,3,4,4,1,1,1,1,datacenter industrial infrastructure civic other operating,
+80223,Denver,Denver,boundary_complete,108,108,3,4,4,1,1,11,1,datacenter industrial infrastructure civic other operating,
+80224,Denver,Denver,boundary_complete,25,25,3,5,5,2,2,4,1,datacenter industrial infrastructure civic operating,
+80227,Denver,Denver,boundary_complete,5,5,2,3,3,1,1,1,1,datacenter industrial residential infrastructure civic other operating,
+80229,Thornton,Adams,boundary_complete,232,231,7,6,5,-1,-2,2,1,residential infrastructure commercial civic,Compute Atlas (Edward Kubiak)
+80230,Denver,Denver,boundary_complete,14,14,3,4,4,1,1,1,1,datacenter industrial infrastructure civic other operating,
+80231,Denver,Denver,boundary_complete,27,27,4,5,5,1,1,4,1,datacenter industrial infrastructure civic operating,
+80233,Northglenn,Adams,boundary_complete,2,2,0,1,1,1,1,2,1,datacenter industrial residential infrastructure commercial civic other approved operating,
+80234,Westminster,Adams,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80237,Denver,Denver,boundary_complete,111,111,3,4,4,1,1,0,0,datacenter industrial infrastructure civic proposed operating,
+80238,Denver,Denver,boundary_complete,197,197,3,3,3,0,0,1,1,datacenter industrial infrastructure civic other proposed operating,
+80239,Denver,Denver,boundary_complete,56,56,3,3,3,0,0,0,0,datacenter industrial infrastructure civic other proposed operating,
+80246,Denver,Denver,boundary_complete,19,19,3,3,3,0,0,0,0,datacenter industrial infrastructure civic other proposed operating,
+80247,Denver,Denver,boundary_complete,34,34,6,5,5,-1,-1,0,0,datacenter industrial civic proposed operating,
+80301,Boulder,Boulder,boundary_complete,127,127,8,8,8,0,0,2,1,datacenter civic,
+80302,Boulder,Boulder,boundary_complete,118,118,8,8,8,0,0,1,1,datacenter industrial,
+80303,Boulder,Boulder,boundary_complete,75,75,7,8,8,1,1,2,1,datacenter industrial,
+80304,Boulder,Boulder,boundary_complete,42,42,6,6,6,0,0,5,1,datacenter industrial infrastructure civic,
+80305,Boulder,Boulder,boundary_complete,25,25,6,6,6,0,0,9,1,datacenter industrial infrastructure civic,
+80310,Boulder,Boulder,boundary_complete,2,2,0,2,2,2,2,0,0,datacenter industrial residential infrastructure commercial civic proposed operating,
+80401,Golden,Jefferson,boundary_complete,69,68,7,6,4,-1,-3,1,1,industrial infrastructure commercial civic,Compute Atlas (Edward Kubiak)
+80403,Golden,Jefferson,boundary_complete,139,139,4,3,3,-1,-1,0,0,datacenter industrial residential infrastructure commercial civic operating,
+80439,Evergreen,Jefferson,boundary_complete,37,37,3,3,3,0,0,0,0,datacenter industrial residential infrastructure commercial civic operating,
+80465,Morrison,Jefferson,boundary_complete,50,50,,3,3,,,7,1,datacenter industrial residential infrastructure commercial civic operating,
+80501,Longmont,Boulder,boundary_complete,71,71,5,6,6,1,1,0,0,datacenter industrial civic operating,
+80503,Longmont,Boulder,boundary_complete,45,43,9,8,7,-1,-2,0,0,infrastructure civic,Compute Atlas (Edward Kubiak)
+80504,Longmont,Weld,boundary_complete,25,25,7,5,5,-2,-2,0,0,datacenter industrial infrastructure civic operating,
+80511,Estes Park,Larimer,not_measured,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80512,Bellvue,Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80513,Berthoud,Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80514,Dacono,Weld,boundary_complete,10,10,0,4,4,4,4,0,0,datacenter industrial residential civic proposed operating,
+80516,Erie,Weld,boundary_complete,0,0,2,0,0,-2,-2,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80521,Fort Collins,Larimer,boundary_complete,38,0,0,6,0,6,0,0,0,datacenter infrastructure commercial civic,fort-collins-building-permits
+80524,Fort Collins,Larimer,boundary_complete,264,2,2,6,3,4,1,0,0,datacenter industrial infrastructure civic,fort-collins-building-permits
+80525,Fort Collins,Larimer,boundary_complete,66,0,2,6,0,4,-2,0,0,datacenter industrial infrastructure civic,fort-collins-building-permits
+80526,Fort Collins,Larimer,boundary_complete,22,0,0,6,0,6,0,0,0,datacenter industrial infrastructure civic,fort-collins-building-permits
+80528,Fort Collins,Larimer,boundary_complete,190,8,4,6,4,2,0,0,0,datacenter industrial infrastructure civic,fort-collins-building-permits
+80534,Johnstown,Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80537,Loveland,Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80538,Loveland,Larimer,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80542,Mead,Weld,boundary_complete,1,1,0,2,2,2,2,0,0,datacenter industrial residential infrastructure commercial civic proposed operating,
+80543,Milliken,Weld,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80546,Lucerne,Weld,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80547,Timnath,Larimer,boundary_complete,4,4,4,3,3,-1,-1,0,0,datacenter industrial infrastructure commercial civic approved operating,
+80549,Wellington,Larimer,boundary_complete,3,3,0,2,2,2,2,0,0,datacenter industrial residential infrastructure commercial civic proposed operating,
+80601,Brighton,Adams,boundary_complete,59,59,6,5,5,-1,-1,19,1,datacenter residential infrastructure commercial civic,
+80602,Brighton,Adams,boundary_complete,188,188,5,4,4,-1,-1,12,1,datacenter industrial residential infrastructure commercial civic,
+80603,Brighton,Adams,boundary_complete,18,18,6,5,5,-1,-1,2,1,datacenter residential infrastructure commercial civic,
+80620,Evans,Weld,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80631,Greeley,Weld,boundary_complete,17,17,0,5,5,5,5,0,0,datacenter residential commercial proposed operating,
+80634,Greeley,Weld,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80642,Keenesburg,Weld,boundary_complete,5,5,5,2,2,-3,-3,0,0,datacenter industrial residential infrastructure commercial civic proposed operating,
+80651,Platteville,Weld,boundary_complete,1,1,0,2,2,2,2,0,0,datacenter industrial residential infrastructure commercial civic proposed operating,
+80654,Wiggins,Morgan,boundary_complete,1,1,2,2,2,0,0,0,0,datacenter industrial residential infrastructure commercial civic proposed operating,
+80808,Calhan,El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80809,Cascade,El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80817,Fountain,El Paso,boundary_complete,2,0,0,2,0,2,0,0,0,datacenter industrial residential infrastructure commercial civic approved operating,colorado-springs-planning-applications
+80829,Manitou Springs,El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80831,Peyton,El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80840,U.S. Air Force Academy,El Paso,boundary_complete,1,0,0,2,0,2,0,0,0,datacenter industrial residential infrastructure commercial civic approved operating,colorado-springs-planning-applications
+80903,Colorado Springs,El Paso,boundary_complete,70,0,0,7,0,7,0,0,0,datacenter infrastructure operating,colorado-springs-planning-applications
+80904,Colorado Springs,El Paso,boundary_complete,72,0,0,5,0,5,0,0,0,datacenter infrastructure commercial civic operating,colorado-springs-planning-applications
+80905,Colorado Springs,El Paso,boundary_complete,54,0,0,6,0,6,0,0,0,datacenter industrial infrastructure operating,colorado-springs-planning-applications
+80906,Colorado Springs,El Paso,boundary_complete,70,0,3,7,0,4,-3,0,0,industrial infrastructure commercial,Compute Atlas (Edward Kubiak) OpenStreetMap colorado-springs-planning-applications
+80907,Colorado Springs,El Paso,boundary_complete,86,1,0,5,2,5,2,0,0,datacenter industrial infrastructure civic operating,colorado-springs-planning-applications
+80908,Colorado Springs,El Paso,boundary_complete,57,0,2,7,0,5,-2,0,0,industrial infrastructure civic,Compute Atlas (Edward Kubiak) OpenStreetMap colorado-springs-planning-applications
+80909,Colorado Springs,El Paso,boundary_complete,39,2,0,6,2,6,2,0,0,datacenter industrial civic operating,colorado-springs-planning-applications
+80910,Colorado Springs,El Paso,boundary_complete,48,0,0,5,0,5,0,0,0,datacenter residential infrastructure civic operating,colorado-springs-planning-applications
+80911,Colorado Springs,El Paso,boundary_complete,3,0,0,2,0,2,0,0,0,datacenter industrial residential infrastructure commercial civic proposed operating,colorado-springs-planning-applications
+80915,Colorado Springs,El Paso,boundary_complete,30,0,0,4,0,4,0,0,0,datacenter residential infrastructure commercial civic operating,colorado-springs-planning-applications
+80916,Colorado Springs,El Paso,boundary_complete,49,0,0,8,0,8,0,0,0,datacenter operating,colorado-springs-planning-applications
+80917,Colorado Springs,El Paso,boundary_complete,27,0,0,4,0,4,0,0,0,datacenter industrial infrastructure commercial civic operating,colorado-springs-planning-applications
+80918,Colorado Springs,El Paso,boundary_complete,43,0,0,6,0,6,0,0,0,datacenter industrial civic operating,colorado-springs-planning-applications
+80919,Colorado Springs,El Paso,boundary_complete,22,0,2,6,0,4,-2,0,0,industrial infrastructure commercial civic,Compute Atlas (Edward Kubiak) colorado-springs-planning-applications
+80920,Colorado Springs,El Paso,boundary_complete,33,0,0,5,0,5,0,0,0,datacenter industrial infrastructure civic operating,colorado-springs-planning-applications
+80921,Colorado Springs,El Paso,boundary_complete,48,0,2,7,0,5,-2,0,0,industrial infrastructure civic,Compute Atlas (Edward Kubiak) colorado-springs-planning-applications
+80922,Colorado Springs,El Paso,boundary_complete,21,0,0,6,0,6,0,0,0,datacenter industrial infrastructure operating,colorado-springs-planning-applications
+80923,Colorado Springs,El Paso,boundary_complete,32,0,0,6,0,6,0,0,0,datacenter infrastructure civic operating,colorado-springs-planning-applications
+80924,Colorado Springs,El Paso,boundary_complete,49,0,0,5,0,5,0,0,0,datacenter industrial infrastructure civic operating,colorado-springs-planning-applications
+80925,Colorado Springs,El Paso,boundary_complete,70,0,0,7,0,7,0,0,0,datacenter industrial operating,colorado-springs-planning-applications
+80926,Colorado Springs,El Paso,boundary_complete,5,0,0,3,0,3,0,0,0,datacenter industrial residential infrastructure commercial civic operating,colorado-springs-planning-applications
+80927,Colorado Springs,El Paso,boundary_complete,29,0,0,5,0,5,0,0,0,datacenter industrial commercial civic operating,colorado-springs-planning-applications
+80928,Colorado Springs,El Paso,boundary_complete,2,0,0,2,0,2,0,0,0,datacenter industrial residential infrastructure commercial civic approved operating,colorado-springs-planning-applications
+80929,Colorado Springs,El Paso,boundary_complete,24,0,0,5,0,5,0,0,0,datacenter infrastructure commercial civic operating,colorado-springs-planning-applications
+80930,Colorado Springs,El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80938,Colorado Springs,El Paso,boundary_complete,37,0,0,6,0,6,0,0,0,datacenter residential civic operating,colorado-springs-planning-applications
+80939,Colorado Springs,El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+80951,Colorado Springs,El Paso,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
+81137,Ignacio,La Plata,boundary_complete,0,0,0,0,0,0,0,0,0,datacenter industrial residential infrastructure commercial civic other proposed approved operating,
