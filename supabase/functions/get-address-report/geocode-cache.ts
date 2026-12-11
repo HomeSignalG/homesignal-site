@@ -97,6 +97,8 @@ export interface GeocodeStore {
    *  not overwrite failed→failed (equal rank), so a TTL retry that still misses
    *  (or hits transport) would otherwise re-query Census on every refresh. */
   touchFailed?: (canonical_addr: string) => Promise<void>;
+  /** Many rows in ONE request (batch prefetch only). Missing addresses are simply absent from the map. */
+  getMany?: (canonical_addrs: string[]) => Promise<Map<string, GeocodeResult>>;
 }
 
 /** Cached failures older than this are retried. Fresh failures stay cached so a
@@ -355,6 +357,14 @@ export function supabaseStore(supabase: any): GeocodeStore {
       const { data } = await supabase.from("geocodes").select(COLS).eq("canonical_addr", canonical_addr).maybeSingle();
       return (data as GeocodeResult) ?? null;
     },
+    getMany: async (canon: string[]) => {
+      const out = new Map<string, GeocodeResult>();
+      for (let i = 0; i < canon.length; i += 100) {
+        const { data } = await supabase.from("geocodes").select(COLS).in("canonical_addr", canon.slice(i, i + 100));
+        for (const r of (data ?? []) as GeocodeResult[]) out.set(r.canonical_addr, r);
+      }
+      return out;
+    },
     touchFailed: async (canonical_addr: string) => {
       await supabase.from("geocodes").update({ updated_at: new Date().toISOString() })
         .eq("canonical_addr", canonical_addr).eq("match_type", "failed");
@@ -440,10 +450,12 @@ export async function prefetchGeocodes(
   const st: BatchStats = { unique: 0, cached: 0, dataset: 0, sent: 0, matched: 0, no_match: 0, deferred_to_oneline: 0, transport_failed: 0, chunks: 0 };
   const seen = new Set<string>();
   const todo: { input: string; canonical: string; parts: NonNullable<ReturnType<typeof splitOneLine>>; city: string }[] = [];
+  const uniq = [...new Set(items.map((i) => i.canonical))];
+  const known = store.getMany ? await store.getMany(uniq).catch(() => null) : null;
   for (const it of items) {
     if (seen.has(it.canonical)) continue;
     seen.add(it.canonical); st.unique++;
-    const cached = await store.get(it.canonical).catch(() => null);
+    const cached = known ? (known.get(it.canonical) ?? null) : await store.get(it.canonical).catch(() => null);
     if (cached && failedRowIsFresh(cached)) { st.cached++; continue; }
     if (opts.datasetRung) {
       const hit = await opts.datasetRung.resolve(it.input, it.canonical).catch(() => null);
