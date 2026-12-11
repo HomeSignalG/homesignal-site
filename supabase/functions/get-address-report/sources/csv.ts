@@ -54,10 +54,14 @@ import { expandUrlDateTokens, reassembleRecords, situsZip, dedupeByKey } from ".
 const SITUS_ZIP_COL = "__situs_zip";
 /** require_point_in_zip entries log at most this many rejected-record samples per ZIP report (the COUNTS are exact). */
 const REJECT_SAMPLE_CAP = 25;
+const RUN_STARTED = new WeakMap<object, number>();
 
 // ───────────────────────────── registry entry + types ─────────────────────────────
 
 export interface CsvRegistryEntry {
+  /** Wall-clock budget (ms) for geocoding within ONE run of this entry. Rows reached after it are DEFERRED
+   *  (counted, not rejected, not evidence): the geocode cache is write-once, so each refresh resolves more. */
+  geocode_budget_ms?: number;
   /** Founder Commercial work-evidence rule (same semantics as arcgis). */
   commercial_work_evidence?: CommercialWorkEvidence;
   registry_id: string;
@@ -154,6 +158,7 @@ export interface CsvRunReport {
   scope_receipt?: ScopeReceipt;
   /** require_point_in_zip entries only: what was NOT accepted for this ZIP, and why. */
   commercial_downgraded?: number;
+  deferred_geocode?: number;
   rejected?: { geocode_failed: number; zip_disagreement: number; zip_not_measured: number };
   /** File-level counts (identical on every ZIP's report): see CachedFile.stats. */
   file_stats?: FileStats;
@@ -257,6 +262,7 @@ async function runEntry(
     return { records, report };
   }
   report.file_rows = fileRows.length;
+  RUN_STARTED.set(report, Date.now());
   if (entry.require_point_in_zip) report.rejected = { geocode_failed: 0, zip_disagreement: 0, zip_not_measured: 0 };
 
   // ZIP scoping — native column, else each row's OWN point vs the ZIP centroid.
@@ -442,6 +448,11 @@ async function normalizeRow(
     const gi = entry.geocode_assemble
       ? buildGeocodeInput({ rawAddress: address, jurisdiction: entry.jurisdiction, state: entry.coverage[0]?.state, zipColValue: valOrNull(readCol(row, cm.zip)), reportZip })
       : { input: address, filedZip: filedZipOf(readCol(row, cm.zip), reportZip) };
+    if (entry.geocode_budget_ms && Date.now() - (RUN_STARTED.get(report) ?? Date.now()) > entry.geocode_budget_ms) {
+      report.deferred_geocode = (report.deferred_geocode ?? 0) + 1;
+      if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: "geocode deferred - run time budget (unresolved, retried next refresh)", sample: caseNo ?? "??" });
+      return null;
+    }
     const g = await deps.geocode(gi.input);
     if (!g && entry.require_point_in_zip) { report.geocode_failures++; report.rejected!.geocode_failed++; if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: "geocode failed - rejected", sample: caseNo ?? "??" }); return null; }
     if (!g) { report.geocode_failures++; report.quarantined.push({ reason: "geocode failed", sample: gi.input }); lat = null; lng = null; geoPrecision = "jurisdiction"; scope = "area"; }
