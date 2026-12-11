@@ -877,6 +877,9 @@ async function handleRequest(req: Request): Promise<Response> {
       zipCentroid: { lat: clat, lng: clng },
       zipBounds: scope.bounds,
       zipMembers: scope.bounds ? zipMembers : null,
+      // Strict entries (require_point_in_zip) judge a geocoded point by the ZIP's own polygon whenever the ZIP
+      // has a boundary, independent of ZIP_SCOPE_BOUNDS_MODE (the map-publication policy), like county cases.
+      strictZipMembers: zipGeo.bounds ? zipMembers : null,
       noteFence,
     });
     // TASK 1 (Carto twin) — same generic, coverage-gated connector for Carto SQL-API portals

@@ -152,6 +152,9 @@ console.log("\n5) polygon membership that cannot be known fails closed");
   check("no membership function => nothing emitted, counted as not measured", out.sites.length === 0 && (r.rejected?.zip_not_measured ?? 0) >= 2, JSON.stringify(r.rejected));
   const out2 = await run("97759", { zipMembers: async () => { throw new Error("rpc down"); } });
   check("membership RPC error => rejected, not assumed", out2.sites.length === 0 && (out2.reports[0].rejected?.zip_not_measured ?? 0) >= 2);
+  // The engine passes polygon membership as strictZipMembers (independent of the scope-bounds policy).
+  const out3 = await run("97759", { zipMembers: null, strictZipMembers: members });
+  check("strictZipMembers alone is enough (scope policy off)", out3.sites.length > 0, JSON.stringify(out3.reports[0].rejected));
 }
 
 console.log("\n6) staged rollout + coverage");
