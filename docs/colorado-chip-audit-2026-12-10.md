@@ -97,3 +97,23 @@ The area records have scope `area` (29 civic notices and 3 planning notices in 8
 cached against 11, 25, 81 and 41 development rows; the seed query counted only `record_kind = 'development'`, so the facility and area records were
 never in that figure. Today every point record reconciles exactly. This is not a defect. I did not account for how `app_changes` selects from the area
 records (its windows and cap), so the area-record difference (74 against 16, 32 against 19) is not explained row by row.
+
+### How `app_changes` chooses from the area records (traced 2026-12-11)
+
+Read from the live body of `public.app_refresh_zip` (the area-record statements; line numbers are positions in its source). Counts below were taken 2026-12-11 and differ from the 2026-12-10 table because the ZIPs refreshed in between (80021 now has 78 area records, not 74).
+
+1. **Planning & zoning, at most 6.** From the cached area records whose `relevance` is `development` and whose `scope` is not `point`, with a record link. A record must be inside the notice window (`app_notice_in_window`), must not be superseded (`app_notice_superseded`), and the set is ordered newest notice date first, then `md5` of the record, then cut at `limit 6`. Its date is the record's `file_date` when it is a valid ISO date between 2000-01-01 and two years ahead, otherwise the notice date the database already knows, otherwise today.
+2. **Government & civic from the cache, at most 6.** From the cached area records whose `relevance` is `civic`, with the same window, superseded and link tests and the same ordering, `limit 6`.
+3. **Other Government & civic rows, added later in the same function.** Meetings (up to 8, soonest first) and government notices from `alerts` (up to 48; published within 365 days back and 730 days ahead; upcoming ones first). A later step deletes a row when another row in that ZIP already carries the same `source_ref`. Local news (up to 48, last 14 days) is a separate category.
+4. Cached area records are first de-duplicated by `dev_sites_deduped`.
+
+What that gives for the two ZIPs asked about (cache area records against `app_changes` rows):
+
+| ZIP | Cached area records | Planning & zoning in `app_changes` | Government & civic in `app_changes` | Local News |
+|---|---|---|---|---|
+| 80021 | 78 (71 civic, 7 development) | 6 (7 available, capped at 6) | 12 | 0 |
+| 80027 | 34 (31 civic, 3 development) | 2 (3 available; one is outside the window, superseded or a duplicate) | 7 | 8 |
+
+* The big drop (71 civic records to at most 6) is the `limit 6` in step 2. The cap, not a filter, is why 80021 shows 12 civic rows against 71 cached: up to 6 from the cache plus rows from meetings and alerts.
+* I did not split the 12 and 7 Government & civic rows between the cache, the meeting mirror and alerts, and I did not test which of 80027's three development area records was dropped, so the cache-versus-alerts split and the 3-to-2 step are inferred from the function text, not measured per row.
+* This is the designed behavior, not a defect: `app_changes` is a short feed (at most 6 + 6 from the cache), while `development_reports.sites` keeps every area record the engine returned.
