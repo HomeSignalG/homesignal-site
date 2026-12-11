@@ -199,5 +199,26 @@ console.log("9. the membership RPC's 1,000-point ceiling (live 2026-12-10: 701 l
   check("a membership answer of the wrong length fails closed", r.sites.length === 0 && r.reports[0].quarantined.some((q) => q.reason === "zip_membership_failed"));
 }
 
+console.log("10. the report's counts add up to the ledger rows read (nothing is dropped without being counted)");
+{
+  const sum = (x: Awaited<ReturnType<typeof run>>["reports"][number]) =>
+    x.unmapped_statuses.reduce((a, u) => a + u.count, 0) + x.excluded_by_status.reduce((a, u) => a + u.count, 0) +
+    x.outside_date_window + x.parcel_unmatched + x.ambiguous_parcel + x.pin_outside_state_box + x.not_in_zip + x.duplicate_permit + x.emitted;
+  const dates = [
+    { ...LEDGER[0], pk: "r1", permitno: "R-JUNK", permitdate: "2925-08-15T00:00:00.000" },
+    { ...LEDGER[0], pk: "r2", permitno: "R-OK", permitdate: "2026-12-10T00:00:00.000" },
+    { ...LEDGER[0], pk: "r3", permitno: "R-OK", permitdate: "2026-12-10T00:00:00.000" },
+    { ...LEDGER[0], pk: "r4", permitno: "R-BAD", status: "X" },
+  ];
+  const a = await run(mockFetch()); const ra = a.reports[0];
+  check("default run: counts add up to the ledger rows", sum(ra) === ra.ledger_rows, JSON.stringify({ ...ra, quarantined: undefined }));
+  const b = await run(mockFetch({ ledger: dates })); const rb = b.reports[0];
+  check("junk date, duplicate permit and unmapped status are each counted", rb.outside_date_window === 1 && rb.duplicate_permit === 1 && sum(rb) === rb.ledger_rows, JSON.stringify({ ...rb, quarantined: undefined }));
+  const p859 = PARCELS.features.find((p) => p.attributes.PCLBLOCK === "859.12")!;
+  const far = { ...p859, centroid: { x: p859.centroid.x + 0.02, y: p859.centroid.y } };
+  const c = await run(mockFetch({ parcels: [...PARCELS.features, far] })); const rc = c.reports[0];
+  check("a block/lot with two parcels far apart is counted ambiguous_parcel, not lost", rc.ambiguous_parcel >= 1 && sum(rc) === rc.ledger_rows, JSON.stringify({ ...rc, quarantined: undefined }));
+}
+
 if (failures) { console.error(`\n${failures} check(s) failed`); process.exit(1); }
 console.log("\nall block-lot-permits checks passed");

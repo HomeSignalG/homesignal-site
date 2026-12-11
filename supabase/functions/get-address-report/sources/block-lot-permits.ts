@@ -68,8 +68,15 @@ export interface BlockLotPermitsRunReport {
   ledger_rows: number;
     excluded_by_status: { status: string; count: number }[];
   unmapped_statuses: { status: string; count: number }[];
+  /** Rows outside the date window after status mapping (counted, never silent). */
+  outside_date_window: number;
   parcel_unmatched: number;
+  /** Several parcels for one block/lot more than max_spread_m apart. */
+  ambiguous_parcel: number;
+  pin_outside_state_box: number;
   not_in_zip: number;
+  /** Same permit number and date seen twice in the ledger answer. */
+  duplicate_permit: number;
   emitted: number;
   quarantined: { reason: string; sample: string }[];
 }
@@ -148,7 +155,7 @@ export async function blockLotPermitsForZip(
 async function runEntry(entry: BlockLotPermitsRegistryEntry, zip: string, deps: BlockLotPermitsDeps):
   Promise<{ records: NormalizedRecord[]; report: BlockLotPermitsRunReport }> {
   const report: BlockLotPermitsRunReport = {
-    registry_id: entry.registry_id, municipalities: [], ledger_rows: 0,     excluded_by_status: [], unmapped_statuses: [], parcel_unmatched: 0, not_in_zip: 0, emitted: 0, quarantined: [],
+    registry_id: entry.registry_id, municipalities: [], ledger_rows: 0,     excluded_by_status: [], unmapped_statuses: [], outside_date_window: 0, parcel_unmatched: 0, ambiguous_parcel: 0, pin_outside_state_box: 0, not_in_zip: 0, duplicate_permit: 0, emitted: 0, quarantined: [],
   };
   const records: NormalizedRecord[] = [];
   const quarantine = (reason: string, sample: string) => { report.quarantined.push({ reason, sample }); };
@@ -200,7 +207,7 @@ async function runEntry(entry: BlockLotPermitsRegistryEntry, zip: string, deps: 
     if (res.value === undefined) { unmapped.set(st, (unmapped.get(st) ?? 0) + 1); continue; }
     if (res.value === "exclude") { excluded.set(st, (excluded.get(st) ?? 0) + 1); continue; }
     const d = isoDay(row[col.date]);
-    if (!d || d < cutoff || d > latest) continue;
+    if (!d || d < cutoff || d > latest) { report.outside_date_window++; continue; }
     keep.push({ row, bucket: res.value, key: ledgerKey(String(row[col.muni] ?? ""), String(row[col.block] ?? ""), String(row[col.lot] ?? "")) });
   }
   report.excluded_by_status = [...excluded].map(([status, count]) => ({ status, count }));
@@ -250,9 +257,9 @@ async function runEntry(entry: BlockLotPermitsRegistryEntry, zip: string, deps: 
     const no = String(k.row[col.permit_no] ?? "");
     if (!hits || !hits.length) { report.parcel_unmatched++; if (report.quarantined.length < 20) quarantine("no_parcel_for_block_lot", no); continue; }
     const first = hits[0];
-    if (hits.some((h) => haversineM([first.lat, first.lng], [h.lat, h.lng]) > maxSpread)) { quarantine("ambiguous_parcel", no); continue; }
+    if (hits.some((h) => haversineM([first.lat, first.lng], [h.lat, h.lng]) > maxSpread)) { report.ambiguous_parcel++; quarantine("ambiguous_parcel", no); continue; }
     const lat = hits.reduce((s, h) => s + h.lat, 0) / hits.length, lng = hits.reduce((s, h) => s + h.lng, 0) / hits.length;
-    if (lat < entry.bbox.min_lat || lat > entry.bbox.max_lat || lng < entry.bbox.min_lng || lng > entry.bbox.max_lng) { quarantine("pin_outside_state_box", no); continue; }
+    if (lat < entry.bbox.min_lat || lat > entry.bbox.max_lat || lng < entry.bbox.min_lng || lng > entry.bbox.max_lng) { report.pin_outside_state_box++; quarantine("pin_outside_state_box", no); continue; }
     const cands: { lat: number; lng: number; kind: "centroid" | "interior" | "vertex" }[] = [{ lat, lng, kind: "centroid" }];
     for (const h of hits) cands.push(...parcelSamplePoints(h.rings, 8));
     pins.push({ k, lat, lng, cands });
@@ -302,7 +309,7 @@ async function runEntry(entry: BlockLotPermitsRegistryEntry, zip: string, deps: 
     const row = k.row;
     const permitNo = String(row[col.permit_no] ?? "").trim();
     const sid = `block_lot_permits:${entry.registry_id}:${permitNo || k.key}:${isoDay(row[col.date])}`;
-    if (seen.has(sid)) continue;
+    if (seen.has(sid)) { report.duplicate_permit++; continue; }
     seen.add(sid);
     const ptype = String(row[col.type] ?? "").trim();
     const ugCode = String(row[col.use_group] ?? "").trim();
