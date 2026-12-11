@@ -1,22 +1,15 @@
--- QD: agreement of app_projects with development_reports.sites on sample ZIPs (one ZIP per no-point source + one control)
-with pick as (
-  (select distinct on (registry_id) registry_id rid, zip from public.app_projects
-  where record_kind='development' and lat is null and registry_id in ('little-rock-permits','bozeman-building-permits','san-marcos-planning-cases','caltrans-sb1-projects','vdot-syip-approved-projects-lines')
-  order by registry_id, zip)
-  union all select 'control-no-null-rows', '97222'),
-ap as (select p.zip, count(*) n, count(*) filter (where lat is null or lng is null) nullpt
-       from public.app_projects p where record_kind='development' and zip in (select zip from pick) group by zip),
-el as (select d.zip, e from public.development_reports d, jsonb_array_elements(case when jsonb_typeof(d.sites)='array' then d.sites else '[]'::jsonb end) e where d.zip in (select zip from pick)),
-sd as (select zip, count(*) filter (where not (e ? 'registry_id')) dev_sites,
-  count(*) filter (where not (e ? 'registry_id') and (e->>'lat' is null or e->>'lng' is null)) dev_nullpt,
-  count(*) filter (where not (e ? 'registry_id') and e->>'scope'='area') dev_area,
-  count(*) filter (where not (e ? 'registry_id') and e->>'geo_precision'='jurisdiction') dev_jur,
-  count(*) filter (where e ? 'registry_id') fac_sites from el group by zip)
-select 'agree '||pick.rid||' zip '||pick.zip k, concat_ws('|','app_projects n='||ap.n,'ap null='||ap.nullpt,'sites dev='||sd.dev_sites,'sites null='||sd.dev_nullpt,'sites area='||sd.dev_area,'sites jur='||sd.dev_jur,'sites fac='||sd.fac_sites) v
-from pick left join ap on ap.zip=pick.zip left join sd on sd.zip=pick.zip
+select 'app_coord_outlier body' k, pg_get_functiondef('public.app_coord_outlier(double precision,double precision,double precision,double precision)'::regprocedure) v
 union all
-select 'sites element keys (sample, control ZIP 97222)', string_agg(k||':'||c, ', ' order by c desc) from (
-  select kk k, count(*) c from el, jsonb_object_keys(e) kk where el.zip='97222' group by 1) s
+select 'sites coords '||rid||' zip '||zip, concat_ws('|','n='||count(*),'distinct pairs='||count(distinct (lat,lng)),
+  'lat '||min(lat)||'..'||max(lat),'lng '||min(lng)||'..'||max(lng),'at 0/0='||count(*) filter (where lat=0 and lng=0),
+  'equal anchor='||count(*) filter (where abs(lat-hl)<1e-6 and abs(lng-hn)<1e-6),
+  'geo_precision='||string_agg(distinct coalesce(gp,'-'),','),'scope='||string_agg(distinct coalesce(sc,'-'),','))
+from (
+ select d.zip, e->>'source_registry_id' rid, (e->>'lat')::float8 lat, (e->>'lng')::float8 lng, d.home_lat hl, d.home_lng hn, e->>'geo_precision' gp, e->>'scope' sc
+ from public.development_reports d, jsonb_array_elements(d.sites) e
+ where d.zip in ('72002','59714','78666','91910','22025') and e->>'source_registry_id' in ('little-rock-permits','bozeman-building-permits','san-marcos-planning-cases','caltrans-sb1-projects','vdot-syip-approved-projects-lines')) s
+group by rid, zip
 union all
-select 'sites scope/geo_precision values (6 ZIPs)', string_agg(concat_ws('/', coalesce(sc,'-'), coalesce(gp,'-'), n), ', ') from (
-  select e->>'scope' sc, e->>'geo_precision' gp, count(*) n from el where not (e ? 'registry_id') group by 1,2) s;
+select 'app_projects zip '||zip||' '||registry_id, concat_ws('|','n='||count(*),'null='||count(*) filter (where lat is null),'home '||max(d.home_lat)||','||max(d.home_lng))
+from public.app_projects p join public.development_reports d using (zip)
+where zip in ('72002','59714','78666','91910','22025') and registry_id in ('little-rock-permits','bozeman-building-permits','san-marcos-planning-cases','caltrans-sb1-projects','vdot-syip-approved-projects-lines') group by zip, registry_id;
