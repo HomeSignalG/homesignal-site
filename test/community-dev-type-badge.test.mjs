@@ -127,8 +127,8 @@ ok(ROWS.every(([row]) => stripBadge(card(row)) === preCard(HS, normProject(row))
 ok(RT.includes("var topProjects = proposed.concat(active); if (!topProjects.length) topProjects = projects;")
    && RT.includes("var topCards = HS.tpl.pickTopCards(topProjects, 3);")
    && RT.includes(CARD_START), '4b membership and order logic (topProjects, three cards via pickTopCards) is unchanged');
-ok(RT.includes("Development &amp; growth <span class=\"gc\">— ' + devTotal + (devTotal===1?' record':' records')"),
-  '4c the record count line is unchanged');
+ok(RT.includes("Development &amp; growth' + (devReadComplete ? ' <span class=\"gc\">— ' + devTotal + (devTotal===1?' record':' records')"),
+  '4c the record count line is unchanged (printed only on a complete read)');
 
 // ── §5 hosts ─────────────────────────────────────────────────────────────────────────────
 const before = (s, a, b) => s.indexOf(a) > -1 && s.indexOf(b) > -1 && s.indexOf(a) < s.indexOf(b);

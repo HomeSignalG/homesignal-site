@@ -1504,7 +1504,7 @@ def render(p, built):
         '<script src="/lib/coverage-copy.js"></script>\n'
         '<script src="/lib/water-rights.js?v=add4200a"></script>\n'
         '<script src="/lib/project-page-link.js?v=20261126a"></script>\n'
-        '<script src="/lib/community-page.js?v=4bc9220f"></script>\n'
+        '<script src="/lib/community-page.js?v=2115477a"></script>\n'
         "</body>\n</html>\n")
 
 

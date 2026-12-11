@@ -264,7 +264,7 @@ console.log('\n10. STRUCTURAL — lib/community-page.js');
   // The page must not re-derive the status vocabulary.
   ok(!/'not_measured'|"not_measured"|boundary_complete/.test(pageExec),
     '10g the page holds NO copy of the producer status vocabulary');
-  ok(/devReadComplete && devTotal > projects\.length/.test(pageExec),
+  ok(/devReadComplete \? ' <span class="gc">— '[\s\S]*?devTotal > projects\.length/.test(pageExec),
     '10h "latest N shown" is not claimed on a read that did not happen');
 }
 
