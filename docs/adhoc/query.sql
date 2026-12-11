@@ -1,3 +1,5 @@
-select * from (select zip z, type t, type_raw tr, left(name,38) n, status s, count(*) c
-from public.app_projects where record_kind='development' and zip in ('07001','46124','48854','55024','64166','65742','78617','78681','85083','85755','97149','98684')
-group by 1,2,3,4,5 order by 1,2,3,4,5) q offset 2700 limit 100;
+select m.generation_id, m.zcta5, count(*) n
+from geo.zip_authoritative_membership m
+where m.generation_id in ('n5-national-2026-12-10','n5-national-2026-12-09','n5-national-2026-12-08')
+  and m.zcta5 in ('85083','78617','96740','64166','98684')
+group by 1,2 order by 2,1;
