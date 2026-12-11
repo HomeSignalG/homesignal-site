@@ -18625,6 +18625,108 @@
       "spatial_zip_radius_mi": 5,
       "record_url_precision": "dataset",
       "_receipts": "2026-12-07 Colorado development + environmental change pass. USFS EDW Hazardous Fuel Treatment Reduction polygon layer 15 (MapServer, HTTP 200). Colorado: 29,350 rows; only stage_value 'Accomplished' rows are kept as Operating (completed work), planned and awarded rows are never shown as projects because their dates run as far as 2046. Newest date_completed 2026-11-15, 966 completed in the last 365 days. Service copyrightText is empty (timber, silviculture) or the attribution 'United States Forest Service Natural Resource Manager (NRM) Forest Activity Tracking System (FACTS)' (fuels); no use restriction is stated on the service. The agency itself says activities are self-reported and the layer does not contain all treatments, so an empty ZIP is NOT proof of no activity. Federal data: commercial reuse not barred."
+    },
+    {
+      "registry_id": "azpdes-cgp-construction-stormwater",
+      "platform": "arcgis",
+      "service_url": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/AZPDES/FeatureServer/3",
+      "dataset_url": "https://azdeq.gov/azpdes-permit-search",
+      "jurisdiction": "Arizona Department of Environmental Quality",
+      "coverage": [
+        {
+          "state": "AZ"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "FACILITY_NAME"
+        ],
+        "file_date": "APPROVAL_DATE",
+        "case_number": "AZNPDES_NUMBER",
+        "zip": "ZIP_CODE",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "status_const": "ADEQ stormwater permit coverage approved",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "ADEQ stormwater permit coverage approved"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "use_type_const": "Development",
+      "stormwater_coverage": {
+        "name": "FACILITY_NAME",
+        "terminated": "TERM_CANCEL_DATE",
+        "generic_title": "Construction stormwater permit (AZPDES CGP)"
+      },
+      "out_fields": [
+        "OBJECTID",
+        "APPROVAL_DATE",
+        "TERM_CANCEL_DATE",
+        "AZNPDES_NUMBER",
+        "FACILITY_NAME",
+        "ZIP_CODE"
+      ],
+      "extra_where": "APPROVAL_DATE IS NOT NULL",
+      "zip_where_template": "ZIP_CODE LIKE '{zip}%'",
+      "file_date_kind": "decided",
+      "recency_days": 730,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-11 FOUNDER RULING (Arizona only, ZIPs 85083 and 85755 first). ADEQ `AZPDES/FeatureServer/3` = 'AZPDES myDEQ CGP', the Construction General Permit layer, esriGeometryPoint, maxRecordCount 2000, last edit 2026-12-10. EVERY record is stage 'approved' through the registry's own status_const; ADEQ's ACTIVITY letter (A / I, 1 character, no domain) is NEVER read and the column is not requested (out_fields). The date column is APPROVAL_DATE (esriFieldTypeDate, 0 nulls in both ZIPs), so `recency_days` 730 uses the DATE literal. The termination date TERM_CANCEL_DATE is carried in the text as 'Stormwater coverage ended on <date>' and never as completed/built/finished. PRIVACY: the facility name is kept only with an organisation or project marker (sources/stormwater-coverage.ts); a name that states a private home drops the whole record, counted as private_home_dropped; ADDRESS and PHONE are never requested. Record link is the ADEQ permit search (dataset precision): the layer has no per-record URL. Counted as development records for Arizona only; extending the ruling to another state needs a new founder ruling. Legacy layers 0 ('AZPDES Construction') and 1 ('De Minimus') are NOT wired: their rows for these ZIPs are disjoint from layer 3 (0 shared AZNPDES numbers) and old (see the PR evidence)."
+    },
+    {
+      "registry_id": "azpdes-dmgp-de-minimis-stormwater",
+      "platform": "arcgis",
+      "service_url": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/AZPDES/FeatureServer/4",
+      "dataset_url": "https://azdeq.gov/azpdes-permit-search",
+      "jurisdiction": "Arizona Department of Environmental Quality",
+      "coverage": [
+        {
+          "state": "AZ"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "FACILITY_NAME"
+        ],
+        "file_date": "APPROVAL_DATE",
+        "case_number": "AZNPDES_NUMBER",
+        "zip": "ZIP_CODE",
+        "lat": "__lat",
+        "lng": "__lng"
+      },
+      "status_const": "ADEQ stormwater permit coverage approved",
+      "status_to_bucket": {
+        "proposed": [],
+        "approved": [
+          "ADEQ stormwater permit coverage approved"
+        ],
+        "operating": [],
+        "exclude": []
+      },
+      "use_type_const": "Development",
+      "stormwater_coverage": {
+        "name": "FACILITY_NAME",
+        "terminated": "TERM_CANCEL_DATE",
+        "generic_title": "De minimis stormwater permit (AZPDES DMGP)"
+      },
+      "out_fields": [
+        "OBJECTID",
+        "APPROVAL_DATE",
+        "TERM_CANCEL_DATE",
+        "AZNPDES_NUMBER",
+        "FACILITY_NAME",
+        "ZIP_CODE"
+      ],
+      "extra_where": "APPROVAL_DATE IS NOT NULL",
+      "zip_where_template": "ZIP_CODE LIKE '{zip}%'",
+      "file_date_kind": "decided",
+      "recency_days": 730,
+      "record_url_precision": "dataset",
+      "_receipts": "2026-12-11 FOUNDER RULING (Arizona only). ADEQ `AZPDES/FeatureServer/4` = 'AZPDES myDEQ DMGP', the De Minimis General Permit layer, esriGeometryPoint. Same rules as azpdes-cgp-construction-stormwater: stage 'approved' by status_const for every record, ACTIVITY never read, name kept only with an organisation or project marker, private-home names drop the record, ADDRESS / PHONE / the contact columns (RCO_*, DRO_CONTACT_INFO) never requested, termination date written as 'Stormwater coverage ended on <date>'. Dataset-precision record link."
     }
   ],
   "ckan": [
