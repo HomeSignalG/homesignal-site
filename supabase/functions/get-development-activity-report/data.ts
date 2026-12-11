@@ -82,7 +82,7 @@ export function makeDeps(cfg: Config, fetchFn: FetchFn): Deps {
     trialOf: evaluation.trialOf,
     planOf: billing.usageOf,
 
-    // a person's own 3-report trial (docs/trial-requests.sql): every decision is a database function
+    // a person's own 10-report trial (docs/trial-requests.sql): every decision is a database function
     async zipTrialOf(email) {
       const emailNorm = normalizeEmail(email);
       const s = emailNorm ? await trials.standing(emailNorm) : null;

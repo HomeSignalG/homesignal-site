@@ -1,4 +1,4 @@
-// trial-request — the public "Request a 3-Report Trial" function. Wiring only: the logic is handler.ts, the reads are data.ts, the rules are
+// trial-request — the public "Request a 10-Report Trial" function. Wiring only: the logic is handler.ts, the reads are data.ts, the rules are
 // _shared/trial-request.ts and the decisions are docs/trial-requests.sql. verify_jwt is OFF (supabase/config.toml) because the form is for
 // people with no account; the handler defends itself (honeypot, Turnstile, rate limit) and `status` needs a real signed-in user.
 //

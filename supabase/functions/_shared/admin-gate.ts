@@ -94,7 +94,7 @@ export type TrialState = { status: string; credits_used: number; credits_remaini
  */
 export type ReportCaller = { kind: 'admin' } | { kind: 'trial'; userId: string; trial: TrialState; complete: boolean } | { kind: 'zip_trial'; trial: ZipTrial };
 /**
- * A person's own 3-report trial (docs/trial-requests.sql): approved by the founder, email confirmed by the emailed link, and locked to one ZIP.
+ * A person's own 10-report trial (docs/trial-requests.sql): approved by the founder, email confirmed by the emailed link, and locked to one ZIP.
  * It is a SEPARATE entitlement from the brokerage trial above: it shares no table, and it is asked only when the person has no brokerage membership.
  */
 export type ZipTrial = { id: string; zip: string; remaining: number };
@@ -128,7 +128,7 @@ export async function authorizeReportCaller(req: Request, deps: ReportGateDeps):
   let trial: TrialState | null;
   try { trial = await deps.trialOf(who.user.id); } catch { return reply(req, { error: 'unavailable' }, 502); }
   if (!trial) {
-    // no brokerage trial: the person's own 3-report trial, by the email they PROVED they own (an unconfirmed email is never matched)
+    // no brokerage trial: the person's own 10-report trial, by the email they PROVED they own (an unconfirmed email is never matched)
     if (deps.zipTrialOf && who.user.confirmed === true) {
       let own: ZipTrial | null;
       try { own = await deps.zipTrialOf(who.user.email); } catch { return reply(req, { error: 'unavailable' }, 502); }

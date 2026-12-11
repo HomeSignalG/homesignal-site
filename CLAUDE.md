@@ -7123,7 +7123,7 @@ ingest window) and the shortcut inserts (`app_notice_in_window`) are untouched; 
 
 ## REQUEST A 3-REPORT TRIAL (2026-11-29) — BUILT, SQL NOT APPLIED, SECRETS NOT SET
 
-A "Request a 3-Report Trial" button on the Overview (`development-activity.html`) and Development Reports (`development-activity-reports.html`) pages.
+A "Request a 10-Report Trial" button on the Overview (`development-activity.html`) and Development Reports (`development-activity-reports.html`) pages.
 A SEPARATE entitlement from the brokerage evaluation (docs/evaluation-entitlement.sql): it shares no table and never touches the brokerage snapshot or credit ledger.
 - **SQL of record:** `docs/trial-requests.sql` (`trial_config`, `trial_requests`, `trial_magic_links`, `trial_report_runs`, `trial_form_attempts`, and the service-role-only functions). RLS on, no grants.
   The trial size is ONE value, `trial_config.reports_per_trial` (3); no code holds the number.

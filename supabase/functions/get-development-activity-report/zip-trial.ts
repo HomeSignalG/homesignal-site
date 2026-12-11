@@ -1,4 +1,4 @@
-// A PERSON'S OWN 3-REPORT TRIAL, as a caller of the national report (docs/trial-requests.sql). Separate from the brokerage trial on purpose: it shares
+// A PERSON'S OWN 10-REPORT TRIAL, as a caller of the national report (docs/trial-requests.sql). Separate from the brokerage trial on purpose: it shares
 // no table, never touches the brokerage's snapshot, credit ledger or saved list, and it is locked to the ONE ZIP the founder approved.
 //
 // What is decided here, and nothing else: the access check. The report itself is the SAME canonical path as every other caller: the one geocoder,

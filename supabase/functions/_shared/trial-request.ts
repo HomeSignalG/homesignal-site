@@ -1,4 +1,4 @@
-// THE 3-REPORT TRIAL REQUEST — the pure rules and the database reads, in ONE place (docs/trial-requests.sql owns the decisions that touch rows).
+// THE 10-REPORT TRIAL REQUEST — the pure rules and the database reads, in ONE place (docs/trial-requests.sql owns the decisions that touch rows).
 //
 // Pure of environment and network: the rpc and fetch arrive as arguments. Used by trial-request (the public form), trial-admin (the founder's
 // view) and get-development-activity-report (the access check). The number of reports is the DATABASE's (public.trial_config); nothing here
@@ -108,7 +108,7 @@ const TYPE_WORDS: Record<string, string> = { overview: 'Overview', development: 
 
 export function receivedEmail(name: string | null, zip: string): Mail {
   return { subject: 'We received your trial request',
-    text: [greet(name), '', 'Thanks for asking for a 3-report trial for ZIP code ' + zip + '.', 'We will check that ZIP code and reply within 1 business day.', SIGN].join('\n') };
+    text: [greet(name), '', 'Thanks for asking for a 10-report trial for ZIP code ' + zip + '.', 'We will check that ZIP code and reply within 1 business day.', SIGN].join('\n') };
 }
 export function approvedEmail(name: string | null, zip: string, link: string, reports: number): Mail {
   return { subject: 'Your HomeSignal trial is approved',

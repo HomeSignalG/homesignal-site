@@ -1,9 +1,9 @@
--- docs/trial-requests.sql — "Request a 3-Report Trial" (founder request, 2026-11-29).  PARKED: NOT APPLIED to production.
+-- docs/trial-requests.sql — "Request a 10-Report Trial" (founder request, 2026-11-29).  PARKED: NOT APPLIED to production.
 --
 -- A visitor asks for a small free trial from the Overview and Development Reports pages. The founder looks at the ZIP's data, approves,
 -- the person confirms a single-use link, signs in with the same email, and may then make a few reports for THAT ZIP only.
 --
---   public.trial_config          one row per setting; `reports_per_trial` is THE trial count (3). Change it here, nowhere else.
+--   public.trial_config          one row per setting; `reports_per_trial` is THE trial count (10). Change it here, nowhere else.
 --   public.trial_requests        the requests (unique on the normalized email: one trial per person)
 --   public.trial_magic_links     single-use, 15-minute access links (only a hash of the token is stored)
 --   public.trial_report_runs     the reports a trial made (one row per property), so re-viewing one never costs a report
@@ -22,7 +22,7 @@ create table if not exists public.trial_config (
   key        text primary key,
   int_value  integer not null check (int_value > 0)
 );
-insert into public.trial_config (key, int_value) values ('reports_per_trial', 3) on conflict (key) do nothing;
+insert into public.trial_config (key, int_value) values ('reports_per_trial', 10) on conflict (key) do nothing;
 
 create or replace function public.trial_report_count() returns integer
 language sql stable set search_path = public as $$ select int_value from public.trial_config where key = 'reports_per_trial' $$;

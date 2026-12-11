@@ -461,7 +461,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
   </section>
 
   <!-- Create a property report: full width, above the workspace. The form, its ids and its handler are unchanged. -->
-  <p class="trial-ask" style="margin:0 0 10px"><button type="button" class="go ghost" data-trial-request id="request-trial">Request a 3-Report Trial</button></p>
+  <p class="trial-ask" style="margin:0 0 10px"><button type="button" class="go ghost" data-trial-request id="request-trial">Request a 10-Report Trial</button></p>
   <section class="card create" aria-labelledby="create-title">
     <div class="create-head">
       <h2 class="sec-h" id="create-title">Create a property report</h2>
@@ -642,7 +642,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
 <script src="lib/da-report-view.js?v=af298aa1"></script>
 <script src="lib/da-report-compare.js?v=a97e336e"></script>
 <script src="lib/share-modal.js?v=75133599"></script>
-<script src="lib/trial-request.js?v=47d93c24"></script>
+<script src="lib/trial-request.js?v=cf047653"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3" integrity="sha384-dl/4LkSyQ4uEucc48NM6VDZLAjLLq9yMzZ5JLXumBq7Ld33XBof73hseOqPhO89+" crossorigin="anonymous"></script>
 <script>
 // ============================================================================
@@ -663,7 +663,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
   var STASH = 'hs-da-invite';
   var client = window.supabase.createClient(SB_URL, SB_ANON);
   if (window.TrialRequest) window.TrialRequest.configure({ url: SB_URL, anon: SB_ANON });
-  var zipTrial = null; // a person's own approved 3-report trial (docs/trial-requests.sql): { zip_code, reports_remaining, reports_total }; the server decides every report
+  var zipTrial = null; // a person's own approved 10-report trial (docs/trial-requests.sql): { zip_code, reports_remaining, reports_total }; the server decides every report
   var session = null, sessionEpoch = 0, access = null, role = null, busy = false, pendingRun = false, minting = false;
   var teamFresh = false, teamBusy = false, armed = null, armedTimer = null; // the team list (audit item D)
   var savedFresh = false, opening = false, savingName = false;
@@ -993,7 +993,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     already_a_member: 'This account already belongs to a brokerage, so the invite was not used.',
     seat_limit_reached: "That invite could not be used: your brokerage's trial has no free seats left."
   };
-  /** A person with no brokerage trial may hold their own approved 3-report trial. The server decides; this only shows what it says. */
+  /** A person with no brokerage trial may hold their own approved 10-report trial. The server decides; this only shows what it says. */
   function showZipTrial(t){
     access = 'ziptrial'; zipTrial = t;
     var left = t.reports_remaining, count = $('trial-count'), sub = $('trial-sub');
@@ -2024,7 +2024,7 @@ input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:
     else if (outcome === 'NO_SIGNIFICANT_CHANGES') say('Report ready: no significant nearby changes found. Jody read the official records near this address and all of them describe routine work, do not say what the work is, or have ended.', false);
     else say('Report ready: ' + n + (n === 1 ? ' official record' : ' official records') + ' within 0.5 miles.', false);
     $('creditnote').textContent = chargeLine(body); $('creditnote').hidden = false;
-    if (body.stored === true && access !== 'ziptrial') { savedFresh = false; showSaved(true); } // a 3-report trial has no saved list
+    if (body.stored === true && access !== 'ziptrial') { savedFresh = false; showSaved(true); } // a 10-report trial has no saved list
     if (body.stored === true) { logReportCreated(); } // a report that was just saved joins the list
   }
 

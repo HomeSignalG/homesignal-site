@@ -1,4 +1,4 @@
-// trial-admin — the founder's side of "Request a 3-Report Trial": list the requests (with how fresh each ZIP's data is) and decide them.
+// trial-admin — the founder's side of "Request a 10-Report Trial": list the requests (with how fresh each ZIP's data is) and decide them.
 //
 // Admin only: `authorizeAdmin` (a signed-in user whose email is in public.dashboard_admins), the same gate every internal function uses. The
 // gateway's JWT check alone would let the public anon key through. Nothing in the request body is read before that gate passes.

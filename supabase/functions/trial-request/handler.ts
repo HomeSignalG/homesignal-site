@@ -1,4 +1,4 @@
-// trial-request — the PUBLIC side of "Request a 3-Report Trial": the form, the confirm button on the emailed link, and "how many reports do I have left".
+// trial-request — the PUBLIC side of "Request a 10-Report Trial": the form, the confirm button on the emailed link, and "how many reports do I have left".
 //
 // This file holds the LOGIC and reads no environment and calls no network: everything external arrives through `Deps`, so the whole request
 // path is testable without Deno or a database (test/trial-requests.test.mjs). The decisions that touch rows are the database's (docs/trial-requests.sql).
@@ -27,7 +27,7 @@ export type Deps = {
 };
 
 const CAPABILITY = {
-  product: 'HOMESIGNAL 3-REPORT TRIAL REQUEST',
+  product: 'HOMESIGNAL 10-REPORT TRIAL REQUEST',
   method: 'POST { action: "submit", email, zip, report_type, name?, company?, use_case?, turnstile_token, website } | { action: "redeem", token } | { action: "status" } (signed in)',
   writes: ['a pending trial request (submit)', 'the request is marked email-verified (redeem, once, within 15 minutes of approval)'],
 };

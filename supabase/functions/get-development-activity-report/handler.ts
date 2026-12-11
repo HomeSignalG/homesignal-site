@@ -76,9 +76,9 @@ export type Deps = {
   health: (families: string[]) => Promise<SourceHealth[]>;
   // the trial (build step 5b)
   trialOf: (userId: string) => Promise<TrialState | null>;
-  /** A person's own approved 3-report trial by their confirmed email (docs/trial-requests.sql). Optional: without it nobody has one. */
+  /** A person's own approved 10-report trial by their confirmed email (docs/trial-requests.sql). Optional: without it nobody has one. */
   zipTrialOf?: (email: string) => Promise<ZipTrial | null>;
-  /** The reports a 3-report trial has already made, and the one atomic "record this one and take one from the trial". */
+  /** The reports a 10-report trial has already made, and the one atomic "record this one and take one from the trial". */
   zipTrialRunGet?: (trialId: string, addressHash: string) => Promise<Record<string, unknown> | null>;
   zipTrialConsume?: (trialId: string, zip: string, addressHash: string, body: Record<string, unknown>) => Promise<{ replayed: boolean; body?: Record<string, unknown>; reports_remaining: number }>;
   /** The member's plan (build step 11): public.billing_usage by auth user id. Null when the person is not a member of any account. */
@@ -139,7 +139,7 @@ export function makeHandler(deps: Deps) {
     // 1. who is asking — the one shared gate: a signed-in user, then an admin or an active trial member
     const caller = await authorizeReportCaller(req, deps);
     if (caller instanceof Response) return caller;
-    // a person's own 3-report trial is its own path (zip-trial.ts): locked to one ZIP, never stored in the brokerage's snapshot or credit ledger
+    // a person's own 10-report trial is its own path (zip-trial.ts): locked to one ZIP, never stored in the brokerage's snapshot or credit ledger
     if (caller.kind === 'zip_trial') return handleZipTrial(req, deps, caller.trial);
     const trial = caller.kind === 'trial' ? caller : null;
 

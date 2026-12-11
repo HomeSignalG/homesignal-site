@@ -1,4 +1,4 @@
-// "REQUEST A 3-REPORT TRIAL" — the rules, both functions, the access check and the ZIP lock (docs/trial-requests.sql).
+// "REQUEST A 10-REPORT TRIAL" — the rules, both functions, the access check and the ZIP lock (docs/trial-requests.sql).
 // Offline: every external call is an injected fake that records what was asked, so a test can say what was NOT called.
 // What the DATABASE decides (the unique email, the row lock in trial_consume, single-use links) is exercised in SQL when applied; here the contract
 // is that the functions ask the database for those decisions and never make them twice.
@@ -153,7 +153,7 @@ const ID = '11111111-2222-4333-8444-555555555555';
   });
   const req = () => new Request('https://x/f', { method: 'POST', headers: { authorization: 'Bearer t' } });
   let c = await G.authorizeReportCaller(req(), mk());
-  ok(c.kind === 'zip_trial' && c.trial.zip === '97477', '4a a person with no brokerage trial but an approved, confirmed 3-report trial is a zip_trial caller');
+  ok(c.kind === 'zip_trial' && c.trial.zip === '97477', '4a a person with no brokerage trial but an approved, confirmed 10-report trial is a zip_trial caller');
   c = await G.authorizeReportCaller(req(), mk({ zipTrialOf: async () => null }));
   ok(c instanceof Response && c.status === 403, '4b no such trial: 403');
   let asked = false; c = await G.authorizeReportCaller(req(), mk({ authenticate: async () => ({ email: 'a@example.com', id: 'u1' }), zipTrialOf: async () => { asked = true; return { id: 'r', zip: '97477', remaining: 3 }; } }));
@@ -164,7 +164,7 @@ const ID = '11111111-2222-4333-8444-555555555555';
   c = await G.authorizeReportCaller(req(), mk({ isAdmin: async () => true }));
   ok(c.kind === 'admin', '4e an admin is still an admin');
   c = await G.authorizeReportCaller(req(), mk({ trialOf: async () => ({ status: 'active', credits_used: 0, credits_remaining: 100, expired: false }) }));
-  ok(c.kind === 'trial', '4f a brokerage trial member is still a brokerage trial member (the 3-report trial is only asked when there is no brokerage trial)');
+  ok(c.kind === 'trial', '4f a brokerage trial member is still a brokerage trial member (the 10-report trial is only asked when there is no brokerage trial)');
 }
 
 // ---- 5. the ZIP lock and the credit rule on the report path ------------------------------------------------------------------
@@ -187,7 +187,7 @@ function repFakes(state, over = {}) {
     zipSupported: rec('zipSupported', async () => true),
     radius: rec('radius', async () => [{ source_key: 'k1', feature_id: 'pt:1', registry_id: 'fam-a', provenance: 'proven_stored_point', distance_mi: 0.31, geometry_type: 'Point', has_more: false }]),
     hydrate: rec('hydrate', async () => [proj('k1')]), ledger: rec('ledger', async () => []), events: rec('events', async () => []), health: rec('health', async () => []),
-    issue: rec('issue', async () => { throw new Error('the brokerage issue function must never be called for a 3-report trial'); }),
+    issue: rec('issue', async () => { throw new Error('the brokerage issue function must never be called for a 10-report trial'); }),
     formRateClaim: rec('formRateClaim', async () => ({ allowed: true })),
     ...over,
   };
@@ -244,14 +244,14 @@ const ask = (deps, body) => post(REP.makeHandler(deps), body, { authorization: '
   const sql = read('docs/trial-requests.sql'), tr = read('supabase/functions/_shared/trial-request.ts'), zt = read('supabase/functions/get-development-activity-report/zip-trial.ts');
   const lib = read('lib/trial-request.js'), cfg = read('supabase/config.toml');
   ok(/create unique index[^;]*trial_requests_email_normalized_key[^;]*email_normalized/i.test(sql), '6a a UNIQUE index on email_normalized');
-  ok(/reports_remaining integer not null default public\.trial_report_count\(\)/.test(sql) && /\('reports_per_trial', 3\)/.test(sql), '6b the count is ONE config value (public.trial_config), and the column default reads it');
+  ok(/reports_remaining integer not null default public\.trial_report_count\(\)/.test(sql) && /\('reports_per_trial', 10\)/.test(sql), '6b the count is ONE config value (public.trial_config), and the column default reads it');
   const code = (t) => t.replace(/\/\/.*$/gm, '').replace(/'[^']*'/g, "''");
-  ok(![zt, tr, read('supabase/functions/trial-request/handler.ts'), read('supabase/functions/trial-admin/handler.ts')].some((t) => /[=:<>(]\s*3\b/.test(code(t))), '6b no function code holds the number of trial reports (the only default in the code is the database\'s 3 in public.trial_config)');
+  ok(![zt, tr, read('supabase/functions/trial-request/handler.ts'), read('supabase/functions/trial-admin/handler.ts')].some((t) => /[=:<>(]\s*3\b/.test(code(t))), '6b no function code holds the number of trial reports (the only default in the code is the database\'s 10 in public.trial_config)');
   ok(/revoke all on public\.trial_config[^;]*from public, anon, authenticated/.test(sql) && /enable row level security/.test(sql) && !/grant (select|insert|update|delete)[^;]*to (anon|authenticated)/i.test(sql), '6c the tables are service-role only (RLS on, no grants)');
   ok(/for update/.test(sql.slice(sql.indexOf('function public.trial_consume'))) && /reports_remaining <= 0 then raise exception 'TRIAL_COMPLETE'/.test(sql), '6d trial_consume re-checks everything under a row lock before it subtracts');
   ok(/used_at is null and l\.expires_at > now\(\)/.test(sql) && /make_interval\(mins => p_minutes\)/.test(sql), '6e a link is single-use and expires');
   ok(!/zipTrialOf[\s\S]{0,200}confirmed === false/.test(read('supabase/functions/_shared/admin-gate.ts')) && /who\.user\.confirmed === true/.test(read('supabase/functions/_shared/admin-gate.ts')), '6f the gate matches a trial only for a CONFIRMED email');
-  ok(!/issueBrokerageReport|deps\.issue\b|creditLedger/.test(zt), '6g the 3-report path never calls the brokerage snapshot/credit writer');
+  ok(!/issueBrokerageReport|deps\.issue\b|creditLedger/.test(zt), '6g the 10-report path never calls the brokerage snapshot/credit writer');
   ok(/\[functions\.trial-request\]\s*\nverify_jwt = false/.test(cfg) && /\[functions\.trial-admin\]\s*\nverify_jwt = true/.test(cfg), '6h config: the public form has no JWT gate (it defends itself); the admin function keeps it');
   ok(/"\$FN" = "trial-request"/.test(read('.github/workflows/deploy-edge-functions.yml')), '6h the deploy workflow ships trial-request without the gateway JWT check, like the other public function');
   ok(/data-trial-request/.test(read('development-activity.html')) && /data-trial-request/.test(read('development-activity-reports.html')), '6i the button is on both the Overview and the Development Reports pages');
