@@ -1,8 +1,8 @@
 -- QD: agreement of app_projects with development_reports.sites on sample ZIPs (one ZIP per no-point source + one control)
 with pick as (
-  select distinct on (registry_id) registry_id rid, zip from public.app_projects
+  (select distinct on (registry_id) registry_id rid, zip from public.app_projects
   where record_kind='development' and lat is null and registry_id in ('little-rock-permits','bozeman-building-permits','san-marcos-planning-cases','caltrans-sb1-projects','vdot-syip-approved-projects-lines')
-  order by registry_id, zip
+  order by registry_id, zip)
   union all select 'control-no-null-rows', '97222'),
 ap as (select p.zip, count(*) n, count(*) filter (where lat is null or lng is null) nullpt
        from public.app_projects p where record_kind='development' and zip in (select zip from pick) group by zip),
