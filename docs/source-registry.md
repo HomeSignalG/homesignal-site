@@ -13684,6 +13684,9 @@ Deschutes County Community Development's own published building-permit export (`
   tax-lot layer could pin them; that is a separate decision.
 - **Rejected sources:** CivicData (datastore inactive, last modified 2026-07-01), Oregon ePermitting (robots.txt disallows).
 - Tests: `test/deschutes-cdd-permits.test.ts`.
+- **Founder ruling, final (2026-12-11): the feed follows the county's building class.** The county files all 83 multi-family permits
+  (81 New, 1 Alteration, 1 Replacement; 2024-12 to 2026-12 export) under its Commercial class, so they are Commercial. No `type_override`,
+  no retyping, no registry or connector change for it; PR #3329 was closed unmerged. Recorded in CLAUDE.md §7.12k-1.
 - **Tax-lot fallback (2026-12-11, opt-in `taxlot_fallback`, `sources/csv-taxlot.ts`).** A permit whose street address the Census geocoder
   could not match is pinned from its OWN tax lot in the county's Taxlots layer (`services1.arcgis.com/znO8Hz1SuVVohYhZ/.../Taxlots/FeatureServer/0`,
   key `TAXLOT`, the export's `mapTaxLot`), only when: the key has the county's shape (placeholders such as `00-00-0000-00000` are not lots);
