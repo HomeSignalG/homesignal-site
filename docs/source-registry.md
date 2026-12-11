@@ -13656,3 +13656,31 @@ earlier pass rejected the DCA ledger as "no geometry"; the join to the state par
 - Tests: `test/block-lot-permits.test.ts` (real ledger rows, real parcel answers, the real 07001 polygon; 8 deliberate breaks each caught), plus the coverage-gate pin in `test/zip-scope-members.test.mjs`.
 - **First live read, ZIP 07001 (2026-12-10, right after the first deploy): it emitted 0 records and failed closed, which is why the live check exists.** The membership RPC (`zip_scope_members`) refuses more than 1,000 points per call; 701 ledger rows in the ZIP's four municipalities (Woodbridge 368, Linden 221, Rahway 96, Carteret 16) sent several thousand candidate points. Fixed the same day: batches of 900, centroids first, parcel sample points only for permits whose centroid is outside the ZIP. Parcel match rates measured the same day (first 40 rows per municipality): Woodbridge 100%, Rahway 95%, Linden 85%, Carteret 75% (12 of 16). The misses are brand-new lot numbers (for example 21.01, 10.01) that the state parcel layer does not hold yet, so they are correctly quarantined as `no_parcel_for_block_lot`; municipality codes agree between the ledger and the layer.
 - **Same-day negative finding, recorded so nobody re-proposes it:** the Pima County rezoning layer (`gisdata.pima.gov` OverlayZoningBase layer 5) intersects ZIP 85755 with 39 polygons but fills `APPL_DATE` on 2 of them (newest 2017-11-03), has `AA_STATUS = ACTIVE` on all 39 and `last_edited_date` no newer than 2024-11-12. It is a zoning base map, not a case tracker. Not wired.
+
+---
+
+## DESCHUTES COUNTY CDD PERMITS — `deschutes-county-cdd-permits` WIRED FOR SIX ZIPs (2026-12-11)
+
+Deschutes County Community Development's own published building-permit export (`webapps.deschutes.org/CDDPermits`, the page's
+"Export" link; no login, no robots.txt). One file covers the unincorporated county and the City of Redmond (permit IDs `247-` and
+`711-`). Registered under `csv` with new opt-in options (`record_start_pattern`, `zip_from_address`, `require_point_in_zip`,
+`dedupe_column`, `zip_allowlist`, and `{today-Nd}` URL date tokens).
+
+- **Scope:** `zip_allowlist` = 97707 Sunriver, 97712 Brothers, 97739 La Pine, 97756 Redmond, 97759 Sisters, 97760 Terrebonne, the six
+  Deschutes ZIPs that had pages and no permit feed. The Bend ZIPs (97701/97702/97703) are a separate step; 97709 and the Bend
+  radius belong to PR #3306 and are untouched.
+- **ZIP rule:** the situs ZIP files the row; the geocoded point must be a polygon member of that ZIP (`deps.zipMembers`) and the
+  geocoder's matched ZIP must equal it. Anything else is REJECTED and counted (`rejected.geocode_failed`, `.zip_disagreement`,
+  `.zip_not_measured`), never demoted to an area item. A row with no ZIP in the situs cannot be filed and is counted (`file_stats.rejected_no_zip`).
+- **Export quality, measured 2026-12-11 (12/1/2024-12/11/2026):** 4,621 physical lines, 4,152 logical records (free-text fields hold raw
+  newlines and unescaped quotes), 4,073 parse to exactly 21 fields, 79 rejected as malformed and never repaired, 2 duplicate permit IDs
+  (multi-lot permits, first kept), 32 records whose application date is after their issue date (the connector reads only the issue date;
+  nothing is repaired). An unusable export (HTML page, missing mapped column, more than 25% malformed) throws `fetch/parse failed:` so the
+  collector keeps the previous rows.
+- **Privacy:** `name`, `contractorName`, `mapTaxLot`, `subdivision`, `valuation` and `buildingUse` are never mapped, so the column projection
+  never reads them. `buildingUse` is free text and one roofing description names a contractor. Tests use invented rows and canary strings.
+- **Known limit:** Census range interpolation misses new subdivisions, so only about 39% of new single-family/multi-family permits geocode
+  (191 of 485 in the last 12 months across five ZIPs; 84-88% for other permits). Those records are rejected, not guessed. The county's own
+  tax-lot layer could pin them; that is a separate decision.
+- **Rejected sources:** CivicData (datastore inactive, last modified 2026-07-01), Oregon ePermitting (robots.txt disallows).
+- Tests: `test/deschutes-cdd-permits.test.ts`.

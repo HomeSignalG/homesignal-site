@@ -19295,6 +19295,100 @@
       "recency_days": 365,
       "spatial_zip_radius_mi": 3,
       "_receipts": "2026-12-07 Colorado ECMC oil and gas permits. First-party state source: the Colorado Energy & Carbon Management Commission's own Downloadable Data & Documents page (HTTP 200 2026-12-07) links daily zipped shapefiles PERMITS_SHP.ZIP and PERMITS_PENDING_SHP.ZIP on ecmc.state.co.us (HTTP 200, Last-Modified Sun, 06 Dec 2026 13:57:40 GMT; no login, token, key or fee). The agency's ArcGIS REST copy needs a token and is not used. The edge function does not read zipped shapefiles, so homesignal-ingest scripts/ecmc_permits_convert.py (daily 15:23 UTC, .github/workflows/ecmc-permits-convert.yml) converts both files into small public CSVs in the county-permits bucket under colorado-ecmc/ (allowlisted columns only: the operator and every other agency column are never read). TERMS (quoted from the agency's metadata): Colorado ECMC (Department of Natural Resources) metadata for PERMITS_SHP and PERMITS_PENDING_SHP, Access_Constraints: None; Use_Constraints: \"There are no restrictions on the use of this data provided that the user accepts the following disclaimer: The Colorado Department of Natural Resources (DNR) is not responsible and shall not be liable to the user for damages of any kind arising out of the use of data or information provided by the DNR, including the installation of the data or information, its use, or the results obtained from its use. Any data or information provided by the DNR is provided \\\"as is\\\" without warranty of any kind, either express or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose. Data or information provided by the DNR shall be used and relied upon only at the user's sole risk, and the user agrees to indemnify and hold harmless the DNR, its officials, officers, and employees from any liability arising out of the use of the data/information provided.\" Commercial reuse is not barred; the disclaimer is carried in LICENSE.txt beside the published CSV and the credit line is in _shared/source-attribution.json. Type: an oil and gas well permit is energy development; use_type is 'Energy & utilities', one of the extra Type names added in claude/colorado-new-type-chips (it is not in the closed six-value vocabulary, so the page falls back to its Type resolver until that change lands). PENDING PERMITS: 206 rows on 2026-12-07 (Recv_Date 2023-01-12 .. 2026-12-04, 182 in the last 365 days, all 206 with coordinates inside Colorado); Perm_Type DR 203 / RC 2 / RE 1. Recv_Date is the date ECMC received the Form 2, so file_date_kind is 'filed' and the status word the converter writes is 'Pending' (Proposed). Per-record link: the agency's COGIS document list for the Form 2 document number (Doc_Num); four rows checked 2026-12-07, each page lists 'FORM 2 SUBMITTED' with the same document number and a date equal to Recv_Date (e.g. 403270803 on 1/12/2023). The page does not discriminate a made-up number (it answers with an unrelated document), so the link is only as good as the Doc_Num; the converter writes it only from the agency's own column. ZIP scoping: spatial_zip_radius_mi 3 on each row's own coordinates. Rows older than recency_days 365 (24 of 206) are not shown. Engine fetch NOT VERIFIED (not deployed)."
+    },
+    {
+      "registry_id": "deschutes-county-cdd-permits",
+      "platform": "csv",
+      "url": "https://webapps.deschutes.org/CDDPermits/Building/Export?startDate={today-400d}&endDate={today+3650d}&fieldDelim=%2C&textDelim=%22&fileExt=csv",
+      "dataset_url": "https://webapps.deschutes.org/cddpermits/",
+      "jurisdiction": "Deschutes County Community Development (building permits, incl. City of Redmond)",
+      "geocode_assemble": true,
+      "coverage": [
+        {
+          "state": "OR",
+          "county": "Deschutes"
+        }
+      ],
+      "column_map": {
+        "title": [
+          "workClass"
+        ],
+        "status_raw": "status",
+        "type_source": "buildingClass",
+        "file_date": "issueDate",
+        "address": "situs",
+        "case_number": "permitID"
+      },
+      "file_date_kind": "issued",
+      "record_start_pattern": "^\"[^\"]+\",\"\\d{3}-\\d{2}-",
+      "zip_from_address": true,
+      "require_point_in_zip": true,
+      "dedupe_column": "permitID",
+      "type_map": {
+        "Residential": "Residential",
+        "Commercial": "Commercial"
+      },
+      "status_to_bucket": {
+        "operating": [
+          "Finaled",
+          "Closed"
+        ],
+        "approved": [
+          "Permit Issued",
+          "Permit Issued/Under Insp",
+          "Permit Issued/Under Inspection",
+          "Under Insp/Revisions Rcvd",
+          "Under Insp/Revisions Needed",
+          "Under Inspection",
+          "TCO Issued/Under Insp",
+          "TCO Requested/Under Insp"
+        ],
+        "proposed": [
+          "Awaiting Review",
+          "Addl Info Needed",
+          "App Submitted/Addl Info Needed",
+          "Ready to Issue"
+        ],
+        "exclude": [
+          "Expired",
+          "Void"
+        ],
+        "withdrawn": [
+          "Withdrawn"
+        ]
+      },
+      "recency_days": 365,
+      "record_url_precision": "dataset",
+      "commercial_work_evidence": {
+        "column": "workClass",
+        "qualifying": [
+          "New - Commercial",
+          "New - Industrial",
+          "Addition - Commercial",
+          "Addition - Industrial",
+          "Alteration - Commercial",
+          "Alteration - Industrial",
+          "Tenant Improvement - Commercial",
+          "Tenant Improvement - Industrial",
+          "Demolition - Commercial",
+          "Demolition - Industrial",
+          "New - Multi-family",
+          "Alteration - Multi-family",
+          "New - Mixed Use",
+          "New - Non-residential"
+        ],
+        "note": "Excludes signs, repairs, moves, replacements, accessory structures and 'Other'."
+      },
+      "max_rows": 20000,
+      "_receipts": "2026-12-11: Deschutes County Community Development's OWN published permit export (webapps.deschutes.org/CDDPermits, 'Export' link, no login, no robots.txt). Window 12/1/2024-12/11/2026 measured: 4,621 physical lines, 4,152 logical records, 4,073 parse to exactly 21 fields (79 rejected as malformed, never repaired), 2 duplicate permit IDs (multi-lot permits, first kept). Statuses and workClass values enumerated verbatim from that export; 'Insp Process Complete', 'Revision Complete' and four date-valued statuses are deliberately UNMAPPED (fail closed, reported). Never mapped: name, contractorName, mapTaxLot, subdivision, block, valuation, squareFeet, buildingUse (free text can name a contractor). title is workClass only (adding the street changed 6 of 3,274 residential verdicts). ZIP rule: the situs ZIP files the row, the geocoded point must be a polygon member of that ZIP (PR #3306) and the geocoder's matched ZIP must equal it, else the record is REJECTED and counted (rejected.*). zip_allowlist = the six Deschutes ZIPs without a permit feed; the Bend ZIPs (97701/97702/97703/97709) are a separate step.",
+      "zip_allowlist": [
+        "97707",
+        "97712",
+        "97739",
+        "97756",
+        "97759",
+        "97760"
+      ]
     }
   ],
   "carto": [
