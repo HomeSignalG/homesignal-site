@@ -28,6 +28,7 @@ import "../../_shared/project-type.generated.js";
 import { attemptFetch } from "./fetch-retry.ts";
 import { dropNullIsland } from "./null-island.ts";
 import { scopeField } from "./scope-text.ts";
+import { sizeField, type SizeBlock } from "./size-field.ts";
 import { sourceDatesField } from "./source-dates.ts";
 import { sourceYearField } from "./source-year.ts";
 import { cleanApplicantTitle, isMinorRepairNoise } from "./record-hygiene.ts";
@@ -55,6 +56,8 @@ import { aliasFileFor, applyIdentityAlias, type AliasVerdict, type IdentityAlias
 // ───────────────────────────── registry entry + types ─────────────────────────────
 
 export interface ArcgisRegistryEntry {
+  /** Optional: the columns that state this record's own size (sources/size-field.ts). 0 and null mean not stated. */
+  size?: SizeBlock;
   registry_id: string;
   platform: "arcgis";
   /** OPT-IN: send this source's requests over HTTP/1.1 only (sources/http1.ts), for servers that break
@@ -732,6 +735,7 @@ async function normalizeRow(
     record_url: recordUrl,
     record_url_precision: precision,
     ...scopeField(readCol(row, cm.scope_text), title),
+    ...sizeField(row, entry.size, readCol),
     ...sourceDatesField(row, cm, readCol, isoDay),
     ...sourceYearField(readCol(row, cm.source_year)),
     ...geoQuality,

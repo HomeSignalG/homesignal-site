@@ -30,6 +30,7 @@
 import { attemptFetch } from "./fetch-retry.ts";
 import { dropNullIsland } from "./null-island.ts";
 import { scopeField } from "./scope-text.ts";
+import { sizeField, type SizeBlock, type StatedSize } from "./size-field.ts";
 import { scopeBox, widensLegacy, type ZipBounds } from "./scope-box.ts";
 import { buildScopeReceipt, receiptVersion, type ScopeReceipt } from "./scope-receipt.ts";
 import {
@@ -120,6 +121,8 @@ export interface StatusToBucket {
 }
 
 export interface SocrataRegistryEntry {
+  /** Optional: the columns that state this record's own size (sources/size-field.ts). 0 and null mean not stated. */
+  size?: SizeBlock;
   registry_id: string;
   platform: "socrata";
   domain: string;
@@ -240,6 +243,8 @@ export interface NormalizedRecord {
   source_dates?: { created?: string; updated?: string; status_updated?: string; milestones?: Array<{ label: string; date: string; kind: "planned" | "actual" | "unstated" }> };
   /** Present ONLY on a record kept because the polygon widening reached it (sources/scope-members.ts). */
   scope_origin?: "polygon_member";
+  /** The size the source STATES in the columns its registry entry names (sources/size-field.ts); absent when none is stated. */
+  size?: StatedSize;
   source_id: string;                 // socrata:{domain}:{dataset_id}:{case_number|:id}
   source_class: string;              // "socrata"
   // NOT `registry_id` — the page reserves that field for the EPA FRS RegistryId (frsRid) and
@@ -708,6 +713,7 @@ async function normalizeRow(
     record_url: recordUrl,
     record_url_precision: precision,
     ...scopeField(readCol(row, cm.scope_text), title),
+    ...sizeField(row, entry.size, readCol),
     ...geoQuality,
   };
   if (row[SCOPE_ORIGIN_KEY] === SCOPE_ORIGIN_MEMBER) rec.scope_origin = SCOPE_ORIGIN_MEMBER;

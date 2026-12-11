@@ -1,0 +1,17 @@
+{
+ "registry_id": "austin-subdivision-cases",
+ "measured_at": "2026-12-04",
+ "measured_by": "homesignal-ingest scripts/size_coverage.mjs (runner, read-only count queries at the publisher)",
+ "method": "usable = non-null and greater than zero; 0 and null are not stated. Counted over the connector's recency window where the entry sets one; the connector's status buckets are NOT reproduced. This is the publisher's dataset, not HomeSignal's stored subset.",
+ "window_days": null,
+ "total": 15381,
+ "any_of": 12070,
+ "share": 0.7847,
+ "columns": {
+  "proposed_no_of_lots": 9418,
+  "proposed_no_of_units": 4230,
+  "gross_site_area_acres": 6746
+ },
+ "scope_basis": "NOT IN USE. gross_site_area_acres was approved for project scope only on condition of a 30-row spot-check against legal_description acreage. That comparison was INCONCLUSIVE on 2026-12-04 (legal text can name only part of a site; see docs/size-coverage/austin-subdivision-scope-check-2026-12-04.md). Founder: acres stay out; revisit only with corroboration (a stated lot count making acres per lot plausible, or the plat). Only lots and units are mapped.",
+ "any_of_note": "share measured over lots, units and gross_site_area_acres; lots + units alone are usable on a smaller share, re-measure before relying on it"
+}

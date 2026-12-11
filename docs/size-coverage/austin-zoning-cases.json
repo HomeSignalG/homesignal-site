@@ -1,0 +1,13 @@
+{
+ "registry_id": "austin-zoning-cases",
+ "measured_at": "2026-12-04",
+ "measured_by": "homesignal-ingest scripts/size_coverage.mjs (runner, read-only count queries at the publisher)",
+ "method": "usable = non-null and greater than zero; 0 and null are not stated. Counted over the connector's recency window where the entry sets one; the connector's status buckets are NOT reproduced. This is the publisher's dataset, not HomeSignal's stored subset.",
+ "window_days": null,
+ "total": 6974,
+ "any_of": 1508,
+ "share": 0.2162,
+ "columns": {
+  "gross_site_area_acres": 1508
+ }
+}
