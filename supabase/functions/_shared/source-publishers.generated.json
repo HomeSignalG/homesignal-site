@@ -96,6 +96,16 @@
    "agency": "City of Austin Planning Department",
    "dataset": "data.austintexas.gov, dataset edir-dcnf"
   },
+  "azpdes-cgp-construction-stormwater": {
+   "agency": "Arizona Department of Environmental Quality",
+   "dataset": "services.arcgis.com, service AZPDES",
+   "status_const": "ADEQ stormwater permit coverage approved"
+  },
+  "azpdes-dmgp-de-minimis-stormwater": {
+   "agency": "Arizona Department of Environmental Quality",
+   "dataset": "services.arcgis.com, service AZPDES",
+   "status_const": "ADEQ stormwater permit coverage approved"
+  },
   "baltimore-city-housing-permits": {
    "agency": "City of Baltimore",
    "dataset": "baltegis.baltimorecity.gov, service Housing/DHCD_Open_Baltimore_Datasets",

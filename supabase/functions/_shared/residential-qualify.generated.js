@@ -250,6 +250,8 @@ const window = (typeof globalThis.window !== 'undefined') ? globalThis.window : 
     'austin-site-plan-cases': 1,
     'austin-subdivision-cases': 1,
     'austin-zoning-cases': 1,
+    'azpdes-cgp-construction-stormwater': 1,
+    'azpdes-dmgp-de-minimis-stormwater': 1,
     'beaverton-or-site-development-permits': 1,
     'boone-county-ky-planning-board-actions': 1,
     'burlington-vt-building-permits': 1,

@@ -29,6 +29,7 @@ import { attemptFetch } from "./fetch-retry.ts";
 import { dropNullIsland } from "./null-island.ts";
 import { scopeField } from "./scope-text.ts";
 import { sourceDatesField } from "./source-dates.ts";
+import { facilityNameVerdict, coverageTitle } from "./stormwater-coverage.ts";
 import { sourceYearField } from "./source-year.ts";
 import { cleanApplicantTitle, isMinorRepairNoise } from "./record-hygiene.ts";
 import { centroidSquare, scopeBox, widensLegacy, type ZipBounds } from "./scope-box.ts";
@@ -214,6 +215,12 @@ export interface ArcgisRegistryEntry {
    *  rebuilt by cleanApplicantTitle(); the raw permit type still survives in `type_raw`. Absent ⇒ the
    *  column_map.title join, unchanged. */
   applicant_title?: { type: string; name: string };
+  /** CONSTRUCTION-STORMWATER COVERAGE (additive, opt-in; sources/stormwater-coverage.ts; founder ruling 2026-12-11, Arizona ADEQ AZPDES).
+   *  `name` is the permittee-typed facility-name column, `terminated` the column holding the day the coverage ended, `generic_title` the text used when
+   *  the name is not kept. The name is kept ONLY with an organisation or project marker; a name that states a private dwelling drops the whole record
+   *  (counted as `private_home_dropped`, never named). A termination date makes the text end "Stormwater coverage ended on <date>".
+   *  Absent ⇒ behaviour unchanged. */
+  stormwater_coverage?: { name: string; terminated: string; generic_title: string };
   /** Escape hatch for layers whose date column is a STRING, where recency_days' `DATE '…'`
    *  literal cannot apply (the frisco / worcester / anaheim class). Verbatim clause with
    *  `{cutoff}` → 'YYYY-MM-DD' and `{cutoff_compact}` → 'YYYYMMDD' substituted; requires
@@ -290,6 +297,10 @@ export interface ArcgisRunReport {
   /** Records the Commercial work-evidence gate downgraded to "other project". */
   commercial_downgraded: number;
   minor_repairs_dropped: number;
+  /** stormwater_coverage: records whose facility name states a private home (dropped, not named). */
+  private_home_dropped: number;
+  /** stormwater_coverage: records kept with the generic title because the name carried no organisation or project marker. */
+  name_withheld: number;
   quarantined: { reason: string; sample: string }[];
   /** non-null ⇒ the max_rows cap bound the fetch and this report is INCOMPLETE. */
   truncated_at_max_rows: number | null;
@@ -409,7 +420,7 @@ async function runEntry(
     registry_id: entry.registry_id, service_url: entry.service_url,
     fetched: 0, emitted: 0, excluded_by_status: [], decided_by_status: [], unmapped_statuses: [],
     case_insensitive_matches: [],
-    blank_status: 0, geocode_failures: 0, no_record_url: 0, commercial_downgraded: 0, minor_repairs_dropped: 0, quarantined: [], truncated_at_max_rows: null,
+    blank_status: 0, geocode_failures: 0, no_record_url: 0, commercial_downgraded: 0, minor_repairs_dropped: 0, private_home_dropped: 0, name_withheld: 0, quarantined: [], truncated_at_max_rows: null,
   };
   const records: NormalizedRecord[] = [];
 
@@ -596,6 +607,13 @@ async function normalizeRow(
   const caseNo = valOrNull(readCol(row, cm.case_number));
   if (entry.applicant_title) {
     title = cleanApplicantTitle(readCol(row, entry.applicant_title.type), readCol(row, entry.applicant_title.name)) || title;
+  }
+  if (entry.stormwater_coverage) {
+    const sw = entry.stormwater_coverage;
+    const verdict = facilityNameVerdict(row[sw.name]);
+    if (verdict === "private_home") { report.private_home_dropped++; return null; }
+    if (verdict === "withhold") report.name_withheld++;
+    title = coverageTitle(verdict === "keep" ? String(row[sw.name]) : null, sw.generic_title, isoDay(readCol(row, sw.terminated)));
   }
 
   // record_url (anti-fabrication): column → template → dataset landing page.
