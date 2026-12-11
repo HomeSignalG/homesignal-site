@@ -19324,6 +19324,7 @@
       "zip_from_address": true,
       "require_point_in_zip": true,
       "dedupe_column": "permitID",
+      "type_override": [{ "column": "workClass", "includes": "multi-family", "use_type": "Residential" }],
       "geocode_budget_ms": 30000,
       "type_map": {
         "Residential": "Residential",

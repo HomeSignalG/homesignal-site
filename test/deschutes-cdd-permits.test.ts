@@ -91,6 +91,7 @@ const GEO: Record<string, { lat: number; lng: number; matched_address: string }>
   "910 TEST LN TERREBONNE, OR 97760": { lat: 44.37, lng: -121.18, matched_address: "910 TEST LN, TERREBONNE, OR, 97760" },
   "940 TEST LN TERREBONNE, OR 97760": { lat: 44.37, lng: -121.18, matched_address: "940 TEST LN, REDMOND, OR, 97756" },
   "950 TEST LN TERREBONNE, OR 97760": { lat: 44.9, lng: -121.18, matched_address: "950 TEST LN, TERREBONNE, OR, 97760" },
+  "970 TEST LN TERREBONNE, OR 97760": { lat: 44.373, lng: -121.182, matched_address: "970 TEST LN, TERREBONNE, OR, 97760" },
   "960 TEST LN TERREBONNE, OR 97760": { lat: 44.372, lng: -121.181, matched_address: "960 TEST LN, TERREBONNE, OR, 97760" },
 };
 const COMM = [{ state: "OR", county: "Deschutes" }];
@@ -166,6 +167,18 @@ console.log("\n5b) geocode time budget defers rows, never rejects them");
   const r = out.reports[0];
   check("rows past the budget are deferred, not rejected", (r.deferred_geocode ?? 0) >= 1 && (r.rejected?.geocode_failed ?? 0) === 0, JSON.stringify([r.deferred_geocode, r.rejected]));
   check("rows inside the budget still emit", out.sites.length >= 1, String(out.sites.length));
+}
+
+console.log("\n5c) multi-family housing is Residential even though the county files it under its Commercial class");
+{
+  const text2 = [HEADER.map(q).join(","),
+    row({ permitID: "247-26-000030-MF", situs: "970 TEST LN TERREBONNE, OR 97760", workClass: "New - Multi-family", buildingClass: "Commercial" }),
+  ].join("\r\n") + "\r\n";
+  _clearCsvCache();
+  const out = await csvForZip("97760", COMM, [ENTRY], depsFor({ fetch: (async () => new Response(text2, { status: 200 })) as typeof fetch }) as never);
+  check("the multi-family permit is emitted", out.sites.length === 1, String(out.sites.length));
+  check("its Type is Residential, not Commercial", out.sites[0]?.use_type === "Residential", String(out.sites[0]?.use_type));
+  check("the county class stays on the record verbatim", out.sites[0]?.type_raw === "Commercial", String(out.sites[0]?.type_raw));
 }
 
 console.log("\n6) staged rollout + coverage");

@@ -59,6 +59,10 @@ const RUN_STARTED = new WeakMap<object, number>();
 // ───────────────────────────── registry entry + types ─────────────────────────────
 
 export interface CsvRegistryEntry {
+  /** Publisher-stated work class that decides the Type regardless of the class column (first match wins),
+   *  e.g. a county files multi-family housing under its "Commercial" building class. `includes` is a
+   *  case-insensitive substring of the VERBATIM column value. */
+  type_override?: { column: string; includes: string; use_type: string }[];
   /** Wall-clock budget (ms) for geocoding within ONE run of this entry. Rows reached after it are DEFERRED
    *  (counted, not rejected, not evidence): the geocode cache is write-once, so each refresh resolves more. */
   geocode_budget_ms?: number;
@@ -429,7 +433,11 @@ async function normalizeRow(
   const typeSrcVal = String(readCol(row, cm.type_source) ?? "").trim();
   const typeHit = typeLookup && typeSrcVal ? resolveNormalized(typeLookup, typeSrcVal) : null;
   if (typeHit?.caseInsensitive) noteCaseFold(caseFold, "type", typeSrcVal, typeHit.matchedKey);
-  const classifiedType = typeHit?.value || "unclassified";
+  let classifiedType = typeHit?.value || "unclassified";
+  for (const o of entry.type_override ?? []) {
+    const v = String(readCol(row, o.column) ?? "").toLowerCase();
+    if (v && v.includes(o.includes.toLowerCase())) { classifiedType = o.use_type; break; }
+  }
   const commercialGate = applyCommercialWorkEvidence(
     classifiedType, entry.commercial_work_evidence, (col) => readCol(row, col),
     typeof cm.type_source === "string" ? cm.type_source : (Array.isArray(cm.type_source) && cm.type_source.length === 1 ? String(cm.type_source[0]) : null));
