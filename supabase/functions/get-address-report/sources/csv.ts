@@ -47,6 +47,7 @@ import {
   statusLookupFor, stageModelEnabled, stageFieldsFor, buildTypeLookup, resolveNormalized, noteCaseFold, caseFoldList,
 } from "./socrata.ts";
 import { browsingBucketFor, decisionFor, decisionEvidenceLevel } from "./decision.ts";
+import { loadParcelPins, validLotKey, type TaxlotFallback, type TaxlotPin } from "./csv-taxlot.ts";
 import { applyCommercialWorkEvidence, type CommercialWorkEvidence } from "./commercial-eligibility.ts";
 import { expandUrlDateTokens, reassembleRecords, situsZip, dedupeByKey } from "./csv-reassemble.ts";
 
@@ -55,10 +56,13 @@ const SITUS_ZIP_COL = "__situs_zip";
 /** require_point_in_zip entries log at most this many rejected-record samples per ZIP report (the COUNTS are exact). */
 const REJECT_SAMPLE_CAP = 25;
 const RUN_STARTED = new WeakMap<object, number>();
+const RUN_LOTS = new WeakMap<object, { keys: string[]; pins: Map<string, TaxlotPin> | null }>();
 
 // ───────────────────────────── registry entry + types ─────────────────────────────
 
 export interface CsvRegistryEntry {
+  /** Pin a permit the address geocoder could not match from its own tax lot's parcel (sources/csv-taxlot.ts). Needs require_point_in_zip. */
+  taxlot_fallback?: TaxlotFallback;
   /** Wall-clock budget (ms) for geocoding within ONE run of this entry. Rows reached after it are DEFERRED
    *  (counted, not rejected, not evidence): the geocode cache is write-once, so each refresh resolves more. */
   geocode_budget_ms?: number;
@@ -159,6 +163,8 @@ export interface CsvRunReport {
   /** require_point_in_zip entries only: what was NOT accepted for this ZIP, and why. */
   commercial_downgraded?: number;
   deferred_geocode?: number;
+  /** Tax-lot fallback outcome counts (entries with taxlot_fallback). Unresolved is never evidence against a permit. */
+  taxlot?: { resolved: number; invalid_key: number; no_parcel: number; not_unique: number; no_interior_point: number; layer_unavailable: number; zip_disagreement: number; zip_not_measured: number };
   rejected?: { geocode_failed: number; zip_disagreement: number; zip_not_measured: number };
   /** File-level counts (identical on every ZIP's report): see CachedFile.stats. */
   file_stats?: FileStats;
@@ -325,6 +331,11 @@ async function runEntry(
     });
   }
   report.fetched = zipRows.length;
+  if (entry.taxlot_fallback && entry.require_point_in_zip) {
+    report.taxlot = { resolved: 0, invalid_key: 0, no_parcel: 0, not_unique: 0, no_interior_point: 0, layer_unavailable: 0, zip_disagreement: 0, zip_not_measured: 0 };
+    const tf = entry.taxlot_fallback;
+    RUN_LOTS.set(report, { keys: zipRows.map((r) => validLotKey(readCol(r, tf.column as ColumnRef), tf)).filter((k): k is string => !!k), pins: null });
+  }
 
   // Registry maps are normalized (trim + case-fold) with a collision guard — see the shared
   // helpers in sources/socrata.ts. An unresolvable collision quarantines THIS entry only.
@@ -403,6 +414,26 @@ const BUCKET_TO_TYPE: Record<string, NormalizedRecord["type"]> = {
   denied: browsingBucketFor("denied"), withdrawn: browsingBucketFor("withdrawn"),
 };
 
+/** The ONE polygon-membership verdict for strict entries (geocoded points and tax-lot parcel points alike). */
+async function polygonVerdict(deps: CsvDeps, lat: number, lng: number): Promise<string> {
+  const fn = deps.strictZipMembers ?? deps.zipMembers;
+  if (!fn) return "not_measured";
+  try { return (await fn([[lat, lng]]))[0] ?? "not_measured"; } catch { return "not_measured"; }
+}
+
+/** One parcel lookup per run (every lot of the ZIP in one pass), counted by outcome. */
+async function taxlotPin(row: Record<string, unknown>, entry: CsvRegistryEntry, deps: CsvDeps, report: CsvRunReport): Promise<TaxlotPin | null> {
+  const tf = entry.taxlot_fallback!;
+  const key = validLotKey(readCol(row, tf.column as ColumnRef), tf);
+  if (!key) { report.taxlot!.invalid_key++; return null; }
+  const st = RUN_LOTS.get(report);
+  if (!st) return null;
+  if (!st.pins) st.pins = await loadParcelPins(deps.fetch as never, tf, st.keys);
+  const pin = st.pins.get(key) ?? { reason: "no_parcel" as const };
+  if (!("lat" in pin)) report.taxlot![pin.reason]++;
+  return pin;
+}
+
 async function normalizeRow(
   row: Record<string, unknown>,
   entry: CsvRegistryEntry,
@@ -456,8 +487,32 @@ async function normalizeRow(
       return null;
     }
     const g = await deps.geocode(gi.input);
-    if (!g && entry.require_point_in_zip) { report.geocode_failures++; report.rejected!.geocode_failed++; if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: "geocode failed - rejected", sample: caseNo ?? "??" }); return null; }
-    if (!g) { report.geocode_failures++; report.quarantined.push({ reason: "geocode failed", sample: gi.input }); lat = null; lng = null; geoPrecision = "jurisdiction"; scope = "area"; }
+    let pinnedByParcel = false;
+    if (!g && entry.require_point_in_zip && entry.taxlot_fallback) {
+      // The address did not geocode: pin from the permit's OWN tax-lot parcel, or leave it unresolved (never a guess).
+      const tl = await taxlotPin(row, entry, deps, report);
+      if (tl && "lat" in tl) {
+        const v = await polygonVerdict(deps, tl.lat, tl.lng);
+        if (v === "member") {
+          report.taxlot!.resolved++;
+          lat = tl.lat; lng = tl.lng; geoPrecision = "point"; scope = "point";
+          geoQuality.location_basis = "parcel_interior_point"; geoQuality.location_approx = true;
+          pinnedByParcel = true;
+        }
+        if (!pinnedByParcel) {
+          if (v === "outside") report.taxlot!.zip_disagreement++; else report.taxlot!.zip_not_measured++;
+          report.geocode_failures++;
+          if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: `tax-lot parcel point is ${v} for ZIP ${reportZip} - unresolved`, sample: caseNo ?? "??" });
+          return null;
+        }
+      } else {
+        report.rejected!.geocode_failed++; report.geocode_failures++;
+        if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: `geocode failed, tax lot unresolved (${tl ? tl.reason : "invalid_key"}) - unresolved`, sample: caseNo ?? "??" });
+        return null;
+      }
+    }
+    if (!g && entry.require_point_in_zip && !pinnedByParcel) { report.geocode_failures++; report.rejected!.geocode_failed++; if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: "geocode failed - rejected", sample: caseNo ?? "??" }); return null; }
+    if (!g) { if (!pinnedByParcel) { report.geocode_failures++; report.quarantined.push({ reason: "geocode failed", sample: gi.input }); lat = null; lng = null; geoPrecision = "jurisdiction"; scope = "area"; } }
     else {
       // GEOFENCE (anti-fabrication) — the shared implementation, identical across all five
       // connectors. Census range-interpolation can match the same street name in another
@@ -474,9 +529,7 @@ async function normalizeRow(
         if (entry.require_point_in_zip) {
           // THE POLYGON RULE (PR #3306): the point must be a member of THIS ZIP's boundary. Membership
           // that cannot be known fails closed: the record is rejected, never assumed to belong.
-          let v: string = "not_measured";
-          const strictFn = deps.strictZipMembers ?? deps.zipMembers;
-          if (strictFn) { try { v = (await strictFn([[g.lat, g.lng]]))[0] ?? "not_measured"; } catch { v = "not_measured"; } }
+          const v = await polygonVerdict(deps, g.lat, g.lng);
           if (v !== "member") {
             if (v === "outside") report.rejected!.zip_disagreement++; else report.rejected!.zip_not_measured++;
             if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: `geocoded point is ${v} for ZIP ${reportZip} - rejected`, sample: caseNo ?? "??" });
@@ -608,6 +661,7 @@ async function loadFile(entry: CsvRegistryEntry, deps: CsvDeps): Promise<{ rows:
     if (!ref) continue;
     for (const c of Array.isArray(ref) ? ref : [ref]) wanted.add(c);
   }
+  if (entry.taxlot_fallback) wanted.add(entry.taxlot_fallback.column);   // the lot key the fallback joins on
   if (entry.record_url_template) {
     for (const m of entry.record_url_template.matchAll(/\{(\w+)\}/g)) if (m[1] !== "case_number") wanted.add(m[1]);
   }

@@ -13687,3 +13687,13 @@ Deschutes County Community Development's own published building-permit export (`
 - **Founder ruling, final (2026-12-11): the feed follows the county's building class.** The county files all 83 multi-family permits
   (81 New, 1 Alteration, 1 Replacement; 2024-12 to 2026-12 export) under its Commercial class, so they are Commercial. No `type_override`,
   no retyping, no registry or connector change for it; PR #3329 was closed unmerged. Recorded in CLAUDE.md §7.12k-1.
+- **Tax-lot fallback (2026-12-11, opt-in `taxlot_fallback`, `sources/csv-taxlot.ts`).** A permit whose street address the Census geocoder
+  could not match is pinned from its OWN tax lot in the county's Taxlots layer (`services1.arcgis.com/znO8Hz1SuVVohYhZ/.../Taxlots/FeatureServer/0`,
+  key `TAXLOT`, the export's `mapTaxLot`), only when: the key has the county's shape (placeholders such as `00-00-0000-00000` are not lots);
+  the layer returns exactly one parcel; the point is an interior point of THAT parcel's own polygon (shared `county-cases.parcelSamplePoints`,
+  not a second implementation); and the point is a member of the report ZIP's polygon. Anything else is counted as unresolved
+  (`taxlot.{invalid_key,no_parcel,not_unique,no_interior_point,layer_unavailable,zip_disagreement,zip_not_measured}`), never guessed, and never
+  recorded as evidence against the permit. The point is labelled `location_basis: parcel_interior_point`, `location_approx: true`. It is never
+  written to the shared address-text geocode cache. Measured 2026-12-11 on the 422 in-scope permits Census failed on: 361 of 364 distinct lots
+  match exactly one parcel and all 361 have an interior point inside their own polygon; 384 permits have a parcel in their situs ZIP, 3 do not
+  (rejected), 35 have no parcel (placeholder lots). Tests: `test/deschutes-taxlot-fallback.test.ts` (2 mutations killed).
