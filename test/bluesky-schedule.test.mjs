@@ -52,5 +52,15 @@ ok(/create or replace function public\.video_next_slot\(p_tz text default 'Ameri
    && /return public\.bsky_next_slot\('video'\);/.test(Q), '4a video_next_slot is the shared schedule\'s picker (volatile, no ladder)');
 ok(!/array\['09:00', '17:30', '12:30'\]/.test(Q.replace(/--.*$/gm, '')), '4b the Denver ladder is gone from the queue SQL');
 
+// 5. 0-4 times per kind (founder 2026-12-11: four MAPS a day, the evening video times given to MAPS)
+const F = read('docs/bsky-schedule-flexible-slots.sql');
+const R = read('docs/bsky-schedule-flexible-slots.rollback.sql');
+ok(/slot_no >= 1 and slot_no <= 4/.test(F) && /slot_no >= 1 and slot_no <= 2/.test(R), '5a the slot limit is 4, and the rollback restores 2');
+ok(/needs 0 to 4 times/.test(F) && !/needs exactly 2 times/.test(F) && /needs exactly 2 times/.test(R), '5b the save rule allows 0 to 4 times per kind; the rollback restores exactly 2');
+ok(/9703d447fdc23f2186b05d479c9adeb9/.test(F) && /raise exception 'bsky_schedule_expand changed since/.test(F), '5c Part A is fail-closed on the live body it was written against');
+ok(/No video posting times are set/.test(F) && /s\.kind = 'video'/.test(F), '5d a video with no video times gets a readable refusal, and Claim Check skips an empty kind');
+ok(/'maps', jsonb_build_array\('08:30', '13:30', '18:00', '21:00'\)/.test(F) && /'maps', jsonb_build_array\('10:00', '14:30', '17:30', '20:30'\)/.test(F), '5e the decision: four MAPS times weekdays and weekends, in the old evening video times');
+ok(/four MAPS boxes|\[0, 1, 2, 3\]/.test(LIB) && /if \(v\) out\[k\[0\]\]\[k\[1\]\]\.push\(v\)/.test(LIB), '5f the editor has four MAPS boxes and drops blank boxes');
+
 console.log(fails ? '\n' + fails + ' FAILED' : '\nall passed');
 process.exit(fails ? 1 : 0);
