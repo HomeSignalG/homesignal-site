@@ -1,0 +1,13 @@
+registry_id,state,no_point_rows,cause_projected_crs_values,cause_out_of_range_degrees,cause_over_100mi_from_zip_centre,has_url,url_record_precision,url_dataset_precision,address_field,address_in_text,intersection_wording,block_wording,parcel_wording,legal_description_wording,tract_district_ward_wording,case_number,named,same_source_key_has_point_elsewhere,same_case_number_has_point_elsewhere,jurisdiction_only,source_has_provider_zip_column,source_geocodes_address,best_route_exclusive
+little-rock-permits,AR,49821,49821,0,0,49821,0,49821,49821,46213,0,0,0,0,52,49821,49821,0,0,49821,True,True,address=49821
+bozeman-building-permits,MT,1011,1011,0,0,1011,0,1011,1011,1006,0,0,0,0,0,863,1011,0,0,1011,False,True,address=1011
+vdot-syip-approved-projects-lines,VA,105,0,0,105,105,0,105,0,0,0,0,0,0,0,105,105,105,105,105,False,False,key_with_point=105
+caltrans-sb1-projects,CA,37,0,0,37,37,0,37,0,0,0,0,0,0,0,37,37,28,28,37,False,False,key_with_point=28;city_county_only=9
+hdot-active-design-projects,HI,15,0,0,15,15,0,15,15,0,0,0,0,0,0,15,15,14,14,15,False,False,address=15
+san-marcos-planning-cases,TX,9,0,9,0,9,0,9,4,0,0,0,0,0,0,8,9,0,0,9,False,True,address=4;city_county_only=5
+bellevue-permits,WA,4,0,0,4,4,0,4,4,2,0,0,0,0,0,4,4,0,0,4,True,True,address=4
+wisdot-highway-program-6yr,WI,4,0,0,4,4,0,4,0,0,0,0,0,0,0,4,4,0,0,4,False,False,city_county_only=4
+adot-tip-fy2026-2030,AZ,1,0,0,1,1,0,1,0,0,0,0,0,0,0,1,1,1,1,1,False,False,key_with_point=1
+gilbert-energov-permits,AZ,1,1,0,0,1,0,1,1,0,0,0,0,0,0,1,1,0,0,1,True,True,address=1
+udot-active-projects-lines,UT,1,0,0,1,1,0,1,1,0,0,0,1,0,0,1,1,1,1,1,False,False,address=1
+wydot-stip-projects-lines,WY,1,0,0,1,1,0,1,1,0,0,0,0,0,0,1,1,1,1,1,False,False,address=1
