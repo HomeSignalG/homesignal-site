@@ -19325,6 +19325,7 @@
       "require_point_in_zip": true,
       "dedupe_column": "permitID",
       "geocode_budget_ms": 60000,
+      "geocode_batch": { "cities": ["Redmond", "Sisters", "La Pine", "Sunriver", "Terrebonne", "Brothers", "Bend", "Tumalo", "Powell Butte", "Alfalfa", "Millican"] },
       "taxlot_fallback": { "url": "https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/Taxlots/FeatureServer/0", "key_field": "TAXLOT", "column": "mapTaxLot", "key_pattern": "^[0-9]{6}[0-9A-Z]{7}$" },
       "type_map": {
         "Residential": "Residential",

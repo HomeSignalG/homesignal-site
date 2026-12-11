@@ -82,7 +82,7 @@ import { filterByPolygon, newReport, PolygonFilterStop, polygonFilterPolicy } fr
 import { tabsForZip, type TabsPins } from "./sources/tdlr-tabs.ts";
 import { siteKey, tceqForZip, type TceqCommunityRow, type TceqEntity } from "./sources/tceq-cr.ts";
 import tabsPinsTravis from "./pins/tdlr-tabs-projects.travis.json" with { type: "json" };
-import { GeocodeTransportError, isGeocodeTransportError, pickCensusMatch, productionLadder, resolveGeocode, supabaseStore } from "./geocode-cache.ts";
+import { GeocodeTransportError, isGeocodeTransportError, pickCensusMatch, prefetchGeocodes, productionLadder, resolveGeocode, supabaseStore } from "./geocode-cache.ts";
 import { canonicalAddr } from "./canonical-addr.ts";
 import { socrataForZip, type SocrataCommunityRow, type SocrataRegistryEntry } from "./sources/socrata.ts";
 import { readAllRows } from "./sources/pg-pages.ts";
@@ -869,6 +869,10 @@ async function handleRequest(req: Request): Promise<Response> {
     // file is fetched once per cache window (module memo) and served to every ZIP in the batch.
     const csv = await csvForZip(zip, (commRows ?? []) as CsvCommunityRow[], CSV_ENTRIES, {
       fetch,
+      // Opt-in batch prefetch (entry.geocode_batch): fills the SAME geocode cache the per-row geocode below reads.
+      geocodePrefetch: (items) => prefetchGeocodes(geoStore,
+        items.map((i) => ({ input: i.input, canonical: canonicalAddr(i.input), city: i.city })),
+        { fetchFn: fetch, datasetRung: geoLadder.find((r) => r.source === "openaddresses") }),
       geocode: async (a: string) => {
         const g = await resolveGeocode(geoStore, a, canonicalAddr(a), geoLadder);
         if (g.lat == null || g.lng == null) return null;   // failed → quarantine (csv.ts)
