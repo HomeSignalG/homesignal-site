@@ -47,10 +47,19 @@ import {
   statusLookupFor, stageModelEnabled, stageFieldsFor, buildTypeLookup, resolveNormalized, noteCaseFold, caseFoldList,
 } from "./socrata.ts";
 import { browsingBucketFor, decisionFor, decisionEvidenceLevel } from "./decision.ts";
+import { applyCommercialWorkEvidence, type CommercialWorkEvidence } from "./commercial-eligibility.ts";
+import { expandUrlDateTokens, reassembleRecords, situsZip, dedupeByKey } from "./csv-reassemble.ts";
+
+/** Virtual column filled from the situs address when an entry sets zip_from_address. */
+const SITUS_ZIP_COL = "__situs_zip";
+/** require_point_in_zip entries log at most this many rejected-record samples per ZIP report (the COUNTS are exact). */
+const REJECT_SAMPLE_CAP = 25;
 
 // ───────────────────────────── registry entry + types ─────────────────────────────
 
 export interface CsvRegistryEntry {
+  /** Founder Commercial work-evidence rule (same semantics as arcgis). */
+  commercial_work_evidence?: CommercialWorkEvidence;
   registry_id: string;
   platform: "csv";
   /** The published CSV file URL (https). */
@@ -88,6 +97,23 @@ export interface CsvRegistryEntry {
   max_rows?: number;
   /** memoize the parsed file this long. Default 360 (the daily refresh re-fetches). */
   cache_minutes?: number;
+  /** OPT-IN (Deschutes County): a regex source. A physical line matching it STARTS a record; any other
+   *  line continues the previous one (free-text fields in the export hold raw newlines). When set, a
+   *  record that does not parse to exactly one row of header width is REJECTED (counted and logged by
+   *  permit ID, never repaired). Absent ⇒ the file is parsed exactly as before. */
+  record_start_pattern?: string;
+  /** OPT-IN: the ZIP is the trailing 5 digits of column_map.address (the filed ZIP). Rows with none
+   *  cannot be assigned to any ZIP and are counted as rejected_no_zip. Replaces column_map.zip. */
+  zip_from_address?: boolean;
+  /** OPT-IN: a geocoded record is kept ONLY if its point is a polygon member of the report ZIP
+   *  (deps.zipMembers) AND the geocoder's matched ZIP equals the filed ZIP. Anything else is REJECTED
+   *  and counted, never demoted to an area item and never guessed into a ZIP. */
+  require_point_in_zip?: boolean;
+  /** OPT-IN: column whose value, with the registry id, is the record key. First row wins; later rows
+   *  with the same key are flagged in file_stats.duplicate_ids and dropped. */
+  dedupe_column?: string;
+  /** OPT-IN rollout gate: when set, the entry runs ONLY for these ZIPs (registry data, removable). */
+  zip_allowlist?: string[];
 }
 
 export interface CsvRunReport {
@@ -126,6 +152,23 @@ export interface CsvRunReport {
   scope_membership?: ScopeMetrics;
   /** The completion receipt for this ZIP x source (sources/scope-receipt.ts). Spatial-mode files only; absent when the fetch failed. */
   scope_receipt?: ScopeReceipt;
+  /** require_point_in_zip entries only: what was NOT accepted for this ZIP, and why. */
+  commercial_downgraded?: number;
+  rejected?: { geocode_failed: number; zip_disagreement: number; zip_not_measured: number };
+  /** File-level counts (identical on every ZIP's report): see CachedFile.stats. */
+  file_stats?: FileStats;
+}
+
+export interface FileStats {
+  /** logical records found in the export */
+  records: number;
+  /** records that did not parse to exactly one row of header width (rejected, permit IDs logged) */
+  malformed: number;
+  malformed_ids: string[];
+  /** duplicate keys (first kept) */
+  duplicate_ids: string[];
+  /** rows with no ZIP in the situs address (zip_from_address entries) */
+  rejected_no_zip: number;
 }
 
 export interface CsvDeps {
@@ -149,7 +192,7 @@ export interface CsvCommunityRow { state?: string | null; county?: string | null
 
 // ───────────────────────────── module-level file cache ─────────────────────────────
 
-interface CachedFile { at: number; rows: Record<string, unknown>[]; }
+interface CachedFile { at: number; rows: Record<string, unknown>[]; stats?: FileStats; }
 const FILE_CACHE = new Map<string, CachedFile>();
 
 /** test hook — clears the memo so unit tests can exercise fresh fetches. */
@@ -170,6 +213,7 @@ export async function csvForZip(
     if (entry.platform !== "csv") continue;
     if (entry.zip_mode === false) continue;
     if (!coverageMatches(entry.coverage, communities)) continue;   // coverage gate
+    if (entry.zip_allowlist && !entry.zip_allowlist.includes(zip)) continue;   // staged rollout gate
     const { records, report } = await runEntry(entry, zip, deps);
     sites.push(...records);
     reports.push(report);
@@ -192,7 +236,7 @@ async function runEntry(
   };
   const records: NormalizedRecord[] = [];
 
-  const zipCol = firstCol(entry.column_map.zip);
+  const zipCol = entry.zip_from_address ? SITUS_ZIP_COL : firstCol(entry.column_map.zip);
   const spatial = (entry.spatial_zip_radius_mi ?? 0) > 0;
   if (spatial && !deps.zipCentroid) {
     report.quarantined.push({ reason: "spatial_zip_radius_mi set but no zipCentroid provided — skipped", sample: entry.url });
@@ -205,12 +249,15 @@ async function runEntry(
 
   let fileRows: Record<string, unknown>[];
   try {
-    fileRows = await loadFile(entry, deps);
+    const loaded = await loadFile(entry, deps);
+    fileRows = loaded.rows;
+    report.file_stats = loaded.stats;
   } catch (e) {
     report.quarantined.push({ reason: `fetch/parse failed: ${(e as Error).message}`, sample: entry.url });
     return { records, report };
   }
   report.file_rows = fileRows.length;
+  if (entry.require_point_in_zip) report.rejected = { geocode_failed: 0, zip_disagreement: 0, zip_not_measured: 0 };
 
   // ZIP scoping — native column, else each row's OWN point vs the ZIP centroid.
   let zipRows: Record<string, unknown>[];
@@ -374,7 +421,12 @@ async function normalizeRow(
   const typeSrcVal = String(readCol(row, cm.type_source) ?? "").trim();
   const typeHit = typeLookup && typeSrcVal ? resolveNormalized(typeLookup, typeSrcVal) : null;
   if (typeHit?.caseInsensitive) noteCaseFold(caseFold, "type", typeSrcVal, typeHit.matchedKey);
-  const useType = typeHit?.value || "unclassified";
+  const classifiedType = typeHit?.value || "unclassified";
+  const commercialGate = applyCommercialWorkEvidence(
+    classifiedType, entry.commercial_work_evidence, (col) => readCol(row, col),
+    typeof cm.type_source === "string" ? cm.type_source : (Array.isArray(cm.type_source) && cm.type_source.length === 1 ? String(cm.type_source[0]) : null));
+  if (commercialGate.downgraded) report.commercial_downgraded = (report.commercial_downgraded ?? 0) + 1;
+  const useType = commercialGate.useType;
 
   // geography: source coords → point; else geocode a full address → address; else jurisdiction.
   let lat = numOrNull(readCol(row, cm.lat));
@@ -391,6 +443,7 @@ async function normalizeRow(
       ? buildGeocodeInput({ rawAddress: address, jurisdiction: entry.jurisdiction, state: entry.coverage[0]?.state, zipColValue: valOrNull(readCol(row, cm.zip)), reportZip })
       : { input: address, filedZip: filedZipOf(readCol(row, cm.zip), reportZip) };
     const g = await deps.geocode(gi.input);
+    if (!g && entry.require_point_in_zip) { report.geocode_failures++; report.rejected!.geocode_failed++; if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: "geocode failed - rejected", sample: caseNo ?? "??" }); return null; }
     if (!g) { report.geocode_failures++; report.quarantined.push({ reason: "geocode failed", sample: gi.input }); lat = null; lng = null; geoPrecision = "jurisdiction"; scope = "area"; }
     else {
       // GEOFENCE (anti-fabrication) — the shared implementation, identical across all five
@@ -399,11 +452,23 @@ async function normalizeRow(
       // untrusted marker is never rendered. Source-supplied coords are NEVER fenced.
       const verdict = fenceGeocode(g, gi.filedZip, deps.zipCentroid);
       await noteFenceOutcome(deps.noteFence, gi.input, verdict);
+      if (!verdict.ok && entry.require_point_in_zip) { report.geocode_failures++; report.rejected!.zip_disagreement++; if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: `geocode fence rejected - (${verdict.reason})`, sample: caseNo ?? "??" }); return null; }
       if (!verdict.ok) {
         report.geocode_failures++;
         report.quarantined.push({ reason: verdict.reason, sample: address });
         lat = null; lng = null; geoPrecision = "jurisdiction"; scope = "area";
       } else {
+        if (entry.require_point_in_zip) {
+          // THE POLYGON RULE (PR #3306): the point must be a member of THIS ZIP's boundary. Membership
+          // that cannot be known fails closed: the record is rejected, never assumed to belong.
+          let v: string = "not_measured";
+          if (deps.zipMembers) { try { v = (await deps.zipMembers([[g.lat, g.lng]]))[0] ?? "not_measured"; } catch { v = "not_measured"; } }
+          if (v !== "member") {
+            if (v === "outside") report.rejected!.zip_disagreement++; else report.rejected!.zip_not_measured++;
+            if (report.quarantined.length < REJECT_SAMPLE_CAP) report.quarantined.push({ reason: `geocoded point is ${v} for ZIP ${reportZip} - rejected`, sample: caseNo ?? "??" });
+            return null;
+          }
+        }
         lat = g.lat; lng = g.lng; geoPrecision = "address"; scope = "point";
         if (g.match_type) geoQuality.match_type = g.match_type;
         if (g.matched_address) geoQuality.matched_address = g.matched_address;
@@ -463,23 +528,65 @@ async function normalizeRow(
 /** Fetch + parse the CSV ONCE per cache window, applying the entry's include_types
  *  whitelist, recency window, and column projection at parse time so only the compact
  *  kept rows are held in memory / served to every ZIP in the batch. */
-async function loadFile(entry: CsvRegistryEntry, deps: CsvDeps): Promise<Record<string, unknown>[]> {
+async function loadFile(entry: CsvRegistryEntry, deps: CsvDeps): Promise<{ rows: Record<string, unknown>[]; stats?: FileStats }> {
   const ttlMs = (entry.cache_minutes ?? 360) * 60000;
   const cached = FILE_CACHE.get(entry.registry_id);
-  if (cached && Date.now() - cached.at < ttlMs) return cached.rows;
+  if (cached && Date.now() - cached.at < ttlMs) return { rows: cached.rows, stats: cached.stats };
 
-  const res = await deps.fetch(entry.url, {
+  const url = expandUrlDateTokens(entry.url);   // {today-400d} style rolling window; a no-op for plain URLs
+  const res = await deps.fetch(url, {
     headers: { "Accept": "text/csv", "User-Agent": "HomeSignal public-records refresh (contact: admin@homesignal.net)" },
     signal: AbortSignal.timeout(120000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${entry.url}`);
   const text = await res.text();
 
-  const parsed = parseCsv(text);
+  let stats: FileStats | undefined;
+  let parsed: string[][];
+  if (entry.record_start_pattern) {
+    // Line-oriented export: reassemble records, then accept only rows that are exactly header width.
+    const re = reassembleRecords(text, new RegExp(entry.record_start_pattern));
+    const hdr = parseCsv(re.header)[0] ?? [];
+    parsed = [hdr];
+    stats = { records: re.records.length, malformed: 0, malformed_ids: [], duplicate_ids: [], rejected_no_zip: 0 };
+    const idIdx = Math.max(0, hdr.indexOf((entry.dedupe_column ?? firstCol(entry.column_map.case_number)) as string));
+    // FAIL CLOSED (governance: a fetch that fails must not collect as an empty success): an outage page,
+    // a changed header or a mostly-unparseable export throws, so the collector keeps the old rows.
+    for (const col of new Set(Object.values(entry.column_map).flatMap((r) => (r ? (Array.isArray(r) ? r : [r]) : [])))) {
+      if (!hdr.includes(col)) throw new Error(`export header lacks mapped column "${col}"`);
+    }
+    if (!re.records.length) throw new Error("export has no records");
+    for (const rec of re.records) {
+      const rows = parseCsv(rec);
+      if (rows.length === 1 && rows[0].length === hdr.length) parsed.push(rows[0]);
+      else { stats.malformed++; stats.malformed_ids.push(String(rows[0]?.[idIdx] ?? "").slice(0, 40)); }   // ID only: never row text
+    }
+    if (stats.malformed > Math.max(20, stats.records * 0.25)) throw new Error(`${stats.malformed} of ${stats.records} records are malformed`);
+  } else {
+    parsed = parseCsv(text);
+  }
   if (!parsed.length) throw new Error("empty CSV");
   const header = parsed.shift() as string[];
   const hIdx = new Map<string, number>();
   header.forEach((h, i) => hIdx.set(h.trim(), i));
+  if (entry.dedupe_column && hIdx.has(entry.dedupe_column)) {
+    const di = hIdx.get(entry.dedupe_column) as number;
+    const d = dedupeByKey(parsed, (r) => `${entry.registry_id}|${String(r[di] ?? "").trim()}`);
+    parsed = d.kept;
+    if (stats) stats.duplicate_ids = d.duplicates.map((k) => k.slice(entry.registry_id.length + 1));
+  }
+  // zip_from_address: derive the virtual ZIP column; rows with no ZIP are counted and dropped here.
+  const addrCol = entry.zip_from_address ? firstCol(entry.column_map.address) : null;
+  const addrIdx = addrCol ? (hIdx.get(addrCol) ?? -1) : -1;
+  const zipOf = new Map<string[], string>();
+  if (entry.zip_from_address) {
+    const keep: string[][] = [];
+    for (const r of parsed) {
+      const z = situsZip(addrIdx >= 0 ? r[addrIdx] : null);
+      if (z) { zipOf.set(r, z); keep.push(r); } else if (stats) stats.rejected_no_zip++;
+    }
+    parsed = keep;
+  }
 
   // Column projection: keep only the columns the entry maps.
   const wanted = new Set<string>();
@@ -512,10 +619,11 @@ async function loadFile(entry: CsvRegistryEntry, deps: CsvDeps): Promise<Record<
     }
     const obj: Record<string, unknown> = {};
     for (const [c, i] of wantedIdx) if (i >= 0) obj[c] = raw[i];
+    if (entry.zip_from_address) obj[SITUS_ZIP_COL] = zipOf.get(raw);
     rows.push(obj);
   }
-  FILE_CACHE.set(entry.registry_id, { at: Date.now(), rows });
-  return rows;
+  FILE_CACHE.set(entry.registry_id, { at: Date.now(), rows, stats });
+  return { rows, stats };
 }
 
 /** RFC-4180 CSV parser (quotes, escaped quotes, embedded commas/newlines) — SLICE-BASED.

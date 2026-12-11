@@ -381,6 +381,10 @@
    "agency": "City and County of Denver",
    "dataset": "services1.arcgis.com, service ODC_DEV_RESIDENTIALCONSTPERMIT_P"
   },
+  "deschutes-county-cdd-permits": {
+   "agency": "Deschutes County Community Development (building permits, incl. City of Redmond)",
+   "dataset": "webapps.deschutes.org"
+  },
   "desoto-county-permits": {
    "agency": "DeSoto County, Mississippi",
    "dataset": "gis.desotocountyms.gov, service Permits_Energov",
