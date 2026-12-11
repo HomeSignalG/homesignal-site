@@ -3754,6 +3754,20 @@ a literal lifecycle word in the template; the badge beside it is what kind of re
 **Membership is separate and still differs:** the ZIP page lists `app_projects` facility rows,
 Map 1 draws only ZIP-member points from `zip_mode_report_sites` (e.g. 122 vs 73 in four ZIPs).
 
+## 7.12k-1 DESCHUTES COUNTY CDD PERMITS FOLLOW THE COUNTY'S BUILDING CLASS ⚖️ FOUNDER RULING, FINAL (2026-12-11)
+
+`deschutes-county-cdd-permits` (6 ZIPs: 97707 Sunriver, 97712 Brothers, 97739 La Pine, 97756 Redmond, 97759 Sisters, 97760 Terrebonne;
+PRs #3324, #3326, #3328) takes its Type from the county's own `buildingClass` column, and that is the rule: **we follow the county's
+classification.** The county files every multi-family permit (83 in the 2024-12 to 2026-12 export: 81 New, 1 Alteration, 1 Replacement)
+under its **Commercial** class, so they stay **Commercial**.
+- ⛔ **Do not retype multi-family for this feed.** No `type_override`, no work-class retyping, no registry or connector change for it.
+  PR #3329 proposed exactly that and was **closed unmerged** on the founder's ruling. Do not reopen or recreate it.
+- Scope: this feed only. Other sources keep their own class columns; nothing about them changed.
+- New multi-family permits still pass the Residential gate as development (`lib/residential-qualify.js`, "new multi family"); alterations and
+  replacements read as routine, as they do for single-family.
+- Measured, not assumed: the 83 multi-family rows were counted in the county's own export (`workClass` x `buildingClass`).
+- Source of the standing rule: ZIP-level facts follow the publisher's own statement; a different Type needs a founder ruling naming the source.
+
 ## 7.12k LANDFILLS, QUARRIES, BURNING FACILITIES AND TRANSFER STATIONS ARE INDUSTRIAL ⚖️ FOUNDER RULING (2026-11-01)
 
 "classify them as industrial and give them each their own impact sentence". `heavyFacilityKind` in `lib/project-type.js`
