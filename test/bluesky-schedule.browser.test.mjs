@@ -74,6 +74,15 @@ const sv = await page.evaluate(() => window.calls.filter((c) => c[0] === 'hs_bsk
 ok(sv && sv[1].p_reschedule === true && sv[1].p_expected_moves === 1 && sv[1].p_slots.weekday.video.join() === '20:00,21:00', 'Save sends the previewed times and the confirmed number of moves');
 ok(await page.evaluate(() => window.confirms.length === 1 && /move 1 scheduled post/.test(window.confirms[0])), 'Save asks for confirmation naming how many posts move');
 ok(await page.evaluate(() => window.refreshed === true), 'the post queue refreshes after a save');
+// four MAPS times a day, no video times (founder 2026-12-11): the form has four MAPS boxes, blank boxes mean none
+await page.click('#bs .bs-settings summary');   // a save closes the editor
+ok(await page.locator('#bs input[data-bs-slot^="weekday.maps."]').count() === 4 && await page.locator('#bs input[data-bs-slot^="weekend.maps."]').count() === 4, 'the editor has four MAPS boxes for weekdays and for weekends');
+ok(await page.locator('#bs input[data-bs-slot^="weekday.video."]').count() === 2, 'and two video boxes, which may be left blank');
+await page.fill('#bs input[data-bs-slot="weekday.maps.2"]', '18:00'); await page.fill('#bs input[data-bs-slot="weekday.maps.3"]', '21:00');
+await page.fill('#bs input[data-bs-slot="weekday.video.0"]', ''); await page.fill('#bs input[data-bs-slot="weekday.video.1"]', '');
+await page.click('#bs [data-bs="preview"]'); await page.waitForTimeout(50);
+const pv4 = await page.evaluate(() => window.calls.filter((c) => c[0] === 'hs_bsky_schedule_preview').pop()[1]);
+ok(pv4.p_slots.weekday.maps.join() === '08:30,13:30,18:00,21:00' && Array.isArray(pv4.p_slots.weekday.video) && pv4.p_slots.weekday.video.length === 0, 'the preview sends four MAPS times and no video times (blank boxes are dropped, not sent as "")');
 await browser.close();
 console.log(fails ? '\n' + fails + ' FAILED' : '\nall passed');
 process.exit(fails ? 1 : 0);
