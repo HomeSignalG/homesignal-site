@@ -236,12 +236,34 @@ Veronica (veronica@bolorealtors.com) and Devin (dbacon@nwmls.com): complimentary
 
 ### 12.5 Pre-checkout checklist
 
-- [ ] (a) Reopen the five evaluations: §10a, on the founder's "go reopen".
-- [ ] (a2) Apply `docs/paddle-billing-usage-display-2026-11-28.sql` (the display fix), on its own approval.
-- [ ] (b) Grant Veronica and Devin after they sign up: §11a, the two exact statements shown first.
+- [x] (a) Reopen the five evaluations: §10a, done 2026-11-28 on the founder's "go reopen".
+- [x] (a2) Apply `docs/paddle-billing-usage-display-2026-11-28.sql` (the display fix), done 2026-11-28, stored md5 `bf40bbd5424084e5970b99ef4aa824db`.
+- [~] (b) Veronica and Devin: replaced by pre-registration (§11b, §12.6); they are PENDING, not yet granted. They get their exception automatically when they sign up.
 - [ ] (c) Paddle sandbox prices registered in `billing_plan_price` (livemode false), and the Paddle secrets set (PADDLE_ENV, PADDLE_CLIENT_TOKEN, PADDLE_API_KEY, PADDLE_WEBHOOK_SECRET_LIVE and _SANDBOX, PADDLE_CHECKOUT_BINDING_SECRET).
 - [ ] (d) Sandbox end-to-end checks (checkout, webhook, cancel, refund, partner link, private partner offer).
 - [ ] (e) Paddle website approval for the live account.
 - [ ] (f) One live purchase test, then refund it.
 - [ ] (g) Remove the old Lemon Squeezy functions and secrets from the deployment.
 - [ ] Before enabling checkout: arm the gate (`billing_gate_set(true, false)`), deploy `manage-billing` and `paddle-webhook`, then set `CHECKOUT_ENABLED = true`. None of this is done.
+
+### 12.6 Status, 2026-12-11 (read from production and the repo; nothing was changed to produce it)
+
+**Done in production, each on the founder's own approval**
+- 2026-11-28: `paddle_billing_20261128` (billing), `usage_display_fix_20261128`, and the reopen of the five evaluations (§10a: active, no free reports, must pay).
+- 2026-11-29: `paddle_billing_partner_preregister_20261129`, the pre-registration migration from `docs/paddle-billing-partner-preregister.sql` at `a3cbe0ba` (stored md5 `b634f56b275d4d925f4599e97cbab383`). A failing grant never blocks a signup; it goes to `billing_complimentary_claim_failure`.
+- 2026-11-30: the seed, two pending rows. 2026-12-01: extended. The two first rows are revoked (history); the two current rows are `pending`, expiring `2027-04-01 06:59:59+00` (the end of 2027-03-31 in Los Angeles), reason "partner, approved by founder", approver `founder`. As of 2026-12-11 neither email has an account, there is no open exception and the failure log is empty.
+
+**Production, read 2026-12-11**
+- Gate unarmed (`paid_required` false, `honor_granted_free_reports` false); `billing_environment` is `production`; 7 evaluations active, 0 revoked.
+- `billing_plan_price` holds LIVE-mode prices for both plans (`professional`, `private_partner`) and NO sandbox prices.
+- 4 payment events exist and 0 unmatched Paddle events.
+- Edge functions: `paddle-webhook` is NOT deployed. `manage-billing` is deployed at v16, last updated 2026-10-09, which is the version from before this work. `lemonsqueezy-webhook` (v17) and `development-activity-billing-webhook` (v16) are still deployed.
+- Only one Supabase project is visible to this account (`HomeSignal`); no staging project.
+
+**Repo**
+- Branch `claude/sweet-fermat-twfdnz` was 23 commits behind `main`; `origin/main` was merged into it on 2026-12-11 with no conflicts. On the merged tree: 536 offline unit files pass, the billing suite passes (103 checks) and the pre-registration suite passes (68 checks). Site PR #2982 is a draft and unmerged.
+
+**What the launch needs from the founder (nothing here has started)**
+1. A place to run the sandbox end-to-end tests. The staging seed and the environment guard (live prices and payment events exist, so production's mode cannot be switched) mean the sandbox tests need a SEPARATE staging database. None is visible. The founder decides whether to create one.
+2. In Paddle: sandbox prices and webhook, then website approval, then live prices. The six Paddle secrets are entered by the founder as function secrets (§12.5 c).
+3. Then, each on its own approval: register the sandbox prices in staging; run the sandbox checks; one live purchase and refund; remove the Lemon Squeezy functions and secrets; arm the gate; deploy `manage-billing` and `paddle-webhook`; merge the PRs; set `CHECKOUT_ENABLED = true`.
