@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import page_semantics as ps  # noqa: E402
 import development_pages as dvp  # noqa: E402
 import fact_check_pages as fcp  # noqa: E402
+import dev_seo_projects as dsp  # noqa: E402
 import map_zip_summary as mzs  # noqa: E402
 
 SUPA = "https://qwnnmljucajnexpxdgxr.supabase.co"
@@ -389,8 +390,15 @@ def _merge_side_docs(path, side_docs, required):
     with open(path, encoding="utf-8") as fh:
         plane = json.load(fh)
     for doc_path, field, what in present:
-        with open(doc_path, encoding="utf-8") as fh:
-            doc = json.load(fh)
+        if field == "projects":
+            # One document or a manifest plus shards; the reader returns the one-document shape.
+            try:
+                doc = dsp.load_projects_doc(doc_path)
+            except dsp.ProjectsDocError as exc:
+                sys.exit(f"ERROR: {what} data: {exc}")
+        else:
+            with open(doc_path, encoding="utf-8") as fh:
+                doc = json.load(fh)
         if (doc.get("generated_at") != plane.get("generated_at")
                 or doc.get("identity") != plane.get("identity")):
             sys.exit(f"ERROR: {what} data generated_at {doc.get('generated_at')!r} does not match "
@@ -1480,7 +1488,7 @@ def render(p, built):
         # lib/project-type.js: the canonical Development Type (pure — no DOM, no map runtime).
         # The Development & Growth Type badge reads HS.canonicalProjectType from it. Same parity
         # rule as the files around it: both hosts run ONE runtime. lib/map.js stays OFF (§5a).
-        '<script src="/lib/project-type.js?v=b02b7417"></script>\n'
+        '<script src="/lib/project-type.js?v=3d3751bf"></script>\n'
         # gov-notice-copy.js MUST load before community-page.js: the shared runtime calls
         # HS.govNoticeCopy.build() for a ZIP with no notices, and this document is the other
         # host of that same runtime. It was added to community.html alone, so every generated

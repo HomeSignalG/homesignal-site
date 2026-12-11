@@ -47,6 +47,7 @@ on:
       - 'scripts/test_disk_size.py'
       - 'scripts/n5_classify_sources.py'
       - 'scripts/test_n5_classify_sources.py'
+      - 'scripts/test_n5_ws_fallback.py'
       - 'supabase/functions/get-address-report/jurisdiction-registry.json'
       - 'scripts/n5_candidate_bounding.py'
       - '.github/workflows/n5-generation-publish-suite.yml'
@@ -188,6 +189,10 @@ jobs:
       - name: Run the source-classification guard (every source gets its Map 1 treatment at open)
         if: always()
         run: python3 scripts/test_n5_classify_sources.py
+
+      - name: Run the recovery whitespace-fallback guard (executes fetch_features on a stub publisher)
+        if: always()
+        run: python3 scripts/test_n5_ws_fallback.py
 
       - name: Run the STATIC wiring guards (same commit, no database)
         if: always()

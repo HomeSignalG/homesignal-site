@@ -349,8 +349,9 @@ console.log('\n8) wiring');
   const idx = readFileSync(join(root, 'supabase/functions/get-address-report/index.ts'), 'utf8');
   const zm = idx.slice(idx.indexOf('── ZIP MODE ──'), idx.indexOf('── ZIP MODE ──') + 40000);
   // Three connectors take membership only under the bounds policy; county_cases (founder-approved 2026-11-20) takes it
-  // whenever the ZIP has a boundary, because its pins are parcels that can straddle a ZIP line.
-  ok((zm.match(/zipMembers: scope\.bounds \? zipMembers : null/g) || []).length === 3 && (zm.match(/zipMembers: zipGeo\.bounds \? zipMembers : null/g) || []).length === 1, 'socrata, arcgis and csv receive the membership function only with bounds; county_cases receives it whenever the ZIP has a boundary')
+  // whenever the ZIP has a boundary, because its pins are parcels that can straddle a ZIP line. block_lot_permits
+  // (2026-12-10) is the second parcel-pinned connector and takes it on the same terms as county_cases.
+  ok((zm.match(/zipMembers: scope\.bounds \? zipMembers : null/g) || []).length === 3 && (zm.match(/zipMembers: zipGeo\.bounds \? zipMembers : null/g) || []).length === 2, 'socrata, arcgis and csv receive the membership function only with bounds; county_cases and block_lot_permits receive it whenever the ZIP has a boundary')
   ok(/zipMembershipRpc\(supabase, zip\)/.test(zm), 'membership goes through the one RPC adapter');
   ok(!/zipMembers/.test(idx.slice(idx.indexOf('── ZIP MODE ──') + 40000)), 'ADDRESS mode never receives a membership function');
   const code = ['scope-members.ts', 'arcgis.ts', 'socrata.ts', 'csv.ts'].map((f) => readFileSync(join(SRC, f), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')).join('\n');

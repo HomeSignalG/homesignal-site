@@ -303,7 +303,7 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
      HS.resolveMarker so the dashboard and the map can never disagree about what a Data
      center is (lib/maps-social-theme.js). Both are self-contained helper IIFEs — they
      define functions on window.HS and touch no DOM at load. -->
-<script src="lib/project-type.js?v=b02b7417"></script>
+<script src="lib/project-type.js?v=3d3751bf"></script>
 <script src="lib/map.js?v=2f715e9d"></script>
 <script src="lib/maps-social-theme.js?v=0d9ae778"></script>
 <!-- WHICH MAP IMAGE BELONGS TO WHICH DRAFT. The same module scripts/maps-social-image.mjs
@@ -860,6 +860,18 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
   // ---- LIVE behavior-per-ZIP (gated RPC hs_zip_behavior). Pages are built by
   //      ZIP, so this rolls website activity up to the ZIP the visitor viewed —
   //      sessions, events and signup intents, flagged covered vs. expansion. ----
+  // The stored answer (docs/zip-behavior-snapshot-tab2.sql) says when it was made and whether its refresh is failing or stopped.
+  function zipBehaviorStamp(z){
+    z=z||{}; var out='', at=z.snapshot_as_of?esc(String(z.snapshot_as_of).slice(0,16).replace('T',' '))+' UTC':'';
+    if(z.snapshot_as_of) out+='<div class="tile-note" id="zip-behavior-asof">As of '+at+' · refreshed about every 15 minutes</div>';
+    else if(z.snapshot_source==='live') out+='<div class="tile-note" id="zip-behavior-asof">Computed just now (no stored result yet).</div>';
+    if(z.snapshot_stale) out+='<div class="tile-note" id="zip-behavior-stale"><span class="t-persist">Out of date</span> — the refresh has stopped, so these numbers are about '+Math.round((z.snapshot_age_seconds||0)/60)+' minutes old.</div>';
+    if(z.snapshot_error){
+      var eat=z.snapshot_error_at?' ('+esc(String(z.snapshot_error_at).slice(0,16).replace('T',' '))+' UTC)':'';
+      out+='<div class="tile-note" id="zip-behavior-error"><span class="t-persist">The latest refresh failed</span>'+eat+': '+esc(String(z.snapshot_error).slice(0,200))+(z.snapshot_source==='stored'?' Showing the last good result.':'')+'</div>';
+    }
+    return out;
+  }
   function zipBehaviorCard(z){
     z=z||{};
     var list=(z.by_zip||[]);
@@ -876,8 +888,9 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
     }).join('');
     var tagged=(z.zip_tagged_events||0), total=(z.total_events||0);
     var pct=total?Math.round(1000*tagged/total)/10:0;
-    return '<div class="card"><h3>Behavior by ZIP <span class="tile-tag t-real" style="margin-left:6px">live</span></h3>'+
+    return '<div class="card"><h3>Behavior by ZIP <span class="tile-tag t-real" style="margin-left:6px">'+(z.snapshot_source==='stored'?'stored':'live')+'</span></h3>'+
       '<p class="sub">Website activity rolled up to the ZIP each visitor viewed (pages are built by ZIP). Uncovered ZIPs with real traffic are the sharpest expansion signals.</p>'+
+      zipBehaviorStamp(z)+
       '<div class="grid" style="margin-bottom:14px">'+
         liveTile('ZIPs with activity', z.distinct_zips||0, (z.covered_zips||0)+' covered by a feed set')+
         liveTile('ZIP-tagged events', tagged, pct+'% of '+total+' total events')+
@@ -888,17 +901,22 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
         :'<div class="muted">No ZIP-tagged activity yet. New visits are tagged from the page ZIP; historical rows are matched from the URL.</div>')+
     '</div>';
   }
+  function putZipBehavior(host, html){
+    var box=document.getElementById('zip-behavior-wrap');
+    if(!box){ box=document.createElement('div'); box.id='zip-behavior-wrap'; host.insertBefore(box, host.firstChild); }
+    box.innerHTML=html;
+  }
+  function zipBehaviorFailureCard(msg){
+    return '<div class="card"><h3>Behavior by ZIP</h3><div class="tile-note" id="zip-behavior-error"><span class="t-persist">Could not be read just now</span>'+
+      (msg?' ('+esc(String(msg).slice(0,160))+')':'')+'. Reload the dashboard to try again.</div></div>';
+  }
   async function wireZipBehavior(){
     var host=$('tab-website'); if(!host) return;
     try{
       var r=await window.hsClient.rpc('hs_zip_behavior');
-      if(r.error || !r.data) return;
-      if(!document.getElementById('zip-behavior-wrap')){
-        var box=document.createElement('div'); box.id='zip-behavior-wrap';
-        box.innerHTML=zipBehaviorCard(r.data);
-        host.insertBefore(box, host.firstChild);
-      }
-    }catch(e){}
+      if(r.error || !r.data){ putZipBehavior(host, zipBehaviorFailureCard(r.error && r.error.message)); return; }
+      putZipBehavior(host, zipBehaviorCard(r.data));
+    }catch(e){ putZipBehavior(host, zipBehaviorFailureCard(e && e.message)); }
   }
 
   // ---- LIVE Acquisition Metrics (gated RPC hs_acquisition_metrics). Leads the

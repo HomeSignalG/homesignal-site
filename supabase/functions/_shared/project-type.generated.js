@@ -293,6 +293,12 @@
   const NAME_RULES = [
     { re: /mixed[-\s]?use\s+residential|residential\s+mixed/i, typeKey: 'residential', shape: 'pentagon', legendLabel: 'Residential' },
     { re: /mixed[-\s]?use/i, typeKey: 'commercial', shape: 'hexagon', legendLabel: 'Commercial' },
+    // A bed-and-breakfast is paid lodging, so it is Commercial even where the permit text also says
+    // "farm dwelling" or "farm education" (founder, 2026-12-09: the Hawaii County Planning Department
+    // issues a Use Permit "to establish a non-residential use on your Residential property"). Ahead of the
+    // residential and civic rules below on purpose. Wording seen on the live layer: "Bed and Breakfast",
+    // "Bed & Bfast", "3-Bedroom B&B Operation".
+    { re: /\bbed\s*(?:and|&)\s*(?:breakfast|bfast)|\bb\s*&\s*b\b/i, typeKey: 'commercial', shape: 'hexagon', legendLabel: 'Commercial' },
     // OCTAGON, not square: `facility` owns the square (CATEGORY_REGISTRY), so a square
     // here made a data-center project visually identical to a Regulated facility and
     // contradicted the legend, which is GENERATED from the registry. Symbol uniqueness
@@ -332,7 +338,7 @@
       ...cat('infrastructure') },
     // `manufactured/mobile home` is a RESIDENTIAL product, not a factory — the negative
     // lookahead stops the `manufactur` stem from claiming it before the residential rule.
-    { re: /(?:industrial|warehouse|manufactur(?!ed\s+home|ed\s+housing)|factory|\bbrewery\b|\bdistillery\b)/i, ...cat('industrial') },
+    { re: /(?:industrial|warehouse|manufactur(?!ed\s+home|ed\s+housing)|factory|\bbrewery\b|\bdistillery\b|\bbatch\s+plant\b)/i, ...cat('industrial') },
     { re: /residential|\b1,\s?2,\s?3\s+family\b|\b(one|two|three|single|multi|1|2|3)[-\s]?family\b|\bmulti[-\s]?family\b|townhou?se|duplex|dwelling|apartment|condominium|manufactured\s+home|mobile\s+home/i,
       ...cat('residential') },
     // `\bstorage\b` alone was a CONFIRMED false positive nationally: "10x10 Accessory

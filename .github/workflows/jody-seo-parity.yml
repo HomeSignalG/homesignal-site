@@ -28,7 +28,7 @@ jobs:
           B='https://qwnnmljucajnexpxdgxr.supabase.co/storage/v1/object/public/email-assets/seo'
           curl -fsSL --retry 3 "$B/development-seo-plane.json" -o data/development_seo_plane.json
           curl -fsSL --retry 3 "$B/development-seo-cities.json" -o data/development_seo_cities.json
-          curl -fsSL --retry 3 "$B/development-seo-projects.json" -o data/development_seo_projects.json
+          python3 scripts/fetch_dev_seo_projects.py "$B" data
       - name: Generate one document per canonical ZIP (the single snapshot)
         env:
           HS_BUILD_ID: parity-${{ github.run_id }}

@@ -38,8 +38,8 @@ const ok = (name, cond, detail) => {
 };
 
 const SRC = new URL('../supabase/functions/get-address-report/sources/', import.meta.url);
-const CONNECTORS = ['arcgis', 'socrata', 'carto', 'ckan', 'csv', 'county_cases'];
-const FILE_OF = { county_cases: 'county-cases' };   // platform name -> sources/<file>.ts
+const CONNECTORS = ['arcgis', 'socrata', 'carto', 'ckan', 'csv', 'county_cases', 'block_lot_permits'];
+const FILE_OF = { county_cases: 'county-cases', block_lot_permits: 'block-lot-permits' };   // platform name -> sources/<file>.ts
 
 /** The option names a connector's own RegistryEntry interface declares. */
 function declaredOptions(name) {

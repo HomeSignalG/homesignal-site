@@ -67,14 +67,14 @@ ok(PTS.column_map.case_number === 'project_id' && LIN.column_map.case_number ===
   ok(fwd0 + fwd1 - fwdOverlap === 544, 'wired forward subset = 544 distinct projects, one record each');
 }
 
-// ── 3. No status column → status_const, bucketed proposed ───────────────────────
+// ── 3. No status column → status_const, bucketed approved (founder 2026-12-10, governance 0ag) ───────────────────────
 for (const [n, e] of [['points', PTS], ['lines', LIN]]) {
   ok(e.status_const === 'Programmed in the WYDOT State Transportation Improvement Program (STIP)',
     `${n}: status_const is the self-describing programme string (neither layer has a status field)`);
   ok(!e.column_map.status_raw, `${n}: no status_raw — there is no status column to read`);
-  ok(JSON.stringify(e.status_to_bucket.proposed) === JSON.stringify([e.status_const]),
-    `${n}: the one status value buckets to proposed`);
-  ok(e.status_to_bucket.approved.length === 0 && e.status_to_bucket.operating.length === 0,
+  ok(JSON.stringify(e.status_to_bucket.approved) === JSON.stringify([e.status_const]),
+    `${n}: the one status value buckets to approved (adopted FY2027-2032 STIP)`);
+  ok(e.status_to_bucket.proposed.length === 0 && e.status_to_bucket.operating.length === 0,
     `${n}: nothing is claimed built or under way`);
 }
 

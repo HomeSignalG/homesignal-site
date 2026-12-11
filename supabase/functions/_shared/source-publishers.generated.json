@@ -553,13 +553,11 @@
   },
   "itd-itip-projects": {
    "agency": "Idaho Transportation Department (ITD) — Idaho Transportation Investment Program (ITIP), FY2027–2033",
-   "dataset": "services1.arcgis.com, service ITIP_2025",
-   "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027–2033)"
+   "dataset": "services1.arcgis.com, service ITIP_2025"
   },
   "itd-itip-projects-lines": {
    "agency": "Idaho Transportation Department (ITD) — Idaho Transportation Investment Program (ITIP), FY2027–2033",
-   "dataset": "services1.arcgis.com, service ITIP_2025",
-   "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027–2033)"
+   "dataset": "services1.arcgis.com, service ITIP_2025"
   },
   "jackson-county-or-building-permits": {
    "agency": "Jackson County, Oregon",
@@ -750,13 +748,11 @@
   },
   "ncdot-stip-projects-lines": {
    "agency": "North Carolina Department of Transportation (NCDOT) — 2026-2035 State Transportation Improvement Program (STIP)",
-   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP",
-   "status_const": "Programmed in the NCDOT 2026-2035 State Transportation Improvement Program"
+   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP"
   },
   "ncdot-stip-projects-points": {
    "agency": "North Carolina Department of Transportation (NCDOT) — 2026-2035 State Transportation Improvement Program (STIP)",
-   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP",
-   "status_const": "Programmed in the NCDOT 2026-2035 State Transportation Improvement Program"
+   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP"
   },
   "nddot-special-road-fund-projects": {
    "agency": "North Dakota Department of Transportation (NDDOT)",
@@ -789,6 +785,11 @@
   "nhdot-ten-year-plan-projects": {
    "agency": "New Hampshire Department of Transportation",
    "dataset": "maps.dot.nh.gov, service Projects/NHDOT_PROJECT_PROPOSALS_BY_TYPE"
+  },
+  "nj-dca-construction-permits": {
+   "agency": "New Jersey Department of Community Affairs — Construction Permit Data",
+   "dataset": "data.nj.gov",
+   "date_label": "Permit issue date in the DCA permit ledger"
   },
   "nj-stip-projects": {
    "agency": "New Jersey Department of Transportation",

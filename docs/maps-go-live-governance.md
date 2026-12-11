@@ -3005,3 +3005,76 @@ School-named rows (same guards): other project 192, Development 70, Commercial 1
 generation: Civic/Public 395, other project 23,964. Takes effect after the edge function is deployed and each ZIP refreshes.
 
 Test: `test/phoenix-civic-subject.test.mjs`.
+
+
+## §0ac — HAWAII COUNTY SPECIAL PERMITS: BED-AND-BREAKFAST IS COMMERCIAL, A BATCH PLANT IS INDUSTRIAL, A CHURCH STAYS OTHER ⚖️ FOUNDER RULING (2026-12-09)
+
+`hawaii-county-special-permits` has no `type_map` (704 free-text `TYPE` values, almost all one-offs), so its records are `unclassified` and the page types them from the record's title, which is the `TYPE` text, through the name rules in `lib/project-type.js` (`NAME_RULES`).
+- **Bed-and-breakfast: Commercial.** The agency calls its Use Permit "to establish a non-residential use on your Residential property", and the stay is paid lodging. The rule sits ahead of the residential and civic name rules, so "3 bdr Bed & Bfast w/i 3 bdr farm dwelling" and "2 bdr Bed & Bfast w/ farm education" read Commercial, not Residential or Civic. It matches "bed and breakfast", "bed & breakfast", "bed & bfast" and "B&B". It applies to every source's title, not only Hawaii's.
+- **Concrete and asphalt batch plant: Industrial.** The repo has an Industrial Type (`CATEGORY_REGISTRY.industrial`), so no fallback to Commercial was needed. `\bbatch\s+plant\b` joins the existing industrial name rule.
+- **Church or religious assembly: left in Other.** Civic is not defined for private institutions (see §0ab). No church rule was added.
+- **Bare numeric strings stay Other.** A parcel number states no use.
+- Not changed: the connector, the registry entry, status buckets, and what is drawn. Only the Type of records already emitted.
+- **Measured 2026-12-09 (live layer, polygon of ZCTA 96740 from TIGERweb).**
+  - Rows in 96740, all years (135): before other 109, infrastructure 8, civic 7, commercial 4, industrial 4, residential 3. After other 89, commercial 24, with the rest unchanged. 20 rows change, all other to commercial.
+  - Rows 96740 emits (year folders 2025-2029): 4, before all other, after 3 commercial and 1 other.
+  - Whole island, emitted window: 21 rows, before other 21, after commercial 11, industrial 2, other 8.
+  - The 8 that still fit no rule: "Kahua Kahe Maile Integrated Care Hub" (2 rows), "To Construct and Operate a Church, etc", "3 Year Time Extension to Condition 4", "Orthopedic office as home occupation", "331001051", "Est. of food vendors, ag class, sales", "Construct & use access driveway by HMBC".
+
+Takes effect after the edge function is deployed and each ZIP refreshes. Test: `test/hawaii-permit-types.test.mjs`.
+
+
+## §0ad — IDAHO ITIP: PROGRAMMED IS APPROVED FOR THE FOUR COMMITTED YEARS ONLY ⚖️ FOUNDER RULING (2026-12-09)
+
+Applies §0aa to `itd-itip-projects` (layer 3, points) and `itd-itip-projects-lines` (layer 0, lines) of `ITIP_2025/FeatureServer`. The feed has no status column, so the status is read from `ProgramYear` (status_raw), and the old single constant (`status_const`, always Proposed) is gone.
+- **ProgramYear 2027, 2028, 2029, 2030 -> Approved.** **2031, 2032, 2033 and "Preliminary" -> Proposed.** An unseen year is unmapped and flagged, never guessed.
+- **Evidence (read 2026-12-09).**
+  - The Idaho Transportation Board's consent item of 9/17/2026 resolves that it "approves the Recommended FY 2027 - 2033 Idaho Transportation Investment Program" and authorizes staff "to submit the federal version of the ITIP (the Statewide Transportation Improvement Program) for federal approval". It states that the IIJA "requires that a fiscally constrained list of projects covering a 4-year minimum be provided in a statewide transportation improvement program". The project lists are stamped "FY 2027 - FY 2033 Approved ITIP ... 9/17/26" and "SUBJECT TO REVISION DUE TO REASONS SUCH AS FUNDING, OBLIGATION LIMITATION, PROJECT SCOPE, COST".
+  - ITD's own "ITIP - STIP - TIP: What's the difference?" sheet (apps.itd.idaho.gov/apps/Fund/STIP-TIP-ITIP.pdf) says the ITIP holds seven years of individually identified projects, and the STIP "contains four-years (federally funded) and one year (planning) of grouped projects".
+- **What is NOT established.** ITD's STIP page (itd.idaho.gov/stip/), fetched 2026-12-09, still names FY2026-2032 as the current approved federal STIP, with an FHWA/FTA approval letter for that one. No FHWA/FTA approval of an FY2027 STIP was found. ITD's pages disagree on the STIP's length (seven years, or four plus one). The mapping therefore rests on the Board's adoption and the four-year federal minimum, not on a federal approval of this edition. A 2027 project is also in the already-approved FY2026-2032 STIP window, but that was not checked project by project.
+- **Counts on the live statewide layers (2026-12-09).** Points (layer 3): 704 approved (2027: 225, 2028: 169, 2029: 173, 2030: 137), 348 proposed (2031: 109, 2032: 78, 2033: 71, Preliminary: 90). Lines (layer 0): 301 approved (115, 66, 67, 53), 206 proposed (45, 27, 31, 103).
+- Not changed: type, geometry, dates, recency, the points-yield-to-lines rule, scope.
+- Takes effect after the edge function is deployed and each ZIP refreshes. Tests: `test/dot-programmed-idaho.test.mjs` (fails on the old constant mapping), `test/idaho-itip-pair.test.mjs`.
+
+## §0ae NCDOT STIP: 5 + 5 SPLIT (founder, 2026-12-10)
+
+- **Rule applied (all agencies):** years of an adopted programme map to Approved even where the document says "subject to modification" or "not a binding commitment"; developmental, planning or informational years map to Proposed.
+- **Source.** NCDOT "Introduction to STIP Funding" (Feb 2026): the STIP is "Fiscally constrained in the first 5 years and entire 10 years". A project whose right-of-way starts in years 1-5 is "Scheduled for Delivery"; years 6-10 are "Funded for Preliminary Engineering (PE) Only". The ArcGIS layer description's "six delivery / four developmental" text conflicts with NCDOT's own document and is ignored.
+- **Mapping (`ncdot-stip-projects-points`, `-lines`).** `status_const` removed; status is read from `ConstructionYear`: 2026-2030 Approved; 2031-2035 and "FUNDED FOR PRELIMINARY ENGINEERING ONLY" Proposed (PE-only rows now enter the window). NOT FUNDED and blank years stay excluded.
+- **Both dates, as found.** NCDOT's STIP about page: Board of Transportation adopted July 2025, FHWA final approval December 2025. NCDOT's document list says "FHWA/FTA Approved November 2026". They disagree and are reported, not reconciled.
+- **Counts in the window (2026-12-09).** Points 594 (511 Approved / 83 Proposed); lines 873 (637 / 236). By ConstructionYear: 2026 271, 2027 119, 2028 60, 2029 37, 2030 24, 2031 29, 2032 7, 2033 5, 2034 4, PE-only 38 (per layer, first query).
+- **Known limit.** NCDOT's rule keys on right-of-way start; this mapping keys on ConstructionYear. 35 of 594 point rows and 112 of 873 line rows have ConstructionYear 2031+ but a right-of-way start in 2026-2030 and stay Proposed.
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-ncdot.test.mjs` (fails on the old constant), `test/ncdot-stip-pair.test.mjs`.
+
+## §0af SDDOT STIP: PROGRAMMED IS APPROVED, BY LAYER (founder, 2026-12-10)
+
+- **Ruling.** The seven wired SD layers (`sd-stip-structures`, `-safety-points`, `-construction-reconstruction`, `-resurfacing`, `-pavement-preservation`, `-safety-lines`, `-railroad-crossings`; service `STIP/DOT_STIP_Approved`) map "Programmed" to Approved. This reverses the earlier stop rule that waited for FiscalYear values.
+- **Basis.** Both the 2026-2029 and the 2027-2030 SD STIPs are adopted programmes. SDDOT's 2027-2030 STIP book states "This document received final approval from the SDDOT Transportation Commission on August 27, 2026" (four-year programme, FY2027-2030). Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification".
+- **Stale-layer risk.** Whether a layer still serves FY2026 rows is a freshness question, not a status question. If SDDOT has not refreshed a layer, older programme-year projects show as Approved until it does. FiscalYear is requested but not stored; a follow-up PR stores it so the distribution can be read from `app_projects`.
+- **Unchanged.** The developmental 2030-2033 layers stay unwired; type, geometry, dates and scope are untouched.
+- Stored rows (2026-12-10): 449 across five layers; structures and railroad crossings have none.
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-sd.test.mjs`, `test/sd-stip-connector.test.mjs`.
+
+## §0ag WYDOT STIP: PROGRAMMED IS APPROVED (founder, 2026-12-10)
+
+- **Ruling.** `wydot-stip-projects` and `wydot-stip-projects-lines` (WYDOT ITSM_STIP_Data_Layers) map "Programmed" to Approved. Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification".
+- **Where I looked, and what I found.** The founder expected an August 2026 adoption. The Wyoming Transportation Commission's August 19-20, 2026 meeting (Evanston) did not adopt it. The adoption is in the Commission's October 14-15, 2026 packet, whose draft minutes of the September 16-17, 2026 meeting, item 8Aii, read: "Mr. Olsen recommended approval of the Fiscal Year 2027-2032 State Transportation Improvement Plan (STIP)" and "It was recommended by Mr. Olsen, moved by Vice Chair Willox, and seconded by Commissioner Holmes to approve the FY 2027 STIP. The motion carried unanimously." So the date is **September 17, 2026 (meeting of September 16-17)**, not August. The final FY2027 STIP file was posted August 26, 2026 and the draft was open for comment to September 1, 2026.
+- **Caveat.** The quoted minutes are headed "Draft Meeting Minutes" in the packet; I did not find final approved minutes. Windows unchanged (`drft_year >= 2026`; the FY2026 STIP was also adopted).
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-wydot.test.mjs`, `test/wydot-stip-pair.test.mjs`.
+
+## §0ah IOWA DOT FIVE YEAR PROGRAM: PROGRAMMED IS APPROVED (founder, 2026-12-10)
+
+- **Ruling.** `iowa-dot-five-year-program` maps "Programmed in the Iowa DOT 2027-2031 Five Year Program" to Approved. Rule applied to all agencies: adopted-programme years are Approved even where the document says "subject to modification" or "not a commitment".
+- **Adoption, from Iowa DOT's own pages (fetched 2026-12-10).** News release dated June 9, 2026: "The Iowa Transportation Commission (Commission) approved the Fiscal Year 2027-2031 Iowa Transportation Improvement Program (Program) at its meeting today." Program page: "The 2027-2031 Iowa Transportation Improvement Program was approved by the Iowa Transportation Commission at its meeting in Perry on June 9, 2026." The release adds: the Program "includes specific highway and bridge projects anticipated to be constructed over the next five years".
+- **Not found.** The founder asked me to quote a "not a commitment" sentence. It is not on either page. The nearest wording is "anticipated to be constructed". Nothing is claimed beyond that.
+- The layer is one adopted programme (Program = "2027-2031 Program", Year2 2027-2031, 668 polylines). `iowa-dot-bid-projects` and `-lines` (awarded contracts) are unchanged.
+- Takes effect after the edge function is deployed (not deployed) and each ZIP refreshes. Tests: `test/dot-programmed-iowa.test.mjs`, `test/iowa-dot-five-year-program.test.mjs`.
+
+## §0ai SD STIP FISCAL YEAR IS CARRIED AS `source_year` (founder, 2026-12-10)
+
+- **Why.** After §0af the status is by layer, so which programme year a layer still serves is a freshness question. The stored `app_projects` rows kept no year (start_date, end_date, type_raw and scope_text are empty on all 449 SD rows, measured 2026-12-10).
+- **What.** `FiscalYear` was already requested (`out_fields`). The seven `sd-stip-*` entries now map `column_map.source_year = "FiscalYear"`; `sources/source-year.ts` keeps only a four-digit year (2000-2100) and the arcgis connector emits it as the record's `source_year`. It is the publisher's own value: not a date, not a filing date, not a status, and not read by any classifier.
+- **Stored.** `docs/app-refresh-zip-source-year.sql` (PARKED, NOT APPLIED, with a rollback) splices one line into `app_refresh_zip`, so the year lands in `app_projects.provenance.source_year`. This is a provenance key, not a new column: the founder asked for a "year column", and a real column needs an ALTER TABLE plus every write and compare list in the 29 KB function. Say so if a column is wanted.
+- **Read it with** `select registry_id, provenance->>'source_year', count(*) from public.app_projects where registry_id like 'sd-stip%' group by 1,2` after the engine deploy, the splice and a refresh.
+- **Order.** Deploy the edge function (founder's go-ahead), apply the splice, let ZIPs refresh. Applied the other way round the key is simply absent.
+- Tests: `test/sd-source-year.test.mjs`.
