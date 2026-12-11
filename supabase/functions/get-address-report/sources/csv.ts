@@ -42,6 +42,7 @@ import type {
 } from "./socrata.ts";
 import { fenceGeocode, filedZipOf, noteFenceOutcome } from "./geo-fence.ts";
 import { buildGeocodeInput } from "./geo-input.ts";
+import type { BatchStats } from "../geocode-cache.ts";
 import {
   coverageMatches,
   statusLookupFor, stageModelEnabled, stageFieldsFor, buildTypeLookup, resolveNormalized, noteCaseFold, caseFoldList,
@@ -66,6 +67,10 @@ export interface CsvRegistryEntry {
   /** Wall-clock budget (ms) for geocoding within ONE run of this entry. Rows reached after it are DEFERRED
    *  (counted, not rejected, not evidence): the geocode cache is write-once, so each refresh resolves more. */
   geocode_budget_ms?: number;
+  /** OPT-IN: before the row loop, geocode this ZIP's unknown addresses in ONE Census batch call and store them in
+   *  the shared geocode cache (deps.geocodePrefetch). The per-row path is unchanged and reads that cache, so every
+   *  fence still runs per row. `cities` = this feed's place names, so a trailing one is split off the street. */
+  geocode_batch?: { cities?: string[] };
   /** Founder Commercial work-evidence rule (same semantics as arcgis). */
   commercial_work_evidence?: CommercialWorkEvidence;
   registry_id: string;
@@ -163,6 +168,8 @@ export interface CsvRunReport {
   /** require_point_in_zip entries only: what was NOT accepted for this ZIP, and why. */
   commercial_downgraded?: number;
   deferred_geocode?: number;
+  /** geocode_batch entries: what the one batch prefetch did (cached / dataset / sent / matched / no_match / deferred_to_oneline / transport_failed). */
+  geocode_batch?: BatchStats;
   /** Tax-lot fallback outcome counts (entries with taxlot_fallback). Unresolved is never evidence against a permit. */
   taxlot?: { resolved: number; invalid_key: number; no_parcel: number; not_unique: number; no_interior_point: number; layer_unavailable: number; zip_disagreement: number; zip_not_measured: number };
   rejected?: { geocode_failed: number; zip_disagreement: number; zip_not_measured: number };
@@ -184,6 +191,8 @@ export interface FileStats {
 
 export interface CsvDeps {
   fetch: typeof fetch;
+  /** Fill the shared geocode cache for many addresses at once (index.ts supplies it; see prefetchGeocodes). */
+  geocodePrefetch?: (items: { input: string; city?: string | null }[]) => Promise<BatchStats>;
   geocode?: (address: string) => Promise<
     { lat: number; lng: number; match_type?: string; matched_address?: string | null; geocode_source?: string; needs_review?: boolean } | null
   >;
@@ -353,6 +362,33 @@ async function runEntry(
   const unmappedCount = new Map<string, number>();
   const caseFold = new Map<string, CaseFoldMatch>();
   const maxRows = entry.max_rows ?? 20000;
+
+  // One Census batch call for every address this ZIP's emit loop could geocode (same row filters as the loop,
+  // no source coordinates). It only fills the shared cache; a failure leaves every row to the per-row path.
+  if (entry.geocode_batch && deps.geocodePrefetch && deps.geocode) {
+    const wanted: { input: string; city?: string | null }[] = [];
+    const cities = [...(entry.geocode_batch.cities ?? [])].sort((a, b) => b.length - a.length);
+    for (const r of zipRows) {
+      const st = String(readCol(r, entry.column_map.status_raw) ?? "").trim();
+      if (!st) continue;
+      const b = resolveNormalized(lookup, st).value;
+      if (b === undefined || b === "exclude") continue;
+      let la = numOrNull(readCol(r, entry.column_map.lat)); let ln = numOrNull(readCol(r, entry.column_map.lng));
+      [la, ln] = dropNullIsland(la, ln);
+      const addr = valOrNull(readCol(r, entry.column_map.address));
+      if ((la != null && ln != null) || !addr) continue;
+      const gi = entry.geocode_assemble
+        ? buildGeocodeInput({ rawAddress: addr, jurisdiction: entry.jurisdiction, state: entry.coverage[0]?.state, zipColValue: valOrNull(readCol(r, entry.column_map.zip)), reportZip: zip })
+        : { input: addr, filedZip: filedZipOf(readCol(r, entry.column_map.zip), zip) };
+      const up = gi.input.toUpperCase();
+      const city = cities.find((c) => up.replace(/,?\s*[A-Z]{2}\s+\d{5}(-\d{4})?$/, "").endsWith(c.toUpperCase())) ?? null;
+      wanted.push({ input: gi.input, city });
+    }
+    if (wanted.length) {
+      try { report.geocode_batch = await deps.geocodePrefetch(wanted); }
+      catch (e) { report.quarantined.push({ reason: `geocode batch prefetch failed (${(e as Error).message}); rows use the per-row geocoder`, sample: entry.registry_id }); }
+    }
+  }
 
   for (let rowIdx = 0; rowIdx < zipRows.length; rowIdx++) {
     const row = zipRows[rowIdx];

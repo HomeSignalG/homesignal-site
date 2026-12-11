@@ -134,6 +134,34 @@ export function isGeocodeTransportError(e: unknown): e is GeocodeTransportError 
 export const REVIEW_REASON_NO_MATCH = "census_no_match";
 export const REVIEW_REASON_TRANSPORT = "census_transport (not cached)";
 
+/** Classify one rung hit into the stored result. The ONE place a hit becomes a row, used by the
+ *  per-address ladder (resolveGeocode) and by the batch prefetch alike. */
+function resultFromHit(
+  source: string,
+  hit: NonNullable<Awaited<ReturnType<GeocoderRung["resolve"]>>>,
+  input_address: string,
+  canonical_addr: string,
+): GeocodeResult {
+  const clears = CLEARS_REVIEW.has(hit.match_type);
+  const nCand = hit.diag?.provider_candidates;
+  const candNote = nCand && nCand > 1 ? `candidates=${nCand}` : null;
+  const review = clears
+    ? candNote
+    : `match_type=${hit.match_type} (not rooftop) — flagged for optional precise upgrade${candNote ? `; ${candNote}` : ""}`;
+  return {
+    canonical_addr,
+    input_address,
+    lat: hit.lat,
+    lng: hit.lng,
+    match_type: hit.match_type,
+    matched_address: hit.matched_address,
+    geocode_source: source,
+    needs_review: !clears,
+    review_reason: review,
+    diag: hit.diag,
+  };
+}
+
 /** The write-once read-through cache. Hit → stored row; miss → run ladder in order,
  *  classify, set needs_review, persist, return. Never throws for a geocode miss — a
  *  failed resolve is a first-class result (match_type='failed', needs_review=true), so
@@ -183,24 +211,7 @@ export async function resolveGeocode(
       continue;
     }
     if (!hit) continue;
-    const clears = CLEARS_REVIEW.has(hit.match_type);
-    const nCand = hit.diag?.provider_candidates;
-    const candNote = nCand && nCand > 1 ? `candidates=${nCand}` : null;
-    const review = clears
-      ? candNote
-      : `match_type=${hit.match_type} (not rooftop) — flagged for optional precise upgrade${candNote ? `; ${candNote}` : ""}`;
-    resolved = {
-      canonical_addr,
-      input_address,
-      lat: hit.lat,
-      lng: hit.lng,
-      match_type: hit.match_type,
-      matched_address: hit.matched_address,
-      geocode_source: rung.source,
-      needs_review: !clears,
-      review_reason: review,
-      diag: hit.diag,
-    };
+    resolved = resultFromHit(rung.source, hit, input_address, canonical_addr);
     break;
   }
 
@@ -369,4 +380,115 @@ export function supabaseStore(supabase: any): GeocodeStore {
       });
     },
   };
+}
+
+
+// ─────────────────────────── batch prefetch ───────────────────────────
+// OPT-IN, for a large csv feed whose per-address Census calls do not fit one run. It only FILLS THE SAME
+// CACHE (public.geocodes) that resolveGeocode reads, through the same store, the same classification and the
+// same improvement guard; the per-row path then reads the cache exactly as before, so every fence (matched
+// ZIP, distance, polygon membership) still runs on each row afterwards. Nothing here decides a point is valid.
+//   - Order is the ladder's: a cached row wins, then the dataset rung (OpenAddresses), then Census.
+//   - Census batch (addressbatch, same Public_AR_Current benchmark) is used only for what is still unknown.
+//   - A batch "Match" is cached only when its matched ZIP equals the filed ZIP; anything else (a different ZIP, a
+//     Tie) is left UNCACHED so the one-line path, which prefers the candidate in the filed ZIP, decides.
+//   - A batch "No_Match" is cached as a genuine no-match only when a city was supplied (a well-formed query).
+//   - A transport failure caches nothing. An unanswered address stays unanswered, never a no-match.
+
+export interface BatchItem { input: string; city?: string | null }
+export interface BatchStats {
+  unique: number; cached: number; dataset: number; sent: number;
+  matched: number; no_match: number; deferred_to_oneline: number; transport_failed: number; chunks: number;
+}
+export const CENSUS_BATCH_MAX = 1000;
+
+/** One line of a quoted CSV (the Census batch answer has no embedded newlines). */
+export function parseQuotedCsvLine(line: string): string[] {
+  const out: string[] = []; let cur = ""; let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (q) { if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { out.push(cur); cur = ""; }
+    else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+
+/** Split a one-line address ("123 MAIN ST REDMOND, OR 97756") into the batch columns. `city` is the entry's
+ *  own list of place names; a trailing one is taken off the street. No usable state+ZIP -> null. */
+export function splitOneLine(input: string, city?: string | null): { street: string; city: string; state: string; zip: string } | null {
+  const m = String(input).trim().match(/^(.*?),?\s*([A-Za-z]{2})\s+(\d{5})(?:-\d{4})?$/);
+  if (!m) return null;
+  let street = m[1].trim().replace(/,\s*$/, "");
+  let c = (city ?? "").trim();
+  if (c) {
+    const re = new RegExp(`[\\s,]+${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
+    street = street.replace(re, "").trim();
+  }
+  if (!street) return null;
+  return { street, city: c, state: m[2].toUpperCase(), zip: m[3] };
+}
+
+/** Fill the geocode cache for many addresses at once. Never throws. */
+export async function prefetchGeocodes(
+  store: GeocodeStore,
+  items: { input: string; canonical: string; city?: string | null }[],
+  opts: { fetchFn: typeof fetch; datasetRung?: GeocoderRung; timeoutMs?: number; maxBatch?: number },
+): Promise<BatchStats> {
+  const st: BatchStats = { unique: 0, cached: 0, dataset: 0, sent: 0, matched: 0, no_match: 0, deferred_to_oneline: 0, transport_failed: 0, chunks: 0 };
+  const seen = new Set<string>();
+  const todo: { input: string; canonical: string; parts: NonNullable<ReturnType<typeof splitOneLine>>; city: string }[] = [];
+  for (const it of items) {
+    if (seen.has(it.canonical)) continue;
+    seen.add(it.canonical); st.unique++;
+    const cached = await store.get(it.canonical).catch(() => null);
+    if (cached && failedRowIsFresh(cached)) { st.cached++; continue; }
+    if (opts.datasetRung) {
+      const hit = await opts.datasetRung.resolve(it.input, it.canonical).catch(() => null);
+      if (hit) { await store.put(resultFromHit(opts.datasetRung.source, hit, it.input, it.canonical)).catch(() => {}); st.dataset++; continue; }
+    }
+    const parts = splitOneLine(it.input, it.city);
+    if (!parts) { st.deferred_to_oneline++; continue; }
+    todo.push({ input: it.input, canonical: it.canonical, parts, city: parts.city });
+  }
+  const max = Math.min(opts.maxBatch ?? CENSUS_BATCH_MAX, CENSUS_BATCH_MAX);
+  for (let off = 0; off < todo.length; off += max) {
+    const chunk = todo.slice(off, off + max);
+    st.chunks++; st.sent += chunk.length;
+    const q = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const body = new FormData();
+    body.append("addressFile", new Blob([chunk.map((t, i) => [i, t.parts.street, t.parts.city, t.parts.state, t.parts.zip].map((v) => q(String(v))).join(",")).join("\n")], { type: "text/csv" }), "addresses.csv");
+    body.append("benchmark", "Public_AR_Current");
+    let text: string;
+    try {
+      const r = await opts.fetchFn("https://geocoding.geo.census.gov/geocoder/locations/addressbatch", { method: "POST", body, signal: AbortSignal.timeout(opts.timeoutMs ?? 25000) });
+      if (!r.ok) { st.transport_failed += chunk.length; continue; }
+      text = await r.text();
+    } catch { st.transport_failed += chunk.length; continue; }
+    const answered = new Set<number>();
+    for (const line of text.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      const f = parseQuotedCsvLine(line);
+      const idx = Number(f[0]);
+      const t = Number.isInteger(idx) ? chunk[idx] : undefined;
+      if (!t) continue;
+      answered.add(idx);
+      const status = (f[2] ?? "").trim();
+      if (status === "Match") {
+        const matched = f[4] ?? "";
+        const [lng, lat] = String(f[5] ?? "").split(",").map(Number);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) || trailingZip5(matched) !== t.parts.zip) { st.deferred_to_oneline++; continue; }
+        await store.put(resultFromHit("census_addressbatch", { lat, lng, match_type: "range_interpolated", matched_address: matched || t.input }, t.input, t.canonical)).catch(() => {});
+        st.matched++;
+      } else if (status === "No_Match" && t.city) {
+        await store.put({ canonical_addr: t.canonical, input_address: t.input, lat: null, lng: null, match_type: "failed", matched_address: null, geocode_source: "none", needs_review: true, review_reason: REVIEW_REASON_NO_MATCH }).catch(() => {});
+        await store.touchFailed?.(t.canonical).catch(() => {});
+        st.no_match++;
+      } else st.deferred_to_oneline++;   // Tie, or a No_Match with no city: the one-line path decides
+    }
+    st.transport_failed += chunk.length - answered.size;   // rows the answer did not mention stay unanswered
+  }
+  return st;
 }
