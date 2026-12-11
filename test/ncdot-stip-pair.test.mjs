@@ -82,8 +82,8 @@ if (!P || !L) {
       `${n}: NO comparison operator — 'NOT FUNDED'(N=78) and 'FUNDED FOR…'(F=70) both sort ABOVE '2026' in a STRING compare, so >= would admit the very rows the founder excluded`);
     for (const y of YEARS) ok(w.includes(`'${y}'`), `${n}: window includes ${y}`);
     ok(!/'20(0|1|2[0-5])/.test(w), `${n}: window contains NO past year`);
-    ok(!/NOT FUNDED/i.test(w) && !/PRELIMINARY/i.test(w),
-      `${n}: the excluded text values are absent by construction, not by an extra clause`);
+    ok(!/NOT FUNDED/i.test(w), `${n}: NOT FUNDED stays out of the window (founder 2026-08-26)`);
+    ok(w.includes("'FUNDED FOR PRELIMINARY ENGINEERING ONLY'"), `${n}: PE-only rows enter the window (proposed, founder 2026-12-10)`);
   }
   ok(P.extra_where === L.extra_where, 'both entries carry the IDENTICAL window');
 }
@@ -97,18 +97,17 @@ if (!P || !L) {
     'both key case_number on TIP, which is what the yield hook matches on');
 }
 
-// ── 4. STATUS — a const, because the layer has no status column ─────────────────
+// ── 4. STATUS — read from ConstructionYear, 5 + 5 (founder 2026-12-10, governance 0ae) ──
 {
   for (const [n, e] of [['points', P], ['lines', L]]) {
-    ok(typeof e.status_const === 'string' && /Programmed/i.test(e.status_const) && /2026-2035/.test(e.status_const),
-      `${n}: status_const is the self-describing programme string`);
-    ok(!e.column_map.status_raw, `${n}: no status_raw — the STIP layer has NO status column at all`);
-    ok(e.status_to_bucket.proposed.length === 1 && e.status_to_bucket.proposed[0] === e.status_const,
-      `${n}: the one status value buckets to proposed`);
-    ok(e.status_to_bucket.approved.length === 0 && e.status_to_bucket.operating.length === 0,
-      `${n}: nothing is claimed approved or built — the layer cannot evidence either`);
+    ok(e.column_map.status_raw === 'ConstructionYear' && !e.status_const,
+      `${n}: status is read from ConstructionYear, no constant`);
+    ok(['2026','2027','2028','2029','2030'].every((y) => e.status_to_bucket.approved.includes(y)) && e.status_to_bucket.approved.length === 5,
+      `${n}: 2026-2030 are approved`);
+    ok(['2031','2032','2033','2034','2035','FUNDED FOR PRELIMINARY ENGINEERING ONLY'].every((y) => e.status_to_bucket.proposed.includes(y)) && e.status_to_bucket.proposed.length === 6,
+      `${n}: 2031-2035 and PE-only are proposed`);
+    ok(e.status_to_bucket.operating.length === 0, `${n}: nothing is claimed built`);
   }
-  ok(P.status_const === L.status_const, 'both entries carry the identical status_const');
 }
 
 // ── 5. No fabricated dates — ConstructionYear is a bare year, not a day ─────────

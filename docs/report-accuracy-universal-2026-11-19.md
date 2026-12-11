@@ -28,7 +28,7 @@ One shared contract for every source. Nothing in the shared rules names a source
 Dropped or renamed: `source_dates` is dropped at app_refresh_zip until the migration; renamed `record_dates` at the report. The ledger (`dev_change_facts`, live md5 4ddb04fd...) reads 14 named columns and not provenance.
 
 ## The proposed migration (NOT applied; written from a read-only `pg_get_functiondef`, 2026-11-19)
-`docs/app-refresh-zip-source-dates.sql` (+ `.rollback.sql`): one inserted line in the development statement's provenance object; md5-guarded on the live body (`50d925795f2c4d11804551a54947e4e6`), anchor must occur once, cutting the line back out must reproduce the reviewed md5.
+`docs/app-refresh-zip-source-dates.sql` (+ `.rollback.sql`): one inserted line in the development statement's provenance object; md5-guarded on the live body (`778d18483f3d88e560f0f2c21e9a3464`; re-authored 2026-12-01, the 2026-11-19 guard `50d925795f2c4d11804551a54947e4e6` went stale after the 2026-11-27 changes), anchor must occur once, cutting the line back out must reproduce the reviewed md5.
 Live evidence: the "write only changed rows" compare includes `app_projects.provenance`, so a row that gains `source_dates` is rewritten ONCE on its ZIP's next refresh (`last_seen_at` moves for that row only). The facility statement has no provenance block.
 Proof so far: `test/app_refresh_zip_source_dates_pg/run.sh` runs the migration and rollback on a disposable Postgres against a STAND-IN whose provenance expression is the live text; it is NOT the live function (the md5 guard is substituted for the stand-in's).
 The real guard is what protects production: if the live body differs from the reviewed one, the migration refuses.

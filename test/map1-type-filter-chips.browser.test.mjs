@@ -166,10 +166,10 @@ const noteShown = () => page.evaluate(() => {
 // ── 0. SEVEN CHIPS, ALL CHECKED, SHAPES PRESENT ─────────────────────────────────────
 await load();
 const C0 = await chips();
-ok(C0.length === 7, '0: the Type row is seven chips', C0.map(c => c.key).join(','));
-ok(C0.map(c => c.id).join(',') === 'data_center,industrial,residential,roads_infrastructure,commercial,civic_public,other_project',
+ok(C0.length === 11, '0: the Type row is the seven core chips plus four extra Types', C0.map(c => c.key).join(','));
+ok(C0.map(c => c.id).join(',') === 'data_center,industrial,residential,roads_infrastructure,commercial,civic_public,other_project,water_drainage,energy_utilities,forest_management,wetlands_waters',
   '0: stable Type IDS, in registry order', C0.map(c => c.id).join(','));
-ok(C0.map(c => c.label).join(' | ') === 'Data center | Industrial | Residential | Roads & infrastructure | Commercial | Civic & public | Other project',
+ok(C0.map(c => c.label).join(' | ') === 'Data center | Industrial | Residential | Roads & infrastructure | Commercial | Civic & public | Other project | Water & drainage | Energy & utilities | Forest management / tree removal | Wetlands & waters',
   '0: the seven project-type labels', C0.map(c => c.label).join(' | '));
 ok(C0.every(c => c.checked), '0: DEFAULT — all seven are checked');
 ok(C0.every(c => c.tag === 'INPUT:checkbox'), '0: each is a REAL <input type=checkbox>');
@@ -280,7 +280,7 @@ ok(has(await visible(), /data center/) === 1, '8: ...and the pins return');
 
 // ── 9. THE URL IS THE STATE ─────────────────────────────────────────────────────────
 await clickType('industrial');
-ok((await typesParam()) === 'data_center,residential,roads_infrastructure,commercial,civic_public,other_project',
+ok((await typesParam()) === 'data_center,residential,roads_infrastructure,commercial,civic_public,other_project,water_drainage,energy_utilities,forest_management,wetlands_waters',
   '9: ?types= carries the selection as stable IDs', await typesParam());
 await load('&types=data_center,commercial');
 const C9 = await chips();
@@ -343,8 +343,8 @@ ok((await chips()).filter(c => c.checked).map(c => c.id).join(',') === 'commerci
 // load() inherits whatever the previous section left — which is correct behaviour (a bare
 // load means "no ?types= was expressed", so the stored choice stands, and
 // map1-all-types-off pins exactly that). A keyboard assertion must not depend on it.
-await load('&types=data_center,industrial,residential,roads_infrastructure,commercial,civic_public,other_project');
-ok((await chips()).every(c => c.checked), '12: setup — all seven checked before the keyboard test');
+await load('&types=data_center,industrial,residential,roads_infrastructure,commercial,civic_public,other_project,water_drainage,energy_utilities,forest_management,wetlands_waters');
+ok((await chips()).every(c => c.checked), '12: setup — all eleven checked before the keyboard test');
 await page.evaluate(() => document.querySelector('#mapkeyShapes .typechip[data-type-id="industrial"] input').focus());
 const foc = await page.evaluate(() => {
   const el = document.activeElement;

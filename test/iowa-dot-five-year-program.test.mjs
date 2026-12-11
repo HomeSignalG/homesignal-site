@@ -78,10 +78,10 @@ ok(!('extra_where' in E),
 const S = E.status_to_bucket;
 ok(S.exclude.length === 0,
   'exclude is EMPTY — unlike ND Flex Fund, where 306 of 358 rows had to be excluded as declined');
-ok(S.proposed.length === 1 && S.proposed[0] === E.status_const,
-  'the single status_const is the only bucketed value, and it is bucketed as proposed');
-ok(S.approved.length === 0 && S.operating.length === 0,
-  'approved/operating are empty — a programmed future project is neither awarded nor built');
+ok(S.approved.length === 1 && S.approved[0] === E.status_const,
+  'the single status_const is the only bucketed value, and it is bucketed as approved (adopted programme, governance 0ah)');
+ok(S.proposed.length === 0 && S.operating.length === 0,
+  'proposed/operating are empty — an adopted programme is approved, not built');
 ok(/2027-2031/.test(E.status_const),
   'status_const names the specific programme, so the claim is auditable when the programme rolls over',
   E.status_const);

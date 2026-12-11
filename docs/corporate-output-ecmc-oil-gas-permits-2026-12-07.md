@@ -1,0 +1,17 @@
+# Colorado ECMC oil and gas well permits: terms applicability (2026-12-07)
+
+Datasets: `PERMITS_SHP` (approved well permits) and `PERMITS_PENDING_SHP` (permits received, not yet approved), published daily by the Colorado Energy & Carbon Management Commission (ECMC), Department of Natural Resources. Registry ids `colorado-ecmc-approved-permits` and `colorado-ecmc-pending-permits`.
+
+URLs fetched 2026-12-07, all HTTP 200, no login, token, key or fee:
+- https://ecmc.colorado.gov/data-maps-reports/downloadable-data-documents (the agency's download page; it links the two files below)
+- https://ecmc.state.co.us/documents/data/downloads/gis/PERMITS_SHP.ZIP (40,533 bytes, Last-Modified Sun, 06 Dec 2026 13:57:40 GMT)
+- https://ecmc.state.co.us/documents/data/downloads/gis/PERMITS_PENDING_SHP.ZIP (9,635 bytes, same Last-Modified)
+- https://ecmc.state.co.us/documents/data/downloads/gis/metadata/Permits_Metadata.html and `.../Permits_Pending_Metadata.html`
+- https://ecmc.state.co.us/documents/about/COGIS_Help/Status_Codes.pdf (AP = approved permit to drill wellbore, not yet reported as spud)
+
+- **Terms, quoted from both metadata pages** (Access_Constraints: None; Use_Constraints): "There are no restrictions on the use of this data provided that the user accepts the following disclaimer: The Colorado Department of Natural Resources (DNR) is not responsible and shall not be liable to the user for damages of any kind arising out of the use of data or information provided by the DNR, including the installation of the data or information, its use, or the results obtained from its use. Any data or information provided by the DNR is provided "as is" without warranty of any kind, either express or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose. Data or information provided by the DNR shall be used and relied upon only at the user's sole risk, and the user agrees to indemnify and hold harmless the DNR, its officials, officers, and employees from any liability arising out of the use of the data/information provided."
+- **Commercial reuse:** not barred. The only condition is accepting the disclaimer. The disclaimer text is copied into `LICENSE.txt` beside the published CSVs on every run, and the job refuses to publish if the metadata no longer says "There are no restrictions on the use of this data".
+- **What HomeSignal publishes:** `permits.csv` and `pending.csv` in the public bucket `county-permits/colorado-ecmc/`, derived from the agency's shapefiles: API number or document number, permit type (the agency's own DE/DR/RC/RE definition spelled out), the approval or received date, the well name, and the agency's own latitude and longitude. The operator, operator number and every other agency column are never read.
+- **Credit line:** "Colorado Energy & Carbon Management Commission (ECMC), Department of Natural Resources, oil and gas well permits (PERMITS_SHP and PERMITS_PENDING_SHP). The agency provides this data as is, without warranty. HomeSignal selected and renamed fields." in `supabase/functions/_shared/source-attribution.json`. The agency does not require a credit; the line is added so the disclaimer's "as is" statement travels with the data.
+- **Status: CLEARED WITH ATTRIBUTION.** Datasets `PERMITS_SHP` and `PERMITS_PENDING_SHP`.
+- Under the national source policy (2026-11-01) no per-source approval is needed.

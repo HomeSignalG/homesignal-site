@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = 'supabase/functions/get-address-report/jurisdiction-registry.json';
 const OUT = 'supabase/functions/_shared/source-categories.generated.json';
-const CONNECTORS = ['socrata', 'arcgis', 'ckan', 'csv', 'carto', 'opendatasoft', 'county_cases'];
+const CONNECTORS = ['socrata', 'arcgis', 'ckan', 'csv', 'carto', 'opendatasoft', 'county_cases', 'block_lot_permits'];
 export const VOCABULARY = ['building_permits', 'planning_zoning', 'subdivision_land_division', 'transportation_capital'];
 export function build(registry) {
   const out = {}, complete = {};

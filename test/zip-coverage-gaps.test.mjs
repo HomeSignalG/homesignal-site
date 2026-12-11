@@ -35,6 +35,21 @@ for (const d of [1, 8, 30, 90]) {
 const miss = H.render({ rollup: roll, as_of: 'x' }, NOW, mon([]), null, null, null);
 ok(/Coverage gaps unavailable/.test(miss), 'an unreadable gap reader is shown as unverified');
 ok(!/Coverage gaps/.test(H.render({ rollup: roll, as_of: 'x' }, NOW, mon([]))), 'older callers that pass no gaps argument are unchanged');
+
+// 2026-11-29: the all-failing tile splits persistent from new, using the reader's own counts (142 + 97 = 239 on 2026-11-28)
+const g2 = gaps(); g2.all_failing_zips = { count: 239, persistent_only: 142, includes_new_feed: 97, new_feed_streak_runs: 3, meaning: 'Mapped ZIPs whose every active feed latest read failed.', owner: 'ingestion' };
+const h2 = H.render({ rollup: roll, as_of: '2026-11-22T14:00:00Z' }, NOW, mon([]), null, null, g2);
+ok(/239/.test(h2) && /<b>142<\/b> persistent/.test(h2) && /<b>97<\/b> include a feed failing for fewer than 3 reads, which may be transient/.test(h2), 'the all-failing tile splits persistent from new feeds, and says the new part may be transient');
+ok(/3-read limit is a monitoring threshold, not an expected schedule/.test(h2), 'the tile labels the 3-read rule as a monitoring threshold, not an expected schedule');
+ok(!/persistent \(every failing feed/.test(h), 'a reader without the split (older database) shows no split line and no made-up numbers');
+// 2026-11-30: evidence times come from full-scope runs only; a single-feed run (golive, dry run) is not an ingest pass
+ok(/from public\.feed_read_outcome o where o\.scope = 'full' order by o\.attempted_at desc/.test(sql2()), 'the gap reader stamps its evidence from the latest FULL-scope run, never a single-feed run');
+ok(/'latest_outcome_at', \(select max\(o\.attempted_at\) from public\.feed_read_outcome o where o\.scope = 'full'\)/.test(rd('../docs/feed-read-health.sql')), 'the feed inventory summary stamps its newest outcome from full-scope runs only');
+ok(!/'latest_outcome_at', max\(last_attempt_at\)/.test(rd('../docs/feed-read-health.sql')), 'the inventory summary no longer reads the newest per-feed row of any scope');
+ok(!/12,?746/.test(rd('../lib/acq-zip-feed-health.js') + rd('../acquisition.html')), 'no Tab 2 text hard-codes the ZIP total; the tile reads registry_zips from the reader');
+ok(/new_failing_feeds = 0/.test(sql2()) && /consecutive_errors, 0\) < 3/.test(sql2()), 'SQL: new means a streak under 3 runs; persistent_only counts ZIPs with no new failing feed');
+ok(/_hs_zip_feed_map_v2\(\);\n  return res/.test(sql2()) && /select zip, active_feeds, failing_feeds from public\._hs_zip_feed_map_v2\(\)/.test(sql2()), 'SQL: one definition of the ZIP feed map; the old name reads v2');
+function sql2() { return rd('../docs/zip-coverage-gaps.sql'); }
 // SQL: the listing window keeps unconfirmed findings, and the gap kinds are closed
 const sql = rd('../docs/zip-coverage-gaps.sql');
 ok(/resolution_basis = 'AGED_OUT_UNCONFIRMED'\) f/.test(sql) && /interval '7 days' or resolution_basis/.test(sql), 'monitor SQL lists unconfirmed findings regardless of age');

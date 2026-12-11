@@ -47,6 +47,8 @@ nav.tabs button.active{background:var(--accent);color:#fff;border-color:var(--ac
 .winbtn:hover{color:var(--ink)}
 main{padding-block:20px}  /* width and gutters: .hs-container (layout.css) */
 .tab{display:none}.tab.active{display:block}
+/* Tab 2: reserved space per card so a late read cannot move the cards under it (content longer than the reserve still grows downward, never reorders). */
+#zch-host{min-height:260px}#szh-host{min-height:220px}#zfh-host{min-height:260px}#feed-inv-slot{min-height:140px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin:8px 0 18px}
 .tile{background:var(--panel);border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:13px 14px;box-shadow:var(--shadow-sm)}
 .tile.s-real{border-left-color:var(--real)}.tile.s-persist{border-left-color:var(--persist)}
@@ -215,7 +217,15 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
   <nav class="tabs"><button class="active" data-tab="exec">1 · Executive Summary</button><button data-tab="feed">2 · Feed Intelligence</button><button data-tab="projects">3 · Project Pipeline</button><button data-tab="outreach">4 · Outreach Tracker</button><button data-tab="engagement">5 · Engagement Tracker</button><button data-tab="website">6 · Website Behavior</button><button data-tab="tags">7 · Tag Intelligence</button><button data-tab="alertperf">8 · Alert Performance</button><button data-tab="homeowners">9 · Homeowner Intelligence</button><button data-tab="acquisition">10 · Acquisition Metrics</button><button data-tab="videoproducer">11 · Video Producer</button><button data-tab="bluesky">12 · Bluesky Posts</button><button data-tab="premium">13 · Premium Waitlist</button><button data-tab="arearequests">14 · Area requests</button><button data-tab="saleshandy">15 · Saleshandy</button><button data-tab="youtubevideos">16 · YouTube Videos</button><button data-tab="impactstories">17 · Impact Stories</button><button data-tab="dossiers">18 · Development Dossiers</button><button data-tab="claimcheck">19 · Claim Check</button><button data-tab="weeklyreport">20 · Weekly Report</button></nav>
   <main class="hs-container">
     <div class="tab active" id="tab-exec"></div>
-    <div class="tab" id="tab-feed"></div>
+    <div class="tab" id="tab-feed">
+      <!-- Tab 2 card order is fixed here, not by script timing: Chip population, Subscriber ZIP Health, ZIP-feed roll-up, Feed Inventory, then the snapshot.
+           Each slot has reserved space, and the scripts fill the slot that is already there (they never insert a card). -->
+      <div id="zch-host" class="zch tab2-slot" data-slot="chip-population"><h3>Chip population</h3><p class="muted">Loading…</p></div>
+      <div id="szh-host" class="szh tab2-slot" data-slot="subscriber-zip-health"><h3>Subscriber ZIP Health</h3><p class="muted">Loading…</p></div>
+      <div id="zfh-host" class="zfh tab2-slot" data-slot="zip-feed-rollup"><h3>ZIP pages and feeds</h3><p class="muted">Loading…</p></div>
+      <div id="feed-inv-slot" class="tab2-slot" data-slot="feed-inventory"></div>
+      <div id="feed-snapshot"></div>
+    </div>
     <div class="tab" id="tab-projects"></div>
     <div class="tab" id="tab-outreach"></div>
     <div class="tab" id="tab-engagement"></div>
@@ -293,8 +303,8 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
      HS.resolveMarker so the dashboard and the map can never disagree about what a Data
      center is (lib/maps-social-theme.js). Both are self-contained helper IIFEs — they
      define functions on window.HS and touch no DOM at load. -->
-<script src="lib/project-type.js?v=852af398"></script>
-<script src="lib/map.js?v=75f7739e"></script>
+<script src="lib/project-type.js?v=3d3751bf"></script>
+<script src="lib/map.js?v=2f715e9d"></script>
 <script src="lib/maps-social-theme.js?v=0d9ae778"></script>
 <!-- WHICH MAP IMAGE BELONGS TO WHICH DRAFT. The same module scripts/maps-social-image.mjs
      loads, so the capture job and this approval gate cannot disagree about whether the
@@ -306,15 +316,22 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
      serialize; it touches no post, no queue state and no approval. -->
 <script src="lib/maps-dc-zip-order.js?v=1"></script>
 <script src="lib/acq-saleshandy.js?v=eca3a26c"></script>
-<script src="lib/acq-subscriber-zip-health.js?v=8f3185cb"></script>
-<script src="lib/acq-zip-feed-health.js?v=7ec251e4"></script>
+<script src="lib/acq-subscriber-zip-health.js?v=a4b694df"></script>
+<script src="lib/acq-zip-feed-health.js?v=09e4a10c"></script>
+<script src="lib/acq-tab2-load.js?v=2870b57f"></script>
+<!-- Tab 2 chip population: reuses Map 1's own admission door and resolver (never a second classifier), so these load exactly as development-map.html loads them. -->
+<script src="lib/data.js?v=a09f47cd"></script>
+<script src="lib/residential-qualify.js?v=e929b792"></script>
+<script src="lib/n5-radius.js?v=4f9e7a28"></script>
+<script src="lib/zip-authoritative.js?v=20261029a"></script>
+<script src="lib/acq-zip-chip-health.js?v=71690816"></script>
 <script src="lib/acq-youtube-videos.js?v=93a936a9"></script>
 <script src="lib/acq-video-suggest.js?v=b1284c80"></script>
 <script src="lib/acq-video-endings.js?v=6e124c92"></script>
 <script src="lib/acq-bluesky-videos.js?v=574d20af"></script>
 <script src="lib/acq-bluesky-schedule.js?v=d543ca4c"></script>
 <!-- Tab 12 queue order: subscriber ZIPs first, then drafts to review, approved last. A view only. -->
-<script src="lib/acq-bluesky-queue-order.js?v=3dd966ed"></script>
+<script src="lib/acq-bluesky-queue-order.js?v=54633d36"></script>
 <script src="lib/acq-engagement.js?v=d81c8179"></script>
 <script src="lib/acq-youtube.js?v=44fa15cc"></script>
 <script src="lib/creator-script.js?v=4cae37b2"></script>
@@ -572,6 +589,8 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
       if(id==='dossiers') return;
       if(id==='claimcheck') return;
       if(id==='weeklyreport') return;
+      // Tab 2: the cards live in the page, so the snapshot goes into its own slot below them.
+      if(id==='feed' && $('feed-snapshot')) el=$('feed-snapshot');
       el.innerHTML=tabs[id];
     });
     var vpEl=$('tab-videoproducer');
@@ -591,13 +610,25 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
     if(window.HS && window.HS.acqEngagement) window.HS.acqEngagement.mount(window.hsClient, $('tab-engagement'), p.meta && p.meta.snapshot);
     if(window.HS && window.HS.acqYouTube) window.HS.acqYouTube.mount(window.hsClient, $('tab-engagement'));
     wireLive();
-    wireFeedInventory();
-    // Tab 2: subscriber ZIP health sits first, above the feed inventory (live, gated read; never part of the snapshot).
-    if(window.HS && window.HS.acqSubscriberZipHealth) window.HS.acqSubscriberZipHealth.mount(window.hsClient, $('tab-feed'));
-    // Tab 2: every ZIP page and feed, in counts, directly below the subscriber section (separate fact, separate section).
-    if(window.HS && window.HS.acqZipFeedHealth) window.HS.acqZipFeedHealth.mount(window.hsClient, $('tab-feed'));
+    buildFeedInvCard();
+    // Tab 2 heavy reads run ONE AFTER ANOTHER, subscriber ZIP health first: four of them at once (subscriber ZIP health,
+    // feed inventory summary, feed inventory live, ZIP behavior) took 8+ s together and the database cancelled every one (2026-12-05).
+    // The modules only mount; each owns its own markup slot, so the order here never moves a card.
+    var tab2Client=window.hsClient, H=window.HS||{};
+    var tab2Steps=[
+      {name:'hs_subscriber_zip_health', start:function(){
+        // Subscriber ZIP Health and Chip population share this ONE read (lib/acq-subscriber-zip-health.js).
+        if(H.acqSubscriberZipHealth) H.acqSubscriberZipHealth.mount(tab2Client, $('tab-feed'));
+        if(H.acqZipChipHealth) H.acqZipChipHealth.mount(tab2Client, $('tab-feed'));
+        return H.subscriberZipHealthRead ? Promise.resolve(H.subscriberZipHealthRead(tab2Client)) : null;
+      }},
+      {name:'hs_feed_inventory_summary', start:function(){ return H.acqZipFeedHealth ? H.acqZipFeedHealth.mount(tab2Client, $('tab-feed')) : null; }},
+      {name:'hs_feed_inventory_live', start:function(){ return refreshFeedInv(); }},
+      {name:'hs_zip_behavior', start:function(){ return wireZipBehavior(); }}
+    ];
+    if(H.acqTab2Load) H.acqTab2Load.run(tab2Steps);
+    else tab2Steps.forEach(function(st){ try{ st.start(); }catch(e){} });
     wireAcqLive();
-    wireZipBehavior();
     wireAcqMetrics();
     wireChannelReport();
     wireBluesky();
@@ -829,6 +860,18 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
   // ---- LIVE behavior-per-ZIP (gated RPC hs_zip_behavior). Pages are built by
   //      ZIP, so this rolls website activity up to the ZIP the visitor viewed —
   //      sessions, events and signup intents, flagged covered vs. expansion. ----
+  // The stored answer (docs/zip-behavior-snapshot-tab2.sql) says when it was made and whether its refresh is failing or stopped.
+  function zipBehaviorStamp(z){
+    z=z||{}; var out='', at=z.snapshot_as_of?esc(String(z.snapshot_as_of).slice(0,16).replace('T',' '))+' UTC':'';
+    if(z.snapshot_as_of) out+='<div class="tile-note" id="zip-behavior-asof">As of '+at+' · refreshed about every 15 minutes</div>';
+    else if(z.snapshot_source==='live') out+='<div class="tile-note" id="zip-behavior-asof">Computed just now (no stored result yet).</div>';
+    if(z.snapshot_stale) out+='<div class="tile-note" id="zip-behavior-stale"><span class="t-persist">Out of date</span> — the refresh has stopped, so these numbers are about '+Math.round((z.snapshot_age_seconds||0)/60)+' minutes old.</div>';
+    if(z.snapshot_error){
+      var eat=z.snapshot_error_at?' ('+esc(String(z.snapshot_error_at).slice(0,16).replace('T',' '))+' UTC)':'';
+      out+='<div class="tile-note" id="zip-behavior-error"><span class="t-persist">The latest refresh failed</span>'+eat+': '+esc(String(z.snapshot_error).slice(0,200))+(z.snapshot_source==='stored'?' Showing the last good result.':'')+'</div>';
+    }
+    return out;
+  }
   function zipBehaviorCard(z){
     z=z||{};
     var list=(z.by_zip||[]);
@@ -845,8 +888,9 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
     }).join('');
     var tagged=(z.zip_tagged_events||0), total=(z.total_events||0);
     var pct=total?Math.round(1000*tagged/total)/10:0;
-    return '<div class="card"><h3>Behavior by ZIP <span class="tile-tag t-real" style="margin-left:6px">live</span></h3>'+
+    return '<div class="card"><h3>Behavior by ZIP <span class="tile-tag t-real" style="margin-left:6px">'+(z.snapshot_source==='stored'?'stored':'live')+'</span></h3>'+
       '<p class="sub">Website activity rolled up to the ZIP each visitor viewed (pages are built by ZIP). Uncovered ZIPs with real traffic are the sharpest expansion signals.</p>'+
+      zipBehaviorStamp(z)+
       '<div class="grid" style="margin-bottom:14px">'+
         liveTile('ZIPs with activity', z.distinct_zips||0, (z.covered_zips||0)+' covered by a feed set')+
         liveTile('ZIP-tagged events', tagged, pct+'% of '+total+' total events')+
@@ -857,17 +901,22 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
         :'<div class="muted">No ZIP-tagged activity yet. New visits are tagged from the page ZIP; historical rows are matched from the URL.</div>')+
     '</div>';
   }
+  function putZipBehavior(host, html){
+    var box=document.getElementById('zip-behavior-wrap');
+    if(!box){ box=document.createElement('div'); box.id='zip-behavior-wrap'; host.insertBefore(box, host.firstChild); }
+    box.innerHTML=html;
+  }
+  function zipBehaviorFailureCard(msg){
+    return '<div class="card"><h3>Behavior by ZIP</h3><div class="tile-note" id="zip-behavior-error"><span class="t-persist">Could not be read just now</span>'+
+      (msg?' ('+esc(String(msg).slice(0,160))+')':'')+'. Reload the dashboard to try again.</div></div>';
+  }
   async function wireZipBehavior(){
     var host=$('tab-website'); if(!host) return;
     try{
       var r=await window.hsClient.rpc('hs_zip_behavior');
-      if(r.error || !r.data) return;
-      if(!document.getElementById('zip-behavior-wrap')){
-        var box=document.createElement('div'); box.id='zip-behavior-wrap';
-        box.innerHTML=zipBehaviorCard(r.data);
-        host.insertBefore(box, host.firstChild);
-      }
-    }catch(e){}
+      if(r.error || !r.data){ putZipBehavior(host, zipBehaviorFailureCard(r.error && r.error.message)); return; }
+      putZipBehavior(host, zipBehaviorCard(r.data));
+    }catch(e){ putZipBehavior(host, zipBehaviorFailureCard(e && e.message)); }
   }
 
   // ---- LIVE Acquisition Metrics (gated RPC hs_acquisition_metrics). Leads the
@@ -2315,7 +2364,6 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
 
   // ---- LIVE Feed Inventory panel (reads public.feed_inventory_live directly
   //      via the anon key under RLS; auto-refreshes every 60s). No local data. ----
-  var feedTimer=null;
   function gradeBreakdown(gb){
     if(!gb || typeof gb!=='object') return '<span class="muted">—</span>';
     var order=[['BEST','t-real'],['MEDIUM','t-real'],['LOW','t-persist'],['REJECT','t-pending'],['ungraded','t-pending']];
@@ -2343,28 +2391,41 @@ width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink
     }).join('');
     var st=document.getElementById('feed-inv-stamp'); if(st) st.textContent='updated '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   }
-  async function refreshFeedInv(){
-    try{
-      var r=await window.hsClient.rpc('hs_feed_inventory_live');   // founder-gated (dashboard_admins); the view itself is not readable by signed-in users
-      if(r.error) return;                 // leave prior content; empty cells mean no live items, not an error
-      renderFeedInv(r.data||[]);
-    }catch(e){}
+  // One poller for the card: it pauses itself on a failed read and says so on the card (lib/acq-tab2-load.js).
+  var feedPoll=null;
+  function feedPoller(){
+    if(feedPoll) return feedPoll;
+    feedPoll=window.HS.acqTab2Load.feedPoller({
+      read: function(){ return window.hsClient.rpc('hs_feed_inventory_live'); },   // founder-gated (dashboard_admins); the view itself is not readable by signed-in users
+      render: renderFeedInv,
+      note: function(state){
+        var n=document.getElementById('feed-inv-note'); if(!n) return;
+        var html=window.HS.acqTab2Load.feedNote(state);
+        n.innerHTML=html; n.style.display=html?'block':'none';
+        var st=document.getElementById('feed-inv-stamp');
+        if(st && html) st.textContent='not updating';
+        if(html){ var tb=document.querySelector('#feed-inv-tbl tbody'); if(tb && !state.lastGoodAt) tb.innerHTML='<tr><td colspan="8" class="muted">Could not load.</td></tr>'; }
+      }
+    });
+    return feedPoll;
   }
-  function wireFeedInventory(){
+  function refreshFeedInv(){ return feedPoller().start(); }
+  // Builds the card only. The read starts later, in the Tab 2 load order (see render()).
+  function buildFeedInvCard(){
     var host=$('tab-feed'); if(!host) return;
     if(!document.getElementById('feed-inv-card')){
       var card=document.createElement('div'); card.className='card'; card.id='feed-inv-card';
       card.innerHTML='<h3>Feed Inventory <span class="tile-tag t-real" style="margin-left:6px">live</span> '+
         '<span id="feed-inv-stamp" class="muted" style="font-size:11px;font-weight:400;margin-left:8px"></span></h3>'+
-        '<p class="sub">Live from <code>feed_inventory_live</code> — one row per feed, auto-refreshing every 60s. An empty cell means no live items yet.</p>'+
+        '<p class="sub">Live from <code>feed_inventory_live</code> — one row per feed, refreshing every 60s while it can be read; it pauses and says so when a read fails. An empty cell means no live items yet.</p>'+
+        '<div id="feed-inv-note" role="status" style="display:none;margin:0 0 12px;padding:8px 10px;border-left:3px solid var(--persist);background:rgba(196,122,26,.10);font-size:12.5px"></div>'+
         '<div style="overflow-x:auto"><table class="tbl" id="feed-inv-tbl">'+
         '<thead><tr><th>Tile</th><th>Topic</th><th>Sources</th><th>URL</th><th>Grade policy</th><th>Last published</th><th style="text-align:right">Items</th><th>Grade breakdown</th></tr></thead>'+
         '<tbody><tr><td colspan="8" class="muted">Loading…</td></tr></tbody></table></div>';
-      host.insertBefore(card, host.firstChild);
+      card.addEventListener('click', function(e){ if(e.target && e.target.id==='feed-inv-retry'){ e.target.disabled=true; e.target.textContent='Retrying…'; refreshFeedInv(); } });
+      var slot=document.getElementById('feed-inv-slot');
+      if(slot) slot.appendChild(card); else host.insertBefore(card, host.firstChild);
     }
-    refreshFeedInv();
-    if(feedTimer) clearInterval(feedTimer);
-    feedTimer=setInterval(refreshFeedInv, 60000);
   }
 
   // ---- live overlays fetched separately from the static snapshot ----

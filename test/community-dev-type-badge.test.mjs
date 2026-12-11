@@ -55,7 +55,7 @@ const i1 = RT.indexOf("}).join('')", i0);
 ok(i0 > 0 && i1 > i0, '0e the Development & Growth card template is found in lib/community-page.js');
 const cardBody = RT.slice(i0 + CARD_START.length, i1);
 HS.barColor = () => '#999';
-HS.tpl = { recordHref: (r) => String((r && r.source_ref) || ''), linkNote: () => '', browsingStatusLabel: (p) => String(p.status || ''), devImpactBlock: () => '<div class="impact">IMPACT</div>' };
+HS.tpl = { recordHref: (r) => String((r && r.source_ref) || ''), linkNote: () => '', browsingStatusLabel: (p) => String(p.status || ''), lastUpdatedLine: () => '', devImpactBlock: () => '<div class="impact">IMPACT</div>' };
 const renderCard = new Function('HS', 'p', cardBody);
 const card = (row) => renderCard(HS, normProject(row));
 const REG = HS.CATEGORY_REGISTRY;
@@ -75,6 +75,10 @@ const ROWS = [
   [{ name: 'Pennhurst', type: 'Commercial', type_raw: 'Commercial', status: 'Proposed' }, 'commercial'],
   [{ name: 'Spring City Road over Stony Run Bridge Replacement', type: 'Utility', type_raw: 'Bridge Replacement', status: 'Approved' }, 'infrastructure'],
   [{ name: 'Lot 4 plan', type: 'Development', status: 'Proposed' }, 'other'],
+  [{ name: 'Channel improvements', type: 'Water & drainage', status: 'Approved' }, 'water'],
+  [{ name: 'Substation upgrade', type: 'Energy & utilities', status: 'Approved' }, 'energy'],
+  [{ name: 'Fuels treatment', type: 'Forest management', status: 'Operating' }, 'forest'],
+  [{ name: 'Section 404 notice', type: 'Wetlands & waters', status: 'Proposed' }, 'wetlands'],
 ];
 for (const [row, key] of ROWS) {
   const html = card(row);

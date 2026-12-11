@@ -5,6 +5,11 @@
       "decision": "Rejected: Denton County's own permit layer stalled at 2023-06-09 on both server copies; no replacement exists.",
       "evidence": "CLAUDE.md, TEXAS DEV-COVERAGE PASS (2026-07-27); homesignal-site docs/source-registry.md",
       "decided": "2026-07-27"
+    },
+    "spokane-county-building-planning-permits": {
+      "decision": "Retired: the Avista-hosted ArcGIS layer (org WlYQgAChrqj0tuQi) was published by the utility's org, not by Spokane County, and was last edited 2025-05-22 (on 2026-10-20 a filter Issued_Date >= 2025-10-20 returned 0 records, control >= 2025-01-01 returned 2,457). Replaced by the county's own daily permit spreadsheet, registry id spokane-county-permits-xls (HomeSignal founder ruling 2026-12-05).",
+      "evidence": "CLAUDE.md, WASHINGTON PRE-LAUNCH (2026-10-20); jurisdiction-registry.json spokane-county-building-planning-permits _receipts (2026-10-20 filter test, pg_net 9370-9373); docs/spokane-county-permit-types-2026-12-04.md; ArcGIS item 3fcb39ac614d41af9fd22b87af8ff245 (owner GISspokane, CC BY)",
+      "decided": "2026-12-05"
     }
   }
 }

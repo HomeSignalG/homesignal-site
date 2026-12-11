@@ -39,7 +39,7 @@ const read = (f) => readFileSync(join(root, f), 'utf8');
     && M.publisherOf('wa-ecology-sepa-register').agency.startsWith('Washington State Department of Ecology'), '1e the registry agency names agree with the publishers\' own dataset attribution');
   // a credit line stays what it is: only a source whose publisher REQUIRES one carries it (source-attribution.json; Boulder County's open data terms require attribution)
   const credits = JSON.parse(read('supabase/functions/_shared/source-attribution.json')).attribution;
-  ok(Object.keys(credits).sort().join() === 'boulder-county-accela-applications,nyc-dob-permit-issuance,nyc-dobnow-approved-permits,seattle-building-permits', '1f no credit line was invented: the agency name rides in its own field');
+  ok(['boulder-county-accela-applications', 'nyc-dob-permit-issuance', 'nyc-dobnow-approved-permits', 'seattle-building-permits', 'spokane-county-permits-xls'].every((k) => k in credits) && Object.keys(credits).every((k) => /^[a-z0-9][a-z0-9-]*$/.test(k)), '1f no credit line was invented: the agency name rides in its own field (the five original publisher-required credits stay; later ones each carry a recorded requirement, checked by test/no-source-allowlist.test.mjs 5d)');
 }
 
 // ---- 2. the record number, and a shortened title ------------------------------------------------------------------------------------------------

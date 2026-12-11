@@ -49,9 +49,9 @@ for (const e of ENTRIES) {
   const id = e.registry_id;
   ok(e.service_url === BASE + LAYER_OF[id], `${id}: service_url is DOT_STIP_Approved layer ${LAYER_OF[id]}`);
   ok(e.coverage.length === 1 && e.coverage[0].state === 'SD' && !e.coverage[0].county, `${id}: coverage exactly [{state: SD}]`);
-  ok(e.status_const === 'Programmed' && e.status_to_bucket.proposed[0] === 'Programmed'
-      && e.status_to_bucket.approved.length === 0 && e.status_to_bucket.operating.length === 0,
-    `${id}: STIP shape — Programmed → proposed only`);
+  ok(e.status_const === 'Programmed' && e.status_to_bucket.approved[0] === 'Programmed'
+      && e.status_to_bucket.proposed.length === 0 && e.status_to_bucket.operating.length === 0,
+    `${id}: STIP shape — Programmed → approved only (founder 2026-12-10, governance 0af)`);
   ok(e.use_type_const === 'Utility' && !('type_map' in e),
     `${id}: use_type_const Utility (ImproveDesc is free-text prose — the Douglas-NV class)`);
   ok(!('file_date' in e.column_map) && !('recency_days' in e),
@@ -108,8 +108,8 @@ function stubFetch(calls, fixture) {
     'L2: every polyline pinned from its OWN geometry (featurePoint midpoint)');
   ok(sites.every((s) => s.lat > 42.4 && s.lat < 46 && s.lng > -104.1 && s.lng < -96.4),
     'L2: pins land inside South Dakota');
-  ok(sites.every((s) => s.bucket === 'proposed' && s.use_type === 'Utility' && s.file_date == null),
-    'L2: proposed bucket, Utility, no fabricated file_date');
+  ok(sites.every((s) => s.bucket === 'approved' && s.use_type === 'Utility' && s.file_date == null),
+    'L2: approved bucket, Utility, no fabricated file_date');
   ok(sites.some((s) => s.title.includes('US18') && s.title.includes('Grading, Interim Surfacing')),
     'L2: titles join LocDesc + ImproveDesc');
   ok(sites.every((s) => s.record_url === entry.dataset_url && s.case_number),

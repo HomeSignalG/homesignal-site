@@ -200,6 +200,14 @@
    "agency": "City of Casa Grande",
    "dataset": "rogue.casagrandeaz.gov, service Planning/Active_Development_Sites"
   },
+  "centennial-active-development-permits": {
+   "agency": "City of Centennial, Colorado",
+   "dataset": "maps.centennialco.gov, service Active_Development_Permits"
+  },
+  "centennial-active-development-plans": {
+   "agency": "City of Centennial, Colorado",
+   "dataset": "maps.centennialco.gov, service ActiveDevelopment_Plans"
+  },
   "centre-county-pa-building-permits": {
    "agency": "Centre County, Pennsylvania",
    "dataset": "gissites4.centrecountypa.gov, service Building_Permits"
@@ -247,7 +255,7 @@
   },
   "clark-county-active-dev-permits": {
    "agency": "Clark County",
-   "dataset": "gis.clark.wa.gov, service DevelopmentPermits/ActiveDevelopmentPermits"
+   "dataset": "gis.clark.wa.gov, service DevelopmentPermits/ProposedDevelopments_PublicView"
   },
   "clark-county-active-projects": {
    "agency": "Clark County, Nevada — Public Works",
@@ -273,6 +281,23 @@
   "coconino-county-permits": {
    "agency": "Coconino County, Arizona",
    "dataset": "services1.arcgis.com, service County_Permits"
+  },
+  "colorado-cor4-construction-stormwater": {
+   "agency": "U.S. EPA ECHO, ICIS-NPDES: Colorado construction stormwater certificates (permit COR400000)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
+  "colorado-dwr-well-permits": {
+   "agency": "Colorado Division of Water Resources (well permits)",
+   "dataset": "data.colorado.gov, dataset wumm-7awb",
+   "date_label": "Well permit issued"
+  },
+  "colorado-ecmc-approved-permits": {
+   "agency": "Colorado Energy & Carbon Management Commission (ECMC), approved oil and gas well permits (daily shapefile download converted to CSV)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
+  "colorado-ecmc-pending-permits": {
+   "agency": "Colorado Energy & Carbon Management Commission (ECMC), oil and gas well permit applications not yet approved (daily shapefile download converted to CSV)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
   },
   "colorado-springs-planning-applications": {
    "agency": "City of Colorado Springs",
@@ -343,6 +368,10 @@
   "denton-county-dev-permits": {
    "agency": "Denton County",
    "dataset": "gis.dentoncounty.gov, service DEV_Permits"
+  },
+  "denver-capital-projects": {
+   "agency": "City and County of Denver (capital projects)",
+   "dataset": "services1.arcgis.com, service Denver_Capital_Funding_Projects"
   },
   "denver-commercial-construction-permits": {
    "agency": "City and County of Denver",
@@ -453,6 +482,19 @@
    "agency": "City of Hartford",
    "dataset": "utility.arcgis.com, service HartfordOpenDataTables"
   },
+  "hawaii-county-building-permits-extract": {
+   "agency": "County of Hawaiʻi Department of Public Works — Building Division (monthly Building Permits Extract)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
+  "hawaii-county-final-subdivisions": {
+   "agency": "County of Hawaiʻi Planning Department — Final Subdivisions",
+   "dataset": "services1.arcgis.com, service Final_Subdivisions",
+   "status_const": "Final Subdivision Approved"
+  },
+  "hawaii-county-special-permits": {
+   "agency": "County of Hawaiʻi Planning Department — Special Permits",
+   "dataset": "services1.arcgis.com, service Special_Permits"
+  },
   "hdot-active-design-projects": {
    "agency": "Hawaii Department of Transportation (HDOT) — Active Design Projects",
    "dataset": "services.arcgis.com, service HDOT_Active_Design_Projects_Layer_view"
@@ -511,13 +553,11 @@
   },
   "itd-itip-projects": {
    "agency": "Idaho Transportation Department (ITD) — Idaho Transportation Investment Program (ITIP), FY2027–2033",
-   "dataset": "services1.arcgis.com, service ITIP_2025",
-   "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027–2033)"
+   "dataset": "services1.arcgis.com, service ITIP_2025"
   },
   "itd-itip-projects-lines": {
    "agency": "Idaho Transportation Department (ITD) — Idaho Transportation Investment Program (ITIP), FY2027–2033",
-   "dataset": "services1.arcgis.com, service ITIP_2025",
-   "status_const": "Programmed in the Idaho Transportation Investment Program (FY2027–2033)"
+   "dataset": "services1.arcgis.com, service ITIP_2025"
   },
   "jackson-county-or-building-permits": {
    "agency": "Jackson County, Oregon",
@@ -526,6 +566,10 @@
   "jackson-county-or-land-use-permits": {
    "agency": "Jackson County, Oregon",
    "dataset": "jcportal.jacksoncountyor.gov, service Property/Permits_LandUse"
+  },
+  "jefferson-county-co-planning-zoning-permits": {
+   "agency": "Jefferson County, Colorado Planning and Zoning (unincorporated areas only; not municipal)",
+   "dataset": "gisportal.jeffco.us, service PZ_Dashboard_Permits_V7"
   },
   "johns-creek-building-permits": {
    "agency": "City of Johns Creek, Georgia",
@@ -635,6 +679,10 @@
    "agency": "City of Mesa",
    "dataset": "data.mesaaz.gov, dataset dzpk-hxfb"
   },
+  "mhfd-projects": {
+   "agency": "Mile High Flood District (special district, Denver metro)",
+   "dataset": "gis.mhfd.org, service MHFD/Projects"
+  },
   "miami-building-permits": {
    "agency": "City of Miami",
    "dataset": "services1.arcgis.com, service Building_Permits_Since_2014"
@@ -700,13 +748,11 @@
   },
   "ncdot-stip-projects-lines": {
    "agency": "North Carolina Department of Transportation (NCDOT) — 2026-2035 State Transportation Improvement Program (STIP)",
-   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP",
-   "status_const": "Programmed in the NCDOT 2026-2035 State Transportation Improvement Program"
+   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP"
   },
   "ncdot-stip-projects-points": {
    "agency": "North Carolina Department of Transportation (NCDOT) — 2026-2035 State Transportation Improvement Program (STIP)",
-   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP",
-   "status_const": "Programmed in the NCDOT 2026-2035 State Transportation Improvement Program"
+   "dataset": "gis11.services.ncdot.gov, service NCDOT_STIP"
   },
   "nddot-special-road-fund-projects": {
    "agency": "North Dakota Department of Transportation (NDDOT)",
@@ -740,9 +786,14 @@
    "agency": "New Hampshire Department of Transportation",
    "dataset": "maps.dot.nh.gov, service Projects/NHDOT_PROJECT_PROPOSALS_BY_TYPE"
   },
+  "nj-dca-construction-permits": {
+   "agency": "New Jersey Department of Community Affairs — Construction Permit Data",
+   "dataset": "data.nj.gov",
+   "date_label": "Permit issue date in the DCA permit ledger"
+  },
   "nj-stip-projects": {
    "agency": "New Jersey Department of Transportation",
-   "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations",
+   "dataset": "services.arcgis.com, service Statewide_Transportation_Improvement_Program_STIP_Project_Locations__FY_24_33__",
    "status_const": "Programmed"
   },
   "nvdot-project-boundaries": {
@@ -789,12 +840,12 @@
   "oregon-dot-stip-projects": {
    "agency": "Oregon Department of Transportation (ODOT)",
    "dataset": "gis.odot.state.or.us, service facs_stip/data_catalog",
-   "status_const": "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)"
+   "status_const": "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)"
   },
   "oregon-dot-stip-projects-lines": {
    "agency": "Oregon Department of Transportation (ODOT)",
    "dataset": "gis.odot.state.or.us, service facs_stip/data_catalog",
-   "status_const": "Programmed in the ODOT 2024-2027 Statewide Transportation Improvement Program (STIP)"
+   "status_const": "Programmed in the ODOT 2027-2030 Statewide Transportation Improvement Program (STIP)"
   },
   "overland-park-building-permits": {
    "agency": "City of Overland Park, Kansas",
@@ -832,6 +883,14 @@
   "portland-building-permits": {
    "agency": "City of Portland",
    "dataset": "www.portlandmaps.com, service COP_OpenData_PlanningDevelopment"
+  },
+  "portland-commercial-construction-permits": {
+   "agency": "City of Portland",
+   "dataset": "www.portlandmaps.com, service Public/BDS_Permit_Commercial_Construction"
+  },
+  "portland-commercial-demolition-permits": {
+   "agency": "City of Portland",
+   "dataset": "www.portlandmaps.com, service Public/BDS_Permit_Commercial_Demo"
   },
   "portland-neighborhood-contact-applications": {
    "agency": "City of Portland",
@@ -974,6 +1033,10 @@
    "agency": "Spokane County, Washington",
    "dataset": "services3.arcgis.com, service Spokane_County_Building_and_Planning_Permits"
   },
+  "spokane-county-permits-xls": {
+   "agency": "Spokane County, Washington (Building and Planning Permits spreadsheet, CC BY)",
+   "dataset": "qwnnmljucajnexpxdgxr.supabase.co"
+  },
   "stamford-major-developments": {
    "agency": "City of Stamford",
    "dataset": "services3.arcgis.com, service Stamford_Developments"
@@ -1021,6 +1084,10 @@
    "dataset": "www.tillamookcounty.gov",
    "date_label": "Date of Notice on the county's case page"
   },
+  "timnath-development-applications": {
+   "agency": "Town of Timnath, Colorado",
+   "dataset": "services8.arcgis.com, service Development_Applications_Status_Public"
+  },
   "topeka-building-permits": {
    "agency": "City of Topeka, Kansas",
    "dataset": "maps.topeka.gov, service CityworksViews/BuildingPermits"
@@ -1046,6 +1113,18 @@
    "agency": "Utah Department of Transportation",
    "dataset": "services.arcgis.com, service All_Projects",
    "date_basis": "record_created"
+  },
+  "usfs-hazardous-fuels-co": {
+   "agency": "USDA Forest Service (FACTS) hazardous fuel treatments, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_HazardousFuelsTreatments_01"
+  },
+  "usfs-silviculture-tsi-co": {
+   "agency": "USDA Forest Service (FACTS) silviculture timber stand improvement, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_SilvicultureTimberstandImprovement_01"
+  },
+  "usfs-timber-harvest-co": {
+   "agency": "USDA Forest Service (FACTS) timber harvest, Colorado",
+   "dataset": "apps.fs.usda.gov, service EDW/EDW_TimberHarvest_01"
   },
   "vdot-syip-approved-projects": {
    "agency": "Virginia Department of Transportation (VDOT) — Six-Year Improvement Program (SYIP), approved projects",

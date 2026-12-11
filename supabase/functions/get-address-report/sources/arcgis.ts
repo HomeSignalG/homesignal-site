@@ -24,10 +24,12 @@
 // geometry {x:lng,y:lat} is flattened into __lng/__lat so the column_map reads it uniformly.
 
 import { http1Client } from "./http1.ts";
+import "../../_shared/project-type.generated.js";
 import { attemptFetch } from "./fetch-retry.ts";
 import { dropNullIsland } from "./null-island.ts";
 import { scopeField } from "./scope-text.ts";
 import { sourceDatesField } from "./source-dates.ts";
+import { sourceYearField } from "./source-year.ts";
 import { cleanApplicantTitle, isMinorRepairNoise } from "./record-hygiene.ts";
 import { centroidSquare, scopeBox, widensLegacy, type ZipBounds } from "./scope-box.ts";
 import { buildScopeReceipt, receiptVersion, type ScopeReceipt } from "./scope-receipt.ts";
@@ -95,6 +97,11 @@ export interface ArcgisRegistryEntry {
    *  "filed" | "issued" | "scheduled" | "estimated" | "decided". Absent ⇒ "filed".
    *  Declared, never inferred; it is what the page labels the date with. */
   file_date_kind?: FileDateKind;
+  /** Optional: a second date COLUMN read ONLY for a row whose `column_map.file_date` is empty. The row then carries that date
+   *  with `file_date_kind: "filed"` (never the primary's kind): it says when the request was made, not when it was issued.
+   *  Absent ⇒ unchanged. A row with both columns empty keeps no date. Pair with `recency_expr` so the source-side window
+   *  admits the same rows (an undated row would otherwise be dropped by the primary column alone). */
+  file_date_fallback?: string;
   /** Optional: what `column_map.file_date` IS, as the SOURCE establishes it — "filing" (the filing / application date) or "record_created" (the day the agency
    *  created the record in its own system). Absent ⇒ unstated: the legacy label stays and the mapping is a follow-up (scripts/audit-date-basis.mjs). Declared,
    *  never inferred. Read by the report engine through the generated publisher file, never by the connector. */
@@ -189,6 +196,12 @@ export interface ArcgisRegistryEntry {
    *  explains why this is not expressible as `extra_where` on a mixed-type entry.
    *  Absent ⇒ behaviour unchanged. */
   commercial_work_evidence?: CommercialWorkEvidence;
+  /** CIVIC SUBJECT (founder ruling 2026-12-04, ITEM 4; docs/maps-go-live-governance.md §0ab).
+   *  Civic is the permit's SUBJECT, not its permit class. Opt-in: a record whose own title names a
+   *  school (HS.projectType.civicSubjectName, lib/project-type.js — the one explicit keyword list) is typed
+   *  Civic/Public even when its permit class (e.g. a fire-prevention type) maps elsewhere. The
+   *  type_map is never changed. Absent => behaviour unchanged. */
+  civic_subject?: boolean;
   /** MINOR-REPAIR NOISE FILTER (additive, opt-in; sources/record-hygiene.ts). Drops a record only when
    *  its type_source value is listed in `types` AND its scope text names a routine minor repair (furnace,
    *  fire-alarm replacement, water-damage repair ...) AND states no development evidence (new
@@ -616,7 +629,11 @@ async function normalizeRow(
     (col) => readCol(row, col), soleTypeCol(entry),
   );
   if (commercialGate.downgraded) report.commercial_downgraded++;
-  const useType = commercialGate.useType;
+  // CIVIC SUBJECT (opt-in, ITEM 4): the record's own title names a school -> Civic/Public. Only
+  // the explicit keyword list in lib/project-type.js decides; nothing is inferred.
+  const civicSubject = entry.civic_subject === true
+    && (globalThis as any).HS?.projectType?.civicSubjectName?.(title) === true;
+  const useType = civicSubject ? "Civic/Public" : commercialGate.useType;
 
   // geography: source coords → point; else geocode a full address → address; else jurisdiction.
   let lat = numOrNull(readCol(row, cm.lat));
@@ -716,9 +733,15 @@ async function normalizeRow(
     record_url_precision: precision,
     ...scopeField(readCol(row, cm.scope_text), title),
     ...sourceDatesField(row, cm, readCol, isoDay),
+    ...sourceYearField(readCol(row, cm.source_year)),
     ...geoQuality,
   };
   if (row[SCOPE_ORIGIN_KEY] === SCOPE_ORIGIN_MEMBER) rec.scope_origin = SCOPE_ORIGIN_MEMBER;
+  // file_date_fallback: only where the primary date column is empty, and the date is then a "filed" date.
+  if (entry.file_date_fallback && !rec.file_date) {
+    const fb = isoDay(row[entry.file_date_fallback]);
+    if (fb) { rec.file_date = fb; rec.file_date_kind = "filed"; }
+  }
   return rec;
 }
 

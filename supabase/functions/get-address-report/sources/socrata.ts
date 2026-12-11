@@ -94,6 +94,8 @@ export interface ColumnMap {
   record_url?: ColumnRef;
   /** Optional: the publisher's own work description, emitted as `scope_text` (sources/scope-text.ts). Never part of the title. */
   scope_text?: ColumnRef;
+  /** Optional: the publisher's own programme year (e.g. FiscalYear), emitted as `source_year` (sources/source-year.ts). Not a date and not a status. */
+  source_year?: ColumnRef;
   /** Optional, all separate from `file_date` (sources/source-dates.ts): the day the agency CREATED the record, the day it last MODIFIED it (any edit),
    *  the day its STATUS last changed (map only a column that says so), and the agency's own milestone dates. None is ever read as the filing date. */
   source_created?: ColumnRef;
@@ -173,6 +175,8 @@ export interface SocrataRegistryEntry {
   /** The source's own words for what its one date means, for READERS of the record (the Development Activity Report reads it through
    *  _shared/source-publishers.generated.json). The connector does not use it: what it stores is unchanged, so no ledger event is made. */
   file_date_label?: string;
+  /** Read by PAGES only (lib/generated/source-notes.js): what kind of evidence the record is, e.g. "Proxy: …". The connector does not use it. */
+  evidence_label?: string;
   recency_days?: number;
   /** Optional VERBATIM SoQL predicate replacing the default recency comparison, for datasets
    *  whose date column is TEXT rather than a floating_timestamp. The default clause emits an
@@ -231,6 +235,8 @@ export type FileDateKind =
  *  classification is `use_type` (kept separate so the two never collide). */
 export interface NormalizedRecord {
   /** The record's other source dates (created, last modified, status updated, milestones), beside `file_date` and never in place of it (sources/source-dates.ts). */
+  /** The publisher's own programme year, as stated (sources/source-year.ts). */
+  source_year?: string;
   source_dates?: { created?: string; updated?: string; status_updated?: string; milestones?: Array<{ label: string; date: string; kind: "planned" | "actual" | "unstated" }> };
   /** Present ONLY on a record kept because the polygon widening reached it (sources/scope-members.ts). */
   scope_origin?: "polygon_member";

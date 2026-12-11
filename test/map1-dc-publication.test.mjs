@@ -100,8 +100,11 @@ const FORBIDDEN = /\b(national_dc_for_zip|national_dc_zip_members|atlas_for_zip|
 const hits = RESIDENT.filter((p) => FORBIDDEN.test(stripJs(read(p))));
 ok(hits.length === 0, 'B7 no resident file calls a radius reader, a source-specific reader or a private table', hits);
 const callers = RESIDENT.filter((p) => /HS\.MAP1_DC_RPC/.test(stripJs(read(p))));
-ok(callers.sort().join(',') === 'development-map.html,lib/data.js',
-  'B8 exactly the two known surfaces read the contract, both through HS.MAP1_DC_RPC', callers);
+// lib/acq-zip-chip-health.js (Tab 2 chip population, admin dashboard, 2026-12-03) is the third surface. It calls the SAME function through
+// HS.MAP1_DC_RPC and maps the rows with HS.map1DcSite / HS.nationalPlaneResult (lib/data.js), so it holds no second reader or source logic;
+// it needs its own call only because lib/data.js::nationalDataCenters builds its own anon client from HS_CONFIG, which the dashboard does not load.
+ok(callers.sort().join(',') === 'development-map.html,lib/acq-zip-chip-health.js,lib/data.js',
+  'B8 exactly the three known surfaces read the contract, all through HS.MAP1_DC_RPC', callers);
 
 // ── C. NO SECOND PUBLICATION CONTRACT ANYWHERE IN THE REPO ───────────────────────────────
 function walkAll(dir, out) {
