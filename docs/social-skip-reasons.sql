@@ -22,7 +22,7 @@ create table if not exists public.social_post_skip_reasons (
   constraint social_post_skip_reasons_note_len check (note is null or char_length(note) <= 2000),
   constraint social_post_skip_reasons_codes check (
     reasons <@ array['not_neighborhood_change','too_minor','wrong_project_type','duplicate',
-                     'bad_name_or_address','poor_map','already_covered','wrong_place','other']
+                     'bad_name_or_address','poor_map','already_covered','wrong_place','need_more_info','other']
   )
 );
 create index if not exists social_post_skip_reasons_post_idx on public.social_post_skip_reasons (post_id);
