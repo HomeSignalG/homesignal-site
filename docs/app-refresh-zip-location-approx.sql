@@ -1,4 +1,6 @@
--- PARKED, NOT APPLIED (2026-12-11). Carries the engine's "approximate, from parcel" label from the cached report site
+-- APPLIED 2026-12-12 (founder: "apply"), migration app_refresh_zip_location_approx_label_20261212. Live md5 f699b4ab... -> 357e432d...;
+-- pre-change body archived as public.app_refresh_zip_def_archive tag 'pre-location-approx-20261211'. First run: 97760 refreshed,
+-- 42 rows kept, 3 labelled (its 3 parcel pins), stale_removed=0. (2026-12-11 text follows.) Carries the engine's "approximate, from parcel" label from the cached report site
 -- into app_projects.provenance, so a record pinned from its own tax lot is labelled in the database, not only in the
 -- engine's response. A SPLICE of the live body (never retyped), fail-closed on its md5 and on the needle count.
 --
@@ -26,6 +28,7 @@ do $splice$
 declare
   v_expected_md5 constant text := 'f699b4abfc42fba7716ceb37fe19d0ee';
   d text; d0 text; n int;
+  keyline constant text := $k$'location_approx', case when$k$;
   needle constant text := $n$        'geo_precision',  nullif(el->>'geo_precision',''),
         'canonical_addr', nullif(el->>'canonical_addr',''),
 $n$;
@@ -49,10 +52,10 @@ begin
     raise exception 'splice refused: needle found % time(s), expected 1', n;
   end if;
   d := replace(d, needle, repl);
-  if position('APPROXIMATE-FROM-PARCEL LABEL' in d) = 0 then raise exception 'splice did not take'; end if;
   -- post-conditions: the facility insert is untouched (its geo_precision line is followed by refreshed_at, not canonical_addr)
-  if (length(d) - length(replace(d, '''location_approx''', ''))) / length('''location_approx''') <> 1 then
-    raise exception 'expected the label exactly once';
+  if (length(d) - length(replace(d, 'APPROXIMATE-FROM-PARCEL LABEL', ''))) / length('APPROXIMATE-FROM-PARCEL LABEL') <> 1
+     or (length(d) - length(replace(d, keyline, ''))) / length(keyline) <> 1 then
+    raise exception 'expected the label comment and the key line exactly once each';
   end if;
   insert into public.app_refresh_zip_def_archive (tag, md5, def) values ('pre-location-approx-20261211', md5(d0), d0);
   execute d;
