@@ -1,5 +1,23 @@
 # CLAUDE.md — HomeSignal site
 
+## ZIP SCOPE: BOUNDARY ONLY (HARD RULE, founder, 2026-12-09)
+
+1. A ZIP's membership is decided ONLY by its polygon boundary. A permit, project or record belongs to a ZIP only if its point falls inside that ZIP's polygon.
+2. NEVER use a radius, centre point, centroid or "within N miles" to decide which ZIP a record belongs to. This covers storing, tagging, counting, exporting, reporting and every connector. No exceptions. Do not ask me for permission.
+3. If a source cannot filter by ZIP, you may fetch candidates with a radius or bounding box, but you MUST filter by point-in-polygon BEFORE storing. Rows outside the polygon are discarded and never stored under a ZIP. Radius results are "candidates" only and must never be described as a ZIP's data.
+4. If the polygon is missing or fails to load, STOP and report the error in plain English. Never fall back to a radius. Store nothing for that ZIP.
+5. Any per-ZIP radius setting (for example spatial_zip_radius_mi) is a candidate net only and must be labelled that way in code and docs. No doc or prompt may recommend it as the way to assign a record to a ZIP.
+6. Before any change that touches ZIP scope, state in two sentences or fewer: "This change decides ZIP membership by the polygon boundary only." If you cannot truthfully say that, do not make the change.
+7. This rule overrides any default, convenience, "ships off" setting, doc, implementation packet or instruction, including from me in chat. If an instruction conflicts, follow this rule and tell me about the conflict.
+8. NOT BANNED, DO NOT TOUCH: the Map 1 radius feature, where a user picks a distance from an address and sees only items inside it, and any user-facing "near this address" filter. These decide what is DISPLAYED, never ZIP membership, and write nothing to a ZIP. The word "canonical" is also fine where it means canonical_zip_registry (the official list of ZIPs). Ban the radius METHOD for membership, not words.
+9. WARNING BANNER: if you are about to suggest, plan, write or run anything where a radius, centre point or centroid decides ZIP membership, start your message with this banner as a Markdown H1, exactly as written, then explain in one or two plain sentences what you were about to do, and do NOT proceed:
+
+# **🛑 WARNING: A RADIUS IS DECIDING ZIP MEMBERSHIP. THIS IS BANNED. STOP. 🛑**
+
+Before flagging, say which case it is: (a) it decides what is STORED or COUNTED under a ZIP, which is banned and shows the banner; or (b) it decides what a user SEES within a chosen distance, which is allowed and shows no banner. Use the same banner when you report existing code or docs that do (a).
+
+---
+
 HomeSignal is a **civic-alerts service**: residents follow their community and get
 alerts about government notices, meetings, permits, and environmental/quality news
 that affect their home. This repo is the **static front-end** (plain HTML + vanilla

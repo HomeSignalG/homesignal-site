@@ -105,6 +105,14 @@ export const SURFACES = {
         + 'NOTHING about what any page renders — a ZIP can be correctly present here and still '
         + 'render badly; that is verify-communities / verify-development territory.',
   },
+  'verify-zip-polygon-membership': {
+    surface: 'n/a — data only (whether stored rows sit inside the ZIP polygon they are filed under)',
+    tables: ['app_projects', 'app_zcta_boundary (RPC over geo.zcta_boundary)'],
+    capped: true,
+    note: 'CLAUDE.md, ZIP SCOPE: BOUNDARY ONLY. Reads ONLY the ZIPs it is given (default 97222 and 97202), '
+        + 'not the whole table. It says nothing about ZIPs it did not read and nothing about what any page '
+        + 'renders; it proves only that the stored rows for those ZIPs are, or are not, inside their polygon.',
+  },
   'verify-alerts-page': {
     surface: 'alerts.html',
     tables: ['app_changes', 'alerts'],
