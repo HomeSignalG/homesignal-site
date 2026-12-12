@@ -13697,3 +13697,41 @@ Deschutes County Community Development's own published building-permit export (`
   written to the shared address-text geocode cache. Measured 2026-12-11 on the 422 in-scope permits Census failed on: 361 of 364 distinct lots
   match exactly one parcel and all 361 have an interior point inside their own polygon; 384 permits have a parcel in their situs ZIP, 3 do not
   (rejected), 35 have no parcel (placeholder lots). Tests: `test/deschutes-taxlot-fallback.test.ts` (2 mutations killed).
+
+
+## COLORADO CHIP-COVERAGE SOURCES: §8 CHECKLIST (2026-12-12)
+
+The 13 Colorado sources wired for the Map 1 Type/Stage chips (#3184, #3244, #3249, #3250) had registry entries but no section here;
+section 8 step 2 asks for one. Read from `jurisdiction-registry.json` on 2026-12-12, not from memory.
+- **Coverage scope:** every entry declares `coverage: [{state, county}]`. Seven are statewide datasets (DWR, three USFS layers, COR4,
+  two ECMC files) and declare `{state: "CO"}` with no county, the statewide form the registry contract allows (UDOT, ADOT, NDOT precedent).
+- **`record_url`:** every emitted site carries one. Where a source has no per-record column or template, the connector falls back to the
+  entry's `dataset_url` (`record_url_precision: dataset`), so no site is emitted without a link.
+- **Counts bucket:** the registry has no per-entry counts key; the connector records are `development`, and the engine adds them to
+  `counts.development` (never `counts.facilities`). All 13 are `development`.
+- **`file_date_kind`** is the registry's own value, shown below. `none` means the entry maps no file date.
+
+| registry_id | platform | coverage | record_url | file_date_kind |
+|---|---|---|---|---|
+| `centennial-active-development-permits` | arcgis | CO/Arapahoe | column `Permit_Link` (record) | none |
+| `centennial-active-development-plans` | arcgis | CO/Arapahoe | column `Plan_Link` (record) | none |
+| `jefferson-county-co-planning-zoning-permits` | arcgis | CO/Jefferson | dataset page fallback (`dataset_url`) (dataset) | none |
+| `timnath-development-applications` | arcgis | CO/Larimer | column `Link` (dataset) | filed |
+| `colorado-dwr-well-permits` | socrata | CO (statewide) | dataset page fallback (`dataset_url`) (dataset) | issued |
+| `mhfd-projects` | arcgis | CO/Adams, CO/Arapahoe, CO/Boulder, CO/Broomfield, CO/Denver, CO/Douglas, CO/Jefferson | dataset page fallback (`dataset_url`) (dataset) | none |
+| `denver-capital-projects` | arcgis | CO/Denver | column `INFORMATION_LINK` (dataset) | none |
+| `usfs-timber-harvest-co` | arcgis | CO (statewide) | dataset page fallback (`dataset_url`) (dataset) | completed |
+| `usfs-silviculture-tsi-co` | arcgis | CO (statewide) | dataset page fallback (`dataset_url`) (dataset) | completed |
+| `usfs-hazardous-fuels-co` | arcgis | CO (statewide) | dataset page fallback (`dataset_url`) (dataset) | completed |
+| `colorado-cor4-construction-stormwater` | csv | CO (statewide) | dataset page fallback (`dataset_url`) (dataset) | issued |
+| `colorado-ecmc-approved-permits` | csv | CO (statewide) | template (record) | issued |
+| `colorado-ecmc-pending-permits` | csv | CO (statewide) | template (record) | filed |
+
+### Layers with no date field, read live 2026-12-12 (real-dates rule)
+Both layers were read from their own endpoints (`?f=json`), and each has no date-typed field:
+- `fort-collins-building-permits` (Building_Permits FeatureServer/0, "Current Building Permits"): no field of type `esriFieldTypeDate`;
+  `timeInfo` and `editFieldsInfo` are empty. The service has one layer and no tables.
+- `colorado-springs-planning-applications` (PlanDevTracker_PRO MapServer/0, "Planning_Applications"): fields are exactly `OBJECTID`, `SHAPE`,
+  `record_id`, `record_type`, `record_name`, `record_description`, `record_status`, `record_address`. Layer 1 ("City Limits") has
+  `created_date` and `last_edited_date`, but those describe the city boundary, not a case.
+Neither entry can map `file_date` from its publisher layer. They stay registered and served (backlog "Priority 6").
