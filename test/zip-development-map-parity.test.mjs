@@ -135,7 +135,7 @@ console.log('\n4. Both list pages read the one combiner; no page re-decides memb
   const dv = exec(read('development.html'));
   ok(/HS\.data\.zipDevelopment\(zip, home\)/.test(cp), '4a the ZIP page reads zipDevelopment');
   ok(/HS\.data\.zipDevelopment\(S\.zip, home\)/.test(dv), '4b development.html reads zipDevelopment');
-  ok(/metaCount\('development projects', authCount\) \+ natlCount/.test(cp), '4c the tile counts the listed national rows too');
+  ok(/var devTotal = authCount \+ natlCount;/.test(cp) && !/metaCount\('development projects'/.test(cp), '4c the tile counts the N5 members plus the listed national rows, never the stored label');
   for (const [n, s] of [['community-page', cp], ['development.html', dv]]) {
     ok(!/zip_membership|map1_dc_zip_members|provenance_kind\s*=/.test(s), `4d ${n} decides neither membership nor provenance`);
   }
