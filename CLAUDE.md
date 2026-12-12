@@ -1950,6 +1950,20 @@ added by hand 2026-11-09). SQL of record `docs/maps-zip-order-subscriber-zips.sq
     Browser test `test/maps-zip-email.browser.test.mjs` §5.
   - The two 85083/64166 identities created 2026-11-09 14:41:49Z are an `admin_test` account, not new residents.
 
+## 7.04d NO PERMITS = NO POST = NO EMAIL. NEVER SEND A "NOTHING NEW" NOTICE ⚖️ FOUNDER, FINAL (2026-12-12)
+
+A subscriber whose ZIP has no qualifying recent permits or records receives **nothing**. Not a "nothing new filed here" post, not a
+"your ZIP is quiet" email, not a placeholder. A notification saying there is no notification is illogical (founder: "that is stupid to send").
+- ⛔ **Do not build, propose or ask about** an absence post, a quiet-ZIP email, a heartbeat or any "no news" message for MAPS subscribers.
+  The founder has answered this more than once; asking again is the failure. This is settled.
+- The MAPS email still goes only after a real post about the subscriber's ZIP is approved and published (§6.5 A12, §7.04b). A ZIP with
+  no qualifying records producing no draft is correct behaviour, not a defect.
+- When a subscriber asks why they got nothing, diagnose it as: no qualifying records, drafts skipped, or not yet published. Never as
+  a missing "quiet" message. Measured 2026-12-12: 7 of 12 subscriber ZIPs had never had a draft (no recent records); 96740 and 85083
+  had drafts that were all skipped.
+- Local News subscribers are not MAPS subscribers; a MAPS post never reaches them.
+- Scope: this is about MAPS subscriber emails. The Data Center Theme absence posts (§7.06) are a separate, already-ruled campaign and are unchanged.
+
 ## 7.04c TEST SIGN-UPS DO NOT KEEP A ZIP ON THE MAPS POST LIST ⚖️ FOUNDER (2026-11-11)
 
 "i want to remove pierce county zips now"; chosen: "Test sign-ups don't count". Narrows §7.04b: a ZIP is kept on
